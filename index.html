@@ -491,7 +491,7 @@
     .web-stage {
       position: relative;
       width: 100%;
-      background: radial-gradient(circle at 50% 48%, #101829 0%, #080c15 62%, #04060b 100%);
+      background: linear-gradient(180deg, #071324 0%, #0b2239 46%, #061526 100%);
       border: 1px solid var(--border-wood-light, rgba(212, 165, 90, 0.45));
       border-radius: 14px;
       padding: 10px 10px 16px 10px;
@@ -500,10 +500,29 @@
       align-items: center;
       color: #e8eef8;
       box-shadow: inset 0 0 42px rgba(4, 8, 18, 0.72);
+      overflow: hidden;
+    }
+
+    .web-world-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 13px;
     }
 
     #spiderSvgContainer {
+      position: relative;
+      z-index: 2;
       touch-action: none;
+    }
+
+    .web-stage-legend {
+      position: relative;
+      z-index: 2;
     }
 
     .web-svg {
@@ -1528,6 +1547,7 @@
             <button id="btnWeb2D" type="button" class="btn-active-pill" data-action="set-web-dim" data-payload="2d">2D-Netz</button>
             <button id="btnWeb3D" type="button" data-action="set-web-dim" data-payload="3d">3D-Perspektive</button>
             <button id="btnWebRotate" type="button" data-action="toggle-web-rotate" title="Sanfte Raum-Rotation (14°/s) ein- oder ausschalten">🌀 Rotation / Space: AUS</button>
+            <button id="btnNewWorld" type="button" data-action="generate-new-world" title="Neue zufällige Insel-, Berg-, Wolken- &amp; Fischwelt generieren">🎲 Neue Welt</button>
             <button type="button" data-action="center-chord" data-payload="Em">Em</button>
             <button type="button" data-action="center-chord" data-payload="Am/G">Am/G</button>
             <button type="button" data-action="center-chord" data-payload="C/E">C/E</button>
@@ -1538,9 +1558,10 @@
         <div id="spiderGrid" class="spider-grid">
           <!-- LINKS: SVG SPINNENNETZ -->
           <div id="webStage" class="web-stage">
+            <svg id="webWorldBackdropSvg" class="web-world-svg" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <button id="btnWebStageReset" type="button" class="web-stage-reset-badge" data-action="reset-web-stage-scale" title="Bühnengröße auf 100 % (1:1) zurücksetzen">100 % · 1:1</button>
             <div id="spiderSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:6px; font-size:0.72rem; color:rgba(226, 232, 240, 0.78);">
+            <div class="web-stage-legend" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:6px; font-size:0.72rem; color:rgba(226, 232, 240, 0.78);">
               <span>● <strong>Mitte:</strong> Center Chord</span>
               <span style="color:#5eead4;">● <strong>Innerer Ring:</strong> 6 harmonische Nachbarn</span>
               <span style="color:#fde68a;">● <strong>Äußerer Ring:</strong> 6 Slash-Chord-Umkehrungen</span>
@@ -3440,6 +3461,206 @@
         if (!btn) return;
         btn.textContent = state.webRotateSpace ? '🌀 Rotation / Space: EIN' : '🌀 Rotation / Space: AUS';
         btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
+      }
+
+      // Lebendige, zufällig animierte Ozean-, Insel-, Berg-, See-, Wolken- & Fischwelt (60 fps ohne DOM-Neuschreiben)
+      const worldAnim = {
+        seedCount: 0,
+        clouds: [],
+        islands: [],
+        waves: [],
+        fish: [],
+        rafId: null,
+        lastTs: 0,
+        elapsed: 0
+      };
+
+      function randRange(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function generateRandomWorld(announce) {
+        const svgEl = document.getElementById('webWorldBackdropSvg');
+        if (!svgEl) return;
+        worldAnim.seedCount++;
+        worldAnim.clouds = [];
+        worldAnim.islands = [];
+        worldAnim.waves = [];
+        worldAnim.fish = [];
+
+        const cloudCount = 4 + Math.floor(Math.random() * 3); // 4-6 Wolken
+        const islandCount = 3 + Math.floor(Math.random() * 3); // 3-5 Inseln
+        const waveCount = 6;
+        const fishCount = 6 + Math.floor(Math.random() * 5); // 6-10 Fische
+
+        let html = '<defs>' +
+          '<linearGradient id="worldSkyOceanGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#071324"/>' +
+            '<stop offset="44%" stop-color="#0b2239"/>' +
+            '<stop offset="50%" stop-color="#0d2842"/>' +
+            '<stop offset="100%" stop-color="#061526"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="worldHorizonGlow" cx="50%" cy="46%" r="55%">' +
+            '<stop offset="0%" stop-color="rgba(56, 189, 248, 0.14)"/>' +
+            '<stop offset="60%" stop-color="rgba(14, 165, 233, 0.04)"/>' +
+            '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
+          '</radialGradient>' +
+        '</defs>';
+
+        // Himmel & Ozean-Basis + Horizont-Schimmer
+        html += '<rect x="0" y="0" width="520" height="460" fill="url(#worldSkyOceanGrad)"/>';
+        html += '<ellipse cx="260" cy="212" rx="280" ry="95" fill="url(#worldHorizonGlow)"/>';
+        html += '<line x1="0" y1="214" x2="520" y2="214" stroke="rgba(125, 211, 252, 0.12)" stroke-width="1"/>';
+
+        // 1. Ziehende Wolken (4-6 weiche Wolken-Cluster)
+        html += '<g class="world-clouds">';
+        for (let i = 0; i < cloudCount; i++) {
+          const c = {
+            id: 'world-cloud-' + i,
+            x: randRange(-60, 560),
+            y: randRange(20, 152),
+            scale: randRange(0.68, 1.35),
+            speed: randRange(4.0, 11.5),
+            op: randRange(0.12, 0.22)
+          };
+          worldAnim.clouds.push(c);
+          html += '<g id="' + c.id + '" transform="translate(' + c.x.toFixed(1) + ',' + c.y.toFixed(1) + ') scale(' + c.scale.toFixed(2) + ')" fill="rgba(226, 232, 240, ' + c.op.toFixed(2) + ')">' +
+            '<ellipse cx="0" cy="0" rx="28" ry="11"/>' +
+            '<ellipse cx="-18" cy="4" rx="18" ry="8"/>' +
+            '<ellipse cx="20" cy="3" rx="20" ry="8.5"/>' +
+            '<ellipse cx="5" cy="-6" rx="16" ry="9"/>' +
+          '</g>';
+        }
+        html += '</g>';
+
+        // 2. Inseln mit Bergen, mondbeschienenen Gipfeln & schimmernden Bergseen (3-5 Inseln)
+        html += '<g class="world-islands">';
+        for (let i = 0; i < islandCount; i++) {
+          const isBack = i < Math.ceil(islandCount / 2);
+          const isl = {
+            id: 'world-island-' + i,
+            x: (i / islandCount) * 560 + randRange(-30, 50),
+            y: isBack ? randRange(208, 222) : randRange(224, 242),
+            scale: isBack ? randRange(0.72, 1.05) : randRange(0.95, 1.38),
+            speed: isBack ? randRange(1.6, 3.2) : randRange(3.4, 6.0)
+          };
+          worldAnim.islands.push(isl);
+          const pk1 = Math.round(randRange(24, 42));
+          const pk2 = Math.round(randRange(18, 34));
+          html += '<g id="' + isl.id + '" transform="translate(' + isl.x.toFixed(1) + ',' + isl.y.toFixed(1) + ') scale(' + isl.scale.toFixed(2) + ')">' +
+            // Dezente Wasserspiegelung
+            '<ellipse cx="0" cy="7" rx="56" ry="7" fill="rgba(12, 44, 42, 0.34)"/>' +
+            // Organische Insel- & Berg-Silhouette
+            '<path d="M-64,4 Q-44,-14 -24,-' + pk1 + ' Q-10,-' + (pk1 - 8) + ' 4,-' + pk2 + ' Q24,-' + (pk2 + 6) + ' 44,-12 Q56,-3 66,4 Z" fill="rgba(16, 56, 48, 0.72)" stroke="rgba(45, 212, 191, 0.14)" stroke-width="0.7"/>' +
+            // Mondbeschienener / schneebedeckter Gipfelakzent
+            '<path d="M-24,-' + pk1 + ' L-30,-' + (pk1 - 9) + ' L-22,-' + (pk1 - 6) + ' L-16,-' + (pk1 - 10) + ' Z" fill="rgba(226, 232, 240, 0.30)"/>' +
+            '<path d="M4,-' + pk2 + ' L-2,-' + (pk2 - 7) + ' L6,-' + (pk2 - 5) + ' L12,-' + (pk2 - 8) + ' Z" fill="rgba(226, 232, 240, 0.24)"/>' +
+            // Schimmernder Bergsee in Türkisblau
+            '<ellipse cx="-4" cy="-5" rx="14" ry="3.4" fill="rgba(45, 212, 191, 0.35)"/>' +
+            '<ellipse cx="-6" cy="-5.6" rx="6" ry="1.1" fill="rgba(165, 243, 252, 0.35)"/>' +
+          '</g>';
+        }
+        html += '</g>';
+
+        // 3. Sanfte Wasser-Glanzlinien (Wellen)
+        html += '<g class="world-waves">';
+        for (let i = 0; i < waveCount; i++) {
+          const wv = {
+            id: 'world-wave-' + i,
+            x: randRange(-120, 400),
+            y: 234 + i * 36 + randRange(-8, 10),
+            speed: randRange(7.0, 17.0) * (i % 2 === 0 ? 1 : -0.75)
+          };
+          worldAnim.waves.push(wv);
+          html += '<g id="' + wv.id + '" transform="translate(' + wv.x.toFixed(1) + ',' + wv.y.toFixed(1) + ')">' +
+            '<path d="M0,0 Q35,-5 70,0 T140,0 T210,0 T280,0" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="1.35" stroke-linecap="round"/>' +
+          '</g>';
+        }
+        html += '</g>';
+
+        // 4. Schwimmende Fische im Wasserbereich (6-10 stilisierte Fische mit Sin-Schwimmbewegung)
+        html += '<g class="world-fish">';
+        for (let i = 0; i < fishCount; i++) {
+          const dir = Math.random() < 0.5 ? 1 : -1;
+          const f = {
+            id: 'world-fish-' + i,
+            x: randRange(20, 500),
+            baseY: randRange(256, 434),
+            dir: dir,
+            scale: randRange(0.70, 1.25),
+            speed: randRange(11.0, 26.0),
+            amp: randRange(3.0, 7.5),
+            freq: randRange(1.4, 2.8),
+            phase: randRange(0, Math.PI * 2)
+          };
+          worldAnim.fish.push(f);
+          const sx = (f.dir * f.scale).toFixed(2);
+          const sy = f.scale.toFixed(2);
+          html += '<g id="' + f.id + '" transform="translate(' + f.x.toFixed(1) + ',' + f.baseY.toFixed(1) + ') scale(' + sx + ',' + sy + ')">' +
+            '<path d="M-8,0 C-4,-4.2 3,-4.2 8,0 C3,4.2 -4,4.2 -8,0 M-8,0 L-13,-3.8 L-12,0 L-13,3.8 Z" fill="rgba(125, 211, 252, 0.28)"/>' +
+            '<circle cx="4.2" cy="-0.8" r="0.85" fill="rgba(224, 242, 254, 0.55)"/>' +
+          '</g>';
+        }
+        html += '</g>';
+
+        svgEl.innerHTML = html;
+
+        // DOM-Referenzen für 60-fps Transform-Updates cachen
+        worldAnim.clouds.forEach(function (c) { c.el = document.getElementById(c.id); });
+        worldAnim.islands.forEach(function (isl) { isl.el = document.getElementById(isl.id); });
+        worldAnim.waves.forEach(function (wv) { wv.el = document.getElementById(wv.id); });
+        worldAnim.fish.forEach(function (f) { f.el = document.getElementById(f.id); });
+
+        if (announce) {
+          showToast('🎲 Neue Ozean- & Inselwelt generiert.');
+        }
+      }
+
+      function startWorldAnimation() {
+        if (worldAnim.rafId !== null) return;
+        worldAnim.lastTs = performance.now();
+        const tick = function (ts) {
+          const dt = Math.min(0.06, Math.max(0, (ts - worldAnim.lastTs) / 1000));
+          worldAnim.lastTs = ts;
+          if (state.activeTab === 'spider') {
+            worldAnim.elapsed += dt;
+
+            for (let i = 0; i < worldAnim.clouds.length; i++) {
+              const c = worldAnim.clouds[i];
+              c.x += c.speed * dt;
+              if (c.x > 610) c.x = -90;
+              if (c.el) c.el.setAttribute('transform', 'translate(' + c.x.toFixed(1) + ',' + c.y.toFixed(1) + ') scale(' + c.scale.toFixed(2) + ')');
+            }
+
+            for (let i = 0; i < worldAnim.islands.length; i++) {
+              const isl = worldAnim.islands[i];
+              isl.x += isl.speed * dt;
+              if (isl.x > 620) isl.x = -110;
+              if (isl.el) isl.el.setAttribute('transform', 'translate(' + isl.x.toFixed(1) + ',' + isl.y.toFixed(1) + ') scale(' + isl.scale.toFixed(2) + ')');
+            }
+
+            for (let i = 0; i < worldAnim.waves.length; i++) {
+              const wv = worldAnim.waves[i];
+              wv.x += wv.speed * dt;
+              if (wv.speed > 0 && wv.x > 540) wv.x = -290;
+              else if (wv.speed < 0 && wv.x < -290) wv.x = 540;
+              if (wv.el) wv.el.setAttribute('transform', 'translate(' + wv.x.toFixed(1) + ',' + wv.y.toFixed(1) + ')');
+            }
+
+            for (let i = 0; i < worldAnim.fish.length; i++) {
+              const f = worldAnim.fish[i];
+              f.x += f.dir * f.speed * dt;
+              if (f.dir > 0 && f.x > 555) f.x = -35;
+              else if (f.dir < 0 && f.x < -35) f.x = 555;
+              const y = f.baseY + Math.sin(worldAnim.elapsed * f.freq + f.phase) * f.amp;
+              if (f.el) {
+                f.el.setAttribute('transform', 'translate(' + f.x.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + (f.dir * f.scale).toFixed(2) + ',' + f.scale.toFixed(2) + ')');
+              }
+            }
+          }
+          worldAnim.rafId = requestAnimationFrame(tick);
+        };
+        worldAnim.rafId = requestAnimationFrame(tick);
       }
 
       // Deterministisches Sternenfeld (32 Sterne mit Parallax-Tiefe für den Deep-Space-Hintergrund)
@@ -6027,6 +6248,10 @@
               toggleWebRotateSpace();
               return;
 
+            case 'generate-new-world':
+              generateRandomWorld(true);
+              return;
+
             case 'reset-web-stage-scale':
               applyWebStageScale(1.0);
               return;
@@ -6527,6 +6752,8 @@
         applyZoomPercent(100);
         syncSoundSettingsModalUi();
         initEventListeners();
+        generateRandomWorld(false);
+        startWorldAnimation();
         setCenterChord('Em', false);
         renderPortraitFretboardEditor();
         renderSketchDock();
