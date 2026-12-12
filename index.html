@@ -2654,6 +2654,83 @@
         return Math.min(preRollSec, Math.max(0, audioBuffer.duration - 0.05));
       }
 
+      function repairSampleBufferClicks(audioBuffer, onsetSec) {
+        if (!audioBuffer || audioBuffer.length < 512) return 0;
+        const sr = audioBuffer.sampleRate || 44100;
+        const chCount = audioBuffer.numberOfChannels || 1;
+        const len = audioBuffer.length;
+        const fadeSamples = Math.min(len, Math.floor(sr * 0.180));
+        const fadeStart = Math.max(0, len - fadeSamples);
+        const scanStart = Math.min(fadeStart, Math.floor(((onsetSec || 0) + 0.35) * sr));
+        const winSize = 128;
+        const halfPatch = 48;
+        let repairedClicks = 0;
+
+        for (let ch = 0; ch < chCount; ch++) {
+          const data = audioBuffer.getChannelData(ch);
+
+          // B) Lokaler Breitband-De-Clicker ab 0.35 s nach dem Anschlag (echter Anschlag bleibt 100 % unangetastet)
+          const numWins = Math.floor(len / winSize);
+          if (scanStart < fadeStart - winSize && numWins > 3) {
+            const winAvgDiff = new Float32Array(numWins);
+            for (let w = 0; w < numWins; w++) {
+              const s0 = Math.max(1, w * winSize);
+              const s1 = Math.min(len, (w + 1) * winSize);
+              let sumD = 0;
+              for (let j = s0; j < s1; j++) {
+                sumD += Math.abs(data[j] - data[j - 1]);
+              }
+              winAvgDiff[w] = sumD / Math.max(1, s1 - s0);
+            }
+
+            let i = Math.max(halfPatch + 2, scanStart);
+            const scanEnd = Math.min(fadeStart - halfPatch - 2, len - halfPatch - 2);
+            while (i < scanEnd) {
+              const w = Math.floor(i / winSize);
+              const prevAvg = w > 0 ? winAvgDiff[w - 1] : winAvgDiff[w];
+              const nextAvg = (w + 1 < numWins) ? winAvgDiff[w + 1] : winAvgDiff[w];
+              const localAvgDiff = Math.max(0.00025, 0.5 * (prevAvg + nextAvg));
+              const diff = Math.abs(data[i] - data[i - 1]);
+
+              if (diff > localAvgDiff * 5.5 && diff > 0.0025) {
+                const x0 = Math.max(1, i - halfPatch);
+                const x1 = Math.min(len - 2, i + halfPatch);
+                const span = x1 - x0;
+                const y0 = data[x0];
+                const y1 = data[x1];
+                const m0 = Math.max(-0.08, Math.min(0.08, data[x0] - data[x0 - 1])) * span;
+                const m1 = Math.max(-0.08, Math.min(0.08, data[x1 + 1] - data[x1])) * span;
+
+                // Kubische Hermite-Interpolation über ±48 Samples (~2 ms) für nahtlosen Übergang
+                for (let k = 1; k < span; k++) {
+                  const t = k / span;
+                  const t2 = t * t;
+                  const t3 = t2 * t;
+                  const h00 = 2 * t3 - 3 * t2 + 1;
+                  const h10 = t3 - 2 * t2 + t;
+                  const h01 = -2 * t3 + 3 * t2;
+                  const h11 = t3 - t2;
+                  data[x0 + k] = h00 * y0 + h10 * m0 + h01 * y1 + h11 * m1;
+                }
+                repairedClicks++;
+                i = x1 + 8;
+              } else {
+                i++;
+              }
+            }
+          }
+
+          // A) Dateiende-Schutz: letzte 180 ms mit weicher Cosinus-Kurve exakt auf 0.0 ausblenden
+          for (let k = 0; k < fadeSamples; k++) {
+            const t = k / Math.max(1, fadeSamples - 1);
+            data[fadeStart + k] *= 0.5 * (1 + Math.cos(Math.PI * t));
+          }
+          data[len - 1] = 0;
+        }
+
+        return repairedClicks;
+      }
+
       async function initMultiSampleBank() {
         if (sampleBank.loading || sampleBank.loaded) return;
         sampleBank.loading = true;
@@ -2672,6 +2749,7 @@
           if (!ctx) throw new Error('Kein AudioContext');
 
           let decodedCount = 0;
+          let totalRepairedClicks = 0;
           const batchSize = 12;
           for (let i = 0; i < parsedList.length; i += batchSize) {
             const slice = parsedList.slice(i, i + batchSize);
@@ -2686,6 +2764,7 @@
                 const arrayBuf = await audioResp.arrayBuffer();
                 item.buffer = await ctx.decodeAudioData(arrayBuf);
                 item.onsetSec = detectBufferOnsetSec(item.buffer);
+                totalRepairedClicks += repairSampleBufferClicks(item.buffer, item.onsetSec);
                 sampleBank.entries.push(item);
                 decodedCount++;
               } catch (e) {}
@@ -2696,7 +2775,8 @@
           if (sampleBank.entries.length > 0) {
             sampleBank.loaded = true;
             sampleBank.count = sampleBank.entries.length;
-            updateSoundStatusUi(true, 'Samples aktiv (' + sampleBank.count + ')');
+            console.info('[Guitar Slash Studio] Sample De-Clicker: ' + totalRepairedClicks + ' Mikro-Knackser in ' + sampleBank.count + ' Samples bereinigt.');
+            updateSoundStatusUi(true, 'Samples aktiv (' + sampleBank.count + ' · De-Clicked)');
           } else {
             throw new Error('Keine Audiodatei dekodierbar');
           }
@@ -2903,19 +2983,19 @@
 
             const onsetSec = typeof match.entry.onsetSec === 'number' ? match.entry.onsetSec : 0;
             const remainingDur = Math.max(0.16, match.entry.buffer.duration - onsetSec);
-            const fadeOutDur = 0.09;
-            // Ausblenden zwingend 90 ms vor dem tatsächlichen Buffer-Ende einplanen (kein Abreißen!)
-            const maxSafeHold = Math.max(0.06, remainingDur - fadeOutDur - 0.01);
-            const targetDur = state.soundSettings.letRing
-              ? Math.min(3.8, maxSafeHold)
-              : Math.min(0.85, maxSafeHold);
+            // effectiveDur darf niemals größer als buffer.duration - onsetSec - 0.12 sein
+            const maxSafeDur = Math.max(0.08, remainingDur - 0.12);
+            const effectiveDur = state.soundSettings.letRing
+              ? Math.min(3.8, maxSafeDur)
+              : Math.min(0.85, maxSafeDur);
 
             const level = Math.min(1.5, Math.max(0.06, (velocity || 0.22) * 3.1 * dynTrim));
             const rampIn = Math.max(0.016, typeof attackFadeSec === 'number' ? attackFadeSec : 0.016);
-            const fadeStart = startTime + Math.max(rampIn + 0.02, targetDur);
-            const fadeEnd = Math.min(startTime + remainingDur - 0.006, fadeStart + fadeOutDur);
+            const fadeOutDur = Math.min(0.095, Math.max(0.04, effectiveDur * 0.25));
+            const fadeEnd = startTime + effectiveDur;
+            const fadeStart = Math.max(startTime + rampIn + 0.01, fadeEnd - fadeOutDur);
 
-            // Klickfreies Ein- und Ausblenden jeder Sample-Stimme
+            // Klickfreies Ein- und Ausblenden jeder Sample-Stimme sicher vor dem Buffer-Ende
             gain.gain.setValueAtTime(0.0001, startTime);
             gain.gain.linearRampToValueAtTime(level, startTime + rampIn);
             gain.gain.setValueAtTime(level, fadeStart);
@@ -2925,7 +3005,7 @@
             src.connect(gain);
             const panner = connectWithStringPan(ctx, gain, stringIdx, startTime, fx.input);
             src.start(startTime, onsetSec);
-            src.stop(fadeEnd + 0.005);
+            src.stop(fadeEnd + 0.01);
 
             const voiceEntry = { src: src, gain: gain };
             activeOscillators.push(voiceEntry);
