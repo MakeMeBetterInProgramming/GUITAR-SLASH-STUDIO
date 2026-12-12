@@ -1132,7 +1132,7 @@
                   <span>Lowpass-Filter (gegen Hiss)</span>
                   <strong id="valLowpass">12000 Hz</strong>
                 </div>
-                <input id="rngLowpass" type="range" min="4000" max="20000" step="250" value="12000" data-sound-param="lowpassHz" />
+                <input id="rngLowpass" type="range" min="1500" max="20000" step="250" value="12000" data-sound-param="lowpassHz" />
               </div>
 
               <div class="sound-slider-row">
@@ -1897,17 +1897,23 @@
         const input = ctx.createGain();
         const lowShelf = ctx.createBiquadFilter();
         lowShelf.type = 'lowshelf';
-        lowShelf.frequency.value = 180;
+        lowShelf.frequency.value = 200;
 
         const highShelf = ctx.createBiquadFilter();
         highShelf.type = 'highshelf';
-        highShelf.frequency.value = 3400;
+        highShelf.frequency.value = 3000;
 
         const lowpass = ctx.createBiquadFilter();
         lowpass.type = 'lowpass';
         lowpass.Q.value = 0.707;
 
-        // De-Esser gegen scharfes Forte (dynamischer High-Mid-Kompressor + Hochmitten-Fokus)
+        // Frequenzselektiver De-Esser (4800 Hz Peaking-Filter gegen scharfe Nagel-/Forte-Spitzen + Dynamik-Kompressor)
+        const deessPeak = ctx.createBiquadFilter();
+        deessPeak.type = 'peaking';
+        deessPeak.frequency.value = 4800;
+        deessPeak.Q.value = 1.6;
+        deessPeak.gain.value = 0;
+
         const deessComp = ctx.createDynamicsCompressor();
         deessComp.attack.value = 0.004;
         deessComp.release.value = 0.065;
@@ -1923,7 +1929,8 @@
         input.connect(lowShelf);
         lowShelf.connect(highShelf);
         highShelf.connect(lowpass);
-        lowpass.connect(deessComp);
+        lowpass.connect(deessPeak);
+        deessPeak.connect(deessComp);
 
         deessComp.connect(dryGain);
         deessComp.connect(convolver);
@@ -1939,6 +1946,7 @@
           lowShelf: lowShelf,
           highShelf: highShelf,
           lowpass: lowpass,
+          deessPeak: deessPeak,
           deessComp: deessComp,
           dryGain: dryGain,
           wetGain: wetGain,
@@ -1958,24 +1966,36 @@
             localStorage.setItem('gss_sound_settings_v1', JSON.stringify(s));
           } catch (e) {}
         }
+        if (!masterFx || !masterFx.ctx) {
+          const ctx = ensureAudioContext();
+          if (ctx) ensureMasterFxChain(ctx);
+        }
         if (!masterFx || !masterFx.ctx) return;
         const now = masterFx.ctx.currentTime;
 
-        masterFx.lowShelf.gain.setTargetAtTime(s.lowShelfDb, now, 0.02);
-        masterFx.highShelf.gain.setTargetAtTime(s.highShelfDb, now, 0.02);
-        masterFx.lowpass.frequency.setTargetAtTime(s.lowpassHz, now, 0.02);
+        const setParamNow = function (param, value) {
+          param.cancelScheduledValues(now);
+          param.setValueAtTime(value, now);
+        };
 
-        // De-Esser: Ratio skaliert mit deessAmount (0 -> 1:1 neutral, 1 -> 8:1 kräftige Zähmung)
-        masterFx.deessComp.threshold.setTargetAtTime(s.deessThresholdDb, now, 0.02);
-        masterFx.deessComp.ratio.setTargetAtTime(1 + (s.deessAmount * 7), now, 0.02);
+        setParamNow(masterFx.lowShelf.gain, s.lowShelfDb);
+        setParamNow(masterFx.highShelf.gain, s.highShelfDb);
+        setParamNow(masterFx.lowpass.frequency, Math.max(1500, Math.min(20000, s.lowpassHz)));
 
-        const wet = Math.max(0, Math.min(0.8, s.reverbMix));
-        const dry = Math.max(0.25, 1 - wet * 0.55);
-        masterFx.dryGain.gain.setTargetAtTime(dry, now, 0.02);
-        masterFx.wetGain.gain.setTargetAtTime(wet, now, 0.02);
-        masterFx.outGain.gain.setTargetAtTime(dbToLinear(s.outputDb), now, 0.02);
+        // Frequenzselektiver De-Esser bei 4800 Hz (bis -14 dB Absenkung) + Dynamik-Kompressor
+        const threshNorm = Math.max(0.25, Math.min(1.0, (-s.deessThresholdDb - 6) / 30));
+        const deessCutDb = -(Math.max(0, Math.min(1, s.deessAmount)) * 14 * threshNorm);
+        setParamNow(masterFx.deessPeak.gain, deessCutDb);
+        setParamNow(masterFx.deessComp.threshold, s.deessThresholdDb);
+        setParamNow(masterFx.deessComp.ratio, 1 + (s.deessAmount * 7));
 
-        if (Math.abs((masterFx.lastReverbSize || 0.68) - s.reverbSize) > 0.015) {
+        const wet = s.reverbMix > 0 ? Math.min(1.0, s.reverbMix * 1.15) : 0;
+        const dry = Math.max(0.30, 1 - s.reverbMix * 0.45);
+        setParamNow(masterFx.dryGain.gain, dry);
+        setParamNow(masterFx.wetGain.gain, wet);
+        setParamNow(masterFx.outGain.gain, dbToLinear(s.outputDb));
+
+        if (masterFx.lastReverbSize !== s.reverbSize) {
           masterFx.lastReverbSize = s.reverbSize;
           masterFx.convolver.buffer = buildReverbImpulse(masterFx.ctx, s.reverbSize);
         }
@@ -2220,7 +2240,7 @@
         if (btnLoop) btnLoop.textContent = '▶ Sketch Loop';
       }
 
-      function pluckSynthFallback(midi, startTime, durationSec, velocity) {
+      function pluckSynthFallback(midi, startTime, durationSec, velocity, targetDyn, attackFadeSec) {
         const ctx = ensureAudioContext();
         if (!ctx) return;
         const fx = ensureMasterFxChain(ctx);
@@ -2238,27 +2258,38 @@
         osc2.type = 'sine';
         osc2.frequency.setValueAtTime(freq * 2, startTime);
 
+        const effectiveDur = state.soundSettings.letRing
+          ? Math.max(durationSec || 2.3, 3.8)
+          : 0.85;
+
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(Math.min(2800, freq * 5.0), startTime);
-        filter.frequency.exponentialRampToValueAtTime(Math.max(220, freq * 1.25), startTime + durationSec);
+        filter.frequency.setValueAtTime(Math.min(5200, freq * 6.5), startTime);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 1.4), startTime + effectiveDur);
 
-        overtoneGain.gain.setValueAtTime(0.18, startTime);
+        overtoneGain.gain.setValueAtTime(0.22, startTime);
 
-        const peak = Math.min(0.24, Math.max(0.05, velocity || 0.16));
+        const dyn = targetDyn || 'mf';
+        const layerDb = dyn === 'p'
+          ? state.soundSettings.layerPDb
+          : (dyn === 'f' ? state.soundSettings.layerFDb : state.soundSettings.layerMfDb);
+        const dynTrim = dbToLinear(layerDb);
+
+        const rampIn = Math.max(0.002, typeof attackFadeSec === 'number' ? attackFadeSec : 0.012);
+        const peak = Math.min(0.65, Math.max(0.03, (velocity || 0.18) * dynTrim));
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(peak, startTime + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+        gain.gain.linearRampToValueAtTime(peak, startTime + rampIn);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + effectiveDur);
 
         osc1.connect(filter);
         osc2.connect(overtoneGain);
         overtoneGain.connect(filter);
         filter.connect(gain);
-        gain.connect(fx ? fx.input : ctx.destination);
+        gain.connect(fx.input);
 
         osc1.start(startTime);
         osc2.start(startTime);
-        osc1.stop(startTime + durationSec + 0.05);
-        osc2.stop(startTime + durationSec + 0.05);
+        osc1.stop(startTime + effectiveDur + 0.05);
+        osc2.stop(startTime + effectiveDur + 0.05);
 
         activeOscillators.push({ osc: osc1, gain: gain }, { osc: osc2, gain: gain });
       }
@@ -2290,30 +2321,34 @@
             const onsetSec = typeof match.entry.onsetSec === 'number' ? match.entry.onsetSec : 0;
             const remainingDur = Math.max(0.25, match.entry.buffer.duration - onsetSec);
             const effectiveDur = state.soundSettings.letRing
-              ? Math.max(durationSec, Math.min(4.2, remainingDur))
-              : durationSec;
+              ? Math.min(3.8, Math.max(durationSec, remainingDur))
+              : 0.85;
 
-            const level = Math.min(1.25, Math.max(0.10, (velocity || 0.22) * 3.1 * dynTrim));
+            const level = Math.min(1.5, Math.max(0.06, (velocity || 0.22) * 3.1 * dynTrim));
             const rampIn = Math.max(0.002, typeof attackFadeSec === 'number' ? attackFadeSec : 0.008);
+            const sustainEnd = state.soundSettings.letRing
+              ? Math.max(rampIn + 0.22, effectiveDur - 0.24)
+              : Math.max(rampIn + 0.14, effectiveDur - 0.35);
+            const releaseTail = state.soundSettings.letRing ? 0.20 : 0.12;
 
             // Sanftes Einblenden verhindert harte Klicks/Holpern beim Strum
             gain.gain.setValueAtTime(0.0001, startTime);
             gain.gain.linearRampToValueAtTime(level, startTime + rampIn);
-            gain.gain.setValueAtTime(level, startTime + Math.max(rampIn + 0.22, effectiveDur - 0.24));
-            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + effectiveDur + 0.20);
+            gain.gain.setValueAtTime(level, startTime + sustainEnd);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + effectiveDur + releaseTail);
 
             src.connect(gain);
-            gain.connect(fx ? fx.input : ctx.destination);
+            gain.connect(fx.input);
             src.start(startTime, onsetSec);
-            src.stop(startTime + effectiveDur + 0.26);
+            src.stop(startTime + effectiveDur + releaseTail + 0.06);
 
             activeOscillators.push({ src: src, gain: gain });
             return;
           }
         }
 
-        // Fallback: Offline-Klassik-Synth
-        pluckSynthFallback(midi, startTime, durationSec, velocity);
+        // Fallback: Offline-Klassik-Synth (ebenfalls komplett über masterFx.input)
+        pluckSynthFallback(midi, startTime, durationSec, velocity, targetDyn, attackFadeSec);
       }
 
       function fadeOutRunningVoices(ctx) {
@@ -3410,6 +3445,8 @@
             const key = slider.getAttribute('data-sound-param');
             const val = parseFloat(slider.value);
             if (!isNaN(val)) {
+              const ctx = ensureAudioContext();
+              if (ctx) ensureMasterFxChain(ctx);
               state.soundSettings[key] = val;
               syncSoundSettingsModalUi();
               applySoundSettingsToAudioGraph(true);
@@ -3420,6 +3457,8 @@
         const chkLetRing = document.getElementById('chkLetRing');
         if (chkLetRing) {
           chkLetRing.addEventListener('change', function () {
+            const ctx = ensureAudioContext();
+            if (ctx) ensureMasterFxChain(ctx);
             state.soundSettings.letRing = chkLetRing.checked;
             applySoundSettingsToAudioGraph(true);
           });
