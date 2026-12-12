@@ -2038,7 +2038,10 @@
             const slice = parsedList.slice(i, i + batchSize);
             await Promise.all(slice.map(async function (item) {
               try {
-                const url = item.path.startsWith('.') || item.path.startsWith('/') ? item.path : './' + item.path;
+                const rawUrl = item.path.startsWith('.') || item.path.startsWith('/') ? item.path : './' + item.path;
+                const url = rawUrl.split('/').map(function (seg) {
+                  return seg === '.' || seg === '..' ? seg : encodeURIComponent(seg);
+                }).join('/');
                 const audioResp = await fetch(url);
                 if (!audioResp.ok) return;
                 const arrayBuf = await audioResp.arrayBuffer();
