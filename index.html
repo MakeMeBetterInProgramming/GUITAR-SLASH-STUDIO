@@ -517,17 +517,17 @@
 
     .web-photo-bg {
       position: absolute;
-      inset: -4%;
-      width: 108%;
-      height: 108%;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      transition: opacity 0.9s ease;
-      animation: webKenBurns 36s ease-in-out infinite alternate;
+      transition: opacity 2.2s ease;
+      transform-origin: center center;
       will-change: transform, opacity;
     }
 
@@ -535,10 +535,25 @@
       opacity: 0.48;
     }
 
-    @keyframes webKenBurns {
-      0%   { transform: scale(1.00) translate(0%, 0%); }
-      50%  { transform: scale(1.06) translate(-1.4%, -1.0%); }
-      100% { transform: scale(1.09) translate(1.2%, 1.0%); }
+    .web-bokeh-layer {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0) 34%),
+        radial-gradient(circle at 78% 24%, rgba(56, 189, 248, 0.13) 0%, rgba(56, 189, 248, 0) 32%),
+        radial-gradient(circle at 64% 76%, rgba(245, 158, 11, 0.12) 0%, rgba(245, 158, 11, 0) 36%);
+      will-change: transform, opacity;
+    }
+
+    .web-bokeh-layer.active {
+      opacity: 0.85;
     }
 
     .web-photo-vignette {
@@ -549,7 +564,7 @@
       border-radius: 13px;
       background: radial-gradient(circle, rgba(6, 10, 18, 0.45) 0%, rgba(4, 6, 12, 0.88) 100%);
       opacity: 0;
-      transition: opacity 0.9s ease;
+      transition: opacity 1.6s ease;
     }
 
     .web-photo-vignette.active {
@@ -1630,7 +1645,9 @@
         <div id="spiderGrid" class="spider-grid">
           <!-- LINKS: SVG SPINNENNETZ -->
           <div id="webStage" class="web-stage">
-            <div id="webStagePhotoBg" class="web-photo-bg" aria-hidden="true"></div>
+            <div id="webStagePhotoA" class="web-photo-bg" aria-hidden="true"></div>
+            <div id="webStagePhotoB" class="web-photo-bg" aria-hidden="true"></div>
+            <div id="webStageBokeh" class="web-bokeh-layer" aria-hidden="true"></div>
             <div id="webStageVignette" class="web-photo-vignette" aria-hidden="true"></div>
             <svg id="webWorldBackdropSvg" class="web-world-svg" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <button id="btnWebStageReset" type="button" class="web-stage-reset-badge" data-action="reset-web-stage-scale" title="Bühnengröße auf 100 % (1:1) zurücksetzen">100 % · 1:1</button>
@@ -3549,26 +3566,77 @@
       };
       const STAGE_BG_KEYS = ['concert_guitar', 'opera_house', 'symphony_orchestra', 'chamber_hall', 'island'];
       let stageBgRandomTimer = null;
+      let stagePhotoFrontSlot = 'A';
 
       function applyStageBackdropScene(sceneKey) {
         const scene = STAGE_BG_SCENES[sceneKey] || STAGE_BG_SCENES.concert_guitar;
         state.stageBgActiveKey = sceneKey in STAGE_BG_SCENES ? sceneKey : 'concert_guitar';
 
-        const photoEl = document.getElementById('webStagePhotoBg');
+        const photoA = document.getElementById('webStagePhotoA');
+        const photoB = document.getElementById('webStagePhotoB');
+        const bokehEl = document.getElementById('webStageBokeh');
         const vigEl = document.getElementById('webStageVignette');
         const worldEl = document.getElementById('webWorldBackdropSvg');
 
         if (scene.url) {
-          if (photoEl) {
-            photoEl.style.backgroundImage = 'url("' + scene.url + '")';
-            photoEl.classList.add('active');
+          // Sanftes 2,2-s-Crossfade zwischen Photo-Slot A und B ohne Ruckler
+          const incoming = stagePhotoFrontSlot === 'A' ? photoB : photoA;
+          const outgoing = stagePhotoFrontSlot === 'A' ? photoA : photoB;
+          stagePhotoFrontSlot = stagePhotoFrontSlot === 'A' ? 'B' : 'A';
+
+          if (incoming) {
+            incoming.style.backgroundImage = 'url("' + scene.url + '")';
+            incoming.classList.add('active');
           }
+          if (outgoing) outgoing.classList.remove('active');
+          if (bokehEl) bokehEl.classList.add('active');
           if (vigEl) vigEl.classList.add('active');
           if (worldEl) worldEl.style.opacity = '0';
         } else {
-          if (photoEl) photoEl.classList.remove('active');
+          if (photoA) photoA.classList.remove('active');
+          if (photoB) photoB.classList.remove('active');
+          if (bokehEl) bokehEl.classList.remove('active');
           if (vigEl) vigEl.classList.remove('active');
           if (worldEl) worldEl.style.opacity = '1';
+        }
+      }
+
+      function updateStagePhotoParallax(t) {
+        const photoA = document.getElementById('webStagePhotoA');
+        const photoB = document.getElementById('webStagePhotoB');
+        const bokehEl = document.getElementById('webStageBokeh');
+        if (!photoA && !photoB) return;
+
+        // Kontinuierliches organisches Ken-Burns-Atmen (1.14x <-> 1.24x) + Sinus-Drift
+        const breathScale = 1.19 + Math.sin(t * 0.22) * 0.05;
+        const driftX = Math.sin(t * 0.17) * 14;
+        const driftY = Math.cos(t * 0.13) * 10;
+
+        // 3D-Parallax-Kopplung im Gegenlauf (gedämpft via sin/cos, damit nie weiße Ränder entstehen)
+        let parX = 0, parY = 0, tiltX = 0, tiltY = 0;
+        if (state.webDim === '3d') {
+          const radY = ((state.webRotY || 0) * Math.PI) / 180;
+          const radX = (((state.webRotX || 38) - 38) * Math.PI) / 180;
+          parX = -Math.sin(radY) * 28;
+          parY = -Math.sin(radX) * 20;
+          tiltY = -Math.sin(radY) * 4.5;
+          tiltX = Math.sin(radX) * 3.8;
+        } else {
+          const rad2D = ((state.webRot2D || 0) * Math.PI) / 180;
+          parX = -Math.sin(rad2D) * 18;
+          parY = -Math.cos(rad2D) * 10;
+        }
+
+        const tx = (driftX + parX).toFixed(1);
+        const ty = (driftY + parY).toFixed(1);
+        const tf = 'perspective(900px) translate3d(' + tx + 'px, ' + ty + 'px, 0) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg) scale(' + breathScale.toFixed(4) + ')';
+        if (photoA) photoA.style.transform = tf;
+        if (photoB) photoB.style.transform = tf;
+
+        if (bokehEl) {
+          const bx = (Math.cos(t * 0.15) * 18 - parX * 0.65).toFixed(1);
+          const by = (Math.sin(t * 0.19) * 14 - parY * 0.65).toFixed(1);
+          bokehEl.style.transform = 'translate3d(' + bx + 'px, ' + by + 'px, 0) scale(' + (1.06 + Math.sin(t * 0.25) * 0.04).toFixed(4) + ')';
         }
       }
 
@@ -3767,6 +3835,7 @@
           worldAnim.lastTs = ts;
           if (state.activeTab === 'spider') {
             worldAnim.elapsed += dt;
+            updateStagePhotoParallax(worldAnim.elapsed);
 
             for (let i = 0; i < worldAnim.clouds.length; i++) {
               const c = worldAnim.clouds[i];
