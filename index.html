@@ -1060,10 +1060,34 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Strum-Spreizung (Weichheit)</span>
-                  <strong id="valStrumSpread">22 ms</strong>
+                  <span>Gesamt-Strum-Zeit (Down-Strum)</span>
+                  <strong id="valStrumTotal">42 ms</strong>
                 </div>
-                <input id="rngStrumSpread" type="range" min="8" max="55" step="1" value="22" data-sound-param="strumSpreadMs" />
+                <input id="rngStrumTotal" type="range" min="12" max="120" step="1" value="42" data-sound-param="strumTotalMs" />
+              </div>
+
+              <div class="sound-slider-row">
+                <div class="sound-slider-head">
+                  <span>Bass→Diskant-Kopplung</span>
+                  <strong id="valStrumBassGap">55 %</strong>
+                </div>
+                <input id="rngStrumBassGap" type="range" min="0.10" max="1.00" step="0.05" value="0.55" data-sound-param="strumBassGapComp" />
+              </div>
+
+              <div class="sound-slider-row">
+                <div class="sound-slider-head">
+                  <span>Strum-Verlauf (Linearität)</span>
+                  <strong id="valStrumCurve">0.00 (Linear)</strong>
+                </div>
+                <input id="rngStrumCurve" type="range" min="-0.50" max="0.50" step="0.05" value="0" data-sound-param="strumCurve" />
+              </div>
+
+              <div class="sound-slider-row">
+                <div class="sound-slider-head">
+                  <span>Anschlag-Weichheit (Attack)</span>
+                  <strong id="valStrumAttack">12 ms</strong>
+                </div>
+                <input id="rngStrumAttack" type="range" min="2" max="35" step="1" value="12" data-sound-param="strumAttackMs" />
               </div>
 
               <div class="sound-slider-row">
@@ -1187,9 +1211,16 @@
                 </div>
               </div>
 
-              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
-                <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-studio">🎙️ Studio-Standard</button>
-                <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-dry">Dry (0 % Hall)</button>
+              <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-studio">🎙️ Studio-Standard</button>
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-dry">Dry (0 % Hall)</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="export-sound-json">💾 Audio-Setup speichern (.json)</button>
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="import-sound-json">📂 Audio-Setup laden (.json)</button>
+                  <input id="inputLoadSoundJson" type="file" accept=".json,application/json" style="display:none;" />
+                </div>
               </div>
             </div>
           </div>
@@ -1580,7 +1611,10 @@
         soundDrawerOpen: false,
         soundEngine: 'samples',
         soundSettings: {
-          strumSpreadMs: 22,
+          strumTotalMs: 42,
+          strumBassGapComp: 0.55,
+          strumCurve: 0.0,
+          strumAttackMs: 12,
           arpStepMs: 155,
           reverbMix: 0.18,
           reverbSize: 0.68,
@@ -2015,6 +2049,28 @@
         };
       }
 
+      function detectBufferOnsetSec(audioBuffer) {
+        if (!audioBuffer || audioBuffer.length === 0) return 0;
+        const threshold = 0.015;
+        const sr = audioBuffer.sampleRate || 44100;
+        const chCount = Math.min(2, audioBuffer.numberOfChannels || 1);
+        let earliestIdx = audioBuffer.length;
+        for (let ch = 0; ch < chCount; ch++) {
+          const data = audioBuffer.getChannelData(ch);
+          const scanLimit = Math.min(data.length, earliestIdx);
+          for (let i = 0; i < scanLimit; i++) {
+            if (Math.abs(data[i]) > threshold) {
+              earliestIdx = i;
+              break;
+            }
+          }
+        }
+        if (earliestIdx >= audioBuffer.length) return 0;
+        const rawSec = earliestIdx / sr;
+        const preRollSec = Math.max(0, rawSec - 0.002);
+        return Math.min(preRollSec, Math.max(0, audioBuffer.duration - 0.05));
+      }
+
       async function initMultiSampleBank() {
         if (sampleBank.loading || sampleBank.loaded) return;
         sampleBank.loading = true;
@@ -2046,6 +2102,7 @@
                 if (!audioResp.ok) return;
                 const arrayBuf = await audioResp.arrayBuffer();
                 item.buffer = await ctx.decodeAudioData(arrayBuf);
+                item.onsetSec = detectBufferOnsetSec(item.buffer);
                 sampleBank.entries.push(item);
                 decodedCount++;
               } catch (e) {}
@@ -2230,12 +2287,14 @@
               : (actualDyn === 'f' ? state.soundSettings.layerFDb : state.soundSettings.layerMfDb);
             const dynTrim = dbToLinear(layerDb);
 
+            const onsetSec = typeof match.entry.onsetSec === 'number' ? match.entry.onsetSec : 0;
+            const remainingDur = Math.max(0.25, match.entry.buffer.duration - onsetSec);
             const effectiveDur = state.soundSettings.letRing
-              ? Math.max(durationSec, Math.min(4.2, match.entry.buffer.duration))
+              ? Math.max(durationSec, Math.min(4.2, remainingDur))
               : durationSec;
 
             const level = Math.min(1.25, Math.max(0.10, (velocity || 0.22) * 3.1 * dynTrim));
-            const rampIn = Math.max(0.006, attackFadeSec || 0.008);
+            const rampIn = Math.max(0.002, typeof attackFadeSec === 'number' ? attackFadeSec : 0.008);
 
             // Sanftes Einblenden verhindert harte Klicks/Holpern beim Strum
             gain.gain.setValueAtTime(0.0001, startTime);
@@ -2245,7 +2304,7 @@
 
             src.connect(gain);
             gain.connect(fx ? fx.input : ctx.destination);
-            src.start(startTime);
+            src.start(startTime, onsetSec);
             src.stop(startTime + effectiveDur + 0.26);
 
             activeOscillators.push({ src: src, gain: gain });
@@ -2307,22 +2366,37 @@
             pluckGuitarString(item.midi, now + idx * stepSec, 2.3, idx === 0 ? 0.27 : 0.20, item.stringIdx, dyn, 0.008);
           });
         } else {
-          // Weicher, fließender Konzertgitarren-Daumenstrich (organische Beschleunigung + weiche Transienten)
-          const spreadSec = Math.max(0.008, (state.soundSettings.strumSpreadMs || 22) / 1000);
-          let cursorSec = 0;
+          // Physikalisch-homogener Konzertgitarren-Down-Strum (Bass -> Diskant, mit Lücken-Kompensation)
           const total = activeNotes.length;
+          const totalStrumSec = Math.max(0.012, Math.min(0.120, (state.soundSettings.strumTotalMs || 42) / 1000));
+          const gapComp = Math.max(0.10, Math.min(1.00, typeof state.soundSettings.strumBassGapComp === 'number' ? state.soundSettings.strumBassGapComp : 0.55));
+          const curve = Math.max(-0.50, Math.min(0.50, typeof state.soundSettings.strumCurve === 'number' ? state.soundSettings.strumCurve : 0.0));
+          const attackSec = Math.max(0.002, Math.min(0.035, (state.soundSettings.strumAttackMs || 12) / 1000));
+
+          // Kumulative Schrittgewichte zwischen aufeinanderfolgenden aktiven Saiten
+          const cumWeights = [0];
+          for (let i = 1; i < total; i++) {
+            const deltaStrings = Math.max(1, activeNotes[i].stringIdx - activeNotes[i - 1].stringIdx);
+            const skipped = deltaStrings - 1;
+            // Hohe Bass->Diskant-Kopplung (gapComp -> 1.0) schließt Lücken (z. B. E6 -> G3) nahtlos
+            const stepWeight = 1 + skipped * (1 - gapComp) * 0.5;
+            cumWeights.push(cumWeights[i - 1] + stepWeight);
+          }
+          const totalWeight = cumWeights[total - 1] || 1;
+          const curveExp = Math.pow(2, curve);
 
           activeNotes.forEach(function (item, idx) {
             const isBass = idx === 0;
             const isTop = idx === total - 1;
-            const dyn = isBass ? 'mf' : (isTop ? 'mf' : 'p');
-            const vel = isBass ? 0.24 : (isTop ? 0.22 : 0.175);
-            const softFade = isBass ? 0.014 : 0.022;
+            const u = total > 1 ? (cumWeights[idx] / totalWeight) : 0;
+            const tNorm = u > 0 ? Math.pow(u, curveExp) : 0;
+            const offsetSec = total > 1 ? tNorm * totalStrumSec : 0;
 
-            pluckGuitarString(item.midi, now + cursorSec, 2.7, vel, item.stringIdx, dyn, softFade);
+            // Harmonisierte Dynamik-Layer ohne Lautstärkesprung zwischen Bass und Diskant
+            const dyn = (isBass || isTop) ? 'mf' : (total >= 5 ? 'p' : 'mf');
+            const vel = isBass ? 0.23 : (isTop ? 0.22 : 0.20);
 
-            const curveFactor = 1.15 - (idx / Math.max(1, total)) * 0.35;
-            cursorSec += spreadSec * curveFactor;
+            pluckGuitarString(item.midi, now + offsetSec, 2.7, vel, item.stringIdx, dyn, attackSec);
           });
         }
       }
@@ -3185,7 +3259,13 @@
       function syncSoundSettingsModalUi() {
         const s = state.soundSettings;
         const map = [
-          ['rngStrumSpread', 'valStrumSpread', s.strumSpreadMs, function (v) { return Math.round(v) + ' ms'; }],
+          ['rngStrumTotal', 'valStrumTotal', s.strumTotalMs, function (v) { return Math.round(v) + ' ms'; }],
+          ['rngStrumBassGap', 'valStrumBassGap', s.strumBassGapComp, function (v) { return Math.round(v * 100) + ' %'; }],
+          ['rngStrumCurve', 'valStrumCurve', s.strumCurve, function (v) {
+            const label = Math.abs(v) < 0.03 ? 'Linear' : (v < 0 ? 'Beschl.' : 'Weich');
+            return (v > 0 ? '+' : '') + v.toFixed(2) + ' (' + label + ')';
+          }],
+          ['rngStrumAttack', 'valStrumAttack', s.strumAttackMs, function (v) { return Math.round(v) + ' ms'; }],
           ['rngArpStep', 'valArpStep', s.arpStepMs, function (v) { return Math.round(v) + ' ms'; }],
           ['rngHighShelf', 'valHighShelf', s.highShelfDb, function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'; }],
           ['rngLowShelf', 'valLowShelf', s.lowShelfDb, function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'; }],
@@ -3207,6 +3287,83 @@
         });
         const chkRing = document.getElementById('chkLetRing');
         if (chkRing) chkRing.checked = !!s.letRing;
+      }
+
+      function exportSoundSettingsJson() {
+        try {
+          const payload = {
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            soundEngine: state.soundEngine,
+            soundSettings: Object.assign({}, state.soundSettings)
+          };
+          const jsonStr = JSON.stringify(payload, null, 2) + '\n';
+          const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'guitar-slash-audio-settings.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Audio-Setup gespeichert (guitar-slash-audio-settings.json).');
+        } catch (err) {
+          showToast('Fehler beim Exportieren der Audio-Einstellungen.');
+        }
+      }
+
+      function importSoundSettingsJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || typeof parsed !== 'object') throw new Error('Ungültiges JSON');
+
+            const srcSettings = (parsed.soundSettings && typeof parsed.soundSettings === 'object')
+              ? parsed.soundSettings
+              : parsed;
+
+            let updatedCount = 0;
+            Object.keys(state.soundSettings).forEach(function (k) {
+              if (k in srcSettings) {
+                if (typeof state.soundSettings[k] === 'boolean') {
+                  state.soundSettings[k] = !!srcSettings[k];
+                  updatedCount++;
+                } else {
+                  const num = Number(srcSettings[k]);
+                  if (Number.isFinite(num)) {
+                    state.soundSettings[k] = num;
+                    updatedCount++;
+                  }
+                }
+              }
+            });
+
+            if (parsed.soundEngine === 'samples' || parsed.soundEngine === 'synth') {
+              state.soundEngine = parsed.soundEngine;
+              const sel = document.getElementById('selectSoundEngine');
+              if (sel) sel.value = state.soundEngine;
+              if (state.soundEngine === 'samples' && !sampleBank.loaded) {
+                initMultiSampleBank();
+              }
+              updatedCount++;
+            }
+
+            if (updatedCount === 0) throw new Error('Keine gültigen Audio-Parameter gefunden');
+
+            syncSoundSettingsModalUi();
+            applySoundSettingsToAudioGraph(true);
+            showToast('Audio-Setup aus JSON geladen (' + updatedCount + ' Parameter).');
+          } catch (err) {
+            showToast('Audio-Setup konnte nicht geladen werden (ungültige JSON-Datei).');
+          }
+        };
+        reader.onerror = function () {
+          showToast('Datei konnte nicht gelesen werden.');
+        };
+        reader.readAsText(file);
       }
 
       function toggleSoundDrawer(forceOpen) {
@@ -3265,6 +3422,17 @@
           chkLetRing.addEventListener('change', function () {
             state.soundSettings.letRing = chkLetRing.checked;
             applySoundSettingsToAudioGraph(true);
+          });
+        }
+
+        const inputLoadSoundJson = document.getElementById('inputLoadSoundJson');
+        if (inputLoadSoundJson) {
+          inputLoadSoundJson.addEventListener('change', function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (file) {
+              importSoundSettingsJson(file);
+            }
+            e.target.value = '';
           });
         }
 
@@ -3395,7 +3563,10 @@
 
             case 'reset-sound-studio':
               state.soundSettings = {
-                strumSpreadMs: 22,
+                strumTotalMs: 42,
+                strumBassGapComp: 0.55,
+                strumCurve: 0.0,
+                strumAttackMs: 12,
                 arpStepMs: 155,
                 reverbMix: 0.18,
                 reverbSize: 0.68,
@@ -3418,7 +3589,10 @@
 
             case 'reset-sound-dry':
               state.soundSettings = {
-                strumSpreadMs: 22,
+                strumTotalMs: 42,
+                strumBassGapComp: 0.55,
+                strumCurve: 0.0,
+                strumAttackMs: 12,
                 arpStepMs: 155,
                 reverbMix: 0.0,
                 reverbSize: 0.68,
@@ -3438,6 +3612,16 @@
               playChordBySymbol(state.inspectedSymbol || state.centerSymbol, 'chord', state.activeLageIdx);
               showToast('Dry-Profil (0 % Hall) aktiv.');
               return;
+
+            case 'export-sound-json':
+              exportSoundSettingsJson();
+              return;
+
+            case 'import-sound-json': {
+              const fileInp = document.getElementById('inputLoadSoundJson');
+              if (fileInp) fileInp.click();
+              return;
+            }
 
             case 'open-context-help':
               openContextHelp(payload);
