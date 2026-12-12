@@ -80,26 +80,28 @@ async function run() {
     /webDim\s*:\s*['"]2d['"]/.test(html),
     'Requires #btnWeb2D, #btnWeb3D, and state.webDim');
 
-  check('2. Tab 1: Spider 2D/3D', 'Single Rotation / Space toggle (#btnWebRotate, 14°/s, drag rotation)',
+  check('2. Tab 1: Spider 2D/3D', 'Single Rotation / Space toggle (#btnWebRotate) + unlimited 360° 3-axis rotation (rotX, rotY, rotZ)',
     html.includes('id="btnWebRotate"') &&
     html.includes('data-action="toggle-web-rotate"') &&
     /webRotateSpace\s*:/.test(html) &&
-    /webYawDeg\s*:/.test(html) &&
-    /webPitchDeg\s*:/.test(html) &&
-    !html.includes('id="rngWebYaw"'),
-    'Requires single #btnWebRotate toggle without granular sliders');
+    /webRotX\s*:/.test(html) &&
+    /webRotY\s*:/.test(html) &&
+    /webRotZ\s*:/.test(html) &&
+    html.includes('function project3DPoint') &&
+    html.includes('e.shiftKey') &&
+    html.includes('webPinchTwist'),
+    'Requires #btnWebRotate, webRotX/Y/Z, project3DPoint, Shift Z-roll, and 2-finger twist');
 
-  check('2. Tab 1: Spider 2D/3D', '3D glossy orbs (<radialGradient>, highlights, ground shadows, Z-sorting, depth scale & opacity)',
+  check('2. Tab 1: Spider 2D/3D', 'Semi-transparent 3D glass orbs (stop-opacity & fill-opacity 0.68..0.84, highlights, Z-sorting)',
     /webDrag/.test(html) &&
     renderSpiderSrc.includes('orbGradCenter') &&
     renderSpiderSrc.includes('orbGradInner') &&
     renderSpiderSrc.includes('orbGradOuter') &&
-    renderSpiderSrc.includes('web3dGroundShadow') &&
-    renderSpiderSrc.includes('web3dStageGlow') &&
-    renderSpiderSrc.includes('.sort(') &&
-    renderSpiderSrc.includes('opacity') &&
-    renderSpiderSrc.includes('scale('),
-    'Requires 3D glossy orbs, stage glow, ground shadow, drag rotation, and Painter\'s Algorithm Z-sorting');
+    renderSpiderSrc.includes('stop-opacity=') &&
+    renderSpiderSrc.includes('fill-opacity=') &&
+    renderSpiderSrc.includes('buildProjected3DRingPath') &&
+    renderSpiderSrc.includes('.sort('),
+    'Requires semi-transparent 3D glass orbs, 3D projected rings, and Painter\'s Algorithm Z-sorting');
 
   check('2. Tab 1: Spider 2D/3D', 'Node gestures: short tap (<10px), long-press (>=340ms), double-click/tap centering',
     html.includes('triggerTileOrNodeAction') &&
@@ -137,12 +139,15 @@ async function run() {
     /showMiniFretboards\s*:\s*true/.test(html),
     'Requires state.hiddenFretboards = {} and state.showMiniFretboards = true');
 
-  check('4. Tab 3: Bass Axis', 'Per-tile fretboard toggle (data-action="toggle-tile-fretboard") & global toggle (data-action="toggle-all-tile-fretboards")',
+  check('4. Tab 3: Bass Axis', 'Per-tile, per-lane (Ebene a/b/c), and global mini-fretboard toggles',
+    /laneShowFretboards\s*:\s*\{\s*a:\s*true,\s*b:\s*true,\s*c:\s*true\s*\}/.test(html) &&
+    html.includes('id="btnLaneFretA"') &&
+    html.includes('id="btnLaneFretB"') &&
+    html.includes('id="btnLaneFretC"') &&
+    html.includes('data-action="toggle-lane-fretboards"') &&
     html.includes('data-action="toggle-tile-fretboard"') &&
-    html.includes('data-action="toggle-all-tile-fretboards"') &&
-    /case\s+['"]toggle-tile-fretboard['"]/.test(html) &&
-    /case\s+['"]toggle-all-tile-fretboards['"]/.test(html),
-    'Requires per-tile and global mini-fretboard toggle buttons and handlers');
+    html.includes('data-action="toggle-all-tile-fretboards"'),
+    'Requires laneShowFretboards, #btnLaneFretA/B/C, per-tile, and global fretboard toggles');
 
   // 5. Sketch-Leiste & MIDI-Export
   check('5. Sketch & MIDI', 'Sketch Dock (up to 12 bars, BPM, loop, .mid export, per-tile fretboard toggle)',
@@ -153,14 +158,15 @@ async function run() {
     'Requires Sketch Dock, BPM input, loop button, and MIDI export');
 
   // 6. Audio-Panel (🎛️ Klang) & Analysefenster (🔬)
-  check('6. Audio & Diagnostics', 'Audio Panel (🎛️ Klang), 7 Room Presets in 1 row, Stereo Width, Down-Strum, JSON Save/Load',
+  check('6. Audio & Diagnostics', 'Default "Chamber" audio preset on startup + 7 Room Presets, Stereo Width, Down-Strum, JSON Save/Load',
+    /activeSoundPreset\s*:\s*['"]chamber['"]/.test(html) &&
     html.includes('id="soundSettingsDrawer"') &&
     html.includes('SOUND_ROOM_PRESETS') &&
     html.includes('id="rngStereoWidth"') &&
     html.includes('id="rngStrumTotal"') &&
     html.includes('data-action="export-sound-json"') &&
     html.includes('data-action="import-sound-json"'),
-    'Requires soundSettingsDrawer, 7 room presets, stereo width, strum params, and JSON export/import');
+    'Requires default Chamber preset, soundSettingsDrawer, 7 room presets, stereo width, strum params, and JSON export/import');
 
   check('6. Audio & Diagnostics', 'Diagnostics Overlay (🔬): 9s 3D Waterfall, Delta-Solo, Oscilloscope, 9s 48kHz WAV, De-Clicker',
     html.includes('id="audioDiagOverlay"') &&

@@ -1592,6 +1592,7 @@
               <strong style="font-size:0.86rem;">23-Halbton-Bass-Achse (-11 HT ← Center → +11 HT)</strong>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnLaneFretA" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="a">🎸 Griffbretter: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-desc">◀ Absteigend</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-asc">Aufsteigend ▶</button>
             </div>
@@ -1607,6 +1608,7 @@
               <strong style="font-size:0.86rem;">Harmonische Slash-Kadenzen &amp; Stimmführungs-Wege</strong>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnLaneFretB" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="b">🎸 Griffbretter: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="b-all">▶ Kadenz abspielen</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="b">+ In Sketch</button>
             </div>
@@ -1622,6 +1624,7 @@
               <strong style="font-size:0.86rem;">Orgelpunkt / Pedalbass (0 HT bis +11 HT über fixem Basston)</strong>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnLaneFretC" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="c">🎸 Griffbretter: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="c-all">▶ Pedalbass spielen</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="c">+ Kern in Sketch</button>
             </div>
@@ -1956,8 +1959,9 @@
         zoomPercent: 100,
         activeTab: 'spider',
         webDim: '2d',
-        webYawDeg: 0,
-        webPitchDeg: 48,
+        webRotX: 38,
+        webRotY: 0,
+        webRotZ: 0,
         webRotateSpace: false,
         centerSymbol: 'Em',
         inspectedSymbol: 'Em',
@@ -1967,11 +1971,12 @@
         axisLanes: { a: [], b: [], c: [] },
         lanePositions: { a: {}, b: {}, c: {} },
         showMiniFretboards: true,
+        laneShowFretboards: { a: true, b: true, c: true },
         hiddenFretboards: {},
         sketchBpm: 76,
         tapMode: 'chord',
         soundDrawerOpen: false,
-        activeSoundPreset: null,
+        activeSoundPreset: 'chamber',
         soundEngine: 'samples',
         soundSettings: {
           strumTotalMs: 42,
@@ -1979,14 +1984,14 @@
           strumCurve: 0.0,
           strumAttackMs: 12,
           arpStepMs: 155,
-          reverbMix: 0.18,
-          reverbSize: 0.68,
-          stereoWidth: 0.65,
+          reverbMix: 0.28,
+          reverbSize: 0.50,
+          stereoWidth: 0.62,
           highShelfDb: -2.5,
-          lowShelfDb: 0.0,
+          lowShelfDb: 1.5,
           outputDb: 0.0,
           lowpassHz: 12000,
-          deessAmount: 0.5,
+          deessAmount: 0.50,
           deessThresholdDb: -24,
           layerPDb: 0.0,
           layerMfDb: 0.0,
@@ -2620,15 +2625,47 @@
         }
       }
 
+      function detectMatchingSoundPreset() {
+        const s = state.soundSettings;
+        const keys = Object.keys(SOUND_ROOM_PRESETS);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          const p = SOUND_ROOM_PRESETS[k].params;
+          let allMatch = true;
+          const pKeys = Object.keys(p);
+          for (let j = 0; j < pKeys.length; j++) {
+            const pk = pKeys[j];
+            if (typeof p[pk] === 'boolean') {
+              if (Boolean(s[pk]) !== p[pk]) { allMatch = false; break; }
+            } else if (Math.abs((Number(s[pk]) || 0) - p[pk]) > 0.015) {
+              allMatch = false; break;
+            }
+          }
+          if (allMatch) return k;
+        }
+        return null;
+      }
+
       function loadSavedSoundSettings() {
         try {
           const raw = localStorage.getItem('gss_sound_settings_v1');
-          if (!raw) return;
+          if (!raw) {
+            // Standard-Voreinstellung beim Erststart: "Chamber"
+            const chamber = SOUND_ROOM_PRESETS['chamber'];
+            if (chamber) {
+              Object.keys(chamber.params).forEach(function (k) {
+                state.soundSettings[k] = chamber.params[k];
+              });
+              state.activeSoundPreset = 'chamber';
+            }
+            return;
+          }
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
             Object.keys(state.soundSettings).forEach(function (k) {
               if (k in parsed) state.soundSettings[k] = parsed[k];
             });
+            state.activeSoundPreset = detectMatchingSoundPreset();
           }
         } catch (e) {}
       }
@@ -3324,8 +3361,9 @@
           webRotateRaf = null;
         }
         if (resetToRest) {
-          state.webYawDeg = 0;
-          state.webPitchDeg = 48;
+          state.webRotX = 38;
+          state.webRotY = 0;
+          state.webRotZ = 0;
         }
         syncWebRotateButtonUi();
         if (resetToRest) renderSpiderView();
@@ -3343,11 +3381,60 @@
           if (!state.webRotateSpace) return;
           const dt = Math.min(0.08, Math.max(0, (ts - webRotateLastTs) / 1000));
           webRotateLastTs = ts;
-          state.webYawDeg = (state.webYawDeg + dt * 14) % 360;
+          state.webRotY = (state.webRotY + dt * 15) % 360;
+          if (state.webDim === '3d') {
+            state.webRotX = (state.webRotX + dt * 7.5) % 360;
+            state.webRotZ = (state.webRotZ + dt * 4.5) % 360;
+          }
           renderSpiderView();
           webRotateRaf = requestAnimationFrame(step);
         };
         webRotateRaf = requestAnimationFrame(step);
+      }
+
+      // Echte 3D-Rotationsmatrix (X = Pitch, Y = Yaw, Z = Roll — unbegrenzt um volle 360° ohne Clamping)
+      function project3DPoint(x, y, z, rotXDeg, rotYDeg, rotZDeg, cx, cy) {
+        const rx = (rotXDeg * Math.PI) / 180;
+        const ry = (rotYDeg * Math.PI) / 180;
+        const rz = (rotZDeg * Math.PI) / 180;
+
+        // 1. Rotation um Y-Achse (Yaw)
+        const cosY = Math.cos(ry), sinY = Math.sin(ry);
+        const x1 = x * cosY + z * sinY;
+        const y1 = y;
+        const z1 = -x * sinY + z * cosY;
+
+        // 2. Rotation um X-Achse (Pitch)
+        const cosX = Math.cos(rx), sinX = Math.sin(rx);
+        const x2 = x1;
+        const y2 = y1 * cosX - z1 * sinX;
+        const z2 = y1 * sinX + z1 * cosX;
+
+        // 3. Rotation um Z-Achse (Roll)
+        const cosZ = Math.cos(rz), sinZ = Math.sin(rz);
+        const x3 = x2 * cosZ - y2 * sinZ;
+        const y3 = x2 * sinZ + y2 * cosZ;
+        const z3 = z2;
+
+        const camDist = 680;
+        const persp = camDist / Math.max(220, camDist - z3);
+        return {
+          sx: cx + x3 * persp,
+          sy: cy + y3 * persp,
+          z: z3,
+          scale: Math.max(0.68, Math.min(1.24, persp))
+        };
+      }
+
+      function buildProjected3DRingPath(radius, yElev, rotX, rotY, rotZ, cx, cy) {
+        const segs = 48;
+        let pts = [];
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const p = project3DPoint(radius * Math.cos(a), yElev, radius * Math.sin(a), rotX, rotY, rotZ, cx, cy);
+          pts.push(p.sx.toFixed(1) + ',' + p.sy.toFixed(1));
+        }
+        return pts.join(' ');
       }
 
       function renderSpiderView() {
@@ -3355,29 +3442,20 @@
         const neighbors = buildWebNeighbors(parsedCenter);
         const is3D = state.webDim === '3d';
 
-        const yawRad = ((state.webYawDeg || 0) * Math.PI) / 180;
-        const basePitch = Math.max(18, Math.min(72, typeof state.webPitchDeg === 'number' ? state.webPitchDeg : 48));
-        const pitchDeg = is3D && state.webRotateSpace
-          ? Math.max(22, Math.min(68, basePitch + Math.sin(yawRad * 0.5) * 3.5))
-          : basePitch;
-        const pitchSin = Math.sin((pitchDeg * Math.PI) / 180);
-        const tiltFactor = 1 - pitchSin;
+        const rotX = typeof state.webRotX === 'number' ? state.webRotX : 38;
+        const rotY = typeof state.webRotY === 'number' ? state.webRotY : 0;
+        const rotZ = typeof state.webRotZ === 'number' ? state.webRotZ : 0;
+        const yawRad2D = (rotY * Math.PI) / 180;
 
         const cx = 260;
-        const cy = is3D ? 210 : 230;
-        const rxIn = 116;
-        const rxOut = 204;
-        const ryIn = is3D ? Math.max(36, rxIn * pitchSin) : rxIn;
-        const ryOut = is3D ? Math.max(66, rxOut * pitchSin) : rxOut;
-
-        const elevCenter = is3D ? (-14 * tiltFactor) : 0;
-        const elevInner = is3D ? (-4 * tiltFactor) : 0;
-        const elevOuter = is3D ? (6 * tiltFactor) : 0;
+        const cy = is3D ? 215 : 230;
+        const rIn = 116;
+        const rOut = 204;
 
         let svg = '<svg class="web-svg" viewBox="0 0 520 ' + (is3D ? 430 : 460) + '">';
 
         if (is3D) {
-          // 3D-Glanzkugel-Gradienten, Bühnen-Glow & Bodenschatten
+          // Halbtransparente 3D-Glaskugel-Gradienten (stop-opacity 0.68..0.84) + Bühnen-Glow
           svg += '<defs>' +
             '<radialGradient id="web3dStageGlow" cx="50%" cy="48%" r="54%">' +
               '<stop offset="0%" stop-color="rgba(45, 212, 191, 0.16)"/>' +
@@ -3385,75 +3463,87 @@
               '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
             '</radialGradient>' +
             '<radialGradient id="web3dGroundShadow" cx="50%" cy="50%" r="50%">' +
-              '<stop offset="0%" stop-color="rgba(0, 0, 0, 0.52)"/>' +
-              '<stop offset="65%" stop-color="rgba(0, 0, 0, 0.20)"/>' +
+              '<stop offset="0%" stop-color="rgba(0, 0, 0, 0.42)"/>' +
+              '<stop offset="65%" stop-color="rgba(0, 0, 0, 0.14)"/>' +
               '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
             '</radialGradient>' +
             '<radialGradient id="orbGradCenter" cx="34%" cy="28%" r="68%" fx="30%" fy="22%">' +
-              '<stop offset="0%" stop-color="#a7f3d0"/>' +
-              '<stop offset="28%" stop-color="#14b8a6"/>' +
-              '<stop offset="68%" stop-color="#0f4c5c"/>' +
-              '<stop offset="100%" stop-color="#071922"/>' +
+              '<stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.86"/>' +
+              '<stop offset="30%" stop-color="#14b8a6" stop-opacity="0.78"/>' +
+              '<stop offset="70%" stop-color="#0f4c5c" stop-opacity="0.74"/>' +
+              '<stop offset="100%" stop-color="#071922" stop-opacity="0.82"/>' +
             '</radialGradient>' +
             '<radialGradient id="orbGradInner" cx="34%" cy="28%" r="68%" fx="28%" fy="22%">' +
-              '<stop offset="0%" stop-color="#99f6e4"/>' +
-              '<stop offset="30%" stop-color="#0d9488"/>' +
-              '<stop offset="72%" stop-color="#114b53"/>' +
-              '<stop offset="100%" stop-color="#071e24"/>' +
+              '<stop offset="0%" stop-color="#99f6e4" stop-opacity="0.84"/>' +
+              '<stop offset="30%" stop-color="#0d9488" stop-opacity="0.74"/>' +
+              '<stop offset="72%" stop-color="#114b53" stop-opacity="0.70"/>' +
+              '<stop offset="100%" stop-color="#071e24" stop-opacity="0.78"/>' +
             '</radialGradient>' +
             '<radialGradient id="orbGradOuter" cx="34%" cy="28%" r="68%" fx="28%" fy="22%">' +
-              '<stop offset="0%" stop-color="#fef3c7"/>' +
-              '<stop offset="30%" stop-color="#dfa84c"/>' +
-              '<stop offset="72%" stop-color="#8b5a1e"/>' +
-              '<stop offset="100%" stop-color="#2c1907"/>' +
+              '<stop offset="0%" stop-color="#fef3c7" stop-opacity="0.84"/>' +
+              '<stop offset="30%" stop-color="#dfa84c" stop-opacity="0.74"/>' +
+              '<stop offset="72%" stop-color="#8b5a1e" stop-opacity="0.70"/>' +
+              '<stop offset="100%" stop-color="#2c1907" stop-opacity="0.78"/>' +
             '</radialGradient>' +
-            '<linearGradient id="ringDepthGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
-              '<stop offset="0%" stop-color="rgba(212, 165, 90, 0.16)"/>' +
-              '<stop offset="55%" stop-color="rgba(212, 165, 90, 0.36)"/>' +
-              '<stop offset="100%" stop-color="rgba(212, 165, 90, 0.72)"/>' +
-            '</linearGradient>' +
           '</defs>';
 
-          // Stimmungsvoller tiefenperspektivischer Bühnen-Glow & Boden-Orbital-Aura
-          svg += '<ellipse cx="' + cx + '" cy="' + (cy + 8) + '" rx="248" ry="188" fill="url(#web3dStageGlow)"/>';
-          svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevOuter + 36).toFixed(1) + '" rx="' + (rxOut + 12) + '" ry="' + (ryOut * 0.96).toFixed(1) + '" fill="none" stroke="rgba(212, 165, 90, 0.10)" stroke-width="1.2"/>';
-          svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevInner).toFixed(1) + '" rx="' + rxIn + '" ry="' + ryIn.toFixed(1) + '" fill="none" stroke="url(#ringDepthGrad)" stroke-width="1.6" stroke-dasharray="5 4"/>';
-          svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevOuter).toFixed(1) + '" rx="' + rxOut + '" ry="' + ryOut.toFixed(1) + '" fill="none" stroke="url(#ringDepthGrad)" stroke-width="1.8" stroke-dasharray="5 4"/>';
-        } else {
-          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rxIn + '" ry="' + ryIn.toFixed(1) + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
-          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rxOut + '" ry="' + ryOut.toFixed(1) + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
-        }
+          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="248" ry="190" fill="url(#web3dStageGlow)"/>';
+          // Echt 3D-projizierte Orbital-Ringe (drehen sich um alle 3 Raumachsen mit!)
+          const ringInPts = buildProjected3DRingPath(rIn, -12, rotX, rotY, rotZ, cx, cy);
+          const ringOutPts = buildProjected3DRingPath(rOut, 14, rotX, rotY, rotZ, cx, cy);
+          svg += '<polyline points="' + ringInPts + '" fill="none" stroke="rgba(94, 234, 212, 0.36)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+          svg += '<polyline points="' + ringOutPts + '" fill="none" stroke="rgba(212, 165, 90, 0.42)" stroke-width="1.7" stroke-dasharray="5 4"/>';
 
-        // Verbindungslinien (im 3D-Modus nach hinten feiner & transparenter)
-        for (let i = 0; i < 6; i++) {
-          const ang = ((i * 60 - 90) * Math.PI) / 180 + yawRad;
-          const x2 = cx + rxOut * Math.cos(ang);
-          const y2 = cy + elevOuter + ryOut * Math.sin(ang);
-          const normD = (Math.sin(ang) + 1) * 0.5;
-          const sOp = is3D ? (0.22 + 0.58 * normD).toFixed(2) : '1';
-          const sW = is3D ? (0.9 + 1.0 * normD).toFixed(2) : '1.3';
-          svg += '<line x1="' + cx + '" y1="' + (cy + elevCenter).toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--svg-web-spoke)" stroke-width="' + sW + '" stroke-opacity="' + sOp + '"/>';
+          // 3D-Speichen vom Zentrum zum äußeren Ring (nach hinten feiner & transparenter)
+          const pCenter = project3DPoint(0, -18, 0, rotX, rotY, rotZ, cx, cy);
+          for (let i = 0; i < 6; i++) {
+            const a = ((i * 60 - 90) * Math.PI) / 180;
+            const pOut = project3DPoint(rOut * Math.cos(a), 14, rOut * Math.sin(a), rotX, rotY, rotZ, cx, cy);
+            const normD = Math.max(0, Math.min(1, (pOut.z + rOut) / (2 * rOut)));
+            const sOp = (0.20 + 0.55 * normD).toFixed(2);
+            const sW = (0.9 + 0.95 * normD).toFixed(2);
+            svg += '<line x1="' + pCenter.sx.toFixed(1) + '" y1="' + pCenter.sy.toFixed(1) + '" x2="' + pOut.sx.toFixed(1) + '" y2="' + pOut.sy.toFixed(1) + '" stroke="var(--svg-web-spoke)" stroke-width="' + sW + '" stroke-opacity="' + sOp + '"/>';
+          }
+        } else {
+          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rIn + '" ry="' + rIn + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rOut + '" ry="' + rOut + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+          for (let i = 0; i < 6; i++) {
+            const ang = ((i * 60 - 90) * Math.PI) / 180 + yawRad2D;
+            const x2 = cx + rOut * Math.cos(ang);
+            const y2 = cy + rOut * Math.sin(ang);
+            svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--svg-web-spoke)" stroke-width="1.3"/>';
+          }
         }
 
         // Alle 13 Knoten sammeln und per Painter's Algorithm (Z-Sortierung hinten -> vorne) rendern
         const renderNodes = [];
 
         neighbors.outer.forEach(function (node, idx) {
-          const ang = ((idx * 60 - 60) * Math.PI) / 180 + yawRad;
-          const nx = cx + rxOut * Math.cos(ang);
-          const ny = cy + elevOuter + ryOut * Math.sin(ang);
-          const depth = Math.sin(ang);
-          const normDepth = (depth + 1) * 0.5;
           const dispSym = normalizeSymbolForDisplay(node.symbol);
           const sel = normalizeSymbolForDisplay(state.inspectedSymbol) === dispSym;
-          const scale = is3D ? (0.76 + 0.42 * normDepth) : 1.0;
-          const opacity = is3D ? (0.58 + 0.42 * normDepth) : 1.0;
+          let nx, ny, scale, zDepth, fillOp, groupOp;
 
-          let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + opacity.toFixed(2) + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
           if (is3D) {
-            g += '<ellipse cx="0" cy="38" rx="24" ry="7" fill="url(#web3dGroundShadow)"/>';
-            g += '<circle cx="0" cy="0" r="33" fill="url(#orbGradOuter)" stroke="' + (sel ? '#fff7d6' : 'rgba(255, 226, 158, 0.55)') + '" stroke-width="' + (sel ? 2.8 : 1.3) + '"/>';
-            g += '<ellipse cx="-10" cy="-14" rx="11" ry="5.5" transform="rotate(-24 -10 -14)" fill="rgba(255, 255, 255, 0.42)"/>';
+            const a = ((idx * 60 - 60) * Math.PI) / 180;
+            const p = project3DPoint(rOut * Math.cos(a), 14, rOut * Math.sin(a), rotX, rotY, rotZ, cx, cy);
+            nx = p.sx; ny = p.sy; zDepth = p.z;
+            const normD = Math.max(0, Math.min(1, (p.z + rOut) / (2 * rOut)));
+            scale = 0.74 + 0.44 * normD;
+            fillOp = (0.68 + 0.16 * normD).toFixed(2);
+            groupOp = (0.76 + 0.24 * normD).toFixed(2);
+          } else {
+            const ang = ((idx * 60 - 60) * Math.PI) / 180 + yawRad2D;
+            nx = cx + rOut * Math.cos(ang);
+            ny = cy + rOut * Math.sin(ang);
+            zDepth = Math.sin(ang) * rOut;
+            scale = 1.0; fillOp = '1.00'; groupOp = '1.00';
+          }
+
+          let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + groupOp + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
+          if (is3D) {
+            g += '<ellipse cx="0" cy="37" rx="22" ry="6" fill="url(#web3dGroundShadow)"/>';
+            g += '<circle cx="0" cy="0" r="33" fill="url(#orbGradOuter)" fill-opacity="' + fillOp + '" stroke="' + (sel ? '#fff7d6' : 'rgba(255, 226, 158, 0.72)') + '" stroke-width="' + (sel ? 2.8 : 1.5) + '"/>';
+            g += '<ellipse cx="-10" cy="-14" rx="11.5" ry="5.5" transform="rotate(-24 -10 -14)" fill="rgba(255, 255, 255, 0.52)"/>';
             g += '<text class="orb-label-main" x="0" y="-1" fill="#fffbeb" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
             g += '<text class="orb-label-sub" x="0" y="12" fill="#fde68a" font-size="7.8" font-weight="600" text-anchor="middle">' + node.role + '</text>';
           } else {
@@ -3462,25 +3552,35 @@
             g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
           }
           g += '</g>';
-          renderNodes.push({ depth: depth * 1.15, svg: g });
+          renderNodes.push({ depth: zDepth, svg: g });
         });
 
         neighbors.inner.forEach(function (node, idx) {
-          const ang = ((idx * 60 - 90) * Math.PI) / 180 + yawRad;
-          const nx = cx + rxIn * Math.cos(ang);
-          const ny = cy + elevInner + ryIn * Math.sin(ang);
-          const depth = Math.sin(ang);
-          const normDepth = (depth + 1) * 0.5;
           const dispSym = normalizeSymbolForDisplay(node.symbol);
           const sel = normalizeSymbolForDisplay(state.inspectedSymbol) === dispSym;
-          const scale = is3D ? (0.80 + 0.34 * normDepth) : 1.0;
-          const opacity = is3D ? (0.68 + 0.32 * normDepth) : 1.0;
+          let nx, ny, scale, zDepth, fillOp, groupOp;
 
-          let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + opacity.toFixed(2) + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
           if (is3D) {
-            g += '<ellipse cx="0" cy="39" rx="25" ry="7" fill="url(#web3dGroundShadow)"/>';
-            g += '<circle cx="0" cy="0" r="34" fill="url(#orbGradInner)" stroke="' + (sel ? '#ffffff' : 'rgba(153, 246, 228, 0.58)') + '" stroke-width="' + (sel ? 2.8 : 1.4) + '"/>';
-            g += '<ellipse cx="-11" cy="-14" rx="11.5" ry="5.8" transform="rotate(-24 -11 -14)" fill="rgba(255, 255, 255, 0.44)"/>';
+            const a = ((idx * 60 - 90) * Math.PI) / 180;
+            const p = project3DPoint(rIn * Math.cos(a), -12, rIn * Math.sin(a), rotX, rotY, rotZ, cx, cy);
+            nx = p.sx; ny = p.sy; zDepth = p.z;
+            const normD = Math.max(0, Math.min(1, (p.z + rOut) / (2 * rOut)));
+            scale = 0.78 + 0.38 * normD;
+            fillOp = (0.70 + 0.14 * normD).toFixed(2);
+            groupOp = (0.80 + 0.20 * normD).toFixed(2);
+          } else {
+            const ang = ((idx * 60 - 90) * Math.PI) / 180 + yawRad2D;
+            nx = cx + rIn * Math.cos(ang);
+            ny = cy + rIn * Math.sin(ang);
+            zDepth = Math.sin(ang) * rIn;
+            scale = 1.0; fillOp = '1.00'; groupOp = '1.00';
+          }
+
+          let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + groupOp + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
+          if (is3D) {
+            g += '<ellipse cx="0" cy="38" rx="23" ry="6.5" fill="url(#web3dGroundShadow)"/>';
+            g += '<circle cx="0" cy="0" r="34" fill="url(#orbGradInner)" fill-opacity="' + fillOp + '" stroke="' + (sel ? '#ffffff' : 'rgba(153, 246, 228, 0.74)') + '" stroke-width="' + (sel ? 2.8 : 1.5) + '"/>';
+            g += '<ellipse cx="-11" cy="-14" rx="12" ry="5.8" transform="rotate(-24 -11 -14)" fill="rgba(255, 255, 255, 0.54)"/>';
             g += '<text class="orb-label-main" x="0" y="-1" fill="#ffffff" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
             g += '<text class="orb-label-sub" x="0" y="12" fill="#ccfbf1" font-size="8" font-weight="600" text-anchor="middle">' + node.role + '</text>';
           } else {
@@ -3489,16 +3589,19 @@
             g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
           }
           g += '</g>';
-          renderNodes.push({ depth: depth * 0.72, svg: g });
+          renderNodes.push({ depth: zDepth, svg: g });
         });
 
         const centerDisp = parsedCenter.symbol;
         const centerSel = normalizeSymbolForDisplay(state.inspectedSymbol) === centerDisp;
-        let centerG = '<g class="web-node" transform="translate(' + cx + ',' + (cy + elevCenter).toFixed(1) + ')" opacity="1.00" data-web-symbol="' + centerDisp + '" data-web-role="Zentrum">';
+        const pCenterNode = is3D
+          ? project3DPoint(0, -18, 0, rotX, rotY, rotZ, cx, cy)
+          : { sx: cx, sy: cy, z: 0, scale: 1.0 };
+        let centerG = '<g class="web-node" transform="translate(' + pCenterNode.sx.toFixed(1) + ',' + pCenterNode.sy.toFixed(1) + ') scale(' + pCenterNode.scale.toFixed(3) + ')" opacity="1.00" data-web-symbol="' + centerDisp + '" data-web-role="Zentrum">';
         if (is3D) {
-          centerG += '<ellipse cx="0" cy="52" rx="34" ry="9" fill="url(#web3dGroundShadow)"/>';
-          centerG += '<circle cx="0" cy="0" r="46" fill="url(#orbGradCenter)" stroke="' + (centerSel ? '#fde68a' : '#5eead4') + '" stroke-width="3.0"/>';
-          centerG += '<ellipse cx="-14" cy="-19" rx="15" ry="7.5" transform="rotate(-24 -14 -19)" fill="rgba(255, 255, 255, 0.45)"/>';
+          centerG += '<ellipse cx="0" cy="50" rx="32" ry="8.5" fill="url(#web3dGroundShadow)"/>';
+          centerG += '<circle cx="0" cy="0" r="46" fill="url(#orbGradCenter)" fill-opacity="0.82" stroke="' + (centerSel ? '#fde68a' : '#5eead4') + '" stroke-width="3.0"/>';
+          centerG += '<ellipse cx="-14" cy="-19" rx="15.5" ry="7.5" transform="rotate(-24 -14 -19)" fill="rgba(255, 255, 255, 0.54)"/>';
           centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#99f6e4" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
           centerG += '<text class="orb-label-main" x="0" y="5" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
           centerG += '<text class="orb-label-sub" x="0" y="21" fill="#fde68a" font-size="9.2" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
@@ -3509,7 +3612,7 @@
           centerG += '<text x="0" y="20" fill="var(--brass-bright)" font-size="9.5" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
         }
         centerG += '</g>';
-        renderNodes.push({ depth: 0, svg: centerG });
+        renderNodes.push({ depth: pCenterNode.z, svg: centerG });
 
         // Z-Sortierung (Painter's Algorithm: hinten -> vorne)
         renderNodes.sort(function (a, b) { return a.depth - b.depth; });
@@ -3880,7 +3983,21 @@
         if (tileKey in state.hiddenFretboards) {
           return !!state.hiddenFretboards[tileKey];
         }
+        if (tileKey && (tileKey.startsWith('a-') || tileKey.startsWith('b-') || tileKey.startsWith('c-'))) {
+          const lane = tileKey.charAt(0);
+          return !state.laneShowFretboards[lane];
+        }
         return !state.showMiniFretboards;
+      }
+
+      function syncLaneFretboardButtons() {
+        ['a', 'b', 'c'].forEach(function (lane) {
+          const btn = document.getElementById('btnLaneFret' + lane.toUpperCase());
+          if (!btn) return;
+          const isShown = !!state.laneShowFretboards[lane];
+          btn.textContent = isShown ? '🎸 Griffbretter: EIN' : '🎸 Griffbretter: AUS';
+          btn.classList.toggle('btn-active-pill', !isShown);
+        });
       }
 
       function syncGlobalFretboardToggleButtons() {
@@ -3888,6 +4005,7 @@
           btn.classList.toggle('btn-active-pill', !state.showMiniFretboards);
           btn.title = state.showMiniFretboards ? 'Alle Mini-Griffbretter ausblenden' : 'Alle Mini-Griffbretter einblenden';
         });
+        syncLaneFretboardButtons();
       }
 
       function renderAllAxisLanes() {
@@ -5769,8 +5887,38 @@
               return;
             }
 
+            case 'toggle-lane-fretboards': {
+              const lane = payload;
+              if (lane !== 'a' && lane !== 'b' && lane !== 'c') return;
+              const nextShown = !state.laneShowFretboards[lane];
+              state.laneShowFretboards[lane] = nextShown;
+              Object.keys(state.hiddenFretboards).forEach(function (k) {
+                if (k.startsWith(lane + '-')) delete state.hiddenFretboards[k];
+              });
+              syncLaneFretboardButtons();
+              const laneContainer = document.getElementById('axisLane' + lane.toUpperCase());
+              if (laneContainer) {
+                laneContainer.querySelectorAll('.axis-tile').forEach(function (tileEl) {
+                  tileEl.classList.toggle('fretboard-hidden', !nextShown);
+                  const tBtn = tileEl.querySelector('[data-action="toggle-tile-fretboard"]');
+                  if (tBtn) {
+                    tBtn.textContent = nextShown ? '🎸▾' : '🎸▸';
+                    tBtn.title = nextShown ? 'Mini-Griffbrett ausblenden' : 'Mini-Griffbrett einblenden';
+                  }
+                });
+              }
+              if (nextShown) requestAnimationFrame(syncMiniVScrollPositions);
+              showToast('Ebene ' + lane + ': Griffbretter ' + (nextShown ? 'eingeblendet.' : 'ausgeblendet.'));
+              return;
+            }
+
             case 'toggle-all-tile-fretboards':
               state.showMiniFretboards = !state.showMiniFretboards;
+              state.laneShowFretboards = {
+                a: state.showMiniFretboards,
+                b: state.showMiniFretboards,
+                c: state.showMiniFretboards
+              };
               state.hiddenFretboards = {};
               syncGlobalFretboardToggleButtons();
               document.querySelectorAll('.axis-tile, .sketch-tile').forEach(function (tileEl) {
@@ -5890,7 +6038,8 @@
         let longPressTriggered = false;
         let startX = 0;
         let startY = 0;
-        let webDrag = { active: false, dragged: false, startX: 0, startY: 0, startYaw: 0, startPitch: 52 };
+        let webDrag = { active: false, dragged: false, startX: 0, startY: 0, startRotX: 38, startRotY: 0, startRotZ: 0 };
+        let webPinchTwist = { active: false, startAngle: 0, startRotZ: 0 };
 
         function clearPressState() {
           if (pressTimer) {
@@ -5944,7 +6093,7 @@
           if (e.button !== undefined && e.button !== 0) return;
           if (e.target.closest('button, input, select, .mini-vscroll-nav')) return;
 
-          // Drag-Rotation auf dem Spinnennetz-SVG vorbereiten
+          // Drag-Rotation auf dem Spinnennetz-SVG vorbereiten (freie 360°-Drehung um X, Y, Z)
           const inSpiderSvg = e.target.closest('#spiderSvgContainer .web-svg');
           if (inSpiderSvg) {
             webDrag = {
@@ -5952,8 +6101,9 @@
               dragged: false,
               startX: e.clientX,
               startY: e.clientY,
-              startYaw: state.webYawDeg || 0,
-              startPitch: state.webPitchDeg || 52
+              startRotX: state.webRotX || 0,
+              startRotY: state.webRotY || 0,
+              startRotZ: state.webRotZ || 0
             };
           }
 
@@ -5985,9 +6135,15 @@
                 webDrag.dragged = true;
                 clearPressState();
               }
-              state.webYawDeg = ((webDrag.startYaw + dx * 0.55) % 360 + 360) % 360;
-              if (state.webDim === '3d') {
-                state.webPitchDeg = Math.max(18, Math.min(72, webDrag.startPitch + dy * 0.30));
+              if (state.webDim === '3d' && e.shiftKey) {
+                // Shift + Ziehen = 360°-Rotation um Z-Achse (Roll)
+                state.webRotZ = ((webDrag.startRotZ + dx * 0.55) % 360 + 360) % 360;
+              } else {
+                // Horizontales Ziehen = Y-Achse (Yaw 360°), vertikales Ziehen = X-Achse (Pitch 360° ohne Clamping)
+                state.webRotY = ((webDrag.startRotY + dx * 0.55) % 360 + 360) % 360;
+                if (state.webDim === '3d') {
+                  state.webRotX = ((webDrag.startRotX + dy * 0.55) % 360 + 360) % 360;
+                }
               }
               renderSpiderView();
               const svgEl = document.querySelector('#spiderSvgContainer .web-svg');
@@ -6029,6 +6185,33 @@
           finishWebDrag();
           clearPressState();
         });
+
+        // 2-Finger-Drehung auf Touchscreens = Z-Achsen-Roll (360°)
+        document.addEventListener('touchstart', function (e) {
+          if (state.webDim === '3d' && e.touches && e.touches.length === 2 && e.target.closest('#spiderSvgContainer .web-svg')) {
+            const dx = e.touches[1].clientX - e.touches[0].clientX;
+            const dy = e.touches[1].clientY - e.touches[0].clientY;
+            webPinchTwist = {
+              active: true,
+              startAngle: Math.atan2(dy, dx) * 180 / Math.PI,
+              startRotZ: state.webRotZ || 0
+            };
+          }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', function (e) {
+          if (webPinchTwist.active && e.touches && e.touches.length === 2) {
+            const dx = e.touches[1].clientX - e.touches[0].clientX;
+            const dy = e.touches[1].clientY - e.touches[0].clientY;
+            const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+            state.webRotZ = ((webPinchTwist.startRotZ + (ang - webPinchTwist.startAngle)) % 360 + 360) % 360;
+            renderSpiderView();
+          }
+        }, { passive: true });
+
+        document.addEventListener('touchend', function () {
+          webPinchTwist.active = false;
+        }, { passive: true });
 
         // Doppelklick auf Spinnennetz-Knoten setzt den Akkord ins Zentrum
         document.addEventListener('dblclick', function (e) {
