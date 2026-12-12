@@ -1,0 +1,4458 @@
+<!-- File: guitar-slash-studio/index.html | Date: 2026-12-12 | Time: 13:47 CET | Author: Frank Kuempel | Classical Guitar Studio with Multi-Sample Engine -->
+<!DOCTYPE html>
+<html lang="de" data-skin="palisander">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>Guitar Slash Studio — Klassische Konzertgitarre (2026-12-11 · 20:20 CET)</title>
+  <style>
+    :root,
+    :root[data-skin="palisander"] {
+      --bg-body-start: #261b14;
+      --bg-wood-deep: #120e0b;
+      --bg-body-end: #0c0907;
+      --bg-header-top: #1f1712;
+      --bg-header-bot: #16100c;
+      --bg-wood-card: #221914;
+      --bg-card-top: rgba(36, 27, 21, 0.96);
+      --bg-card-bot: rgba(24, 18, 14, 0.98);
+      --bg-wood-elev: #2c211a;
+      --bg-panel-sub: rgba(18, 13, 10, 0.78);
+      --bg-btn-top: #33261e;
+      --bg-btn-bot: #231913;
+      --bg-btn-hover-top: #3f2f25;
+      --bg-btn-hover-bot: #2b1f18;
+      --bg-tile-top: #291f18;
+      --bg-tile-bot: #19130f;
+      --bg-sketch-top: rgba(212, 163, 89, 0.16);
+      --bg-sketch-bot: #18120e;
+      --border-wood: #463529;
+      --border-brass: rgba(212, 163, 89, 0.45);
+      --brass-main: #d4a359;
+      --brass-bright: #f0c987;
+      --brass-dim: #9e7538;
+      --btn-brass-top: #d9ab63;
+      --btn-brass-bot: #a87936;
+      --btn-brass-text: #16100b;
+      --ivory-text: #f4ece1;
+      --ivory-muted: #cbbba6;
+      --ivory-dim: #94836f;
+      --cyan-root: #38bdf8;
+      --emerald-maj3: #34d399;
+      --teal-min3: #2dd4bf;
+      --violet-fifth: #c084fc;
+      --danger-soft: #f87171;
+      --nut-fill: #f4ece1;
+      --fret-wood-fill: #2c1d13;
+      --fret-wood-stroke: #5e412e;
+      --fret-wire-stroke: #9c8976;
+      --string-wire-stroke: #dfd3c3;
+      --dot-text-color: #120d09;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    :root[data-skin="fichte"] {
+      --bg-body-start: #fbf6ee;
+      --bg-wood-deep: #f6efe4;
+      --bg-body-end: #ebe0cf;
+      --bg-header-top: #fffaf2;
+      --bg-header-bot: #f3e8d7;
+      --bg-wood-card: #fffaf2;
+      --bg-card-top: rgba(255, 250, 242, 0.98);
+      --bg-card-bot: rgba(247, 238, 224, 0.98);
+      --bg-wood-elev: #f2e5d2;
+      --bg-panel-sub: rgba(241, 229, 211, 0.85);
+      --bg-btn-top: #fffdf9;
+      --bg-btn-bot: #efe2cf;
+      --bg-btn-hover-top: #ffffff;
+      --bg-btn-hover-bot: #e6d4ba;
+      --bg-tile-top: #fffcf7;
+      --bg-tile-bot: #f3e6d3;
+      --bg-sketch-top: rgba(168, 100, 28, 0.14);
+      --bg-sketch-bot: #f8efe1;
+      --border-wood: #d5bfa3;
+      --border-brass: rgba(168, 100, 28, 0.48);
+      --brass-main: #a8641c;
+      --brass-bright: #8a4b0e;
+      --brass-dim: #b57b3d;
+      --btn-brass-top: #be7324;
+      --btn-brass-bot: #965514;
+      --btn-brass-text: #fffaf2;
+      --ivory-text: #261911;
+      --ivory-muted: #5c4534;
+      --ivory-dim: #7d6450;
+      --cyan-root: #0284c7;
+      --emerald-maj3: #059669;
+      --teal-min3: #0d9488;
+      --violet-fifth: #7e22ce;
+      --danger-soft: #dc2626;
+      --nut-fill: #fffdf9;
+      --fret-wood-fill: #6e472b;
+      --fret-wood-stroke: #4d301c;
+      --fret-wire-stroke: #d6c3ae;
+      --string-wire-stroke: #f7efe4;
+      --dot-text-color: #ffffff;
+    }
+
+    :root[data-skin="mitternacht"] {
+      --bg-body-start: #162238;
+      --bg-wood-deep: #0c121e;
+      --bg-body-end: #070b13;
+      --bg-header-top: #131d30;
+      --bg-header-bot: #0d1422;
+      --bg-wood-card: #131d30;
+      --bg-card-top: rgba(21, 32, 53, 0.96);
+      --bg-card-bot: rgba(14, 21, 36, 0.98);
+      --bg-wood-elev: #1b2842;
+      --bg-panel-sub: rgba(11, 17, 29, 0.82);
+      --bg-btn-top: #1e2d4a;
+      --bg-btn-bot: #141f35;
+      --bg-btn-hover-top: #273a5e;
+      --bg-btn-hover-bot: #1a2844;
+      --bg-tile-top: #192640;
+      --bg-tile-bot: #10192b;
+      --bg-sketch-top: rgba(77, 184, 255, 0.16);
+      --bg-sketch-bot: #101829;
+      --border-wood: #2a3d61;
+      --border-brass: rgba(77, 184, 255, 0.45);
+      --brass-main: #4db8ff;
+      --brass-bright: #8ad2ff;
+      --brass-dim: #2b7bb3;
+      --btn-brass-top: #4db8ff;
+      --btn-brass-bot: #2185cc;
+      --btn-brass-text: #07101d;
+      --ivory-text: #e8f0fa;
+      --ivory-muted: #a6bdd9;
+      --ivory-dim: #738cab;
+      --cyan-root: #38bdf8;
+      --emerald-maj3: #34d399;
+      --teal-min3: #2dd4bf;
+      --violet-fifth: #c084fc;
+      --danger-soft: #f87171;
+      --nut-fill: #e8f0fa;
+      --fret-wood-fill: #1b273d;
+      --fret-wood-stroke: #364d75;
+      --fret-wire-stroke: #7c95ba;
+      --string-wire-stroke: #d4e3f7;
+      --dot-text-color: #08101c;
+    }
+
+    :root[data-skin="ebenholz"] {
+      --bg-body-start: #18241e;
+      --bg-wood-deep: #0d1310;
+      --bg-body-end: #070b09;
+      --bg-header-top: #141e19;
+      --bg-header-bot: #0e1511;
+      --bg-wood-card: #141e19;
+      --bg-card-top: rgba(22, 33, 27, 0.96);
+      --bg-card-bot: rgba(14, 21, 17, 0.98);
+      --bg-wood-elev: #1d2b24;
+      --bg-panel-sub: rgba(11, 17, 14, 0.82);
+      --bg-btn-top: #213028;
+      --bg-btn-bot: #15201a;
+      --bg-btn-hover-top: #2a3d33;
+      --bg-btn-hover-bot: #1c2922;
+      --bg-tile-top: #1b2922;
+      --bg-tile-bot: #111a15;
+      --bg-sketch-top: rgba(56, 193, 114, 0.16);
+      --bg-sketch-bot: #101914;
+      --border-wood: #2d4237;
+      --border-brass: rgba(56, 193, 114, 0.45);
+      --brass-main: #38c172;
+      --brass-bright: #e6c168;
+      --brass-dim: #268a50;
+      --btn-brass-top: #38c172;
+      --btn-brass-bot: #238c4f;
+      --btn-brass-text: #07120c;
+      --ivory-text: #ebf5ef;
+      --ivory-muted: #a9c4b5;
+      --ivory-dim: #738f80;
+      --cyan-root: #38bdf8;
+      --emerald-maj3: #38c172;
+      --teal-min3: #2dd4bf;
+      --violet-fifth: #c084fc;
+      --danger-soft: #f87171;
+      --nut-fill: #ebf5ef;
+      --fret-wood-fill: #1c2621;
+      --fret-wood-stroke: #374d42;
+      --fret-wire-stroke: #849e90;
+      --string-wire-stroke: #d7e8de;
+      --dot-text-color: #08120c;
+    }
+
+    :root[data-skin="pergament"] {
+      --bg-body-start: #f5eee0;
+      --bg-wood-deep: #efe6d5;
+      --bg-body-end: #e2d5be;
+      --bg-header-top: #f9f3e8;
+      --bg-header-bot: #ebe0cc;
+      --bg-wood-card: #f9f3e8;
+      --bg-card-top: rgba(249, 243, 232, 0.98);
+      --bg-card-bot: rgba(239, 229, 211, 0.98);
+      --bg-wood-elev: #e8dcc6;
+      --bg-panel-sub: rgba(234, 222, 201, 0.85);
+      --bg-btn-top: #fcf8f0;
+      --bg-btn-bot: #e6d8c1;
+      --bg-btn-hover-top: #ffffff;
+      --bg-btn-hover-bot: #dccab0;
+      --bg-tile-top: #fbf6ec;
+      --bg-tile-bot: #eadec9;
+      --bg-sketch-top: rgba(156, 66, 33, 0.14);
+      --bg-sketch-bot: #f2e8d6;
+      --border-wood: #c7b497;
+      --border-brass: rgba(156, 66, 33, 0.46);
+      --brass-main: #9c4221;
+      --brass-bright: #7b3116;
+      --brass-dim: #a85a3b;
+      --btn-brass-top: #b04e2a;
+      --btn-brass-bot: #873719;
+      --btn-brass-text: #fcf8f0;
+      --ivory-text: #241d15;
+      --ivory-muted: #574838;
+      --ivory-dim: #786652;
+      --cyan-root: #0369a1;
+      --emerald-maj3: #047857;
+      --teal-min3: #0f766e;
+      --violet-fifth: #6d28d9;
+      --danger-soft: #b91c1c;
+      --nut-fill: #fcf8f0;
+      --fret-wood-fill: #594433;
+      --fret-wood-stroke: #3d2e22;
+      --fret-wire-stroke: #cbbba6;
+      --string-wire-stroke: #f5ede1;
+      --dot-text-color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, var(--bg-body-start) 0%, var(--bg-wood-deep) 68%, var(--bg-body-end) 100%);
+      color: var(--ivory-text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    #appZoomRoot {
+      transform-origin: top left;
+      transition: transform 0.14s ease-out;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-wood);
+      background: linear-gradient(180deg, var(--bg-btn-top), var(--bg-btn-bot));
+      color: var(--ivory-text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--brass-main);
+      background: linear-gradient(180deg, var(--bg-btn-hover-top), var(--bg-btn-hover-bot));
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-brass {
+      background: linear-gradient(180deg, var(--btn-brass-top), var(--btn-brass-bot));
+      color: var(--btn-brass-text);
+      border-color: var(--brass-bright);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-brass:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-stop {
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.24), rgba(153, 27, 27, 0.36));
+      border-color: rgba(239, 68, 68, 0.55);
+      color: var(--danger-soft);
+    }
+
+    .btn-stop:hover:not(:disabled) {
+      border-color: var(--danger-soft);
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.34), rgba(153, 27, 27, 0.48));
+    }
+
+    select {
+      background: var(--bg-wood-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ivory-text);
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--brass-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* HEADER */
+    .studio-header {
+      background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bot) 100%);
+      border-bottom: 1px solid var(--border-brass);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--btn-brass-top), var(--btn-brass-bot));
+      color: var(--btn-brass-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--brass-bright);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0 0;
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+    }
+
+    .offline-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: var(--emerald-maj3);
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 12px;
+      padding: 4px 8px;
+    }
+
+    .control-label {
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+      font-weight: 600;
+    }
+
+    .sound-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-maj3);
+      box-shadow: 0 0 8px var(--emerald-maj3);
+      flex-shrink: 0;
+    }
+
+    /* NAVIGATION TABS */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      color: var(--ivory-muted);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, var(--bg-wood-elev), var(--bg-wood-card));
+      border-color: var(--brass-main);
+      color: var(--brass-bright);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .center-status-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-wood-card);
+      border: 1px solid var(--border-brass);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* CARDS & PANELS */
+    .card {
+      background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
+      border: 1px solid var(--border-wood);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* TAB 1: SPIDERWEB + SWIPEABLE FRETBOARD */
+    .web-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 980px) {
+      .web-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .web-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 510px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-wood-deep);
+      border: 1px solid var(--border-brass);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .canvas-stage:active {
+      cursor: grabbing;
+    }
+
+    #spiderCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas-overlay-hint {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+      pointer-events: none;
+      background: var(--bg-panel-sub);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-brass);
+    }
+
+    /* SWIPEABLE FRETBOARD CAROUSEL (TAB 1) */
+    .lagen-carousel-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspected-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .inspected-badge.is-center {
+      background: rgba(212, 163, 89, 0.2);
+      border: 1px solid var(--brass-main);
+      color: var(--brass-bright);
+    }
+
+    .inspected-badge.is-neighbor {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid var(--cyan-root);
+      color: var(--cyan-root);
+    }
+
+    .lagen-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .lage-pill {
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      border-radius: 999px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      color: var(--ivory-muted);
+    }
+
+    .lage-pill.active {
+      background: var(--bg-wood-elev);
+      border-color: var(--brass-main);
+      color: var(--brass-bright);
+    }
+
+    .fretboard-hscroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 12px;
+      padding: 4px 2px 8px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--brass-dim) var(--bg-wood-deep);
+    }
+
+    .fretboard-hscroll::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .fretboard-hscroll::-webkit-scrollbar-thumb {
+      background: var(--brass-dim);
+      border-radius: 999px;
+    }
+
+    .fretboard-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: linear-gradient(180deg, var(--bg-wood-card) 0%, var(--bg-wood-deep) 100%);
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* INTERVAL LEGEND */
+    .interval-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* TAB 2: PORTRAIT CHORD EDITOR */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .editor-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-fretboard-box {
+      background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .portrait-grid {
+      width: 100%;
+      user-select: none;
+    }
+
+    .portrait-top-row, .portrait-bottom-row {
+      display: grid;
+      grid-template-columns: 34px repeat(6, 1fr);
+      gap: 4px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .string-top-btn {
+      padding: 5px 2px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-height: 36px;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .string-top-btn.is-muted {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: var(--danger-soft);
+    }
+
+    .string-top-btn.is-open {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: var(--emerald-maj3);
+    }
+
+    .string-top-btn.is-fretted {
+      background: var(--bg-wood-elev);
+      border-color: var(--brass-main);
+      color: var(--brass-bright);
+    }
+
+    .ivory-nut-bar {
+      height: 8px;
+      margin: 6px 0 2px 38px;
+      border-radius: 4px;
+      background: var(--nut-fill);
+      border: 1px solid var(--border-wood);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .fretboard-wood-body {
+      background: var(--fret-wood-fill);
+      border: 1px solid var(--fret-wood-stroke);
+      border-radius: 8px;
+      padding: 2px 0;
+    }
+
+    .fret-row {
+      display: grid;
+      grid-template-columns: 34px repeat(6, 1fr);
+      align-items: center;
+      min-height: 34px;
+      border-bottom: 2px solid var(--fret-wire-stroke);
+      position: relative;
+    }
+
+    .fret-row:last-child {
+      border-bottom: none;
+    }
+
+    .fret-num-cell {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--nut-fill);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .fret-cell-btn {
+      position: relative;
+      height: 32px;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fret-cell-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: var(--string-w, 2px);
+      transform: translateX(-50%);
+      background: var(--string-wire-stroke);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .fret-cell-btn:hover::after {
+      content: "";
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px dashed var(--brass-bright);
+      z-index: 2;
+    }
+
+    .fret-dot-marker {
+      position: relative;
+      z-index: 3;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--dot-text-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .match-card {
+      background: linear-gradient(180deg, var(--bg-tile-top) 0%, var(--bg-tile-bot) 100%);
+      border: 1px solid var(--border-wood);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .match-card.selected {
+      border-color: var(--brass-bright);
+      box-shadow: 0 0 0 2px var(--border-brass);
+      background: linear-gradient(180deg, var(--bg-wood-elev) 0%, var(--bg-wood-card) 100%);
+    }
+
+    /* TAB 3: 3-LEVEL BASS AXIS & PEDAL BASS */
+    .lane-section {
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .lane-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lane-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--bg-wood-elev);
+      border: 1px solid var(--brass-main);
+      color: var(--brass-bright);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .horizontal-tiles-strip {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 4px 2px 10px 2px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--brass-dim) var(--bg-wood-deep);
+    }
+
+    .horizontal-tiles-strip::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .horizontal-tiles-strip::-webkit-scrollbar-thumb {
+      background: var(--brass-dim);
+      border-radius: 999px;
+    }
+
+    .prog-tile {
+      flex: 0 0 176px;
+      background: linear-gradient(180deg, var(--bg-tile-top) 0%, var(--bg-tile-bot) 100%);
+      border: 1px solid var(--border-wood);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .prog-tile.is-center {
+      border-color: var(--brass-bright);
+      background: linear-gradient(180deg, var(--bg-wood-elev), var(--bg-wood-card));
+      box-shadow: 0 0 0 1px var(--border-brass);
+    }
+
+    .prog-tile.playing {
+      border-color: var(--cyan-root) !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.65) !important;
+    }
+
+    /* VERTICAL SCROLLABLE MINI VOICING DRAWER (TAB 3 & SKETCH DOCK) */
+    .mini-voicing-drawer {
+      background: var(--bg-wood-deep);
+      border: 1px solid var(--border-brass);
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-voicing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .mini-pos-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mini-pos-step-btn {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 5px;
+      font-size: 0.62rem;
+    }
+
+    .mini-pos-badge {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--bg-wood-elev);
+      color: var(--brass-bright);
+      font-weight: 700;
+    }
+
+    .mini-vscroll-track {
+      height: 142px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      border-radius: 8px;
+      scrollbar-width: none;
+    }
+
+    .mini-vscroll-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mini-vscroll-slide {
+      height: 142px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BOTTOM SKETCH DOCK */
+    .sketch-dock {
+      margin-top: 14px;
+      margin-bottom: 18px;
+      border-color: var(--border-brass);
+    }
+
+    .sketch-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sketch-strip {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 4px 2px 8px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--brass-dim) var(--bg-wood-deep);
+    }
+
+    .sketch-tile {
+      flex: 0 0 188px;
+      background: linear-gradient(180deg, var(--bg-sketch-top), var(--bg-sketch-bot));
+      border: 1px solid var(--border-brass);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .sketch-tile.playing {
+      border-color: var(--cyan-root) !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.7) !important;
+    }
+
+    .bpm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+    }
+
+    .bpm-pill input[type="range"] {
+      width: 82px;
+      accent-color: var(--brass-main);
+    }
+
+    .toast-banner {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      background: var(--bg-wood-card);
+      border: 1px solid var(--brass-bright);
+      color: var(--ivory-text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .app-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-wood);
+      background: var(--bg-header-bot);
+      padding: 10px 0;
+      font-size: 0.74rem;
+      color: var(--ivory-dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* KONTEXTHILFE (?) BUTTON & BEDIENUNGSANLEITUNG */
+    .help-ctx-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: var(--bg-wood-elev);
+      border: 1px solid var(--border-brass);
+      color: var(--brass-bright);
+      flex-shrink: 0;
+    }
+
+    .help-ctx-btn:hover:not(:disabled) {
+      background: var(--btn-brass-top);
+      color: var(--btn-brass-text);
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .manual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .manual-toc {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .manual-toc {
+        position: static;
+      }
+    }
+
+    .manual-toc-btn {
+      justify-content: flex-start;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      background: var(--bg-wood-card);
+    }
+
+    .manual-toc-btn.active {
+      border-color: var(--brass-bright);
+      color: var(--brass-bright);
+      background: var(--bg-wood-elev);
+    }
+
+    .manual-section {
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: 86px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .manual-section.highlighted {
+      border-color: var(--brass-bright);
+      box-shadow: 0 0 0 2px var(--border-brass);
+    }
+
+    .manual-section h3 {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      color: var(--brass-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .manual-section p, .manual-section li {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ivory-text);
+    }
+
+    .manual-section ul {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    .manual-section li {
+      margin-bottom: 5px;
+    }
+
+    .manual-callout {
+      background: var(--bg-wood-card);
+      border-left: 3px solid var(--brass-main);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="appZoomRoot">
+    <!-- OBERER HEADER & GLOBALE STEUERUNG -->
+    <header class="studio-header">
+      <div class="container header-grid">
+        <div class="brand-box">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.5 12.5 20 4"/>
+              <path d="m18 2 4 4"/>
+              <path d="M14.5 9.5c1.5 1.5 1.5 4 0 5.5l-2.5 2.5c-2.2 2.2-5.8 2.2-8 0s-2.2-5.8 0-8L6.5 7c1.5-1.5 4-1.5 5.5 0"/>
+              <circle cx="8.5" cy="15.5" r="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Guitar Slash Studio <span style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span class="offline-pill">100% Offline</span></h1>
+            <p class="brand-sub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse • 2026-12-12 · 13:47 CET</p>
+          </div>
+        </div>
+
+        <div class="controls-cluster">
+          <!-- 0. 5-Preset Skin Switcher -->
+          <div class="control-group" title="Farbschema (Skin) aus 5 Voreinstellungen wählen">
+            <span class="control-label">Skin:</span>
+            <select id="selectSkinPreset" aria-label="Farbschema wählen">
+              <option value="palisander">🪵 Palisander &amp; Messing</option>
+              <option value="fichte">🎻 Fichte &amp; Zeder (Hell)</option>
+              <option value="mitternacht">🌌 Mitternacht &amp; Saphir</option>
+              <option value="ebenholz">🌲 Ebenholz &amp; Smaragd</option>
+              <option value="pergament">📜 Pergament &amp; Sepia</option>
+            </select>
+          </div>
+
+          <!-- 0b. Vorzeichen-Umschalter (# Kreuz vs. b Be) -->
+          <div class="control-group" title="Vorzeichen-Darstellung (# Kreuz vs. b Be) umschalten">
+            <span class="control-label">Vorzeichen:</span>
+            <button id="btnAccidentalSharp" type="button" style="padding:4px 8px; font-size:0.75rem;" data-action="set-accidental-mode" data-payload="sharp" aria-label="Kreuz-Vorzeichen (#)">♯ (#)</button>
+            <button id="btnAccidentalFlat" type="button" style="padding:4px 8px; font-size:0.75rem;" data-action="set-accidental-mode" data-payload="flat" aria-label="Be-Vorzeichen (b)">♭ (b)</button>
+          </div>
+
+          <!-- 1. Center Chord Root & Quality -->
+          <div class="control-group" title="Center-Akkord (Grundton & Qualität)">
+            <span class="control-label">Center:</span>
+            <select id="selectRootNote" aria-label="Grundton wählen"></select>
+            <select id="selectChordQuality" aria-label="Tongeschlecht oder Qualität wählen"></select>
+          </div>
+
+          <!-- 2. Sound-Engine-Umschalter -->
+          <div class="control-group" title="Klang-Engine für klassische Konzertgitarre (lädt automatisch ./samples/manifest.json)">
+            <span id="soundStatusDot" class="sound-status-dot"></span>
+            <select id="selectSoundEngine" aria-label="Sound-Engine wählen">
+              <option value="samples">🎙️ Konzertgitarre Samples (./samples)</option>
+              <option value="synth">🎸 Klassik-Synth (Fallback)</option>
+            </select>
+            <span id="soundStatusText" style="font-size:0.7rem; color:var(--ivory-muted);">Lade Samples…</span>
+          </div>
+
+          <!-- 3. Gesten-Modus-Umschalter -->
+          <button id="btnToggleTapMode" type="button" data-action="toggle-tap-mode" title="Klick-/Tipp-Verhalten umschalten: Tippen = gewählter Modus, Halten = Gegen-Modus">
+            <span id="tapModeLabel">🎸 Tippen: Chord · Halten: Arp</span>
+          </button>
+
+          <!-- Globaler Stopp-Button -->
+          <button type="button" class="btn-stop" data-action="stop-all" title="Alle Töne und Loops sofort stoppen">
+            <span>⏹</span>
+            <span>Stopp</span>
+          </button>
+
+          <!-- Gesamtansicht-Zoom (75% - 135%) -->
+          <div class="control-group" title="Gesamtansicht skalieren (Ctrl/Cmd + / - / 0)">
+            <button type="button" style="padding:4px 8px;" data-action="zoom-out" aria-label="Verkleinern">🔍−</button>
+            <button id="btnZoomReset" type="button" style="padding:4px 8px; font-family:var(--font-mono); min-width:52px;" data-action="zoom-reset" title="Auf 100% zurücksetzen">100%</button>
+            <button type="button" style="padding:4px 8px;" data-action="zoom-in" aria-label="Vergrößern">🔍+</button>
+          </div>
+
+          <!-- Direkter Hilfe-Button im Header -->
+          <button type="button" class="btn-brass" style="padding:6px 10px;" data-action="open-context-help" data-payload="sec-header" title="Bedienungsanleitung &amp; Erläuterungen öffnen">
+            <span>📖</span>
+            <span>Hilfe</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 4px; flex: 1;">
+      <!-- TAB NAVIGATION & CENTER CHORD STATUS -->
+      <div class="tab-bar">
+        <div class="tab-buttons" role="tablist">
+          <button id="tabBtn-web" type="button" class="tab-btn active" data-action="switch-tab" data-payload="web" role="tab" aria-selected="true">
+            🌐 2D / 3D Spinnennetz &amp; Lagen-Griffbrett
+          </button>
+          <button id="tabBtn-editor" type="button" class="tab-btn" data-action="switch-tab" data-payload="editor" role="tab" aria-selected="false">
+            🎸 Griffbrett Chord Editor
+          </button>
+          <button id="tabBtn-axis" type="button" class="tab-btn" data-action="switch-tab" data-payload="axis" role="tab" aria-selected="false">
+            ↔️ Bidirektionale 23-Halbton-Bass-Achse &amp; Pedalbass
+          </button>
+          <button id="tabBtn-manual" type="button" class="tab-btn" data-action="switch-tab" data-payload="manual" role="tab" aria-selected="false">
+            📖 Anleitung &amp; Hilfe
+          </button>
+        </div>
+
+        <div class="center-status-pill">
+          <span style="color:var(--ivory-muted);">Center Chord:</span>
+          <strong id="centerChordDisplay" style="font-family:var(--font-mono); font-size:0.96rem; color:var(--brass-bright);">Am7</strong>
+          <span id="centerNotesDisplay" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ivory-muted);">A · C · E · G</span>
+          <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-center-chord">▶ Chord</button>
+          <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-center-arp">🎶 p-i-m-a</button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: 2D/3D-SPINNENNETZ & HORIZONTAL WISCHBARES LAGEN-GRIFFBRETT   -->
+      <!-- =================================================================== -->
+      <section id="tabPanel-web" class="tab-panel active">
+        <div class="web-workspace">
+          <!-- LINKS: 2D/3D SPINNENNETZ -->
+          <div class="card">
+            <div class="web-toolbar">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <button id="btnToggle2D3D" type="button" class="btn-brass" data-action="toggle-2d-3d">
+                  🌐 3D-Sphäre
+                </button>
+                <button id="btnToggleRotation" type="button" data-action="toggle-rotation">
+                  ⏸ Rotation anhalten
+                </button>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" data-action="web-zoom-out" title="Netz verkleinern">－</button>
+                <button type="button" data-action="web-zoom-in" title="Netz vergrößern">＋</button>
+                <button type="button" data-action="web-reset" title="3D-Ansicht zurücksetzen">↺ Ansicht reset</button>
+                <button type="button" class="help-ctx-btn" data-action="open-context-help" data-payload="sec-spiderweb" title="Was sehe ich im 2D/3D-Spinnennetz genau?">?</button>
+              </div>
+            </div>
+
+            <div id="canvasStage" class="canvas-stage">
+              <canvas id="spiderCanvas"></canvas>
+              <div class="canvas-overlay-hint">
+                <span><strong>Gold:</strong> Center · <strong>Türkis:</strong> Ausgewählt</span>
+                <span>Tippen = Chord/Arp · Halten = Gegen-Modus · Doppeltipp = Center</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECHTS: HORIZONTAL WISCHBARES LAGEN-GRIFFBRETT -->
+          <div class="card">
+            <div class="lagen-carousel-wrap">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                  <div>
+                    <h2 style="margin:0; font-size:0.98rem; color:var(--brass-bright);">
+                      Lagen-Griffbrett: <span id="inspectedChordTitle">Am7</span>
+                      <span id="inspectedRoleBadge" class="inspected-badge is-center">Center-Akkord</span>
+                    </h2>
+                    <p id="activeLagenSubtitle" style="margin:3px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);">Lage 1 / 5 · Wischen oder Lagen-Pill antippen</p>
+                  </div>
+                  <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+                    <button id="btnSetInspectedAsCenter" type="button" class="btn-brass" style="display:none; padding:5px 10px; font-size:0.76rem;" data-action="set-active-lage-center">
+                      ◎ Als Center-Akkord setzen
+                    </button>
+                    <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.74rem; color:var(--ivory-muted); cursor:pointer;">
+                      <input id="chkPreferOpen" type="checkbox" checked data-action="refresh-voicings" />
+                      Leersaiten bevorzugen
+                    </label>
+                    <button type="button" class="help-ctx-btn" data-action="open-context-help" data-payload="sec-fretboard" title="Erläuterung zu Lagen-Griffbrett, Farbcodes &amp; p-i-m-a">?</button>
+                  </div>
+                </div>
+
+                <!-- Lagen Schnellwahl Pills -->
+                <div id="lagenPillsContainer" class="lagen-pills" style="margin-bottom:8px;"></div>
+
+                <!-- Horizontal wischbares Karussell -->
+                <div id="fretboardCarousel" class="fretboard-hscroll" aria-label="Horizontal wischbares Lagen-Griffbrett"></div>
+              </div>
+
+              <div>
+                <!-- Intervall-Legende -->
+                <div class="interval-legend" style="margin-bottom:8px;">
+                  <span><i class="legend-dot" style="background:var(--cyan-root);"></i><strong>1</strong> Grundton</span>
+                  <span><i class="legend-dot" style="background:var(--emerald-maj3);"></i><strong>3</strong> Dur-Terz</span>
+                  <span><i class="legend-dot" style="background:var(--teal-min3);"></i><strong>b3</strong> Moll-Terz</span>
+                  <span><i class="legend-dot" style="background:var(--violet-fifth);"></i><strong>5/b5/#5</strong> Quinte</span>
+                  <span><i class="legend-dot" style="background:var(--brass-main);"></i>Option</span>
+                </div>
+
+                <!-- Aktions-Buttons für das gewählte Voicing -->
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px;">
+                  <button type="button" data-action="play-active-lage">▶ Voicing spielen</button>
+                  <button type="button" class="btn-brass" data-action="add-active-lage-sketch">+ Lage in Sketch</button>
+                  <button type="button" data-action="open-active-lage-editor">✎ Im Editor bearbeiten</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: HOCHFORMAT-GRIFFBRETT CHORD EDITOR (REVERSE CHORD FINDER)    -->
+      <!-- =================================================================== -->
+      <section id="tabPanel-editor" class="tab-panel">
+        <div class="editor-layout">
+          <!-- LINKS: STABILER GRIFFBRETT-CONTAINER -->
+          <div class="editor-fretboard-box">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+              <div>
+                <h2 style="margin:0; font-size:0.98rem; color:var(--brass-bright);">Griffbrett Chord Editor</h2>
+                <p style="margin:2px 0 0 0; font-size:0.73rem; color:var(--ivory-muted);">Saiten oben (X/0) oder Bünde antippen</p>
+              </div>
+              <div style="display:flex; gap:4px;">
+                <button type="button" style="padding:4px 8px; font-size:0.74rem;" data-action="editor-play-chord">▶ Chord</button>
+                <button type="button" style="padding:4px 8px; font-size:0.74rem;" data-action="editor-play-arp">🎶 Arp</button>
+                <button type="button" class="help-ctx-btn" data-action="open-context-help" data-payload="sec-editor" title="Erläuterung zum Griffbrett Chord Editor &amp; Reverse Chord Finder">?</button>
+              </div>
+            </div>
+
+            <!-- Lagen-Fenster Auswahl -->
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="editor-range-btn" data-action="editor-set-range" data-payload="1-5" style="padding:4px 8px; font-size:0.72rem;">1–5</button>
+                <button type="button" class="editor-range-btn" data-action="editor-set-range" data-payload="5-9" style="padding:4px 8px; font-size:0.72rem;">5–9</button>
+                <button type="button" class="editor-range-btn" data-action="editor-set-range" data-payload="8-12" style="padding:4px 8px; font-size:0.72rem;">8–12</button>
+                <button type="button" class="editor-range-btn" data-action="editor-set-range" data-payload="1-15" style="padding:4px 8px; font-size:0.72rem;">1–15</button>
+              </div>
+              <button type="button" style="padding:4px 8px; font-size:0.72rem;" data-action="editor-clear-frets">✕ Leeren</button>
+            </div>
+
+            <!-- DEDIZIERTER MOUNT-CONTAINER FÜR DAS HOCHFORMAT-GRIFFBRETT -->
+            <div id="editorFretboardMount"></div>
+
+            <!-- Intervall-Legende -->
+            <div class="interval-legend">
+              <span><i class="legend-dot" style="background:var(--cyan-root);"></i><strong>1</strong> Grundton</span>
+              <span><i class="legend-dot" style="background:var(--emerald-maj3);"></i><strong>3</strong> Dur</span>
+              <span><i class="legend-dot" style="background:var(--teal-min3);"></i><strong>b3</strong> Moll</span>
+              <span><i class="legend-dot" style="background:var(--violet-fifth);"></i><strong>5/b5/#5</strong> Quinte</span>
+            </div>
+          </div>
+
+          <!-- RECHTS: BITMASK REVERSE CHORD FINDER TREFFER -->
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <h2 style="margin:0; font-size:1rem; color:var(--brass-bright);">Reverse Chord Finder (Bitmask-Analyse)</h2>
+                <p id="editorNotesSummary" style="margin:2px 0 0 0; font-size:0.76rem; color:var(--ivory-muted);">Klingende Töne: —</p>
+              </div>
+
+              <label style="display:inline-flex; align-items:center; gap:7px; background:var(--bg-panel-sub); border:1px solid var(--border-brass); padding:6px 11px; border-radius:10px; font-size:0.78rem; font-weight:600; cursor:pointer;">
+                <input id="chkShowSlashMatches" type="checkbox" checked data-action="toggle-editor-slash" />
+                <span>Slash-Akkorde anzeigen</span>
+              </label>
+            </div>
+
+            <!-- DEDIZIERTER MOUNT-CONTAINER FÜR DIE ERMITTELTEN CHORDS -->
+            <div id="editorMatchesMount" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: BIDIREKTIONALE 23-HALBTON-BASS-ACHSE & PEDALBASS (a, b, c)    -->
+      <!-- =================================================================== -->
+      <section id="tabPanel-axis" class="tab-panel">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0; font-size:1rem; color:var(--brass-bright);">Bidirektionale 23-Halbton-Bass-Achse &amp; Pedalbass (Ebenen a, b &amp; c)</h2>
+              <p style="margin:2px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);">Jedes Griffbild unter den Kacheln lässt sich vertikal (Touch-Wischen, Mausrad oder ▲/▼) ausschließlich für diese Kachel durch alle spielbaren Lagen scrollen.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button id="btnToggleAllAxisDiagrams" type="button" class="btn-brass" data-action="toggle-all-axis-diagrams">
+                ▾ 🎸 Alle (a/b/c)
+              </button>
+              <button type="button" class="help-ctx-btn" data-action="open-context-help" data-payload="sec-axis" title="Erläuterung zur 23-Halbton-Bass-Achse &amp; Pedalbass">?</button>
+            </div>
+          </div>
+
+          <!-- EBENE A: BIDIREKTIONALE 23-HALBTON-BASS-ACHSE (-11 HT .. 0 .. +11 HT) -->
+          <div class="lane-section">
+            <div class="lane-header">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="lane-badge">a</span>
+                <div>
+                  <strong style="font-size:0.9rem;">Bidirektionale 23-Halbton-Bass-Achse (−11 HT ← Center → +11 HT)</strong>
+                  <div style="font-size:0.72rem; color:var(--ivory-muted);">Chromatische Bass-Wanderung unter beibehaltenem Oberakkord</div>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="scroll-axis-center">◎ Mitte</button>
+                <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="play-axis-down">◀ Abwärts</button>
+                <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="play-axis-up">Abspielen ▶</button>
+                <button id="btnToggleLaneA" type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="toggle-lane-diagrams" data-payload="a">▾ 🎸</button>
+              </div>
+            </div>
+            <div id="laneAContainer" class="horizontal-tiles-strip"></div>
+          </div>
+
+          <!-- EBENE B: DIATONISCHE & HARMONISCHE STUFEN- & BASS-NACHBARN (8 STUFEN) -->
+          <div class="lane-section">
+            <div class="lane-header">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="lane-badge">b</span>
+                <div>
+                  <strong style="font-size:0.9rem;">Diatonische &amp; harmonische Stufen- &amp; Bass-Nachbarn (8 Stufen)</strong>
+                  <div style="font-size:0.72rem; color:var(--ivory-muted);">Stufenakkorde &amp; typische Terz-/Quint-Bass-Umkehrungen der Tonart</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button id="btnToggleLaneB" type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="toggle-lane-diagrams" data-payload="b">▾ 🎸</button>
+              </div>
+            </div>
+            <div id="laneBContainer" class="horizontal-tiles-strip"></div>
+          </div>
+
+          <!-- EBENE C: 12-HALBTON-ORGELPUNKT-/PEDALBASS-MATRIX -->
+          <div class="lane-section" style="margin-bottom:0;">
+            <div class="lane-header">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="lane-badge">c</span>
+                <div>
+                  <strong style="font-size:0.9rem;">12-Halbton-Orgelpunkt- / Pedalbass-Matrix</strong>
+                  <div style="font-size:0.72rem; color:var(--ivory-muted);">Konstanter Pedal-Basston unter chromatisch wandernden Oberakkorden</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button id="btnToggleLaneC" type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="toggle-lane-diagrams" data-payload="c">▾ 🎸</button>
+              </div>
+            </div>
+            <div id="laneCContainer" class="horizontal-tiles-strip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: FEST VERANKERTE BEDIENUNGS- & ERLÄUTERUNGSANLEITUNG          -->
+      <!-- =================================================================== -->
+      <section id="tabPanel-manual" class="tab-panel">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0; font-size:1.06rem; color:var(--brass-bright);">📖 Bedienungs- &amp; Erläuterungsanleitung — Guitar Slash Studio</h2>
+              <p style="margin:3px 0 0 0; font-size:0.77rem; color:var(--ivory-muted);">
+                Vollständige Übersicht aller Ansichten, Intervall-Farbcodes und Gesten • Kontextbezogen über jedes <strong>?</strong>-Symbol erreichbar
+              </p>
+            </div>
+            <button type="button" class="btn-brass" data-action="return-from-manual">
+              ← Zurück zur letzten Arbeitsansicht
+            </button>
+          </div>
+
+          <div class="manual-grid">
+            <!-- INHALTSVERZEICHNIS -->
+            <nav class="manual-toc" aria-label="Inhaltsverzeichnis der Anleitung">
+              <strong style="font-size:0.74rem; color:var(--ivory-muted); padding:2px 6px; text-transform:uppercase; letter-spacing:0.04em;">Kapitel</strong>
+              <button type="button" class="manual-toc-btn" data-action="jump-manual-section" data-payload="sec-header">1. Schnellstart &amp; Kopfzeile</button>
+              <button type="button" class="manual-toc-btn" data-action="jump-manual-section" data-payload="sec-spiderweb">2. 2D/3D-Spinnennetz (Was sehe ich?)</button>
+              <button type="button" class="manual-toc-btn" data-action="jump-manual-section" data-payload="sec-fretboard">3. Lagen-Griffbrett, Terz/Quinte &amp; p-i-m-a</button>
+              <button type="button" class="manual-toc-btn" data-action="jump-manual-section" data-payload="sec-editor">4. Griffbrett Chord Editor</button>
+              <button type="button" class="manual-toc-btn" data-action="jump-manual-section" data-payload="sec-axis">5. 23-HT-Bass-Achse &amp; Pedalbass (a/b/c)</button>
+              <button type="button" class="manual-toc-btn" data-action="jump-manual-section" data-payload="sec-sketch">6. Sketch-Leiste &amp; MIDI-Export</button>
+            </nav>
+
+            <!-- KAPITEL-INHALTE -->
+            <div>
+              <!-- KAPITEL 1 -->
+              <article id="sec-header" class="manual-section">
+                <h3>
+                  <span>1. Schnellstart &amp; Steuerung in der Kopfzeile</span>
+                  <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-center-arp">🎶 Center-Akkord anhören</button>
+                </h3>
+                <p>
+                  <strong>Guitar Slash Studio</strong> ist ein speziell für die <strong>klassische Konzertgitarre</strong> entwickeltes Harmonie- und Voicing-Werkzeug. Alle Berechnungen, Griffbrett-Algorithmen, Klangsynthesen und MIDI-Exporte laufen vollständig im Browser (<em>100 % Offline</em>).
+                </p>
+                <ul>
+                  <li><strong>Skin-Auswahl (5 Voreinstellungen):</strong> Wähle oben links zwischen <em>Palisander &amp; Messing</em>, <em>Fichte &amp; Zeder (Hell)</em>, <em>Mitternacht &amp; Saphir</em>, <em>Ebenholz &amp; Smaragd</em> sowie <em>Pergament &amp; Sepia</em>.</li>
+                  <li><strong>Vorzeichen (♯ vs. ♭) &amp; internationale Schreibweise:</strong> Die App nutzt durchgängig das internationale <strong>B</strong> (Saiten: <code>E6 A5 D4 G3 B2 e1</code>). Mit dem Schalter <code>♯ (#)</code> / <code>♭ (b)</code> stellst du alle Akkorde, Bassnoten und Griffbretter sofort auf Kreuz- oder Be-Vorzeichen um.</li>
+                  <li><strong>Center-Akkord (Grundton &amp; Qualität):</strong> Bestimmt das harmonische Zentrum für das Spinnennetz und die 23-Halbton-Bass-Achse.</li>
+                  <li><strong>Tippen vs. Halten &amp; Stopp:</strong> Schaltet um, ob ein kurzes Antippen den Akkord als geschlagenen <em>Chord</em> (Strum) oder als gezupftes klassisches <em>Arpeggio (p-i-m-a)</em> wiedergibt — gedrückthalten spielt automatisch den jeweiligen Gegen-Modus. <strong>⏹ Stopp</strong> beendet sofort alle laufenden Töne und Loops.</li>
+                  <li><strong>Gesamt-Zoom (75 % – 135 %):</strong> Skaliert die gesamte Benutzeroberfläche stufenlos (auch per <code>Strg/Cmd + +</code>, <code>−</code>, <code>0</code>).</li>
+                </ul>
+              </article>
+
+              <!-- KAPITEL 2 -->
+              <article id="sec-spiderweb" class="manual-section">
+                <h3>
+                  <span>2. 2D/3D-Spinnennetz — Was sehe ich dort genau?</span>
+                  <button type="button" class="btn-brass" style="padding:4px 10px; font-size:0.74rem;" data-action="switch-tab" data-payload="web">🌐 Zum 2D/3D-Spinnennetz</button>
+                </h3>
+                <p>
+                  Das <strong>2D/3D-Spinnennetz</strong> ist eine harmonische Landkarte rund um deinen aktuell gewählten <strong>Center Chord</strong> (z. B. <code>Am7</code>). Es zeigt auf einen Blick, welche Slash-Akkorde und verwandten Harmonien musikalisch eng mit deinem Ausgangsakkord verknüpft sind:
+                </p>
+                <ul>
+                  <li><strong>Das Zentrum (Goldener Kreis):</strong> Dein aktueller <em>Center Chord</em>. Alle Verbindungslinien laufen von hier aus zu den umgebenden Akkorden.</li>
+                  <li><strong>Der innere Ring (6 enge Kern-Nachbarn):</strong> Hier liegen die direktesten harmonischen Verwandten und Umkehrungen:
+                    <em>Terz-Bass</em> und <em>Quint-Bass</em> (gleicher Oberakkord mit Terz oder Quinte im Bass für fließende Basslinien), <em>Subdominante</em>, <em>Dominante</em>, <em>Parallele</em> sowie die <em>Septime im Bass (b7-Bass)</em>.</li>
+                  <li><strong>Der äußere Ring / Nord- &amp; Süd-Hemisphäre (8 erweiterte Farben):</strong> In der 3D-Sphäre schweben diese 8 Akkorde ober- und unterhalb des Äquators: <em>9-Bass</em>, <em>11-Bass</em>, <em>II-Stufe</em>, <em>III-Stufe</em>, <em>bVI-Stufe</em>, <em>bVII-Stufe</em>, <em>Tritonus-Stellvertreter</em> und <em>Leitton-Akkord</em>.</li>
+                  <li><strong>3D-Sphäre vs. 2D-Netz:</strong> Ziehe mit Finger oder Maus über die 3D-Kugel, um sie räumlich zu drehen (mit <em>⏸ Rotation anhalten</em> stoppst du die Eigenbewegung). Im <em>2D-Netz</em> klappen alle 15 Knoten in eine flache Draufsicht mit zwei konzentrischen Ringen.</li>
+                </ul>
+                <div class="manual-callout">
+                  <strong>Wichtige Trennung von Auswahl &amp; Zentrum:</strong> Ein <strong>einfacher Tipp/Klick</strong> auf einen Knoten markiert ihn mit einem <strong>türkisen Ring</strong>, spielt ihn ab und lädt seine Griffbrett-Lagen rechts in den Inspektor — <em>ohne das Zentrum zu verschieben</em>. Erst ein <strong>Doppeltipp/Doppelklick</strong> oder der Button <strong>„◎ Als Center-Akkord setzen“</strong> macht ihn zum neuen Zentrum.
+                </div>
+              </article>
+
+              <!-- KAPITEL 3 -->
+              <article id="sec-fretboard" class="manual-section">
+                <h3>
+                  <span>3. Lagen-Griffbrett, Terz/Quinte-Farbcodes &amp; p-i-m-a</span>
+                  <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="switch-tab" data-payload="web">🎸 Lagen-Inspektor öffnen</button>
+                </h3>
+                <p>
+                  Rechts neben dem Spinnennetz (sowie in kompakten Diagrammen unter den Akkordkacheln) siehst du das <strong>Hochformat-Griffbrett</strong> der klassischen Gitarre (links tiefe Saite <code>E6</code>, rechts hohe Saite <code>e1</code>):
+                </p>
+                <ul>
+                  <li><strong>Horizontales Wischen durch alle Lagen:</strong> Wische auf dem Griffbrett nach links/rechts oder tippe auf die Lagen-Pills (<code>Offen</code>, <code>III</code>, <code>V</code>, <code>VII</code>, <code>IX+</code>), um denselben Akkord in verschiedenen Griffbrett-Positionen zu vergleichen.</li>
+                  <li><strong>Farbcodes für Grundton, Terz &amp; Quinte:</strong>
+                    <span style="color:var(--cyan-root); font-weight:700;">● Cyan (1)</span> = Grundton ·
+                    <span style="color:var(--emerald-maj3); font-weight:700;">● Smaragdgrün (3)</span> = Dur-Terz ·
+                    <span style="color:var(--teal-min3); font-weight:700;">● Türkis (b3)</span> = Moll-Terz ·
+                    <span style="color:var(--violet-fifth); font-weight:700;">● Violett (5 / b5 / #5)</span> = Quinte ·
+                    <span style="color:var(--brass-bright); font-weight:700;">● Gold</span> = Optionstöne (6, 7, 9, 11).
+                  </li>
+                  <li><strong>Klassisches Rechte-Hand-Fingering (RH):</strong> Unter jedem Griffbrett wird strikt nach Konzertgitarren-Technik angezeigt, welcher Finger zupft: <strong>p</strong> (Daumen) auf den Basssaiten <code>E6 / A5 / D4</code> sowie <strong>i</strong> auf <code>G3</code>, <strong>m</strong> auf <code>B2</code> und <strong>a</strong> auf <code>e1</code>.</li>
+                </ul>
+              </article>
+
+              <!-- KAPITEL 4 -->
+              <article id="sec-editor" class="manual-section">
+                <h3>
+                  <span>4. Griffbrett Chord Editor &amp; Reverse Chord Finder</span>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="demo-editor-e6sus2">✨ Beispiel E6sus2 laden</button>
+                    <button type="button" class="btn-brass" style="padding:4px 10px; font-size:0.74rem;" data-action="switch-tab" data-payload="editor">🎸 Zum Chord Editor</button>
+                  </div>
+                </h3>
+                <p>
+                  Im <strong>Griffbrett Chord Editor</strong> baust du eigene Griffe direkt auf dem Hochformat-Griffbrett nach — die eingebaute <strong>Bitmask- &amp; Subset-Analyse</strong> ermittelt in Echtzeit alle passenden Akkordnamen:
+                </p>
+                <ul>
+                  <li><strong>Saiten &amp; Bünde greifen:</strong> Tippe einen Bund (<code>1–15</code>, wählbar über die Bereichs-Buttons <code>1–5</code>, <code>5–9</code>, <code>8–12</code>, <code>1–15</code>) an, um einen Finger zu setzen oder wieder zu lösen. Über die Kopfleiste jeder Saite schaltest du zwischen <code>0</code> (Leersaite) und <code>X</code> (gedämpft) um.</li>
+                  <li><strong>Erkennung sparsamer 2- &amp; 3-Saiten-Griffe:</strong> Auf der klassischen Gitarre wird bei 3- oder 4-stimmigen Griffen häufig die Quinte weggelassen. Der Finder erkennt auch solche Voicings zuverlässig (gekennzeichnet mit z. B. <code>ohne 5</code>) und sortiert Grundstellungen vor Slash-Umkehrungen.</li>
+                  <li><strong>Schalter „Slash-Akkorde anzeigen“:</strong> Deaktiviere diese Option oben rechts in der Trefferliste, wenn du ausschließlich Akkorde in Grundstellung (Basston = Grundton) sehen möchtest.</li>
+                  <li><strong>Intervall-Vorschau auf dem Griffbrett:</strong> Tippe auf einen vorgeschlagenen Akkord-Treffer, um dessen Grundton-, Terz- und Quinten-Badges sofort auf dem Griffbrett einzufärben, ihn als neuen <em>Center Chord</em> zu setzen oder ihn mit deinem exakten Custom-Fingering in die Sketch-Leiste zu übernehmen.</li>
+                </ul>
+              </article>
+
+              <!-- KAPITEL 5 -->
+              <article id="sec-axis" class="manual-section">
+                <h3>
+                  <span>5. Bidirektionale 23-Halbton-Bass-Achse &amp; Pedalbass (Ebenen a, b &amp; c)</span>
+                  <button type="button" class="btn-brass" style="padding:4px 10px; font-size:0.74rem;" data-action="switch-tab" data-payload="axis">↔️ Zur Bass-Achse</button>
+                </h3>
+                <p>
+                  Diese Ansicht untersucht chromatische und diatonische Bassbewegungen in drei horizontal scrollbaren Ebenen:
+                </p>
+                <ul>
+                  <li><strong>Ebene a — Bidirektionale 23-Halbton-Bass-Achse (<code>−11 HT ← Center → +11 HT</code>):</strong> In der Mitte steht dein <em>Center Chord</em>. Nach links wandert der Basston halbtonweise abwärts, nach rechts aufwärts unter beibehaltenem Oberakkord. Mit <em>◀ Abwärts</em> und <em>Abspielen ▶</em> hörst du typische Bass-Walkdowns und -Walkups direkt an.</li>
+                  <li><strong>Ebene b — Diatonische &amp; harmonische Stufen-Nachbarn (8 Stufen):</strong> Zeigt die wichtigsten Stufenakkorde und Terz-/Quint-Bass-Umkehrungen der Tonart (z. B. <code>i</code>, <code>i/b3</code>, <code>iiø</code>, <code>bIII</code>, <code>iv</code>, <code>V7</code>, <code>bVI</code>, <code>bVII</code>).</li>
+                  <li><strong>Ebene c — 12-Halbton-Orgelpunkt / Pedalbass:</strong> Hält den Basston als konstanten Orgelpunkt fest, während der Oberakkord alle 12 chromatischen Stufen durchläuft.</li>
+                  <li><strong>Einklappbare &amp; vertikal scrollbare Grifftabellen:</strong> Über <code>▾ 🎸</code> klappst du die Griffbilder jeder Ebene ein oder aus. Innerhalb jedes Griffbilds kannst du per <strong>Touch-Wischen, Mausrad oder <code>▲ / ▼</code></strong> vertikal durch alle spielbaren Lagen blättern — dabei ändert sich ausschließlich das Griffschema dieser einzelnen Kachel.</li>
+                </ul>
+              </article>
+
+              <!-- KAPITEL 6 -->
+              <article id="sec-sketch" class="manual-section" style="margin-bottom:0;">
+                <h3>
+                  <span>6. Sketch-Leiste (Progression Dock) &amp; Standard-MIDI-Export</span>
+                  <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="focus-sketch-dock">🎹 Zur Sketch-Leiste scrollen</button>
+                </h3>
+                <p>
+                  Am unteren Bildschirmrand begleitet dich die <strong>Sketch-Leiste</strong> durch alle Tabs, damit du Akkordfolgen bis zu <strong>12 Takten</strong> zusammenstellen und festhalten kannst:
+                </p>
+                <ul>
+                  <li><strong>Lagen-Wahl direkt im Dock:</strong> Scrolle in jeder Sketch-Kachel vertikal durch die Grifftabellen (<code>▲ / ▼</code> oder Wischen). Deine gewählte Griffbrett-Lage aktualisiert sofort nur diese Kachel (TAB-Zeile, <code>p-i-m-a</code>-Fingering, Loop-Wiedergabe und MIDI-Export).</li>
+                  <li><strong>Sortieren &amp; Bearbeiten:</strong> Mit <code>◀</code> / <code>▶</code> verschiebst du Akkorde, <code>◎ Zentrieren</code> lädt den Akkord ins Spinnennetz, und <code>✎</code> öffnet exakt diesen Griff im Chord Editor.</li>
+                  <li><strong>BPM-Regler &amp; <code>💾 .mid Export</code>:</strong> Stelle dein Wunschtempo (40–200 BPM) ein, höre die Folge mit <em>▶ Sketch Loop</em> ab und exportiere sie als Standard-MIDI-Datei (<code>.mid</code>, General-MIDI-Nylongitarre) für deine DAW oder Notationssoftware.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- UNTERE SKETCH-LEISTE (PROGRESSION DOCK) MIT GRIFFTABELLEN & MIDI    -->
+      <!-- =================================================================== -->
+      <section id="sketchDockSection" class="card sketch-dock">
+        <div class="sketch-header">
+          <div>
+            <h3 style="margin:0; font-size:0.96rem; color:var(--brass-bright);">
+              Sketch-Leiste (Progression Dock)
+              <span id="sketchCountBadge" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ivory-muted);">(4/12)</span>
+            </h3>
+            <p style="margin:2px 0 0 0; font-size:0.73rem; color:var(--ivory-muted);">
+              Grifftabellen vertikal nach Lagen scrollbar (↕) · Ändert ausschließlich das Griffschema der jeweiligen Kachel
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+            <button id="btnToggleSketchDiagrams" type="button" data-action="toggle-sketch-diagrams">
+              ▾ 🎸 Grifftabellen
+            </button>
+
+            <div class="bpm-pill" title="Abspieltempo für Sketch-Loop und Standard-MIDI-Export">
+              <span>BPM:</span>
+              <input id="sketchBpmSlider" type="range" min="40" max="200" value="76" aria-label="Tempo in BPM" />
+              <strong id="sketchBpmLabel" style="font-family:var(--font-mono); color:var(--brass-bright); min-width:34px;">76</strong>
+            </div>
+
+            <button id="btnPlaySketch" type="button" class="btn-brass" data-action="toggle-sketch-play">
+              ▶ Sketch Loop
+            </button>
+
+            <button type="button" class="btn-stop" data-action="stop-all">
+              ⏹ Stopp
+            </button>
+
+            <button type="button" data-action="clear-sketch">
+              🗑️ Leeren
+            </button>
+
+            <button type="button" class="btn-brass" data-action="export-midi">
+              💾 .mid Export
+            </button>
+
+            <button type="button" class="help-ctx-btn" data-action="open-context-help" data-payload="sec-sketch" title="Erläuterung zur Sketch-Leiste &amp; zum MIDI-Export">?</button>
+          </div>
+        </div>
+
+        <div id="sketchStripContainer" class="sketch-strip"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span>Guitar Slash Studio von Frank Kuempel • Klassische Konzertgitarre (Bass E6/A5/D4 = <strong>p</strong> · Diskant G3 = <strong>i</strong>, B2 = <strong>m</strong>, e1 = <strong>a</strong>)</span>
+        <span style="font-family:var(--font-mono);">guitar-slash-studio/index.html · Stand: 2026-12-11 · 20:20 CET</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /*************************************************************************
+       * 0. 5 PRESET SKINS (PALETTEN FÜR CSS, 2D/3D-CANVAS & SVG-GRIFFBRETTER)
+       *************************************************************************/
+      const SKIN_PRESETS = {
+        palisander: {
+          name: '🪵 Palisander & Messing',
+          canvasBgCenter: '#2b1f18',
+          canvasBgMid: '#140e0b',
+          canvasBgEdge: '#0b0806',
+          ringStroke: 'rgba(212, 163, 89, 0.16)',
+          linkInnerRgb: '212, 163, 89',
+          linkOuterRgb: '56, 189, 248',
+          centerFill: '#d4a359',
+          centerText: '#160f0a',
+          centerBorder: '#fff2d6',
+          nodeInnerFill: '#291e17',
+          nodeOuterFill: '#1b1410',
+          nodeInnerBorder: '#d4a359',
+          nodeOuterBorder: '#7b634b',
+          nodeText: '#f4ece1',
+          nodeSubText: '#cbbba6',
+          inspectedAccent: '#38bdf8'
+        },
+        fichte: {
+          name: '🎻 Fichte & Zeder (Hell)',
+          canvasBgCenter: '#fffdf9',
+          canvasBgMid: '#f4eadb',
+          canvasBgEdge: '#e5d6be',
+          ringStroke: 'rgba(168, 100, 28, 0.22)',
+          linkInnerRgb: '168, 100, 28',
+          linkOuterRgb: '2, 132, 199',
+          centerFill: '#a8641c',
+          centerText: '#fffaf2',
+          centerBorder: '#4d2b0a',
+          nodeInnerFill: '#fffaf2',
+          nodeOuterFill: '#f1e4d1',
+          nodeInnerBorder: '#a8641c',
+          nodeOuterBorder: '#b59a78',
+          nodeText: '#261911',
+          nodeSubText: '#5c4534',
+          inspectedAccent: '#0284c7'
+        },
+        mitternacht: {
+          name: '🌌 Mitternacht & Saphir',
+          canvasBgCenter: '#1b2944',
+          canvasBgMid: '#0e1626',
+          canvasBgEdge: '#070b14',
+          ringStroke: 'rgba(77, 184, 255, 0.18)',
+          linkInnerRgb: '77, 184, 255',
+          linkOuterRgb: '45, 212, 191',
+          centerFill: '#4db8ff',
+          centerText: '#07101d',
+          centerBorder: '#e8f0fa',
+          nodeInnerFill: '#1a2742',
+          nodeOuterFill: '#111a2e',
+          nodeInnerBorder: '#4db8ff',
+          nodeOuterBorder: '#3b5482',
+          nodeText: '#e8f0fa',
+          nodeSubText: '#a6bdd9',
+          inspectedAccent: '#2dd4bf'
+        },
+        ebenholz: {
+          name: '🌲 Ebenholz & Smaragd',
+          canvasBgCenter: '#1c2b23',
+          canvasBgMid: '#0f1713',
+          canvasBgEdge: '#070c09',
+          ringStroke: 'rgba(56, 193, 114, 0.18)',
+          linkInnerRgb: '56, 193, 114',
+          linkOuterRgb: '230, 193, 104',
+          centerFill: '#38c172',
+          centerText: '#07120c',
+          centerBorder: '#e6c168',
+          nodeInnerFill: '#1a2921',
+          nodeOuterFill: '#111b16',
+          nodeInnerBorder: '#38c172',
+          nodeOuterBorder: '#3d5c4c',
+          nodeText: '#ebf5ef',
+          nodeSubText: '#a9c4b5',
+          inspectedAccent: '#38bdf8'
+        },
+        pergament: {
+          name: '📜 Pergament & Sepia',
+          canvasBgCenter: '#fcf8f0',
+          canvasBgMid: '#efe5d3',
+          canvasBgEdge: '#dfd1b8',
+          ringStroke: 'rgba(156, 66, 33, 0.22)',
+          linkInnerRgb: '156, 66, 33',
+          linkOuterRgb: '3, 105, 161',
+          centerFill: '#9c4221',
+          centerText: '#fcf8f0',
+          centerBorder: '#3d190c',
+          nodeInnerFill: '#fbf6ec',
+          nodeOuterFill: '#ece0cb',
+          nodeInnerBorder: '#9c4221',
+          nodeOuterBorder: '#a69175',
+          nodeText: '#241d15',
+          nodeSubText: '#574838',
+          inspectedAccent: '#0369a1'
+        }
+      };
+
+      function getActiveSkinTheme() {
+        return SKIN_PRESETS[state.skinId] || SKIN_PRESETS.palisander;
+      }
+
+      function getSvgPaletteFromCss() {
+        const styles = getComputedStyle(document.documentElement);
+        return {
+          fretWoodFill: styles.getPropertyValue('--fret-wood-fill').trim() || '#2c1d13',
+          fretWoodStroke: styles.getPropertyValue('--fret-wood-stroke').trim() || '#5e412e',
+          fretWireStroke: styles.getPropertyValue('--fret-wire-stroke').trim() || '#9c8976',
+          stringWireStroke: styles.getPropertyValue('--string-wire-stroke').trim() || '#dfd3c3',
+          nutFill: styles.getPropertyValue('--nut-fill').trim() || '#f4ece1',
+          brassBright: styles.getPropertyValue('--brass-bright').trim() || '#f0c987',
+          ivoryMuted: styles.getPropertyValue('--ivory-muted').trim() || '#cbbba6',
+          ivoryDim: styles.getPropertyValue('--ivory-dim').trim() || '#94836f',
+          dangerSoft: styles.getPropertyValue('--danger-soft').trim() || '#f87171',
+          dotTextColor: styles.getPropertyValue('--dot-text-color').trim() || '#120d09'
+        };
+      }
+
+      /*************************************************************************
+       * 1. MUSIKTHEORIE-KONSTANTEN & STIMMUNG DER KLASSISCHEN KONZERTGITARRE
+       *************************************************************************/
+      const CHROMATIC_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const CHROMATIC_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+      // Standard-Stimmung E2-A2-D3-G3-B3-E4 (MIDI 40, 45, 50, 55, 59, 64) — internationale Schreibweise mit B2
+      const STRING_MIDI_OPEN = [40, 45, 50, 55, 59, 64];
+      const STRING_NAMES = ['E6', 'A5', 'D4', 'G3', 'B2', 'e1'];
+      // Strikt klassische Rechte-Hand-Zuordnung: Bass E6/A5/D4 = p, Diskant G3 = i, B2 = m, e1 = a
+      const STRING_RH_FINGERS = ['p', 'p', 'p', 'i', 'm', 'a'];
+
+      // 19 Akkordqualitäten für Center Chord Auswahl
+      const CHORD_QUALITIES = [
+        { id: 'maj', label: 'Maj', suffix: '', intervals: [0, 4, 7], isMinor: false },
+        { id: 'min', label: 'm', suffix: 'm', intervals: [0, 3, 7], isMinor: true },
+        { id: '7', label: '7', suffix: '7', intervals: [0, 4, 7, 10], isMinor: false },
+        { id: 'maj7', label: 'maj7', suffix: 'maj7', intervals: [0, 4, 7, 11], isMinor: false },
+        { id: 'm7', label: 'm7', suffix: 'm7', intervals: [0, 3, 7, 10], isMinor: true },
+        { id: 'm7b5', label: 'm7b5', suffix: 'm7b5', intervals: [0, 3, 6, 10], isMinor: true },
+        { id: 'dim7', label: 'dim7', suffix: 'dim7', intervals: [0, 3, 6, 9], isMinor: true },
+        { id: 'aug', label: 'aug', suffix: 'aug', intervals: [0, 4, 8], isMinor: false },
+        { id: 'sus2', label: 'sus2', suffix: 'sus2', intervals: [0, 2, 7], isMinor: false },
+        { id: 'sus4', label: 'sus4', suffix: 'sus4', intervals: [0, 5, 7], isMinor: false },
+        { id: 'add9', label: 'add9', suffix: 'add9', intervals: [0, 4, 7, 2], isMinor: false },
+        { id: '6', label: '6', suffix: '6', intervals: [0, 4, 7, 9], isMinor: false },
+        { id: 'm6', label: 'm6', suffix: 'm6', intervals: [0, 3, 7, 9], isMinor: true },
+        { id: '9', label: '9', suffix: '9', intervals: [0, 4, 7, 10, 2], isMinor: false },
+        { id: 'm9', label: 'm9', suffix: 'm9', intervals: [0, 3, 7, 10, 2], isMinor: true },
+        { id: 'maj9', label: 'maj9', suffix: 'maj9', intervals: [0, 4, 7, 11, 2], isMinor: false },
+        { id: '7sus4', label: '7sus4', suffix: '7sus4', intervals: [0, 5, 7, 10], isMinor: false },
+        { id: '7b9', label: '7b9', suffix: '7b9', intervals: [0, 4, 7, 10, 1], isMinor: false },
+        { id: '7#9', label: '7#9', suffix: '7#9', intervals: [0, 4, 7, 10, 3], isMinor: false }
+      ];
+
+      // Erweiterte Akkord-Bibliothek (27 klassische & jazz-klassische Formeln inkl. 6sus2, m(add11), 7sus2, 6/9 & Omitted-Fifth)
+      const CHORD_LIBRARY = [
+        { suffix: '', label: 'Dur', intervals: [0, 4, 7], required: [0, 4], optional: [7], isMinor: false },
+        { suffix: 'm', label: 'Moll', intervals: [0, 3, 7], required: [0, 3], optional: [7], isMinor: true },
+        { suffix: '7', label: 'Dominant 7', intervals: [0, 4, 7, 10], required: [0, 4, 10], optional: [7], isMinor: false },
+        { suffix: 'maj7', label: 'Major 7', intervals: [0, 4, 7, 11], required: [0, 4, 11], optional: [7], isMinor: false },
+        { suffix: 'm7', label: 'Moll 7', intervals: [0, 3, 7, 10], required: [0, 3, 10], optional: [7], isMinor: true },
+        { suffix: 'mMaj7', label: 'Moll-Major 7', intervals: [0, 3, 7, 11], required: [0, 3, 11], optional: [7], isMinor: true },
+        { suffix: 'm7b5', label: 'Halbvermindert', intervals: [0, 3, 6, 10], required: [0, 3, 6, 10], optional: [], isMinor: true },
+        { suffix: 'dim', label: 'Vermindert', intervals: [0, 3, 6], required: [0, 3, 6], optional: [], isMinor: true },
+        { suffix: 'dim7', label: 'Vermindert 7', intervals: [0, 3, 6, 9], required: [0, 3, 6, 9], optional: [], isMinor: true },
+        { suffix: 'aug', label: 'Übermäßig', intervals: [0, 4, 8], required: [0, 4, 8], optional: [], isMinor: false },
+        { suffix: 'sus2', label: 'Sus2', intervals: [0, 2, 7], required: [0, 2, 7], optional: [], isMinor: false },
+        { suffix: 'sus4', label: 'Sus4', intervals: [0, 5, 7], required: [0, 5, 7], optional: [], isMinor: false },
+        { suffix: '7sus2', label: 'Dominant 7sus2', intervals: [0, 2, 7, 10], required: [0, 2, 10], optional: [7], isMinor: false },
+        { suffix: '7sus4', label: 'Dominant 7sus4', intervals: [0, 5, 7, 10], required: [0, 5, 10], optional: [7], isMinor: false },
+        { suffix: '6', label: 'Dur 6', intervals: [0, 4, 7, 9], required: [0, 4, 9], optional: [7], isMinor: false },
+        { suffix: 'm6', label: 'Moll 6', intervals: [0, 3, 7, 9], required: [0, 3, 9], optional: [7], isMinor: true },
+        { suffix: '6sus2', label: '6sus2', intervals: [0, 2, 7, 9], required: [0, 2, 9], optional: [7], isMinor: false },
+        { suffix: '6/9', label: 'Dur 6/9', intervals: [0, 2, 4, 7, 9], required: [0, 2, 4, 9], optional: [7], isMinor: false },
+        { suffix: 'add9', label: 'Add9', intervals: [0, 2, 4, 7], required: [0, 2, 4], optional: [7], isMinor: false },
+        { suffix: 'm(add9)', label: 'Moll Add9', intervals: [0, 2, 3, 7], required: [0, 2, 3], optional: [7], isMinor: true },
+        { suffix: 'add11', label: 'Add11', intervals: [0, 4, 5, 7], required: [0, 4, 5], optional: [7], isMinor: false },
+        { suffix: 'm(add11)', label: 'Moll Add11', intervals: [0, 3, 5, 7], required: [0, 3, 5], optional: [7], isMinor: true },
+        { suffix: '9', label: 'Dominant 9', intervals: [0, 2, 4, 7, 10], required: [0, 4, 10, 2], optional: [7], isMinor: false },
+        { suffix: 'm9', label: 'Moll 9', intervals: [0, 2, 3, 7, 10], required: [0, 3, 10, 2], optional: [7], isMinor: true },
+        { suffix: 'maj9', label: 'Major 9', intervals: [0, 2, 4, 7, 11], required: [0, 4, 11, 2], optional: [7], isMinor: false },
+        { suffix: 'm7(11)', label: 'Moll 7(11)', intervals: [0, 3, 5, 7, 10], required: [0, 3, 5, 10], optional: [7], isMinor: true },
+        { suffix: '5', label: 'Powerchord (5)', intervals: [0, 7], required: [0, 7], optional: [], isMinor: false }
+      ];
+
+      function formatPc(pc, modeOverride) {
+        const idx = ((pc % 12) + 12) % 12;
+        const mode = modeOverride || state.accidentalMode || 'sharp';
+        return mode === 'flat' ? CHROMATIC_FLAT[idx] : CHROMATIC_SHARP[idx];
+      }
+
+      function pcFromNoteName(name) {
+        if (!name) return 0;
+        const clean = name.trim();
+        const map = {
+          'C': 0, 'B#': 0,
+          'C#': 1, 'Db': 1,
+          'D': 2,
+          'D#': 3, 'Eb': 3,
+          'E': 4, 'Fb': 4,
+          'F': 5, 'E#': 5,
+          'F#': 6, 'Gb': 6,
+          'G': 7,
+          'G#': 8, 'Ab': 8,
+          'A': 9,
+          'A#': 10, 'Bb': 10,
+          'B': 11, 'Cb': 11, 'H': 11
+        };
+        return map[clean] !== undefined ? map[clean] : 0;
+      }
+
+      function formatChordSymbol(symbol, modeOverride) {
+        const parsed = parseChordSymbol(symbol);
+        if (!parsed) return symbol || '';
+        const mode = modeOverride || state.accidentalMode || 'sharp';
+        const rootName = formatPc(parsed.rootPc, mode);
+        const hasExplicitBass = symbol.indexOf('/') !== -1 && parsed.bassPc !== parsed.rootPc;
+        return rootName + parsed.suffix + (hasExplicitBass ? '/' + formatPc(parsed.bassPc, mode) : '');
+      }
+
+      function midiToNoteLabel(midi) {
+        const octave = Math.floor(midi / 12) - 1;
+        return formatPc(midi % 12) + octave;
+      }
+
+      function getIntervalMeta(notePc, rootPc, isMinorContext, isSixOrNineChord) {
+        const diff = ((notePc - rootPc) % 12 + 12) % 12;
+        if (diff === 0) return { label: '1', role: 'root', color: '#38bdf8' };
+        if (diff === 3) return { label: 'b3', role: 'min3', color: '#2dd4bf' };
+        if (diff === 4) return { label: '3', role: 'maj3', color: '#34d399' };
+        if (diff === 6) return { label: 'b5', role: 'fifth', color: '#c084fc' };
+        if (diff === 7) return { label: '5', role: 'fifth', color: '#c084fc' };
+        if (diff === 8) return { label: '#5', role: 'fifth', color: '#c084fc' };
+        if (diff === 1) return { label: 'b9', role: 'opt', color: '#f0c987' };
+        if (diff === 2) return { label: isSixOrNineChord ? '9' : '2', role: 'opt', color: '#f0c987' };
+        if (diff === 5) return { label: isSixOrNineChord ? '11' : '4', role: 'opt', color: '#f0c987' };
+        if (diff === 9) return { label: '6', role: 'opt', color: '#f0c987' };
+        if (diff === 10) return { label: 'b7', role: 'opt', color: '#f0c987' };
+        if (diff === 11) return { label: '7', role: 'opt', color: '#f0c987' };
+        return { label: isMinorContext ? 'b2' : 'b9', role: 'opt', color: '#f0c987' };
+      }
+
+      function formatIntervalShortName(iv) {
+        const map = {
+          0: '1', 1: 'b9', 2: '2/9', 3: 'b3', 4: '3',
+          5: '4/11', 6: 'b5', 7: '5', 8: '#5',
+          9: '6', 10: 'b7', 11: '7'
+        };
+        return map[iv] !== undefined ? map[iv] : String(iv);
+      }
+
+      /*************************************************************************
+       * 2. ZENTRALER APP-ZUSTAND
+       *************************************************************************/
+      const state = {
+        skinId: 'palisander',
+        accidentalMode: 'sharp',
+        zoomPercent: 100,
+        activeTab: 'web',
+        previousTabBeforeManual: 'web',
+        activeManualSection: 'sec-header',
+        rootPc: 9,
+        qualityId: 'm7',
+        centerSymbol: 'Am7',
+        inspectedSymbol: 'Am7',
+        is3D: true,
+        isRotating: true,
+        rotX: 0.28,
+        rotY: -0.45,
+        webZoom: 1.0,
+        activeLageIdx: 0,
+        editorFrets: [-1, 0, 2, 0, 1, 0],
+        editorRange: '1-5',
+        editorShowSlash: true,
+        editorSelectedIdx: 0,
+        selectedMatchSymbol: null,
+        showLaneDiagrams: { a: true, b: true, c: true },
+        lanePositions: { a: {}, b: {}, c: {} },
+        showSketchDiagrams: true,
+        sketchBpm: 76,
+        tapMode: 'chord',
+        soundEngine: 'samples',
+        sketch: [
+          { symbol: 'Am7', posIdx: 0, customFrets: null },
+          { symbol: 'Am7/G', posIdx: 0, customFrets: null },
+          { symbol: 'Fmaj7', posIdx: 0, customFrets: null },
+          { symbol: 'E7/G#', posIdx: 0, customFrets: null }
+        ]
+      };
+
+      function switchTab(tabName) {
+        if (tabName !== 'manual') {
+          state.previousTabBeforeManual = tabName;
+        }
+        state.activeTab = tabName;
+        ['web', 'editor', 'axis', 'manual'].forEach(function (t) {
+          const btn = document.getElementById('tabBtn-' + t);
+          const panel = document.getElementById('tabPanel-' + t);
+          if (btn) {
+            btn.classList.toggle('active', t === tabName);
+            btn.setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+          }
+          if (panel) {
+            panel.classList.toggle('active', t === tabName);
+          }
+        });
+
+        if (tabName === 'web') {
+          renderSpiderCanvas();
+          renderLagenCarousel();
+        } else if (tabName === 'editor') {
+          renderChordEditor();
+        } else if (tabName === 'axis') {
+          renderAllAxisLanes(true);
+        } else if (tabName === 'manual') {
+          highlightManualSection(state.activeManualSection, false);
+        }
+      }
+
+      function highlightManualSection(sectionId, shouldScroll) {
+        const targetId = sectionId || 'sec-header';
+        state.activeManualSection = targetId;
+
+        document.querySelectorAll('.manual-toc-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-payload') === targetId);
+        });
+
+        document.querySelectorAll('.manual-section').forEach(function (sec) {
+          sec.classList.toggle('highlighted', sec.id === targetId);
+        });
+
+        if (shouldScroll) {
+          requestAnimationFrame(function () {
+            const el = document.getElementById(targetId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        }
+      }
+
+      function openContextHelp(sectionId) {
+        if (state.activeTab !== 'manual') {
+          state.previousTabBeforeManual = state.activeTab;
+        }
+        switchTab('manual');
+        highlightManualSection(sectionId || 'sec-header', true);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('visible');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          el.classList.remove('visible');
+        }, 2600);
+      }
+
+      /*************************************************************************
+       * 3. AKKORD-PARSER & HARMONIE-LOGIK
+       *************************************************************************/
+      function parseChordSymbol(symbol) {
+        if (!symbol || typeof symbol !== 'string') return null;
+        const clean = symbol.trim();
+        const parts = clean.split('/');
+        const upperPart = parts[0];
+        const bassPart = parts[1] || null;
+
+        const match = upperPart.match(/^([A-Ga-g][#b]?)(.*)$/);
+        if (!match) return null;
+
+        const rootStr = match[1][0].toUpperCase() + (match[1][1] || '');
+        const suffix = match[2] || '';
+        const rootPc = pcFromNoteName(rootStr);
+        const bassPc = bassPart ? pcFromNoteName(bassPart) : rootPc;
+
+        const libMatch = CHORD_LIBRARY.find(function (item) {
+          return item.suffix === suffix;
+        });
+
+        let intervals = libMatch ? libMatch.intervals.slice() : null;
+        let isMinor = libMatch ? libMatch.isMinor : false;
+
+        if (!intervals) {
+          const qMatch = CHORD_QUALITIES.find(function (q) {
+            return q.suffix === suffix;
+          });
+          if (qMatch) {
+            intervals = qMatch.intervals.slice();
+            isMinor = qMatch.isMinor;
+          } else {
+            isMinor = /^m(?!aj)/i.test(suffix) || /dim|ø/i.test(suffix);
+            intervals = isMinor ? [0, 3, 7] : [0, 4, 7];
+          }
+        }
+
+        const pcs = Array.from(new Set(intervals.map(function (iv) {
+          return (rootPc + iv) % 12;
+        })));
+
+        return {
+          symbol: clean,
+          rootPc: rootPc,
+          bassPc: bassPc,
+          suffix: suffix,
+          intervals: intervals,
+          pcs: pcs,
+          isMinor: isMinor,
+          isSlash: bassPc !== rootPc
+        };
+      }
+
+      function buildChordSymbol(rootPc, suffix, bassPc) {
+        const rootStr = formatPc(rootPc);
+        if (bassPc !== undefined && bassPc !== null && ((bassPc % 12 + 12) % 12) !== ((rootPc % 12 + 12) % 12)) {
+          return rootStr + (suffix || '') + '/' + formatPc(bassPc);
+        }
+        return rootStr + (suffix || '');
+      }
+
+      function getCurrentQualityObj() {
+        return CHORD_QUALITIES.find(function (q) { return q.id === state.qualityId; }) || CHORD_QUALITIES[4];
+      }
+
+      function updateCenterHeaderDisplay() {
+        const parsed = parseChordSymbol(state.centerSymbol);
+        const disp = document.getElementById('centerChordDisplay');
+        const notesDisp = document.getElementById('centerNotesDisplay');
+        if (disp) disp.textContent = formatChordSymbol(state.centerSymbol);
+        if (notesDisp && parsed) {
+          const noteNames = parsed.pcs.map(function (pc) { return formatPc(pc); });
+          if (parsed.isSlash && noteNames.indexOf(formatPc(parsed.bassPc)) === -1) {
+            noteNames.unshift(formatPc(parsed.bassPc));
+          }
+          notesDisp.textContent = noteNames.join(' · ');
+        }
+      }
+
+      function setCenterChord(symbol, autoPlay) {
+        const parsed = parseChordSymbol(symbol);
+        if (!parsed) return;
+        state.centerSymbol = parsed.symbol;
+        state.inspectedSymbol = parsed.symbol;
+        state.activeLageIdx = 0;
+        state.rootPc = parsed.rootPc;
+
+        const qMatch = CHORD_QUALITIES.find(function (q) { return q.suffix === parsed.suffix; });
+        if (qMatch) {
+          state.qualityId = qMatch.id;
+        }
+
+        const selRoot = document.getElementById('selectRootNote');
+        const selQual = document.getElementById('selectChordQuality');
+        if (selRoot) selRoot.value = String(state.rootPc);
+        if (selQual) selQual.value = state.qualityId;
+
+        updateCenterHeaderDisplay();
+        renderSpiderCanvas();
+        renderLagenCarousel();
+        if (state.activeTab === 'axis') {
+          renderAllAxisLanes(true);
+        }
+        if (autoPlay) {
+          playChordBySymbol(state.centerSymbol, state.tapMode);
+        }
+      }
+
+      function setInspectedChord(symbol, autoPlay) {
+        const parsed = parseChordSymbol(symbol);
+        if (!parsed) return;
+        state.inspectedSymbol = parsed.symbol;
+        state.activeLageIdx = 0;
+        renderSpiderCanvas();
+        renderLagenCarousel();
+        if (autoPlay) {
+          playChordBySymbol(state.inspectedSymbol, state.tapMode);
+        }
+      }
+
+      /*************************************************************************
+       * 4. VOICING-GENERATOR FÜR KLASSISCHE KONZERTGITARRE (MEHRERE LAGEN)
+       *************************************************************************/
+      const voicingCache = {};
+
+      function getVoicingsForChord(symbol, preferOpen) {
+        const cacheKey = symbol + '|' + (preferOpen ? '1' : '0');
+        if (voicingCache[cacheKey]) return voicingCache[cacheKey];
+
+        const parsed = parseChordSymbol(symbol);
+        if (!parsed) return [];
+
+        const rootPc = parsed.rootPc;
+        const bassPc = parsed.bassPc;
+        const chordPcs = parsed.pcs;
+
+        const windows = [
+          { name: 'Offene Lage (I.–IV.)', minF: 1, maxF: 4, allowOpen: true },
+          { name: 'III. Lage (III.–VI.)', minF: 3, maxF: 6, allowOpen: false },
+          { name: 'V. Lage (V.–VIII.)', minF: 5, maxF: 8, allowOpen: false },
+          { name: 'VII. Lage (VII.–X.)', minF: 7, maxF: 10, allowOpen: false },
+          { name: 'IX.+ Lage (IX.–XIII.)', minF: 9, maxF: 13, allowOpen: false }
+        ];
+
+        const results = [];
+        const seenSignatures = {};
+
+        windows.forEach(function (win) {
+          let bestVoicing = null;
+          let bestScore = -9999;
+
+          for (let bassStr = 0; bassStr <= 2; bassStr++) {
+            const candidateBassFrets = [];
+            if (win.allowOpen && (STRING_MIDI_OPEN[bassStr] % 12) === bassPc) {
+              candidateBassFrets.push(0);
+            }
+            for (let f = win.minF; f <= win.maxF; f++) {
+              if ((STRING_MIDI_OPEN[bassStr] + f) % 12 === bassPc) {
+                candidateBassFrets.push(f);
+              }
+            }
+
+            candidateBassFrets.forEach(function (bassFret) {
+              const frets = [-1, -1, -1, -1, -1, -1];
+              frets[bassStr] = bassFret;
+              const bassMidi = STRING_MIDI_OPEN[bassStr] + bassFret;
+              const coveredPcs = {};
+              coveredPcs[bassPc] = true;
+
+              for (let s = bassStr + 1; s < 6; s++) {
+                const opts = [];
+                const openPc = STRING_MIDI_OPEN[s] % 12;
+                if (win.allowOpen && chordPcs.indexOf(openPc) !== -1) {
+                  let sc = preferOpen ? 24 : 9;
+                  if (!coveredPcs[openPc]) sc += 32;
+                  if (STRING_MIDI_OPEN[s] - bassMidi < 4) sc -= 18;
+                  opts.push({ fret: 0, pc: openPc, score: sc });
+                }
+
+                for (let f = win.minF; f <= win.maxF; f++) {
+                  const midi = STRING_MIDI_OPEN[s] + f;
+                  const pc = midi % 12;
+                  if (chordPcs.indexOf(pc) !== -1) {
+                    let sc = 14 - Math.abs(f - win.minF);
+                    if (!coveredPcs[pc]) sc += 34;
+                    if (midi - bassMidi < 4) sc -= 20;
+                    opts.push({ fret: f, pc: pc, score: sc });
+                  }
+                }
+
+                if (opts.length > 0) {
+                  opts.sort(function (a, b) { return b.score - a.score; });
+                  frets[s] = opts[0].fret;
+                  coveredPcs[opts[0].pc] = true;
+                }
+              }
+
+              const activeCount = frets.filter(function (x) { return x >= 0; }).length;
+              if (activeCount < 3) return;
+
+              const positiveFrets = frets.filter(function (x) { return x > 0; });
+              const span = positiveFrets.length > 1
+                ? (Math.max.apply(null, positiveFrets) - Math.min.apply(null, positiveFrets))
+                : 0;
+              if (span > 4) return;
+
+              const covCount = Object.keys(coveredPcs).length;
+              let totalScore = covCount * 28 + activeCount * 6 - span * 5;
+              if (bassStr <= 1) totalScore += 8;
+              if (win.allowOpen && preferOpen) {
+                totalScore += frets.filter(function (x) { return x === 0; }).length * 7;
+              }
+
+              if (totalScore > bestScore) {
+                bestScore = totalScore;
+                bestVoicing = frets;
+              }
+            });
+          }
+
+          if (bestVoicing) {
+            const sig = bestVoicing.join(',');
+            if (!seenSignatures[sig]) {
+              seenSignatures[sig] = true;
+              const posFrets = bestVoicing.filter(function (f) { return f > 0; });
+              const baseFret = posFrets.length > 0 ? Math.min.apply(null, posFrets) : 1;
+              results.push({
+                label: win.name,
+                shortTag: win.name.split(' ')[0],
+                frets: bestVoicing,
+                baseFret: baseFret <= 2 ? 1 : baseFret
+              });
+            }
+          }
+        });
+
+        if (results.length === 0) {
+          results.push({
+            label: 'Standard-Griff',
+            shortTag: 'Std',
+            frets: [-1, 0, 2, 0, 1, 0],
+            baseFret: 1
+          });
+        }
+
+        voicingCache[cacheKey] = results;
+        return results;
+      }
+
+      function getFretsDetails(frets, chordSymbol) {
+        const parsed = parseChordSymbol(chordSymbol) || { rootPc: 0, isMinor: false, suffix: '' };
+        const isSixOrNine = /6|9|11|13/.test(parsed.suffix);
+        const notes = [];
+        const tabParts = [];
+        const rhParts = [];
+
+        for (let s = 0; s < 6; s++) {
+          const f = frets[s];
+          if (f === -1) {
+            tabParts.push('x');
+            rhParts.push('·');
+          } else {
+            const midi = STRING_MIDI_OPEN[s] + f;
+            const pc = midi % 12;
+            const ivMeta = getIntervalMeta(pc, parsed.rootPc, parsed.isMinor, isSixOrNine);
+            notes.push({
+              stringIdx: s,
+              stringName: STRING_NAMES[s],
+              fret: f,
+              midi: midi,
+              pc: pc,
+              noteName: formatPc(pc),
+              noteWithOctave: midiToNoteLabel(midi),
+              rh: STRING_RH_FINGERS[s],
+              interval: ivMeta
+            });
+            tabParts.push(String(f));
+            rhParts.push(STRING_RH_FINGERS[s]);
+          }
+        }
+
+        return {
+          notes: notes,
+          tabString: tabParts.join('-'),
+          rhString: rhParts.join(' ')
+        };
+      }
+
+      /*************************************************************************
+       * 5. KOMPAKTES & GROSSES SVG-GRIFFBRETT RENDERING
+       *************************************************************************/
+      function renderFretboardSvg(frets, chordSymbol, isLarge) {
+        const pal = getSvgPaletteFromCss();
+        const parsed = parseChordSymbol(chordSymbol) || { rootPc: 0, isMinor: false, suffix: '' };
+        const isSixOrNine = /6|9|11|13/.test(parsed.suffix);
+
+        const posFrets = frets.filter(function (f) { return f > 0; });
+        let startFret = 1;
+        if (posFrets.length > 0) {
+          const minF = Math.min.apply(null, posFrets);
+          const maxF = Math.max.apply(null, posFrets);
+          if (maxF > 4) startFret = minF;
+        }
+
+        const numFrets = 4;
+        const w = isLarge ? 236 : 154;
+        const h = isLarge ? 210 : 136;
+        const padLeft = isLarge ? 30 : 22;
+        const padRight = isLarge ? 16 : 10;
+        const padTop = isLarge ? 28 : 18;
+        const padBottom = isLarge ? 28 : 18;
+        const gridW = w - padLeft - padRight;
+        const gridH = h - padTop - padBottom;
+        const strStep = gridW / 5;
+        const fretStep = gridH / numFrets;
+
+        let svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" style="display:block; max-width:100%; height:auto;">';
+
+        svg += '<rect x="' + (padLeft - 4) + '" y="' + padTop + '" width="' + (gridW + 8) + '" height="' + gridH + '" rx="4" fill="' + pal.fretWoodFill + '" stroke="' + pal.fretWoodStroke + '" stroke-width="1.2"/>';
+
+        if (startFret === 1) {
+          svg += '<rect x="' + (padLeft - 4) + '" y="' + (padTop - 4) + '" width="' + (gridW + 8) + '" height="4.5" rx="2" fill="' + pal.nutFill + '"/>';
+        } else {
+          svg += '<text x="' + (padLeft - 7) + '" y="' + (padTop + fretStep * 0.65) + '" fill="' + pal.brassBright + '" font-size="' + (isLarge ? 11 : 8.5) + '" font-family="monospace" font-weight="bold" text-anchor="end">' + startFret + 'fr</text>';
+        }
+
+        for (let f = 1; f <= numFrets; f++) {
+          const y = padTop + f * fretStep;
+          svg += '<line x1="' + (padLeft - 3) + '" y1="' + y + '" x2="' + (padLeft + gridW + 3) + '" y2="' + y + '" stroke="' + pal.fretWireStroke + '" stroke-width="' + (isLarge ? 1.5 : 1.1) + '"/>';
+        }
+
+        for (let s = 0; s < 6; s++) {
+          const x = padLeft + s * strStep;
+          const sw = (isLarge ? 2.1 : 1.5) - s * 0.16;
+          svg += '<line x1="' + x + '" y1="' + padTop + '" x2="' + x + '" y2="' + (padTop + gridH) + '" stroke="' + pal.stringWireStroke + '" stroke-width="' + sw.toFixed(2) + '" opacity="0.82"/>';
+
+          const fret = frets[s];
+          const rhFinger = fret >= 0 ? STRING_RH_FINGERS[s] : '·';
+          svg += '<text x="' + x + '" y="' + (h - (isLarge ? 8 : 4)) + '" fill="' + (fret >= 0 ? pal.brassBright : pal.ivoryDim) + '" font-size="' + (isLarge ? 11 : 8.5) + '" font-family="monospace" font-weight="bold" text-anchor="middle">' + rhFinger + '</text>';
+
+          if (fret === -1) {
+            svg += '<text x="' + x + '" y="' + (padTop - (isLarge ? 9 : 5)) + '" fill="' + pal.dangerSoft + '" font-size="' + (isLarge ? 11 : 8.5) + '" font-family="monospace" font-weight="bold" text-anchor="middle">×</text>';
+          } else if (fret === 0) {
+            const pc = STRING_MIDI_OPEN[s] % 12;
+            const iv = getIntervalMeta(pc, parsed.rootPc, parsed.isMinor, isSixOrNine);
+            const rOpen = isLarge ? 7.5 : 5;
+            svg += '<circle cx="' + x + '" cy="' + (padTop - (isLarge ? 12 : 7.5)) + '" r="' + rOpen + '" fill="' + iv.color + '" stroke="' + pal.dotTextColor + '" stroke-width="1"/>';
+            if (isLarge) {
+              svg += '<text x="' + x + '" y="' + (padTop - 9) + '" fill="' + pal.dotTextColor + '" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">' + iv.label + '</text>';
+            }
+          } else {
+            const relFret = fret - startFret + 1;
+            if (relFret >= 1 && relFret <= numFrets) {
+              const cy = padTop + (relFret - 0.5) * fretStep;
+              const pc = (STRING_MIDI_OPEN[s] + fret) % 12;
+              const iv = getIntervalMeta(pc, parsed.rootPc, parsed.isMinor, isSixOrNine);
+              const rDot = isLarge ? 11 : 6.8;
+              svg += '<circle cx="' + x + '" cy="' + cy + '" r="' + rDot + '" fill="' + iv.color + '" stroke="' + pal.dotTextColor + '" stroke-width="1.2"/>';
+              if (isLarge) {
+                svg += '<text x="' + x + '" y="' + (cy + 3.2) + '" fill="' + pal.dotTextColor + '" font-size="8.2" font-family="monospace" font-weight="bold" text-anchor="middle">' + formatPc(pc) + '·' + iv.label + '</text>';
+              } else {
+                svg += '<text x="' + x + '" y="' + (cy + 2.5) + '" fill="' + pal.dotTextColor + '" font-size="6.8" font-family="monospace" font-weight="bold" text-anchor="middle">' + iv.label + '</text>';
+              }
+            }
+          }
+        }
+
+        svg += '</svg>';
+        return svg;
+      }
+
+      /*************************************************************************
+       * 6. WEB AUDIO MULTI-SAMPLE-ENGINE (S01..S06 / Mxx / p-mf-f / rrXX) & SYNTH FALLBACK
+       *************************************************************************/
+      let audioCtx = null;
+      let activeOscillators = [];
+      let loopTimerId = null;
+      let activeLoopMode = null;
+
+      // Sample-Bank Speicher & Status
+      const sampleBank = {
+        loaded: false,
+        loading: false,
+        totalFiles: 0,
+        decodedCount: 0,
+        entries: [],       // { url, stringNum (1..6), fret, midi, dyn ('p'|'mf'|'f'), rr, buffer }
+        byStringAndMidi: {}, // "s1_m64_mf" -> [entries]
+        rrCounter: {}
+      };
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Parser für dein Dateinamen-Schema: S01_F09_C#5_M73_mf_rr01.ogg
+      function parseSampleFilename(filePath) {
+        const cleanName = filePath.split('/').pop().replace(/\.[^.]+$/, '');
+        const match = cleanName.match(/^S0([1-6])_F(\d{2})_([A-G]#?\d)_M(\d{2,3})_(p|mf|f)_rr(\d+)$/i);
+        if (!match) return null;
+        return {
+          url: filePath,
+          stringNum: parseInt(match[1], 10), // 1 = hohe e1-Saite .. 6 = tiefe E6-Saite
+          fret: parseInt(match[2], 10),
+          noteLabel: match[3],
+          midi: parseInt(match[4], 10),
+          dyn: match[5].toLowerCase(),
+          rr: parseInt(match[6], 10),
+          buffer: null
+        };
+      }
+
+      function updateSampleStatusUi(text, isReady) {
+        const txtEl = document.getElementById('soundStatusText');
+        const dotEl = document.getElementById('soundStatusDot');
+        if (txtEl) txtEl.textContent = text;
+        if (dotEl) {
+          dotEl.style.background = isReady ? 'var(--emerald-maj3)' : 'var(--brass-main)';
+          dotEl.style.boxShadow = isReady ? '0 0 8px var(--emerald-maj3)' : '0 0 6px var(--brass-main)';
+        }
+      }
+
+      async function initSampleManifestLoader() {
+        if (sampleBank.loading || sampleBank.loaded) return;
+        sampleBank.loading = true;
+        updateSampleStatusUi('Suche Samples…', false);
+
+        try {
+          const resp = await fetch('./samples/manifest.json', { cache: 'no-cache' });
+          if (!resp.ok) throw new Error('Manifest nicht gefunden');
+          const list = await resp.json();
+          if (!Array.isArray(list) || list.length === 0) throw new Error('Leeres Manifest');
+
+          const parsedList = list.map(parseSampleFilename).filter(Boolean);
+          sampleBank.totalFiles = parsedList.length;
+          if (sampleBank.totalFiles === 0) throw new Error('Keine passenden Dateinamen');
+
+          const ctx = ensureAudioContext();
+          if (!ctx) throw new Error('Kein AudioContext');
+
+          // Paralleles Laden & Dekodieren in kompakten Batches (schont Mobil-Speicher)
+          const batchSize = 12;
+          for (let i = 0; i < parsedList.length; i += batchSize) {
+            const slice = parsedList.slice(i, i + batchSize);
+            await Promise.all(slice.map(async function (entry) {
+              try {
+                const audioResp = await fetch('./' + entry.url.replace(/^\.?\//, ''));
+                if (!audioResp.ok) return;
+                const arrayBuf = await audioResp.arrayBuffer();
+                entry.buffer = await ctx.decodeAudioData(arrayBuf);
+                sampleBank.entries.push(entry);
+                sampleBank.decodedCount++;
+
+                const key = 'S' + entry.stringNum + '_M' + entry.midi + '_' + entry.dyn;
+                if (!sampleBank.byStringAndMidi[key]) sampleBank.byStringAndMidi[key] = [];
+                sampleBank.byStringAndMidi[key].push(entry);
+              } catch (err) {}
+            }));
+            updateSampleStatusUi('Samples: ' + sampleBank.decodedCount + '/' + sampleBank.totalFiles, false);
+          }
+
+          if (sampleBank.decodedCount > 0) {
+            sampleBank.loaded = true;
+            updateSampleStatusUi('Samples aktiv (' + sampleBank.decodedCount + ')', true);
+          } else {
+            throw new Error('Dekodierung fehlgeschlagen');
+          }
+        } catch (err) {
+          sampleBank.loaded = false;
+          updateSampleStatusUi('Synth-Fallback aktiv', false);
+        } finally {
+          sampleBank.loading = false;
+        }
+      }
+
+      function findBestSampleMatch(stringIdxZeroBased, targetMidi, targetDyn) {
+        if (!sampleBank.loaded || sampleBank.entries.length === 0) return null;
+
+        // Umrechnung: stringIdx 0 (E6) -> S06, stringIdx 5 (e1) -> S01
+        const targetStringNum = 6 - stringIdxZeroBased;
+        const dynOrder = targetDyn === 'f' ? ['f', 'mf', 'p'] : (targetDyn === 'p' ? ['p', 'mf', 'f'] : ['mf', 'f', 'p']);
+
+        // 1. Exakter Treffer auf exakt derselben Saite & MIDI-Note
+        for (let d = 0; d < dynOrder.length; d++) {
+          const exactKey = 'S' + targetStringNum + '_M' + targetMidi + '_' + dynOrder[d];
+          const pool = sampleBank.byStringAndMidi[exactKey];
+          if (pool && pool.length > 0) {
+            const rrIdx = (sampleBank.rrCounter[exactKey] || 0) % pool.length;
+            sampleBank.rrCounter[exactKey] = rrIdx + 1;
+            return { entry: pool[rrIdx], semitoneShift: 0 };
+          }
+        }
+
+        // 2. Nächstgelegenes Sample derselben Saite (sanftes Pitch-Shifting ±1..3 HT), sonst Nachbarsaite
+        let bestEntry = null;
+        let bestPenalty = 99999;
+
+        for (let i = 0; i < sampleBank.entries.length; i++) {
+          const cand = sampleBank.entries[i];
+          const midiDiff = Math.abs(cand.midi - targetMidi);
+          const stringDiff = Math.abs(cand.stringNum - targetStringNum);
+          const dynPenalty = dynOrder.indexOf(cand.dyn) * 1.5;
+          const penalty = midiDiff * 10 + stringDiff * 6 + dynPenalty;
+
+          if (penalty < bestPenalty) {
+            bestPenalty = penalty;
+            bestEntry = cand;
+          }
+        }
+
+        if (!bestEntry) return null;
+        return {
+          entry: bestEntry,
+          semitoneShift: targetMidi - bestEntry.midi
+        };
+      }
+
+      function stopAllAudio() {
+        if (loopTimerId) {
+          clearInterval(loopTimerId);
+          loopTimerId = null;
+        }
+        activeLoopMode = null;
+
+        document.querySelectorAll('.prog-tile.playing, .sketch-tile.playing').forEach(function (el) {
+          el.classList.remove('playing');
+        });
+        const btnPlaySketch = document.getElementById('btnPlaySketch');
+        if (btnPlaySketch) btnPlaySketch.textContent = '▶ Sketch Loop';
+
+        const ctx = audioCtx;
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        activeOscillators.forEach(function (entry) {
+          try {
+            entry.gain.gain.cancelScheduledValues(now);
+            entry.gain.gain.setValueAtTime(Math.max(0.0001, entry.gain.gain.value), now);
+            entry.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            if (entry.osc) entry.osc.stop(now + 0.06);
+            if (entry.src) entry.src.stop(now + 0.06);
+          } catch (e) {}
+        });
+        activeOscillators = [];
+      }
+
+      function pluckSynthFallback(midi, startTime, durationSec, velocity) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const freq = 440 * Math.pow(2, (midi - 69) / 12);
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * 4.8, startTime);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.15), startTime + durationSec);
+        filter.Q.setValueAtTime(2.0, startTime);
+
+        const peak = (velocity || 0.22) * 0.78;
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(peak, startTime + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.26, startTime);
+
+        osc1.connect(filter);
+        osc2.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + durationSec + 0.03);
+        osc2.stop(startTime + durationSec + 0.03);
+
+        activeOscillators.push({ osc: osc1, gain: gain });
+        activeOscillators.push({ osc: osc2, gain: gain });
+      }
+
+      function pluckGuitarString(midi, startTime, durationSec, velocity, stringIdx, targetDyn) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        // Wenn Samples aktiv und geladen sind -> echtes Konzertgitarren-Sample abspielen
+        if (state.soundEngine === 'samples' && sampleBank.loaded && typeof stringIdx === 'number') {
+          const match = findBestSampleMatch(stringIdx, midi, targetDyn || 'mf');
+          if (match && match.entry && match.entry.buffer) {
+            const src = ctx.createBufferSource();
+            const gain = ctx.createGain();
+            src.buffer = match.entry.buffer;
+
+            if (match.semitoneShift !== 0) {
+              src.playbackRate.setValueAtTime(Math.pow(2, match.semitoneShift / 12), startTime);
+            }
+
+            const level = Math.min(1.0, Math.max(0.25, (velocity || 0.22) * 3.4));
+            gain.gain.setValueAtTime(level, startTime);
+            gain.gain.setValueAtTime(level, startTime + Math.max(0.2, durationSec - 0.18));
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec + 0.15);
+
+            src.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(startTime);
+            src.stop(startTime + durationSec + 0.2);
+
+            activeOscillators.push({ src: src, gain: gain });
+            return;
+          }
+        }
+
+        // Fallback: Offline-Klassik-Synth
+        pluckSynthFallback(midi, startTime, durationSec, velocity);
+      }
+
+      function playFrets(frets, mode) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.01;
+        const activeNotes = [];
+
+        for (let s = 0; s < 6; s++) {
+          if (frets[s] >= 0) {
+            activeNotes.push({
+              stringIdx: s,
+              midi: STRING_MIDI_OPEN[s] + frets[s]
+            });
+          }
+        }
+        if (activeNotes.length === 0) return;
+
+        if (mode === 'arp') {
+          const bassNote = activeNotes[0];
+          const trebleNotes = activeNotes.slice(1);
+          const seq = [bassNote].concat(trebleNotes);
+          if (trebleNotes.length >= 2) {
+            seq.push(trebleNotes[trebleNotes.length - 2]);
+          }
+          seq.forEach(function (item, idx) {
+            // Daumen (p) im Bass kräftig (mf/f), Diskant-Finger (i/m/a) fein abgestuft (mf/p)
+            const dyn = idx === 0 ? 'f' : (idx === seq.length - 1 ? 'p' : 'mf');
+            pluckGuitarString(item.midi, now + idx * 0.16, 2.2, idx === 0 ? 0.28 : 0.21, item.stringIdx, dyn);
+          });
+        } else {
+          activeNotes.forEach(function (item, idx) {
+            const dyn = idx === 0 ? 'f' : (idx === activeNotes.length - 1 ? 'f' : 'mf');
+            pluckGuitarString(item.midi, now + idx * 0.032, 2.5, idx === 0 ? 0.27 : 0.21, item.stringIdx, dyn);
+          });
+        }
+      }
+
+      function playChordBySymbol(symbol, mode, posIdx) {
+        const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+        const voicings = getVoicingsForChord(symbol, preferOpen);
+        const v = voicings[posIdx || 0] || voicings[0];
+        if (v) {
+          playFrets(v.frets, mode || state.tapMode);
+        }
+      }
+
+      /*************************************************************************
+       * 7. TAB 1: 2D / 3D SPINNENNETZ CANVAS & WISCHBARES LAGEN-GRIFFBRETT
+       *************************************************************************/
+      let projectedNodesCache = [];
+      let animFrameId = null;
+
+      function buildSpiderNetworkNodes(centerSym) {
+        const parsed = parseChordSymbol(centerSym) || parseChordSymbol('Am7');
+        const r = parsed.rootPc;
+        const suf = parsed.suffix;
+        const isMin = parsed.isMinor;
+
+        const nodes = [];
+        nodes.push({
+          id: 'center',
+          symbol: parsed.symbol,
+          role: 'Center Chord',
+          ring: 0,
+          x3d: 0, y3d: 0, z3d: 0,
+          x2d: 0, y2d: 0
+        });
+
+        const innerSpecs = [
+          { symbol: buildChordSymbol(r, suf, (r + (isMin ? 3 : 4)) % 12), role: 'Terz-Bass' },
+          { symbol: buildChordSymbol(r, suf, (r + 7) % 12), role: 'Quint-Bass' },
+          { symbol: buildChordSymbol((r + 5) % 12, isMin ? 'm7' : 'maj7', null), role: 'Subdominante' },
+          { symbol: buildChordSymbol((r + 7) % 12, '7', null), role: 'Dominante' },
+          { symbol: buildChordSymbol((r + (isMin ? 3 : 9)) % 12, isMin ? 'maj7' : 'm7', null), role: 'Parallele' },
+          { symbol: buildChordSymbol(r, suf, (r + 10) % 12), role: 'b7-Bass' }
+        ];
+
+        innerSpecs.forEach(function (spec, i) {
+          const angle = (i / innerSpecs.length) * Math.PI * 2 - Math.PI / 2;
+          nodes.push({
+            id: 'inner-' + i,
+            symbol: spec.symbol,
+            role: spec.role,
+            ring: 1,
+            x3d: Math.cos(angle) * 0.56,
+            y3d: Math.sin(angle) * 0.56,
+            z3d: (i % 2 === 0 ? 0.14 : -0.14),
+            x2d: Math.cos(angle) * 0.48,
+            y2d: Math.sin(angle) * 0.48
+          });
+        });
+
+        const outerSpecs = [
+          { symbol: buildChordSymbol(r, suf, (r + 2) % 12), role: '9-Bass', lat: 0.52 },
+          { symbol: buildChordSymbol(r, suf, (r + 5) % 12), role: '11-Bass', lat: -0.52 },
+          { symbol: buildChordSymbol((r + 2) % 12, isMin ? 'm7b5' : 'm7', null), role: 'II-Stufe', lat: 0.48 },
+          { symbol: buildChordSymbol((r + 4) % 12, 'm7', null), role: 'III-Stufe', lat: -0.48 },
+          { symbol: buildChordSymbol((r + 8) % 12, 'maj7', null), role: 'bVI-Stufe', lat: 0.52 },
+          { symbol: buildChordSymbol((r + 10) % 12, '7', null), role: 'bVII-Stufe', lat: -0.52 },
+          { symbol: buildChordSymbol((r + 1) % 12, '7', null), role: 'Tritonus', lat: 0.44 },
+          { symbol: buildChordSymbol((r + 11) % 12, 'dim7', null), role: 'Leitton', lat: -0.44 }
+        ];
+
+        outerSpecs.forEach(function (spec, i) {
+          const angle = (i / outerSpecs.length) * Math.PI * 2 + 0.35;
+          const rHoriz = Math.cos(spec.lat) * 0.96;
+          nodes.push({
+            id: 'outer-' + i,
+            symbol: spec.symbol,
+            role: spec.role,
+            ring: 2,
+            x3d: Math.cos(angle) * rHoriz,
+            y3d: Math.sin(spec.lat) * 0.92,
+            z3d: Math.sin(angle) * rHoriz,
+            x2d: Math.cos(angle) * 0.88,
+            y2d: Math.sin(angle) * 0.88
+          });
+        });
+
+        return nodes;
+      }
+
+      function renderSpiderCanvas() {
+        const canvas = document.getElementById('spiderCanvas');
+        const stage = document.getElementById('canvasStage');
+        if (!canvas || !stage) return;
+
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(280, rect.width);
+        const height = Math.max(320, rect.height);
+
+        if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        const theme = getActiveSkinTheme();
+        const cx = width / 2;
+        const cy = height / 2;
+        const radius = Math.min(width, height) * 0.41 * state.webZoom;
+
+        const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.max(width, height) * 0.65);
+        grad.addColorStop(0, theme.canvasBgCenter);
+        grad.addColorStop(0.55, theme.canvasBgMid);
+        grad.addColorStop(1, theme.canvasBgEdge);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        [0.48, 0.88].forEach(function (factor) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * factor, 0, Math.PI * 2);
+          ctx.strokeStyle = theme.ringStroke;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 6]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        const rawNodes = buildSpiderNetworkNodes(state.centerSymbol);
+        const cosY = Math.cos(state.rotY);
+        const sinY = Math.sin(state.rotY);
+        const cosX = Math.cos(state.rotX);
+        const sinX = Math.sin(state.rotX);
+
+        const projected = rawNodes.map(function (n) {
+          if (!state.is3D) {
+            return {
+              node: n,
+              sx: cx + n.x2d * radius,
+              sy: cy + n.y2d * radius,
+              z: n.ring === 0 ? 1 : (n.ring === 1 ? 0.5 : 0.2),
+              scale: 1
+            };
+          }
+          const x1 = n.x3d * cosY - n.z3d * sinY;
+          const z1 = n.x3d * sinY + n.z3d * cosY;
+          const y2 = n.y3d * cosX - z1 * sinX;
+          const z2 = n.y3d * sinX + z1 * cosX;
+          const fov = 2.5;
+          const persp = fov / (fov - z2);
+          return {
+            node: n,
+            sx: cx + x1 * radius * persp,
+            sy: cy + y2 * radius * persp,
+            z: z2,
+            scale: Math.max(0.68, Math.min(1.28, persp))
+          };
+        });
+
+        const centerProj = projected[0];
+
+        projected.forEach(function (p) {
+          if (p.node.ring === 0) return;
+          const alpha = state.is3D ? Math.max(0.18, Math.min(0.68, 0.38 + p.z * 0.25)) : 0.42;
+          ctx.beginPath();
+          ctx.moveTo(centerProj.sx, centerProj.sy);
+          ctx.lineTo(p.sx, p.sy);
+          ctx.strokeStyle = p.node.ring === 1
+            ? 'rgba(' + theme.linkInnerRgb + ', ' + alpha + ')'
+            : 'rgba(' + theme.linkOuterRgb + ', ' + (alpha * 0.85) + ')';
+          ctx.lineWidth = p.node.ring === 1 ? 1.5 : 1.05;
+          ctx.stroke();
+        });
+
+        const sortedForDraw = projected.slice().sort(function (a, b) {
+          return a.z - b.z;
+        });
+
+        projectedNodesCache = [];
+
+        sortedForDraw.forEach(function (p) {
+          const n = p.node;
+          const isCenter = n.ring === 0;
+          const isInspected = n.symbol === state.inspectedSymbol;
+          const baseR = isCenter ? 34 : (n.ring === 1 ? 26 : 23);
+          const r = baseR * p.scale;
+
+          projectedNodesCache.push({
+            symbol: n.symbol,
+            role: n.role,
+            sx: p.sx,
+            sy: p.sy,
+            r: r
+          });
+
+          if (isInspected) {
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, r + 5.5, 0, Math.PI * 2);
+            ctx.strokeStyle = theme.inspectedAccent;
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = isCenter ? theme.centerFill : (n.ring === 1 ? theme.nodeInnerFill : theme.nodeOuterFill);
+          ctx.fill();
+
+          ctx.lineWidth = isCenter ? 2.4 : 1.5;
+          ctx.strokeStyle = isCenter ? theme.centerBorder : (n.ring === 1 ? theme.nodeInnerBorder : theme.nodeOuterBorder);
+          ctx.stroke();
+
+          const dispSym = formatChordSymbol(n.symbol);
+          ctx.fillStyle = isCenter ? theme.centerText : theme.nodeText;
+          ctx.font = '700 ' + Math.round((isCenter ? 13 : 11) * p.scale) + 'px ui-monospace, Menlo, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(dispSym, p.sx, p.sy - (isCenter ? 4 : 3) * p.scale);
+
+          ctx.fillStyle = isCenter ? theme.centerText : theme.nodeSubText;
+          ctx.font = '600 ' + Math.round(8.2 * p.scale) + 'px -apple-system, sans-serif';
+          ctx.fillText(n.role, p.sx, p.sy + (isCenter ? 10 : 9) * p.scale);
+        });
+
+        ctx.restore();
+      }
+
+      function startSpiderAnimationLoop() {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        function step() {
+          if (state.activeTab === 'web' && state.is3D && state.isRotating) {
+            state.rotY += 0.0035;
+            renderSpiderCanvas();
+          }
+          animFrameId = requestAnimationFrame(step);
+        }
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      function renderLagenCarousel() {
+        const titleEl = document.getElementById('inspectedChordTitle');
+        const badgeEl = document.getElementById('inspectedRoleBadge');
+        const subEl = document.getElementById('activeLagenSubtitle');
+        const btnSetCenter = document.getElementById('btnSetInspectedAsCenter');
+        const pillsEl = document.getElementById('lagenPillsContainer');
+        const carouselEl = document.getElementById('fretboardCarousel');
+        if (!carouselEl || !pillsEl) return;
+
+        const isCenter = state.inspectedSymbol === state.centerSymbol;
+        if (titleEl) titleEl.textContent = formatChordSymbol(state.inspectedSymbol);
+        if (badgeEl) {
+          badgeEl.textContent = isCenter ? 'Center-Akkord' : 'Nachbar-Auswahl';
+          badgeEl.className = 'inspected-badge ' + (isCenter ? 'is-center' : 'is-neighbor');
+        }
+        if (btnSetCenter) {
+          btnSetCenter.style.display = isCenter ? 'none' : 'inline-flex';
+        }
+
+        const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+        const voicings = getVoicingsForChord(state.inspectedSymbol, preferOpen);
+        if (state.activeLageIdx >= voicings.length) state.activeLageIdx = 0;
+
+        if (subEl) {
+          subEl.textContent = 'Lage ' + (state.activeLageIdx + 1) + ' / ' + voicings.length + ' · ' + (voicings[state.activeLageIdx] ? voicings[state.activeLageIdx].label : '');
+        }
+
+        pillsEl.innerHTML = voicings.map(function (v, idx) {
+          return '<button type="button" class="lage-pill ' + (idx === state.activeLageIdx ? 'active' : '') + '" data-action="select-lage-pill" data-payload="' + idx + '">' + v.shortTag + '</button>';
+        }).join('');
+
+        carouselEl.innerHTML = voicings.map(function (v, idx) {
+          const det = getFretsDetails(v.frets, state.inspectedSymbol);
+          return (
+            '<div class="fretboard-slide" data-lage-idx="' + idx + '" data-action="play-lage-slide" data-payload="' + idx + '" style="cursor:pointer;" title="Griffbrett antippen, um dieses Voicing im gewählten Modus abzuspielen">' +
+              '<div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.75rem;">' +
+                '<strong style="color:var(--brass-bright);">' + v.label + '</strong>' +
+                '<span style="font-family:var(--font-mono); color:var(--ivory-muted);">TAB: ' + det.tabString + '</span>' +
+              '</div>' +
+              renderFretboardSvg(v.frets, state.inspectedSymbol, true) +
+              '<div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--ivory-muted); border-top:1px solid var(--border-wood); padding-top:5px;">' +
+                '<span>RH: <strong style="color:var(--brass-bright);">' + det.rhString + '</strong></span>' +
+                '<span>' + det.notes.map(function (n) { return n.noteWithOctave; }).join(' · ') + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /*************************************************************************
+       * 8. TAB 2: HOCHFORMAT-GRIFFBRETT CHORD EDITOR & REVERSE CHORD FINDER
+       *************************************************************************/
+      function analyzeCustomGrip(frets) {
+        const sounded = [];
+        for (let s = 0; s < 6; s++) {
+          if (frets[s] >= 0) {
+            const midi = STRING_MIDI_OPEN[s] + frets[s];
+            sounded.push({
+              stringIdx: s,
+              fret: frets[s],
+              midi: midi,
+              pc: midi % 12
+            });
+          }
+        }
+        if (sounded.length < 2) return [];
+
+        sounded.sort(function (a, b) { return a.midi - b.midi; });
+        const lowestBassPc = sounded[0].pc;
+        const uniquePcs = Array.from(new Set(sounded.map(function (n) { return n.pc; })));
+
+        const matches = [];
+
+        for (let rootPc = 0; rootPc < 12; rootPc++) {
+          const relIntervals = uniquePcs.map(function (pc) {
+            return (pc - rootPc + 12) % 12;
+          });
+
+          CHORD_LIBRARY.forEach(function (formula) {
+            const hasForeign = relIntervals.some(function (iv) {
+              return formula.intervals.indexOf(iv) === -1;
+            });
+            if (hasForeign) return;
+
+            const missingRequired = formula.required.filter(function (reqIv) {
+              return relIntervals.indexOf(reqIv) === -1;
+            });
+            if (missingRequired.length > 0) return;
+
+            const missingOptional = (formula.optional || []).filter(function (optIv) {
+              return relIntervals.indexOf(optIv) === -1;
+            });
+
+            const isSlash = lowestBassPc !== rootPc;
+            const fullSymbol = buildChordSymbol(rootPc, formula.suffix, isSlash ? lowestBassPc : null);
+
+            let score = 100;
+            if (!isSlash) score += 26;
+            else score -= 8;
+            score -= missingOptional.length * 10;
+            score -= Math.max(0, formula.intervals.length - relIntervals.length) * 4;
+            if (formula.suffix === '' || formula.suffix === 'm') score += 8;
+            if (formula.suffix === '7' || formula.suffix === 'm7' || formula.suffix === 'maj7') score += 5;
+
+            const omitNote = missingOptional.map(function (iv) {
+              return 'ohne ' + formatIntervalShortName(iv);
+            }).join(', ');
+
+            const roleTags = sounded.map(function (n) {
+              const ivMeta = getIntervalMeta(n.pc, rootPc, formula.isMinor, /6|9|11/.test(formula.suffix));
+              return STRING_NAMES[n.stringIdx] + ':' + formatPc(n.pc) + '(' + ivMeta.label + ')';
+            });
+
+            matches.push({
+              symbol: fullSymbol,
+              rootPc: rootPc,
+              bassPc: lowestBassPc,
+              suffix: formula.suffix,
+              label: formula.label,
+              isMinor: formula.isMinor,
+              isSlash: isSlash,
+              omitNote: omitNote,
+              roleTags: roleTags,
+              score: score
+            });
+          });
+        }
+
+        matches.sort(function (a, b) { return b.score - a.score; });
+        return matches.slice(0, 10);
+      }
+
+      function renderChordEditor() {
+        const fbMount = document.getElementById('editorFretboardMount');
+        const matchesMount = document.getElementById('editorMatchesMount');
+        const summaryEl = document.getElementById('editorNotesSummary');
+        if (!fbMount || !matchesMount) return;
+
+        document.querySelectorAll('.editor-range-btn').forEach(function (btn) {
+          btn.classList.toggle('btn-brass', btn.getAttribute('data-payload') === state.editorRange);
+        });
+
+        const allMatches = analyzeCustomGrip(state.editorFrets);
+        const filteredMatches = state.editorShowSlash
+          ? allMatches
+          : allMatches.filter(function (m) { return !m.isSlash; });
+
+        if (state.editorSelectedIdx >= filteredMatches.length) {
+          state.editorSelectedIdx = 0;
+        }
+        const activeMatch = filteredMatches[state.editorSelectedIdx] || null;
+        const refRootPc = activeMatch ? activeMatch.rootPc : null;
+        const refIsMinor = activeMatch ? activeMatch.isMinor : false;
+        const refIsSixNine = activeMatch ? /6|9|11/.test(activeMatch.suffix) : false;
+
+        const soundedSummary = [];
+        for (let s = 0; s < 6; s++) {
+          if (state.editorFrets[s] >= 0) {
+            const midi = STRING_MIDI_OPEN[s] + state.editorFrets[s];
+            soundedSummary.push(STRING_NAMES[s] + '=' + midiToNoteLabel(midi));
+          }
+        }
+        if (summaryEl) {
+          summaryEl.textContent = soundedSummary.length > 0
+            ? 'Klingende Töne (' + soundedSummary.length + '): ' + soundedSummary.join(' · ')
+            : 'Klingende Töne: Keine Saite aktiv (wähle mindestens 2 Saiten)';
+        }
+
+        const rangeParts = state.editorRange.split('-').map(Number);
+        const startFret = rangeParts[0] || 1;
+        const endFret = rangeParts[1] || 5;
+
+        let gridHtml = '<div class="portrait-grid">';
+
+        gridHtml += '<div class="portrait-top-row"><span style="font-size:0.68rem; color:var(--ivory-dim);">Saite</span>';
+        for (let s = 0; s < 6; s++) {
+          const f = state.editorFrets[s];
+          const cls = f === -1 ? 'is-muted' : (f === 0 ? 'is-open' : 'is-fretted');
+          const statusTxt = f === -1 ? 'X' : (f === 0 ? '0' : 'B' + f);
+          gridHtml += '<button type="button" class="string-top-btn ' + cls + '" data-action="editor-toggle-string-top" data-payload="' + s + '" title="Saite ' + STRING_NAMES[s] + ' zwischen 0 und X umschalten">' +
+            '<span style="font-size:0.66rem; opacity:0.85;">' + STRING_NAMES[s] + '</span>' +
+            '<span>' + statusTxt + '</span>' +
+          '</button>';
+        }
+        gridHtml += '</div>';
+
+        if (startFret === 1) {
+          gridHtml += '<div class="ivory-nut-bar"></div>';
+        } else {
+          gridHtml += '<div style="height:6px;"></div>';
+        }
+
+        gridHtml += '<div class="fretboard-wood-body">';
+        for (let f = startFret; f <= endFret; f++) {
+          gridHtml += '<div class="fret-row"><div class="fret-num-cell">' + f + '</div>';
+          for (let s = 0; s < 6; s++) {
+            const isSet = state.editorFrets[s] === f;
+            const strWidth = (2.3 - s * 0.22).toFixed(2) + 'px';
+            let markerHtml = '';
+            if (isSet) {
+              const pc = (STRING_MIDI_OPEN[s] + f) % 12;
+              const iv = refRootPc !== null
+                ? getIntervalMeta(pc, refRootPc, refIsMinor, refIsSixNine)
+                : { label: '', color: '#d4a359' };
+              const badgeTxt = refRootPc !== null ? (formatPc(pc) + '·' + iv.label) : formatPc(pc);
+              markerHtml = '<span class="fret-dot-marker" style="background:' + iv.color + ';">' + badgeTxt + '</span>';
+            }
+            gridHtml += '<button type="button" class="fret-cell-btn" style="--string-w:' + strWidth + ';" data-action="editor-toggle-fret" data-payload="' + s + ':' + f + '" aria-label="Saite ' + STRING_NAMES[s] + ' Bund ' + f + '">' + markerHtml + '</button>';
+          }
+          gridHtml += '</div>';
+        }
+        gridHtml += '</div>';
+
+        gridHtml += '<div class="portrait-bottom-row" style="margin-top:6px;"><span style="font-size:0.68rem; color:var(--ivory-dim);">RH</span>';
+        for (let s = 0; s < 6; s++) {
+          const active = state.editorFrets[s] >= 0;
+          gridHtml += '<span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:800; color:' + (active ? 'var(--brass-bright)' : 'var(--ivory-dim)') + ';">' + (active ? STRING_RH_FINGERS[s] : '·') + '</span>';
+        }
+        gridHtml += '</div></div>';
+
+        fbMount.innerHTML = gridHtml;
+
+        if (soundedSummary.length < 2) {
+          matchesMount.innerHTML = '<div style="grid-column:1/-1; padding:18px; border:1px dashed var(--border-wood); border-radius:12px; color:var(--ivory-muted); font-size:0.84rem;">Bitte mindestens 2–3 Saiten auf dem Griffbrett auswählen.</div>';
+          return;
+        }
+
+        if (filteredMatches.length === 0) {
+          matchesMount.innerHTML = '<div style="grid-column:1/-1; padding:18px; border:1px dashed var(--border-wood); border-radius:12px; color:var(--ivory-muted); font-size:0.84rem;">Keine reinen Akkord-Treffer ohne Slash-Bass gefunden. Aktiviere oben <strong>„Slash-Akkorde anzeigen“</strong>.</div>';
+          return;
+        }
+
+        matchesMount.innerHTML = filteredMatches.map(function (m, idx) {
+          const isSel = idx === state.editorSelectedIdx;
+          const dispSym = formatChordSymbol(m.symbol);
+          return (
+            '<div class="match-card ' + (isSel ? 'selected' : '') + '" data-action="editor-select-match" data-payload="' + idx + '">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">' +
+                '<div>' +
+                  '<strong style="font-family:var(--font-mono); font-size:1.12rem; color:var(--brass-bright);">' + dispSym + '</strong>' +
+                  '<div style="font-size:0.74rem; color:var(--ivory-muted);">' + m.label + (m.omitNote ? ' • <span style="color:var(--cyan-root);">' + m.omitNote + '</span>' : '') + '</div>' +
+                '</div>' +
+                '<span style="font-size:0.68rem; padding:2px 7px; border-radius:999px; background:var(--bg-wood-elev); border:1px solid var(--border-brass); color:var(--ivory-muted);">' +
+                  (m.isSlash ? 'Slash' : 'Grundst.') +
+                '</span>' +
+              '</div>' +
+              '<div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ivory-muted);">' + m.roleTags.join(' · ') + '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:2px;">' +
+                '<button type="button" style="padding:4px 8px; font-size:0.72rem;" data-action="editor-play-chord">▶</button>' +
+                '<button type="button" style="padding:4px 8px; font-size:0.72rem;" data-action="editor-set-center" data-payload="' + m.symbol + '">◎ Als Center</button>' +
+                '<button type="button" class="btn-brass" style="padding:4px 8px; font-size:0.72rem;" data-action="editor-add-sketch" data-payload="' + m.symbol + '">+ In Sketch</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /*************************************************************************
+       * 9. TAB 3: 3-EBENEN-BASS-ACHSE & PEDALBASS (a, b, c) + VERTIKALE LAGEN
+       *************************************************************************/
+      function buildMiniVoicingDrawerHtml(symbol, laneOrDockKey, itemIndex, customFrets) {
+        const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+        const voicings = customFrets
+          ? [{ label: 'Custom Griff', shortTag: 'Custom', frets: customFrets }]
+          : getVoicingsForChord(symbol, preferOpen);
+
+        const posMap = laneOrDockKey === 'sketch' ? null : state.lanePositions[laneOrDockKey];
+        const currentPos = laneOrDockKey === 'sketch'
+          ? (state.sketch[itemIndex] ? state.sketch[itemIndex].posIdx : 0)
+          : (posMap[itemIndex] || 0);
+        const safePos = Math.max(0, Math.min(voicings.length - 1, currentPos));
+        const activeVoicing = voicings[safePos];
+
+        let slidesHtml = '';
+        voicings.forEach(function (v) {
+          slidesHtml += '<div class="mini-vscroll-slide">' + renderFretboardSvg(v.frets, symbol, false) + '</div>';
+        });
+
+        return (
+          '<div class="mini-voicing-drawer" data-stop-tile-click="true">' +
+            '<div class="mini-voicing-header">' +
+              '<span class="mini-pos-badge">L' + (safePos + 1) + '/' + voicings.length + ' · ' + activeVoicing.shortTag + '</span>' +
+              (voicings.length > 1
+                ? '<div class="mini-pos-nav">' +
+                    '<button type="button" class="mini-pos-step-btn" data-action="step-mini-pos" data-payload="' + laneOrDockKey + ':' + itemIndex + ':-1" title="Vorherige Lage">▲</button>' +
+                    '<button type="button" class="mini-pos-step-btn" data-action="step-mini-pos" data-payload="' + laneOrDockKey + ':' + itemIndex + ':1" title="Nächste Lage">▼</button>' +
+                  '</div>'
+                : '<span style="color:var(--ivory-dim);">Custom</span>') +
+            '</div>' +
+            '<div class="mini-vscroll-track" data-vscroll-key="' + laneOrDockKey + ':' + itemIndex + '">' +
+              slidesHtml +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildAxisLaneItems() {
+        const parsed = parseChordSymbol(state.centerSymbol) || parseChordSymbol('Am7');
+        const r = parsed.rootPc;
+        const suf = parsed.suffix;
+        const isMin = parsed.isMinor;
+
+        const laneA = [];
+        for (let offset = -11; offset <= 11; offset++) {
+          const bassPc = (parsed.bassPc + offset + 24) % 12;
+          const sym = buildChordSymbol(r, suf, bassPc);
+          laneA.push({
+            symbol: sym,
+            tag: (offset > 0 ? '+' : '') + offset + ' HT',
+            sub: 'Bass ' + formatPc(bassPc),
+            isCenter: offset === 0
+          });
+        }
+
+        const laneB = [
+          { symbol: buildChordSymbol(r, suf, null), tag: 'I / i', sub: 'Tonika' },
+          { symbol: buildChordSymbol(r, suf, (r + (isMin ? 3 : 4)) % 12), tag: 'I/3', sub: 'Terzbass' },
+          { symbol: buildChordSymbol((r + 2) % 12, isMin ? 'm7b5' : 'm7', null), tag: 'II', sub: 'Supertonika' },
+          { symbol: buildChordSymbol((r + (isMin ? 3 : 4)) % 12, isMin ? 'maj7' : 'm7', null), tag: 'III', sub: 'Mediante' },
+          { symbol: buildChordSymbol((r + 5) % 12, isMin ? 'm7' : 'maj7', null), tag: 'IV', sub: 'Subdominante' },
+          { symbol: buildChordSymbol((r + 7) % 12, '7', null), tag: 'V7', sub: 'Dominante' },
+          { symbol: buildChordSymbol((r + (isMin ? 8 : 9)) % 12, isMin ? 'maj7' : 'm7', null), tag: 'VI', sub: 'Parallele' },
+          { symbol: buildChordSymbol((r + 10) % 12, '7', null), tag: 'bVII', sub: 'Subtonika' }
+        ];
+
+        const pedalBassPc = parsed.bassPc;
+        const laneC = [];
+        for (let st = 0; st < 12; st++) {
+          const upperRoot = (r + st) % 12;
+          const sym = buildChordSymbol(upperRoot, suf, pedalBassPc);
+          laneC.push({
+            symbol: sym,
+            tag: '+' + st + ' HT',
+            sub: 'Pedal ' + formatPc(pedalBassPc),
+            isCenter: st === 0
+          });
+        }
+
+        return { a: laneA, b: laneB, c: laneC };
+      }
+
+      function renderAllAxisLanes(centerAxis) {
+        const lanes = buildAxisLaneItems();
+        ['a', 'b', 'c'].forEach(function (laneKey) {
+          const container = document.getElementById('lane' + laneKey.toUpperCase() + 'Container');
+          const toggleBtn = document.getElementById('btnToggleLane' + laneKey.toUpperCase());
+          const showDiag = state.showLaneDiagrams[laneKey];
+          if (toggleBtn) toggleBtn.textContent = showDiag ? '▾ 🎸' : '▸ 🎸';
+          if (!container) return;
+
+          const prevScrollLeft = container.scrollLeft;
+
+          container.innerHTML = lanes[laneKey].map(function (item, idx) {
+            const dispSym = formatChordSymbol(item.symbol);
+            const diagHtml = showDiag ? buildMiniVoicingDrawerHtml(item.symbol, laneKey, idx, null) : '';
+            return (
+              '<div class="prog-tile ' + (item.isCenter ? 'is-center' : '') + '" data-lane="' + laneKey + '" data-idx="' + idx + '" data-action="play-lane-tile" data-payload="' + laneKey + ':' + idx + ':' + item.symbol + '">' +
+                '<div>' +
+                  '<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; color:var(--ivory-muted);">' +
+                    '<span style="font-family:var(--font-mono); font-weight:700;">' + item.tag + '</span>' +
+                    '<span>' + item.sub + '</span>' +
+                  '</div>' +
+                  '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">' +
+                    '<strong style="font-family:var(--font-mono); font-size:0.98rem; color:var(--brass-bright);">' + dispSym + '</strong>' +
+                    '<div style="display:flex; gap:3px;">' +
+                      '<button type="button" style="padding:3px 6px; font-size:0.7rem;" data-action="center-from-tile" data-payload="' + item.symbol + '" title="Als Center setzen">◎</button>' +
+                      '<button type="button" class="btn-brass" style="padding:3px 6px; font-size:0.7rem;" data-action="add-from-tile" data-payload="' + laneKey + ':' + idx + ':' + item.symbol + '" title="In Sketch übernehmen">+</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                diagHtml +
+              '</div>'
+            );
+          }).join('');
+
+          if (laneKey === 'a' && centerAxis) {
+            requestAnimationFrame(scrollAxisToCenter);
+          } else {
+            container.scrollLeft = prevScrollLeft;
+          }
+        });
+
+        requestAnimationFrame(syncMiniVScrollPositions);
+      }
+
+      function scrollAxisToCenter() {
+        const container = document.getElementById('laneAContainer');
+        if (!container) return;
+        const centerTile = container.querySelector('.prog-tile.is-center');
+        if (centerTile) {
+          const targetLeft = centerTile.offsetLeft - (container.clientWidth / 2) + (centerTile.offsetWidth / 2);
+          container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+
+      function playAxisDirection(dir) {
+        stopAllAudio();
+        const lanes = buildAxisLaneItems().a;
+        const indices = dir === 'down'
+          ? [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+          : [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+
+        activeLoopMode = dir === 'down' ? 'axis-down' : 'axis-up';
+        let step = 0;
+
+        function tick() {
+          if (!activeLoopMode) return;
+          const idx = indices[step];
+          const item = lanes[idx];
+          document.querySelectorAll('#laneAContainer .prog-tile.playing').forEach(function (el) {
+            el.classList.remove('playing');
+          });
+          const tileEl = document.querySelector('#laneAContainer .prog-tile[data-idx="' + idx + '"]');
+          if (tileEl) {
+            tileEl.classList.add('playing');
+            tileEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+          const posIdx = state.lanePositions.a[idx] || 0;
+          playChordBySymbol(item.symbol, state.tapMode, posIdx);
+          step = (step + 1) % indices.length;
+        }
+
+        tick();
+        loopTimerId = setInterval(tick, 900);
+      }
+
+      /*************************************************************************
+       * 10. SKETCH-LEISTE (PROGRESSION DOCK) & STANDARD-MIDI-EXPORT (.MID)
+       *************************************************************************/
+      function renderSketchDock() {
+        const container = document.getElementById('sketchStripContainer');
+        const badge = document.getElementById('sketchCountBadge');
+        const toggleBtn = document.getElementById('btnToggleSketchDiagrams');
+        if (badge) badge.textContent = '(' + state.sketch.length + '/12)';
+        if (toggleBtn) toggleBtn.textContent = state.showSketchDiagrams ? '▾ 🎸 Grifftabellen' : '▸ 🎸 Grifftabellen';
+        if (!container) return;
+
+        const prevScrollLeft = container.scrollLeft;
+
+        if (state.sketch.length === 0) {
+          container.innerHTML = '<div style="padding:16px; color:var(--ivory-muted); font-size:0.82rem;">Noch keine Akkorde im Sketch. Tippe auf <strong>+</strong> bei einem Akkord oder Voicing.</div>';
+          return;
+        }
+
+        container.innerHTML = state.sketch.map(function (entry, idx) {
+          const dispSym = formatChordSymbol(entry.symbol);
+          const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+          const voicings = entry.customFrets
+            ? [{ frets: entry.customFrets }]
+            : getVoicingsForChord(entry.symbol, preferOpen);
+          const activeV = voicings[entry.posIdx] || voicings[0];
+          const det = getFretsDetails(activeV.frets, entry.symbol);
+          const diagHtml = state.showSketchDiagrams
+            ? buildMiniVoicingDrawerHtml(entry.symbol, 'sketch', idx, entry.customFrets)
+            : '';
+
+          return (
+            '<div class="sketch-tile" data-sketch-idx="' + idx + '" data-action="play-sketch-tile" data-payload="' + idx + '">' +
+              '<div>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; color:var(--ivory-muted);">' +
+                  '<span>Takt ' + (idx + 1) + '</span>' +
+                  '<div style="display:flex; gap:2px;">' +
+                    '<button type="button" style="padding:2px 5px; font-size:0.68rem;" data-action="move-sketch" data-payload="' + idx + ':-1" ' + (idx === 0 ? 'disabled' : '') + '>◀</button>' +
+                    '<button type="button" style="padding:2px 5px; font-size:0.68rem;" data-action="move-sketch" data-payload="' + idx + ':1" ' + (idx === state.sketch.length - 1 ? 'disabled' : '') + '>▶</button>' +
+                    '<button type="button" style="padding:2px 5px; font-size:0.68rem; color:var(--danger-soft);" data-action="remove-sketch" data-payload="' + idx + '">✕</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">' +
+                  '<strong style="font-family:var(--font-mono); font-size:1rem; color:var(--brass-bright);">' + dispSym + '</strong>' +
+                  '<div style="display:flex; gap:3px;">' +
+                    '<button type="button" style="padding:3px 6px; font-size:0.7rem;" data-action="center-from-tile" data-payload="' + entry.symbol + '" title="Als Center setzen">◎</button>' +
+                    '<button type="button" style="padding:3px 6px; font-size:0.7rem;" data-action="edit-sketch-tile" data-payload="' + idx + '" title="Im Editor bearbeiten">✎</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="sketch-tab-rh-line" style="font-family:var(--font-mono); font-size:0.66rem; color:var(--ivory-muted); margin-top:3px;">' +
+                  'TAB ' + det.tabString + ' · RH ' + det.rhString +
+                '</div>' +
+              '</div>' +
+              diagHtml +
+            '</div>'
+          );
+        }).join('');
+
+        container.scrollLeft = prevScrollLeft;
+        requestAnimationFrame(syncMiniVScrollPositions);
+      }
+
+      function addChordToSketch(symbol, posIdx, customFrets) {
+        if (state.sketch.length >= 12) {
+          showToast('Sketch-Leiste ist voll (maximal 12 Takte).');
+          return;
+        }
+        state.sketch.push({
+          symbol: symbol,
+          posIdx: posIdx || 0,
+          customFrets: customFrets ? customFrets.slice() : null
+        });
+        renderSketchDock();
+        showToast(formatChordSymbol(symbol) + ' zur Sketch-Leiste hinzugefügt.');
+      }
+
+      function toggleSketchPlayback() {
+        if (activeLoopMode === 'sketch') {
+          stopAllAudio();
+          return;
+        }
+        if (state.sketch.length === 0) return;
+        stopAllAudio();
+        activeLoopMode = 'sketch';
+
+        const btn = document.getElementById('btnPlaySketch');
+        if (btn) btn.textContent = '⏹ Loop stoppen';
+
+        const beatMs = Math.round((60 / state.sketchBpm) * 1000 * 2);
+        let idx = 0;
+
+        function tick() {
+          if (activeLoopMode !== 'sketch' || state.sketch.length === 0) return;
+          document.querySelectorAll('.sketch-tile.playing').forEach(function (el) {
+            el.classList.remove('playing');
+          });
+          const tileEl = document.querySelector('.sketch-tile[data-sketch-idx="' + idx + '"]');
+          if (tileEl) tileEl.classList.add('playing');
+
+          const entry = state.sketch[idx];
+          if (entry.customFrets) {
+            playFrets(entry.customFrets, state.tapMode);
+          } else {
+            playChordBySymbol(entry.symbol, state.tapMode, entry.posIdx);
+          }
+          idx = (idx + 1) % state.sketch.length;
+        }
+
+        tick();
+        loopTimerId = setInterval(tick, beatMs);
+      }
+
+      function exportSketchToMidi() {
+        if (state.sketch.length === 0) {
+          showToast('Sketch-Leiste ist leer.');
+          return;
+        }
+
+        const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+        const tpq = 480;
+        const mpqn = Math.round(60000000 / state.sketchBpm);
+        const trackBytes = [];
+
+        function writeVarLen(val) {
+          let buffer = val & 0x7f;
+          while ((val >>= 7)) {
+            buffer <<= 8;
+            buffer |= ((val & 0x7f) | 0x80);
+          }
+          while (true) {
+            trackBytes.push(buffer & 0xff);
+            if (buffer & 0x80) buffer >>= 8;
+            else break;
+          }
+        }
+
+        trackBytes.push(0x00, 0xff, 0x51, 0x03, (mpqn >> 16) & 0xff, (mpqn >> 8) & 0xff, mpqn & 0xff);
+        trackBytes.push(0x00, 0xc0, 24);
+
+        state.sketch.forEach(function (entry) {
+          const voicings = entry.customFrets
+            ? [{ frets: entry.customFrets }]
+            : getVoicingsForChord(entry.symbol, preferOpen);
+          const activeV = voicings[entry.posIdx] || voicings[0];
+          const midis = [];
+          for (let s = 0; s < 6; s++) {
+            if (activeV.frets[s] >= 0) {
+              midis.push(STRING_MIDI_OPEN[s] + activeV.frets[s]);
+            }
+          }
+          if (midis.length === 0) return;
+
+          midis.forEach(function (m, i) {
+            writeVarLen(i === 0 ? 0 : 18);
+            trackBytes.push(0x90, m & 0x7f, i === 0 ? 96 : 82);
+          });
+
+          const holdTicks = tpq * 2 - (midis.length - 1) * 18;
+          midis.forEach(function (m, i) {
+            writeVarLen(i === 0 ? Math.max(120, holdTicks) : 0);
+            trackBytes.push(0x80, m & 0x7f, 0x00);
+          });
+        });
+
+        trackBytes.push(0x00, 0xff, 0x2f, 0x00);
+
+        const header = [
+          0x4d, 0x54, 0x68, 0x64, 0x00, 0x00, 0x00, 0x06,
+          0x00, 0x00, 0x00, 0x01, (tpq >> 8) & 0xff, tpq & 0xff,
+          0x4d, 0x54, 0x72, 0x6b,
+          (trackBytes.length >> 24) & 0xff,
+          (trackBytes.length >> 16) & 0xff,
+          (trackBytes.length >> 8) & 0xff,
+          trackBytes.length & 0xff
+        ];
+
+        const midiData = new Uint8Array(header.concat(trackBytes));
+        const blob = new Blob([midiData], { type: 'audio/midi' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'guitar-slash-studio-' + state.centerSymbol.replace(/[^a-zA-Z0-9#b]/g, '_') + '.mid';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('MIDI-Datei (.mid) mit ' + state.sketch.length + ' Takten exportiert.');
+      }
+
+      /*************************************************************************
+       * 11. VERTIKALES LAGEN-SCROLLING (STRIKT PRO EINZELNER KACHEL ISOLIERT)
+       *************************************************************************/
+      function updateSingleMiniTileUi(scope, idx, newPos) {
+        const track = document.querySelector('.mini-vscroll-track[data-vscroll-key="' + scope + ':' + idx + '"]');
+        if (!track) return;
+        const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+
+        if (scope === 'sketch') {
+          const item = state.sketch[idx];
+          if (!item) return;
+          const voicings = item.customFrets
+            ? [{ shortTag: 'Custom', frets: item.customFrets }]
+            : getVoicingsForChord(item.symbol, preferOpen);
+          const safePos = Math.max(0, Math.min(voicings.length - 1, newPos));
+          item.posIdx = safePos;
+
+          const badge = track.parentElement.querySelector('.mini-pos-badge');
+          if (badge && voicings[safePos]) {
+            badge.textContent = 'L' + (safePos + 1) + '/' + voicings.length + ' · ' + voicings[safePos].shortTag;
+          }
+          const tile = track.closest('.sketch-tile');
+          const detailLine = tile ? tile.querySelector('.sketch-tab-rh-line') : null;
+          if (detailLine && voicings[safePos]) {
+            const det = getFretsDetails(voicings[safePos].frets, item.symbol);
+            detailLine.textContent = 'TAB ' + det.tabString + ' · RH ' + det.rhString;
+          }
+        } else if (state.lanePositions[scope]) {
+          const lanes = buildAxisLaneItems()[scope];
+          if (!lanes || !lanes[idx]) return;
+          const voicings = getVoicingsForChord(lanes[idx].symbol, preferOpen);
+          const safePos = Math.max(0, Math.min(voicings.length - 1, newPos));
+          state.lanePositions[scope][idx] = safePos;
+
+          const badge = track.parentElement.querySelector('.mini-pos-badge');
+          if (badge && voicings[safePos]) {
+            badge.textContent = 'L' + (safePos + 1) + '/' + voicings.length + ' · ' + voicings[safePos].shortTag;
+          }
+        }
+      }
+
+      function updateTapModeUi() {
+        const btn = document.getElementById('btnToggleTapMode');
+        const lbl = document.getElementById('tapModeLabel');
+        const isArp = state.tapMode === 'arp';
+        if (btn) {
+          btn.classList.toggle('btn-brass', isArp);
+          btn.setAttribute('aria-pressed', isArp ? 'true' : 'false');
+        }
+        if (lbl) {
+          lbl.textContent = isArp ? '🎶 Tippen: Arp · Halten: Chord' : '🎸 Tippen: Chord · Halten: Arp';
+        }
+      }
+
+      function syncMiniVScrollPositions() {
+        document.querySelectorAll('.mini-vscroll-track').forEach(function (track) {
+          const key = track.getAttribute('data-vscroll-key');
+          if (!key) return;
+          const parts = key.split(':');
+          const scope = parts[0];
+          const idx = parseInt(parts[1], 10);
+          const pos = scope === 'sketch'
+            ? (state.sketch[idx] ? state.sketch[idx].posIdx : 0)
+            : (state.lanePositions[scope][idx] || 0);
+          track.scrollTop = pos * 142;
+        });
+      }
+
+      function stepMiniVoicingPos(scope, idx, delta) {
+        const track = document.querySelector('.mini-vscroll-track[data-vscroll-key="' + scope + ':' + idx + '"]');
+        const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+
+        if (scope === 'sketch') {
+          const item = state.sketch[idx];
+          if (!item || item.customFrets) return;
+          const count = getVoicingsForChord(item.symbol, preferOpen).length;
+          const nextPos = (item.posIdx + delta + count) % count;
+          updateSingleMiniTileUi('sketch', idx, nextPos);
+          if (track) track.scrollTo({ top: nextPos * 142, behavior: 'smooth' });
+        } else {
+          const lanes = buildAxisLaneItems()[scope];
+          if (!lanes || !lanes[idx]) return;
+          const count = getVoicingsForChord(lanes[idx].symbol, preferOpen).length;
+          const cur = state.lanePositions[scope][idx] || 0;
+          const nextPos = (cur + delta + count) % count;
+          updateSingleMiniTileUi(scope, idx, nextPos);
+          if (track) track.scrollTo({ top: nextPos * 142, behavior: 'smooth' });
+        }
+      }
+
+      /*************************************************************************
+       * 12. SKIN, VORZEICHEN, ZOOM & GLOBALE EVENT-DELEGATION
+       *************************************************************************/
+      function applySkinPreset(skinId, persist) {
+        if (!SKIN_PRESETS[skinId]) skinId = 'palisander';
+        state.skinId = skinId;
+        document.documentElement.setAttribute('data-skin', skinId);
+        const sel = document.getElementById('selectSkinPreset');
+        if (sel) sel.value = skinId;
+        if (persist) {
+          try { localStorage.setItem('gss_skin_preset', skinId); } catch (e) {}
+        }
+        renderSpiderCanvas();
+        renderLagenCarousel();
+        if (state.activeTab === 'axis') renderAllAxisLanes(false);
+        renderSketchDock();
+      }
+
+      function populateRootSelect() {
+        const selRoot = document.getElementById('selectRootNote');
+        if (!selRoot) return;
+        selRoot.innerHTML = '';
+        for (let pc = 0; pc < 12; pc++) {
+          const opt = document.createElement('option');
+          opt.value = String(pc);
+          opt.textContent = formatPc(pc);
+          selRoot.appendChild(opt);
+        }
+        selRoot.value = String(state.rootPc);
+      }
+
+      function applyAccidentalMode(mode, persist) {
+        state.accidentalMode = mode === 'flat' ? 'flat' : 'sharp';
+        const btnSharp = document.getElementById('btnAccidentalSharp');
+        const btnFlat = document.getElementById('btnAccidentalFlat');
+        if (btnSharp) btnSharp.classList.toggle('btn-brass', state.accidentalMode === 'sharp');
+        if (btnFlat) btnFlat.classList.toggle('btn-brass', state.accidentalMode === 'flat');
+
+        if (persist) {
+          try { localStorage.setItem('gss_accidental_mode', state.accidentalMode); } catch (e) {}
+        }
+
+        populateRootSelect();
+        updateCenterHeaderDisplay();
+        renderSpiderCanvas();
+        renderLagenCarousel();
+        if (state.activeTab === 'editor') renderChordEditor();
+        if (state.activeTab === 'axis') renderAllAxisLanes(false);
+        renderSketchDock();
+      }
+
+      function applyZoomPercent(pct, persist) {
+        const clamped = Math.max(75, Math.min(135, pct));
+        state.zoomPercent = clamped;
+        const root = document.getElementById('appZoomRoot');
+        const btn = document.getElementById('btnZoomReset');
+        if (root) {
+          const scale = clamped / 100;
+          root.style.transform = scale === 1 ? 'none' : 'scale(' + scale + ')';
+          root.style.width = scale === 1 ? '100%' : (100 / scale) + '%';
+        }
+        if (btn) btn.textContent = clamped + '%';
+        if (persist) {
+          try { localStorage.setItem('gss_zoom_percent', String(clamped)); } catch (e) {}
+        }
+        renderSpiderCanvas();
+      }
+
+      function initSelectorsAndListeners() {
+        // Skin-Dropdown
+        const selSkin = document.getElementById('selectSkinPreset');
+        if (selSkin) {
+          selSkin.addEventListener('change', function () {
+            applySkinPreset(selSkin.value, true);
+          });
+        }
+
+        // Grundton-Dropdown
+        populateRootSelect();
+        const selRoot = document.getElementById('selectRootNote');
+        if (selRoot) {
+          selRoot.addEventListener('change', function () {
+            state.rootPc = parseInt(selRoot.value, 10) || 0;
+            const q = getCurrentQualityObj();
+            setCenterChord(buildChordSymbol(state.rootPc, q.suffix, null), true);
+          });
+        }
+
+        // Akkordqualität-Dropdown
+        const selQual = document.getElementById('selectChordQuality');
+        if (selQual) {
+          selQual.innerHTML = '';
+          CHORD_QUALITIES.forEach(function (q) {
+            const opt = document.createElement('option');
+            opt.value = q.id;
+            opt.textContent = q.label;
+            selQual.appendChild(opt);
+          });
+          selQual.value = state.qualityId;
+          selQual.addEventListener('change', function () {
+            state.qualityId = selQual.value;
+            const q = getCurrentQualityObj();
+            setCenterChord(buildChordSymbol(state.rootPc, q.suffix, null), true);
+          });
+        }
+
+        // Sound-Engine-Dropdown
+        const selSound = document.getElementById('selectSoundEngine');
+        const soundText = document.getElementById('soundStatusText');
+        if (selSound) {
+          selSound.addEventListener('change', function () {
+            state.soundEngine = selSound.value;
+            if (state.soundEngine === 'samples') {
+              if (!sampleBank.loaded) {
+                initSampleManifestLoader();
+              } else if (soundText) {
+                soundText.textContent = 'Samples aktiv (' + sampleBank.decodedCount + ')';
+              }
+            } else if (soundText) {
+              soundText.textContent = 'Klassik-Synth aktiv';
+            }
+            playChordBySymbol(state.inspectedSymbol || state.centerSymbol, state.tapMode, state.activeLageIdx);
+          });
+        }
+
+        // BPM-Slider im Sketch-Dock
+        const bpmSlider = document.getElementById('sketchBpmSlider');
+        const bpmLabel = document.getElementById('sketchBpmLabel');
+        if (bpmSlider) {
+          bpmSlider.addEventListener('input', function () {
+            state.sketchBpm = parseInt(bpmSlider.value, 10) || 76;
+            if (bpmLabel) bpmLabel.textContent = String(state.sketchBpm);
+            if (activeLoopMode === 'sketch') {
+              toggleSketchPlayback();
+              toggleSketchPlayback();
+            }
+          });
+        }
+
+        // Horizontales Lagen-Karussell Scroll-Synchronisation
+        const carousel = document.getElementById('fretboardCarousel');
+        if (carousel) {
+          carousel.addEventListener('scroll', function () {
+            const w = carousel.clientWidth;
+            if (w <= 0) return;
+            const newIdx = Math.round(carousel.scrollLeft / w);
+            if (newIdx !== state.activeLageIdx) {
+              state.activeLageIdx = newIdx;
+              const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+              const voicings = getVoicingsForChord(state.inspectedSymbol, preferOpen);
+              const subEl = document.getElementById('activeLagenSubtitle');
+              if (subEl && voicings[newIdx]) {
+                subEl.textContent = 'Lage ' + (newIdx + 1) + ' / ' + voicings.length + ' · ' + voicings[newIdx].label;
+              }
+              document.querySelectorAll('#lagenPillsContainer .lage-pill').forEach(function (pill, idx) {
+                pill.classList.toggle('active', idx === newIdx);
+              });
+            }
+          }, { passive: true });
+        }
+
+        // Vertikales Lagen-Scrollen (Capture-Phase, strikt auf jeweilige Kachel isoliert)
+        document.addEventListener('scroll', function (e) {
+          const track = e.target;
+          if (!track || !track.classList || !track.classList.contains('mini-vscroll-track')) return;
+          const key = track.getAttribute('data-vscroll-key');
+          if (!key) return;
+          const parts = key.split(':');
+          const scope = parts[0];
+          const idx = parseInt(parts[1], 10);
+          const newPos = Math.round(track.scrollTop / 142);
+          updateSingleMiniTileUi(scope, idx, newPos);
+        }, true);
+
+        // 2D/3D Canvas Interaktion (Ziehen zum Drehen, Tippen = Primär-Modus, Halten = Gegen-Modus, Doppeltipp = Center)
+        const stage = document.getElementById('canvasStage');
+        if (stage) {
+          let isDragging = false;
+          let dragMoved = false;
+          let lastX = 0;
+          let lastY = 0;
+          let lastTapTime = 0;
+          let lastTapSymbol = null;
+          let canvasHoldTimer = null;
+          let canvasHoldFired = false;
+          let canvasPressedNode = null;
+
+          function findNodeAtPoint(clientX, clientY) {
+            const rect = stage.getBoundingClientRect();
+            const mx = clientX - rect.left;
+            const my = clientY - rect.top;
+            for (let i = projectedNodesCache.length - 1; i >= 0; i--) {
+              const item = projectedNodesCache[i];
+              if (Math.hypot(mx - item.sx, my - item.sy) <= item.r + 6) {
+                return item;
+              }
+            }
+            return null;
+          }
+
+          stage.addEventListener('pointerdown', function (e) {
+            isDragging = true;
+            dragMoved = false;
+            canvasHoldFired = false;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            clearTimeout(canvasHoldTimer);
+            canvasPressedNode = findNodeAtPoint(e.clientX, e.clientY);
+            if (canvasPressedNode) {
+              const targetNode = canvasPressedNode;
+              canvasHoldTimer = setTimeout(function () {
+                if (!dragMoved && isDragging) {
+                  canvasHoldFired = true;
+                  const altMode = state.tapMode === 'chord' ? 'arp' : 'chord';
+                  setInspectedChord(targetNode.symbol, false);
+                  playChordBySymbol(targetNode.symbol, altMode, 0);
+                  showToast((altMode === 'arp' ? '🎶 Halten → Arpeggio: ' : '🎸 Halten → Chord: ') + formatChordSymbol(targetNode.symbol));
+                }
+              }, 340);
+            }
+          });
+
+          window.addEventListener('pointermove', function (e) {
+            if (!isDragging) return;
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+              dragMoved = true;
+              clearTimeout(canvasHoldTimer);
+            }
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (state.is3D) {
+              state.rotY += dx * 0.0085;
+              state.rotX = Math.max(-1.2, Math.min(1.2, state.rotX + dy * 0.0085));
+              renderSpiderCanvas();
+            }
+          });
+
+          window.addEventListener('pointerup', function (e) {
+            if (!isDragging) return;
+            isDragging = false;
+            clearTimeout(canvasHoldTimer);
+            if (dragMoved || canvasHoldFired) return;
+
+            const item = canvasPressedNode || findNodeAtPoint(e.clientX, e.clientY);
+            if (item) {
+              const now = Date.now();
+              if (lastTapSymbol === item.symbol && (now - lastTapTime) < 380) {
+                setCenterChord(item.symbol, true);
+                showToast('Neuer Center Chord: ' + formatChordSymbol(item.symbol));
+                lastTapSymbol = null;
+              } else {
+                setInspectedChord(item.symbol, true);
+                lastTapSymbol = item.symbol;
+                lastTapTime = now;
+              }
+            }
+          });
+
+          window.addEventListener('pointercancel', function () {
+            isDragging = false;
+            clearTimeout(canvasHoldTimer);
+          });
+        }
+
+        // Globale Tap-vs-Hold (Antippen vs. Halten) Gestensteuerung für Lagen-Griffbrett, Bass-Achse & Sketch-Leiste
+        let tileHoldTimer = null;
+        let tileHoldFired = false;
+        let tilePressStartX = 0;
+        let tilePressStartY = 0;
+        let activeHoldTarget = null;
+
+        function playTileTargetWithMode(targetEl, modeToPlay) {
+          if (!targetEl) return;
+          const action = targetEl.getAttribute('data-action');
+          const payload = targetEl.getAttribute('data-payload') || '';
+
+          if (action === 'play-lage-slide') {
+            const sIdx = parseInt(payload, 10);
+            if (!isNaN(sIdx)) {
+              state.activeLageIdx = sIdx;
+              playChordBySymbol(state.inspectedSymbol, modeToPlay, sIdx);
+            }
+          } else if (action === 'play-lane-tile') {
+            const parts = payload.split(':');
+            const lane = parts[0];
+            const idx = parseInt(parts[1], 10) || 0;
+            const sym = parts[2];
+            const posIdx = state.lanePositions[lane] ? (state.lanePositions[lane][idx] || 0) : 0;
+            playChordBySymbol(sym, modeToPlay, posIdx);
+          } else if (action === 'play-sketch-tile') {
+            const idx = parseInt(payload, 10);
+            const entry = state.sketch[idx];
+            if (entry) {
+              if (entry.customFrets) playFrets(entry.customFrets, modeToPlay);
+              else playChordBySymbol(entry.symbol, modeToPlay, entry.posIdx);
+            }
+          }
+        }
+
+        document.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          if (e.target.closest('button, input, select, [data-stop-tile-click="true"]')) return;
+          const tileEl = e.target.closest('[data-action="play-lage-slide"], [data-action="play-lane-tile"], [data-action="play-sketch-tile"]');
+          if (!tileEl) return;
+
+          clearTimeout(tileHoldTimer);
+          tileHoldFired = false;
+          tilePressStartX = e.clientX;
+          tilePressStartY = e.clientY;
+          activeHoldTarget = tileEl;
+
+          tileHoldTimer = setTimeout(function () {
+            if (!activeHoldTarget) return;
+            tileHoldFired = true;
+            const altMode = state.tapMode === 'chord' ? 'arp' : 'chord';
+            playTileTargetWithMode(activeHoldTarget, altMode);
+            showToast(altMode === 'arp' ? '🎶 Halten → Arpeggio (p-i-m-a)' : '🎸 Halten → Chord (Strum)');
+          }, 340);
+        });
+
+        document.addEventListener('pointermove', function (e) {
+          if (!activeHoldTarget) return;
+          if (Math.abs(e.clientX - tilePressStartX) > 8 || Math.abs(e.clientY - tilePressStartY) > 8) {
+            clearTimeout(tileHoldTimer);
+            activeHoldTarget = null;
+          }
+        });
+
+        document.addEventListener('pointerup', function () {
+          clearTimeout(tileHoldTimer);
+          activeHoldTarget = null;
+        });
+
+        document.addEventListener('pointercancel', function () {
+          clearTimeout(tileHoldTimer);
+          activeHoldTarget = null;
+          tileHoldFired = false;
+        });
+
+        // Globale Click-Delegation für alle data-action Buttons & Kacheln
+        document.addEventListener('click', function (e) {
+          const target = e.target.closest('[data-action]');
+          if (!target) return;
+
+          const action = target.getAttribute('data-action');
+          const payload = target.getAttribute('data-payload') || '';
+
+          if (tileHoldFired && (action === 'play-lage-slide' || action === 'play-lane-tile' || action === 'play-sketch-tile')) {
+            tileHoldFired = false;
+            return;
+          }
+
+          switch (action) {
+            case 'set-accidental-mode':
+              applyAccidentalMode(payload, true);
+              showToast('Vorzeichen umgestellt auf: ' + (payload === 'flat' ? '♭ (Be)' : '♯ (Kreuz)'));
+              return;
+
+            case 'switch-tab':
+              switchTab(payload);
+              return;
+
+            case 'open-context-help':
+              openContextHelp(payload);
+              return;
+
+            case 'jump-manual-section':
+              highlightManualSection(payload, true);
+              return;
+
+            case 'return-from-manual':
+              switchTab(state.previousTabBeforeManual || 'web');
+              return;
+
+            case 'demo-editor-e6sus2':
+              state.editorFrets = [-1, -1, 2, -1, 2, 2];
+              state.editorRange = '1-5';
+              state.editorSelectedIdx = 0;
+              state.selectedMatchSymbol = null;
+              switchTab('editor');
+              playFrets(state.editorFrets, 'arp');
+              showToast('Beispielgriff E6sus2 (X-X-2-X-2-2) im Chord Editor geladen.');
+              return;
+
+            case 'focus-sketch-dock': {
+              const dock = document.getElementById('sketchDockSection');
+              if (dock) dock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+
+            case 'toggle-tap-mode': {
+              state.tapMode = state.tapMode === 'chord' ? 'arp' : 'chord';
+              updateTapModeUi();
+              playChordBySymbol(state.inspectedSymbol || state.centerSymbol, state.tapMode, state.activeLageIdx);
+              showToast('Tipp-Wiedergabe: ' + (state.tapMode === 'arp' ? '🎶 Arpeggio (p-i-m-a)' : '🎸 Chord (Strum)'));
+              return;
+            }
+
+            case 'stop-all':
+              stopAllAudio();
+              return;
+
+            case 'zoom-in':
+              applyZoomPercent(state.zoomPercent + 5, true);
+              return;
+
+            case 'zoom-out':
+              applyZoomPercent(state.zoomPercent - 5, true);
+              return;
+
+            case 'zoom-reset':
+              applyZoomPercent(100, true);
+              return;
+
+            case 'play-center-chord':
+              playChordBySymbol(state.centerSymbol, 'chord');
+              return;
+
+            case 'play-center-arp':
+              playChordBySymbol(state.centerSymbol, 'arp');
+              return;
+
+            case 'toggle-2d-3d': {
+              state.is3D = !state.is3D;
+              const btn = document.getElementById('btnToggle2D3D');
+              if (btn) btn.textContent = state.is3D ? '🌐 3D-Sphäre' : '🕸️ 2D-Netz';
+              renderSpiderCanvas();
+              return;
+            }
+
+            case 'toggle-rotation': {
+              state.isRotating = !state.isRotating;
+              const btn = document.getElementById('btnToggleRotation');
+              if (btn) btn.textContent = state.isRotating ? '⏸ Rotation anhalten' : '▶ Rotation starten';
+              return;
+            }
+
+            case 'web-zoom-in':
+              state.webZoom = Math.min(1.45, state.webZoom + 0.1);
+              renderSpiderCanvas();
+              return;
+
+            case 'web-zoom-out':
+              state.webZoom = Math.max(0.65, state.webZoom - 0.1);
+              renderSpiderCanvas();
+              return;
+
+            case 'web-reset':
+              state.rotX = 0.28;
+              state.rotY = -0.45;
+              state.webZoom = 1.0;
+              renderSpiderCanvas();
+              return;
+
+            case 'select-lage-pill': {
+              const idx = parseInt(payload, 10) || 0;
+              state.activeLageIdx = idx;
+              const carousel = document.getElementById('fretboardCarousel');
+              if (carousel) {
+                carousel.scrollTo({ left: idx * carousel.clientWidth, behavior: 'smooth' });
+              }
+              playChordBySymbol(state.inspectedSymbol, state.tapMode, idx);
+              return;
+            }
+
+            case 'refresh-voicings':
+              renderLagenCarousel();
+              if (state.activeTab === 'axis') renderAllAxisLanes(false);
+              renderSketchDock();
+              return;
+
+            case 'set-active-lage-center':
+              setCenterChord(state.inspectedSymbol, true);
+              showToast('Neuer Center Chord: ' + formatChordSymbol(state.inspectedSymbol));
+              return;
+
+            case 'play-active-lage':
+              playChordBySymbol(state.inspectedSymbol, state.tapMode, state.activeLageIdx);
+              return;
+
+            case 'add-active-lage-sketch':
+              addChordToSketch(state.inspectedSymbol, state.activeLageIdx, null);
+              return;
+
+            case 'open-active-lage-editor': {
+              const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+              const voicings = getVoicingsForChord(state.inspectedSymbol, preferOpen);
+              const v = voicings[state.activeLageIdx] || voicings[0];
+              if (v) {
+                state.editorFrets = v.frets.slice();
+                state.editorSelectedIdx = 0;
+                switchTab('editor');
+              }
+              return;
+            }
+
+            case 'play-lage-slide':
+              playTileTargetWithMode(target, state.tapMode);
+              return;
+
+            case 'editor-toggle-string-top': {
+              const sIdx = parseInt(payload, 10);
+              if (!isNaN(sIdx)) {
+                state.editorFrets[sIdx] = state.editorFrets[sIdx] === 0 ? -1 : 0;
+                state.editorSelectedIdx = 0;
+                renderChordEditor();
+                playFrets(state.editorFrets, state.tapMode);
+              }
+              return;
+            }
+
+            case 'editor-toggle-fret': {
+              const parts = payload.split(':').map(Number);
+              const sIdx = parts[0];
+              const fret = parts[1];
+              if (!isNaN(sIdx) && !isNaN(fret)) {
+                state.editorFrets[sIdx] = state.editorFrets[sIdx] === fret ? -1 : fret;
+                state.editorSelectedIdx = 0;
+                renderChordEditor();
+                playFrets(state.editorFrets, state.tapMode);
+              }
+              return;
+            }
+
+            case 'editor-set-range':
+              state.editorRange = payload || '1-5';
+              renderChordEditor();
+              return;
+
+            case 'editor-clear-frets':
+              state.editorFrets = [-1, -1, -1, -1, -1, -1];
+              state.editorSelectedIdx = 0;
+              renderChordEditor();
+              return;
+
+            case 'editor-play-chord':
+              e.stopPropagation();
+              playFrets(state.editorFrets, 'chord');
+              return;
+
+            case 'editor-play-arp':
+              e.stopPropagation();
+              playFrets(state.editorFrets, 'arp');
+              return;
+
+            case 'toggle-editor-slash': {
+              const chk = document.getElementById('chkShowSlashMatches');
+              state.editorShowSlash = chk ? chk.checked : !state.editorShowSlash;
+              state.editorSelectedIdx = 0;
+              renderChordEditor();
+              return;
+            }
+
+            case 'editor-select-match':
+              state.editorSelectedIdx = parseInt(payload, 10) || 0;
+              renderChordEditor();
+              playFrets(state.editorFrets, state.tapMode);
+              return;
+
+            case 'editor-set-center':
+              e.stopPropagation();
+              setCenterChord(payload, true);
+              switchTab('web');
+              return;
+
+            case 'editor-add-sketch':
+              e.stopPropagation();
+              addChordToSketch(payload, 0, state.editorFrets);
+              return;
+
+            case 'toggle-all-axis-diagrams': {
+              const anyOpen = state.showLaneDiagrams.a || state.showLaneDiagrams.b || state.showLaneDiagrams.c;
+              const nextState = !anyOpen;
+              state.showLaneDiagrams = { a: nextState, b: nextState, c: nextState };
+              renderAllAxisLanes(false);
+              return;
+            }
+
+            case 'toggle-lane-diagrams':
+              if (payload && state.showLaneDiagrams[payload] !== undefined) {
+                state.showLaneDiagrams[payload] = !state.showLaneDiagrams[payload];
+                renderAllAxisLanes(false);
+              }
+              return;
+
+            case 'scroll-axis-center':
+              scrollAxisToCenter();
+              return;
+
+            case 'play-axis-down':
+              playAxisDirection('down');
+              return;
+
+            case 'play-axis-up':
+              playAxisDirection('up');
+              return;
+
+            case 'play-lane-tile':
+              if (e.target.closest('[data-stop-tile-click="true"]')) return;
+              playTileTargetWithMode(target, state.tapMode);
+              return;
+
+            case 'center-from-tile':
+              e.stopPropagation();
+              setCenterChord(payload, true);
+              return;
+
+            case 'add-from-tile': {
+              e.stopPropagation();
+              const parts = payload.split(':');
+              const lane = parts[0];
+              const idx = parseInt(parts[1], 10) || 0;
+              const sym = parts[2];
+              const posIdx = state.lanePositions[lane] ? (state.lanePositions[lane][idx] || 0) : 0;
+              addChordToSketch(sym, posIdx, null);
+              return;
+            }
+
+            case 'step-mini-pos': {
+              e.stopPropagation();
+              const parts = payload.split(':');
+              stepMiniVoicingPos(parts[0], parseInt(parts[1], 10) || 0, parseInt(parts[2], 10) || 1);
+              return;
+            }
+
+            case 'toggle-sketch-diagrams':
+              state.showSketchDiagrams = !state.showSketchDiagrams;
+              renderSketchDock();
+              return;
+
+            case 'toggle-sketch-play':
+              toggleSketchPlayback();
+              return;
+
+            case 'clear-sketch':
+              stopAllAudio();
+              state.sketch = [];
+              renderSketchDock();
+              return;
+
+            case 'export-midi':
+              exportSketchToMidi();
+              return;
+
+            case 'play-sketch-tile':
+              if (e.target.closest('[data-stop-tile-click="true"]')) return;
+              playTileTargetWithMode(target, state.tapMode);
+              return;
+
+            case 'move-sketch': {
+              e.stopPropagation();
+              const parts = payload.split(':').map(Number);
+              const idx = parts[0];
+              const dir = parts[1];
+              const targetIdx = idx + dir;
+              if (targetIdx >= 0 && targetIdx < state.sketch.length) {
+                const tmp = state.sketch[idx];
+                state.sketch[idx] = state.sketch[targetIdx];
+                state.sketch[targetIdx] = tmp;
+                renderSketchDock();
+              }
+              return;
+            }
+
+            case 'remove-sketch': {
+              e.stopPropagation();
+              const idx = parseInt(payload, 10);
+              if (!isNaN(idx)) {
+                state.sketch.splice(idx, 1);
+                renderSketchDock();
+              }
+              return;
+            }
+
+            case 'edit-sketch-tile': {
+              e.stopPropagation();
+              const idx = parseInt(payload, 10);
+              const entry = state.sketch[idx];
+              if (entry) {
+                if (entry.customFrets) {
+                  state.editorFrets = entry.customFrets.slice();
+                } else {
+                  const preferOpen = document.getElementById('chkPreferOpen') ? document.getElementById('chkPreferOpen').checked : true;
+                  const voicings = getVoicingsForChord(entry.symbol, preferOpen);
+                  const v = voicings[entry.posIdx] || voicings[0];
+                  if (v) state.editorFrets = v.frets.slice();
+                }
+                state.editorSelectedIdx = 0;
+                switchTab('editor');
+              }
+              return;
+            }
+          }
+        });
+
+        // Tastaturkürzel: Escape = Stopp, Strg/Cmd + / - / 0 = Zoom
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            stopAllAudio();
+          } else if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '=')) {
+            e.preventDefault();
+            applyZoomPercent(state.zoomPercent + 5, true);
+          } else if ((e.ctrlKey || e.metaKey) && e.key === '-') {
+            e.preventDefault();
+            applyZoomPercent(state.zoomPercent - 5, true);
+          } else if ((e.ctrlKey || e.metaKey) && e.key === '0') {
+            e.preventDefault();
+            applyZoomPercent(100, true);
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (state.activeTab === 'web') renderSpiderCanvas();
+        });
+      }
+
+      /*************************************************************************
+       * 13. INITIALISIERUNG BEIM LADEN
+       *************************************************************************/
+      function initApp() {
+        try {
+          const savedSkin = localStorage.getItem('gss_skin_preset');
+          if (savedSkin && SKIN_PRESETS[savedSkin]) state.skinId = savedSkin;
+
+          const savedAcc = localStorage.getItem('gss_accidental_mode');
+          if (savedAcc === 'flat' || savedAcc === 'sharp') state.accidentalMode = savedAcc;
+
+          const savedZoom = parseInt(localStorage.getItem('gss_zoom_percent'), 10);
+          if (!isNaN(savedZoom)) state.zoomPercent = savedZoom;
+        } catch (e) {}
+
+        initSelectorsAndListeners();
+        updateTapModeUi();
+        applySkinPreset(state.skinId, false);
+        applyAccidentalMode(state.accidentalMode, false);
+        applyZoomPercent(state.zoomPercent, false);
+        updateCenterHeaderDisplay();
+        renderSpiderCanvas();
+        renderLagenCarousel();
+        renderSketchDock();
+        startSpiderAnimationLoop();
+        initSampleManifestLoader();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
