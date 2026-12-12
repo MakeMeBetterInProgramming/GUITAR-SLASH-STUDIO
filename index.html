@@ -949,7 +949,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      z-index: 120;
+      z-index: 1300;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -957,6 +957,72 @@
 
     .toast-banner.visible {
       opacity: 1;
+    }
+
+    /* AUDIO-DIAGNOSE & FREQUENZ-SWEEP-ANALYSE OVERLAY */
+    .diag-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(8, 5, 3, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .diag-overlay.open {
+      display: flex;
+    }
+
+    .diag-modal {
+      width: min(980px, 96vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
+      border: 1.5px solid var(--brass-main);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diag-section {
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .diag-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #0d0906;
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .diag-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .diag-bypass-btn.is-bypassed {
+      background: rgba(224, 82, 82, 0.18);
+      border-color: rgba(224, 82, 82, 0.55);
+      color: #f6b0b0;
     }
 
     .hidden {
@@ -1070,6 +1136,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-strum">🎸 Test-Strum</button>
               <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-settings">🎶 Test-Arpeggio</button>
+              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="open-audio-diag">🔬 Klick-Analyse &amp; Sweep-Filter</button>
               <button type="button" class="btn-brass" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-sound-drawer">▴ Einklappen</button>
             </div>
           </div>
@@ -1559,6 +1626,106 @@
     </footer>
   </div>
 
+  <!-- SCHWEBENDES AUDIO-DIAGNOSE- & FREQUENZ-SWEEP-ANALYSEFENSTER -->
+  <div id="audioDiagOverlay" class="diag-overlay" role="dialog" aria-modal="true" aria-label="Klick- und Frequenz-Analyse">
+    <div class="diag-modal">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:8px;">
+        <div>
+          <h2 style="margin:0; font-size:1.0rem; color:var(--brass-bright);">🔬 Klick- &amp; Frequenz-Analyse (Sweep- &amp; Notch-Filter)</h2>
+          <p style="margin:2px 0 0 0; font-size:0.73rem; color:var(--ivory-muted);">Isoliere Hall-, Stereo-, De-Esser- &amp; EQ-Stufen live, finde Störfrequenzen im 4096-FFT-Spektrum und filtere sie chirurgisch heraus.</p>
+        </div>
+        <button type="button" class="btn-brass" style="padding:5px 10px; font-size:0.75rem;" data-action="close-audio-diag">✕ Schließen</button>
+      </div>
+
+      <!-- PRESET-AUSWAHL & EINZEL-BYPASS-SCHALTER -->
+      <div class="diag-section" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto;">
+          <span style="font-size:0.74rem; font-weight:700; color:var(--brass-bright); white-space:nowrap; flex-shrink:0;">Preset:</span>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="dry">Dry Close Mic</button>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="small-chamber">Small Chamber</button>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="chamber">Chamber</button>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="small-theatre">Small Theatre</button>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="concert-hall">Concert Hall</button>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="royal-albert">Royal Albert Hall</button>
+          <button type="button" style="padding:4px 8px; font-size:0.72rem; white-space:nowrap; flex-shrink:0;" data-action="diag-select-preset" data-preset="cathedral">Cathedral</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <span style="font-size:0.74rem; font-weight:700; color:var(--ivory-muted);">Stufen-Bypass:</span>
+          <button id="btnBypassReverb" type="button" class="diag-bypass-btn" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-toggle-bypass" data-stage="reverb">Reverb: AN</button>
+          <button id="btnBypassStereo" type="button" class="diag-bypass-btn" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-toggle-bypass" data-stage="stereo">Stereo-Breite: AN</button>
+          <button id="btnBypassDeess" type="button" class="diag-bypass-btn" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-toggle-bypass" data-stage="deess">De-Esser: AN</button>
+          <button id="btnBypassEq" type="button" class="diag-bypass-btn" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-toggle-bypass" data-stage="eq">EQ/Lowpass: AN</button>
+
+          <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+            <button id="btnDiagStrumLoop" type="button" class="btn-brass" style="padding:4px 10px; font-size:0.74rem;" data-action="diag-toggle-loop">▶ Strum-Loop starten</button>
+            <span style="font-size:0.72rem; color:var(--ivory-muted); white-space:nowrap;">Intervall: <strong id="valDiagLoopSec">2.0 s</strong></span>
+            <input id="rngDiagLoopSec" type="range" min="1.2" max="3.5" step="0.1" value="2.0" style="width:90px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ECHTZEIT-FREQUENZSPEKTRUM & PEAK-HOLD -->
+      <div class="diag-section" style="display:flex; flex-direction:column; gap:7px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">Echtzeit-Spektrum (FFT 4096 · 50 Hz – 16 kHz) &amp; Peak-Hold</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-jump-peak">🎯 Auf stärksten Klick-Peak springen</button>
+            <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-reset-peaks">↺ Peak-Hold löschen</button>
+          </div>
+        </div>
+        <div class="diag-canvas-wrap">
+          <canvas id="diagSpectrumCanvas" width="920" height="200"></canvas>
+        </div>
+        <div id="diagTopPeaks" style="font-family:var(--font-mono); font-size:0.73rem; color:var(--ivory-muted);">Top-3 Peaks: — (Strum auslösen, um Peaks zu erfassen)</div>
+      </div>
+
+      <!-- SCHMALBANDIGER SWEEP- & NOTCH-FILTER -->
+      <div class="diag-section" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">Schmalbandiger Sweep- &amp; Notch-Filter (vor Master-Limiter)</span>
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <button id="btnDiagModeBoost" type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-filter-mode" data-mode="boost">Sweep-Boost (+15 dB)</button>
+            <button id="btnDiagModeNotch" type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-filter-mode" data-mode="notch">Notch-Cut (-24 dB)</button>
+            <button id="btnDiagModeBypass" type="button" class="btn-active-pill" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-filter-mode" data-mode="bypass">Bypass (Aus)</button>
+          </div>
+        </div>
+
+        <div class="diag-grid">
+          <div class="sound-slider-row">
+            <div class="sound-slider-head">
+              <span>Mittenfrequenz (Sweep)</span>
+              <strong id="valDiagFreq">3500 Hz</strong>
+            </div>
+            <input id="rngDiagFreq" type="range" min="40" max="16000" step="10" value="3500" />
+            <div style="display:flex; gap:5px; margin-top:4px;">
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="-100">-100 Hz</button>
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="-10">-10 Hz</button>
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="10">+10 Hz</button>
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="100">+100 Hz</button>
+            </div>
+          </div>
+
+          <div class="sound-slider-row">
+            <div class="sound-slider-head">
+              <span>Filter-Güte (Q-Faktor)</span>
+              <strong id="valDiagQ">Q 8.0</strong>
+            </div>
+            <input id="rngDiagQ" type="range" min="1.0" max="30.0" step="0.5" value="8.0" />
+          </div>
+
+          <div class="sound-slider-row">
+            <div class="sound-slider-head">
+              <span>Filter-Pegel (Gain)</span>
+              <strong id="valDiagGain">+15.0 dB</strong>
+            </div>
+            <input id="rngDiagGain" type="range" min="-30" max="20" step="0.5" value="15" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
   <script>
@@ -1941,8 +2108,28 @@
         }
       };
 
-      // Audio-Mastering-Kette nach sampler-settings.txt (EQ, Lowpass, De-Esser, Reverb, Output)
+      // Audio-Mastering-Kette nach sampler-settings.txt (EQ, Lowpass, De-Esser, Reverb, Limiter, Output, Analyser)
       let masterFx = null;
+
+      // Diagnose- & Frequenz-Sweep-Status
+      const diagState = {
+        open: false,
+        bypassReverb: false,
+        bypassStereo: false,
+        bypassDeess: false,
+        bypassEq: false,
+        filterMode: 'bypass', // 'boost' | 'notch' | 'bypass'
+        freq: 3500,
+        q: 8.0,
+        gainDb: 15.0,
+        loopActive: false,
+        loopSec: 2.0,
+        loopTimerId: null,
+        rafId: null,
+        peakHold: null,
+        freqBuf: null,
+        topPeaks: []
+      };
 
       function dbToLinear(db) {
         return Math.pow(10, (db || 0) / 20);
@@ -1960,9 +2147,9 @@
         const dataL = impulse.getChannelData(0);
         const dataR = impulse.getChannelData(1);
 
-        // 1. Dichte, weiche Stereo-Frühreflexionen in den ersten 80 ms (gefensterte Mikro-Cluster, völlig klickfrei)
+        // 1. Dichte, weiche Stereo-Frühreflexionen in den ersten 80 ms + 18 ms Einblendrampe ab data[0]=0
         const erEndSample = Math.min(length, Math.floor(rate * 0.080));
-        const erFadeIn = Math.max(1, Math.floor(rate * 0.006));
+        const erFadeIn = Math.max(1, Math.floor(rate * 0.018));
         let erLpL = 0;
         let erLpR = 0;
 
@@ -2068,7 +2255,30 @@
         const wetHaasDelay = ctx.createDelay(0.02);
         wetHaasDelay.delayTime.value = Math.min(0.011, 0.011 * initWidth);
 
+        // Summierknoten -> Schmalbandiger Diagnose-Sweep-/Notch-Filter -> Weicher Master-Limiter -> Output -> Analyser
+        const diagSum = ctx.createGain();
+        diagSum.gain.value = 1.0;
+
+        const diagFilter = ctx.createBiquadFilter();
+        diagFilter.type = 'peaking';
+        diagFilter.frequency.value = diagState.freq;
+        diagFilter.Q.value = diagState.q;
+        diagFilter.gain.value = 0;
+
+        const masterLimiter = ctx.createDynamicsCompressor();
+        masterLimiter.threshold.value = -3;
+        masterLimiter.knee.value = 6;
+        masterLimiter.ratio.value = 12;
+        masterLimiter.attack.value = 0.003;
+        masterLimiter.release.value = 0.08;
+
         const outGain = ctx.createGain();
+
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 4096;
+        analyser.smoothingTimeConstant = 0.72;
+        analyser.minDecibels = -105;
+        analyser.maxDecibels = -10;
 
         input.connect(lowShelf);
         lowShelf.connect(highShelf);
@@ -2084,9 +2294,13 @@
         wetHaasDelay.connect(wetMerger, 0, 1);
         wetMerger.connect(wetGain);
 
-        dryGain.connect(outGain);
-        wetGain.connect(outGain);
-        outGain.connect(ctx.destination);
+        dryGain.connect(diagSum);
+        wetGain.connect(diagSum);
+        diagSum.connect(diagFilter);
+        diagFilter.connect(masterLimiter);
+        masterLimiter.connect(outGain);
+        outGain.connect(analyser);
+        analyser.connect(ctx.destination);
 
         masterFx = {
           ctx: ctx,
@@ -2100,7 +2314,12 @@
           wetGain: wetGain,
           convolver: convolver,
           wetHaasDelay: wetHaasDelay,
+          diagSum: diagSum,
+          diagFilter: diagFilter,
+          masterLimiter: masterLimiter,
           outGain: outGain,
+          analyser: analyser,
+          reverbSwapTimer: null,
           lastReverbSize: state.soundSettings.reverbSize,
           lastStereoWidth: initWidth
         };
@@ -2123,7 +2342,8 @@
         if (!masterFx || !masterFx.ctx) return;
         const now = masterFx.ctx.currentTime;
 
-        const setParamSmooth = function (param, value) {
+        const setParamSmooth = function (param, value, rampSec) {
+          const dur = typeof rampSec === 'number' ? rampSec : 0.012;
           if (typeof param.cancelAndHoldAtTime === 'function') {
             param.cancelAndHoldAtTime(now);
           } else {
@@ -2131,32 +2351,59 @@
             param.cancelScheduledValues(now);
             param.setValueAtTime(cur, now);
           }
-          param.linearRampToValueAtTime(value, now + 0.012);
+          param.linearRampToValueAtTime(value, now + dur);
         };
 
-        setParamSmooth(masterFx.lowShelf.gain, s.lowShelfDb);
-        setParamSmooth(masterFx.highShelf.gain, s.highShelfDb);
-        setParamSmooth(masterFx.lowpass.frequency, Math.max(1500, Math.min(20000, s.lowpassHz)));
+        // EQ / Lowpass (mit optionalem Diagnose-Bypass)
+        setParamSmooth(masterFx.lowShelf.gain, diagState.bypassEq ? 0 : s.lowShelfDb);
+        setParamSmooth(masterFx.highShelf.gain, diagState.bypassEq ? 0 : s.highShelfDb);
+        setParamSmooth(masterFx.lowpass.frequency, diagState.bypassEq ? 20000 : Math.max(1500, Math.min(20000, s.lowpassHz)));
 
-        // Weicher frequenzselektiver De-Esser bei 4800 Hz (bis -14 dB Absenkung) + sanfter Kompressor
+        // De-Esser (mit optionalem Diagnose-Bypass)
         const threshNorm = Math.max(0.25, Math.min(1.0, (-s.deessThresholdDb - 6) / 30));
         const deessCutDb = -(Math.max(0, Math.min(1, s.deessAmount)) * 14 * threshNorm);
-        setParamSmooth(masterFx.deessPeak.gain, deessCutDb);
+        setParamSmooth(masterFx.deessPeak.gain, diagState.bypassDeess ? 0 : deessCutDb);
         setParamSmooth(masterFx.deessComp.threshold, s.deessThresholdDb);
-        setParamSmooth(masterFx.deessComp.ratio, 1 + (s.deessAmount * 5));
+        setParamSmooth(masterFx.deessComp.ratio, diagState.bypassDeess ? 1 : (1 + (s.deessAmount * 5)));
 
-        const width = Math.max(0.0, Math.min(1.0, typeof s.stereoWidth === 'number' ? s.stereoWidth : 0.65));
-        const wet = s.reverbMix > 0 ? Math.min(1.25, s.reverbMix * 1.45) : 0;
-        const dry = Math.max(0.32, 1 - s.reverbMix * 0.42);
-        setParamSmooth(masterFx.dryGain.gain, dry);
-        setParamSmooth(masterFx.wetGain.gain, wet);
-        setParamSmooth(masterFx.wetHaasDelay.delayTime, Math.min(0.011, 0.011 * width));
+        // Stereo-Breite & Reverb (mit optionalen Diagnose-Bypasses)
+        const effectiveWidth = diagState.bypassStereo ? 0 : Math.max(0.0, Math.min(1.0, typeof s.stereoWidth === 'number' ? s.stereoWidth : 0.65));
+        const targetWet = diagState.bypassReverb ? 0 : (s.reverbMix > 0 ? Math.min(1.25, s.reverbMix * 1.45) : 0);
+        const targetDry = diagState.bypassReverb ? 1.0 : Math.max(0.32, 1 - s.reverbMix * 0.42);
+        setParamSmooth(masterFx.dryGain.gain, targetDry);
+        setParamSmooth(masterFx.wetHaasDelay.delayTime, Math.min(0.011, 0.011 * effectiveWidth));
         setParamSmooth(masterFx.outGain.gain, dbToLinear(s.outputDb));
 
-        if (forceRebuild || masterFx.lastReverbSize !== s.reverbSize || masterFx.lastStereoWidth !== width) {
+        // Diagnose Sweep-/Notch-Filter
+        setParamSmooth(masterFx.diagFilter.frequency, Math.max(40, Math.min(16000, diagState.freq)));
+        setParamSmooth(masterFx.diagFilter.Q, Math.max(1.0, Math.min(30.0, diagState.q)));
+        const diagGain = diagState.filterMode === 'bypass' ? 0 : Math.max(-30, Math.min(20, diagState.gainDb));
+        setParamSmooth(masterFx.diagFilter.gain, diagGain);
+
+        const needsIrRebuild = forceRebuild || masterFx.lastReverbSize !== s.reverbSize || masterFx.lastStereoWidth !== effectiveWidth;
+        if (needsIrRebuild) {
           masterFx.lastReverbSize = s.reverbSize;
-          masterFx.lastStereoWidth = width;
-          masterFx.convolver.buffer = buildReverbImpulse(masterFx.ctx, s.reverbSize, width);
+          masterFx.lastStereoWidth = effectiveWidth;
+          // Klickfreier Buffer-Wechsel: Wet kurz auf 0.0001 absenken, Buffer tauschen, weich wieder einfaden
+          if (masterFx.reverbSwapTimer) clearTimeout(masterFx.reverbSwapTimer);
+          setParamSmooth(masterFx.wetGain.gain, 0.0001, 0.010);
+          const swapSize = s.reverbSize;
+          const swapWidth = effectiveWidth;
+          const swapWet = targetWet;
+          masterFx.reverbSwapTimer = setTimeout(function () {
+            if (!masterFx || !masterFx.ctx) return;
+            masterFx.convolver.buffer = buildReverbImpulse(masterFx.ctx, swapSize, swapWidth);
+            const tNow = masterFx.ctx.currentTime;
+            if (typeof masterFx.wetGain.gain.cancelAndHoldAtTime === 'function') {
+              masterFx.wetGain.gain.cancelAndHoldAtTime(tNow);
+            } else {
+              masterFx.wetGain.gain.cancelScheduledValues(tNow);
+              masterFx.wetGain.gain.setValueAtTime(0.0001, tNow);
+            }
+            masterFx.wetGain.gain.linearRampToValueAtTime(swapWet, tNow + 0.018);
+          }, 12);
+        } else {
+          setParamSmooth(masterFx.wetGain.gain, targetWet);
         }
       }
 
@@ -2392,7 +2639,7 @@
 
       function connectWithStringPan(ctx, sourceGain, stringIdx, startTime, fxInput) {
         if (typeof ctx.createStereoPanner === 'function') {
-          const width = Math.max(0.0, Math.min(1.0, typeof state.soundSettings.stereoWidth === 'number' ? state.soundSettings.stereoWidth : 0.65));
+          const width = diagState.bypassStereo ? 0 : Math.max(0.0, Math.min(1.0, typeof state.soundSettings.stereoWidth === 'number' ? state.soundSettings.stereoWidth : 0.65));
           const sIdx = typeof stringIdx === 'number' ? stringIdx : 2.5;
           const basePan = ((sIdx - 2.5) / 2.5) * 0.42;
           const panVal = Math.max(-1, Math.min(1, basePan * width));
@@ -3529,7 +3776,7 @@
         });
       }
 
-      function applySoundRoomPreset(presetKey) {
+      function applySoundRoomPreset(presetKey, silent) {
         const preset = SOUND_ROOM_PRESETS[presetKey];
         if (!preset) return;
         const ctx = ensureAudioContext();
@@ -3541,9 +3788,307 @@
         state.activeSoundPreset = presetKey;
 
         syncSoundSettingsModalUi();
+        syncAudioDiagUi();
         applySoundSettingsToAudioGraph(true, true);
-        playChordBySymbol(state.inspectedSymbol || state.centerSymbol, state.tapMode, state.activeLageIdx);
-        showToast('Raum-Preset aktiv: ' + preset.label);
+        if (!silent) {
+          playChordBySymbol(state.inspectedSymbol || state.centerSymbol, state.tapMode, state.activeLageIdx);
+          showToast('Raum-Preset aktiv: ' + preset.label);
+        }
+      }
+
+      function syncAudioDiagUi() {
+        document.querySelectorAll('[data-action="diag-select-preset"]').forEach(function (btn) {
+          btn.classList.toggle('btn-active-pill', btn.getAttribute('data-preset') === state.activeSoundPreset);
+        });
+
+        const bypassMap = [
+          ['btnBypassReverb', 'Reverb', diagState.bypassReverb],
+          ['btnBypassStereo', 'Stereo-Breite', diagState.bypassStereo],
+          ['btnBypassDeess', 'De-Esser', diagState.bypassDeess],
+          ['btnBypassEq', 'EQ/Lowpass', diagState.bypassEq]
+        ];
+        bypassMap.forEach(function (row) {
+          const el = document.getElementById(row[0]);
+          if (!el) return;
+          el.textContent = row[1] + ': ' + (row[2] ? 'AUS' : 'AN');
+          el.classList.toggle('is-bypassed', !!row[2]);
+        });
+
+        const btnLoop = document.getElementById('btnDiagStrumLoop');
+        if (btnLoop) {
+          btnLoop.textContent = diagState.loopActive ? '■ Strum-Loop stoppen' : '▶ Strum-Loop starten';
+        }
+        const rngLoop = document.getElementById('rngDiagLoopSec');
+        const valLoop = document.getElementById('valDiagLoopSec');
+        if (rngLoop) rngLoop.value = String(diagState.loopSec);
+        if (valLoop) valLoop.textContent = diagState.loopSec.toFixed(1) + ' s';
+
+        ['boost', 'notch', 'bypass'].forEach(function (m) {
+          const id = m === 'boost' ? 'btnDiagModeBoost' : (m === 'notch' ? 'btnDiagModeNotch' : 'btnDiagModeBypass');
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('btn-active-pill', diagState.filterMode === m);
+        });
+
+        const rngFreq = document.getElementById('rngDiagFreq');
+        const valFreq = document.getElementById('valDiagFreq');
+        if (rngFreq) rngFreq.value = String(Math.round(diagState.freq));
+        if (valFreq) valFreq.textContent = Math.round(diagState.freq) + ' Hz';
+
+        const rngQ = document.getElementById('rngDiagQ');
+        const valQ = document.getElementById('valDiagQ');
+        if (rngQ) rngQ.value = String(diagState.q);
+        if (valQ) valQ.textContent = 'Q ' + diagState.q.toFixed(1);
+
+        const rngGain = document.getElementById('rngDiagGain');
+        const valGain = document.getElementById('valDiagGain');
+        if (rngGain) rngGain.value = String(diagState.gainDb);
+        if (valGain) valGain.textContent = (diagState.gainDb > 0 ? '+' : '') + diagState.gainDb.toFixed(1) + ' dB';
+      }
+
+      function resetDiagPeakHold() {
+        if (diagState.peakHold) {
+          diagState.peakHold.fill(-120);
+        }
+        diagState.topPeaks = [];
+        const el = document.getElementById('diagTopPeaks');
+        if (el) el.textContent = 'Top-3 Peaks: — (Strum auslösen, um Peaks zu erfassen)';
+      }
+
+      function stopDiagStrumLoop() {
+        if (diagState.loopTimerId !== null) {
+          clearInterval(diagState.loopTimerId);
+          diagState.loopTimerId = null;
+        }
+        diagState.loopActive = false;
+        syncAudioDiagUi();
+      }
+
+      function toggleDiagStrumLoop() {
+        if (diagState.loopActive) {
+          stopDiagStrumLoop();
+          return;
+        }
+        stopAllAudio();
+        diagState.loopActive = true;
+        syncAudioDiagUi();
+        const trigger = function () {
+          if (!diagState.loopActive) return;
+          playChordBySymbol(state.inspectedSymbol || state.centerSymbol, 'chord', state.activeLageIdx);
+        };
+        trigger();
+        diagState.loopTimerId = setInterval(trigger, Math.round(diagState.loopSec * 1000));
+      }
+
+      function jumpToStrongestClickPeak() {
+        if (!masterFx || !masterFx.analyser || !diagState.peakHold) {
+          showToast('Noch kein Peak > 1.5 kHz erfasst — bitte zuerst Strum auslösen.');
+          return;
+        }
+        const sr = masterFx.ctx ? masterFx.ctx.sampleRate : 44100;
+        const binHz = sr / masterFx.analyser.fftSize;
+        const minBin = Math.ceil(1500 / binHz);
+        const maxBin = Math.min(diagState.peakHold.length - 1, Math.floor(16000 / binHz));
+        let bestBin = -1;
+        let bestDb = -95;
+        for (let i = minBin; i <= maxBin; i++) {
+          if (diagState.peakHold[i] > bestDb) {
+            bestDb = diagState.peakHold[i];
+            bestBin = i;
+          }
+        }
+        if (bestBin < 0) {
+          showToast('Noch kein Peak > 1.5 kHz erfasst — bitte zuerst Strum auslösen.');
+          return;
+        }
+        const freqHz = Math.max(40, Math.min(16000, Math.round((bestBin * binHz) / 10) * 10));
+        diagState.freq = freqHz;
+        syncAudioDiagUi();
+        applySoundSettingsToAudioGraph(false);
+        showToast('🎯 Filter auf stärksten Klick-Peak gesetzt: ' + freqHz + ' Hz (' + bestDb.toFixed(1) + ' dB)');
+      }
+
+      function drawDiagSpectrumFrame() {
+        if (!diagState.open) return;
+        const canvas = document.getElementById('diagSpectrumCanvas');
+        if (!canvas) return;
+        const ctx2d = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+
+        ctx2d.fillStyle = '#0d0906';
+        ctx2d.fillRect(0, 0, w, h);
+
+        const minF = 50;
+        const maxF = 16000;
+        const logMin = Math.log10(minF);
+        const logMax = Math.log10(maxF);
+        const freqToX = function (f) {
+          const clamped = Math.max(minF, Math.min(maxF, f));
+          return ((Math.log10(clamped) - logMin) / (logMax - logMin)) * w;
+        };
+        const dbToY = function (db) {
+          const norm = (Math.max(-105, Math.min(-10, db)) + 105) / 95;
+          return h - 18 - norm * (h - 26);
+        };
+
+        // Frequenz-Raster (50 Hz - 16 kHz)
+        const gridFreqs = [50, 100, 250, 500, 1000, 2000, 4000, 8000, 16000];
+        ctx2d.strokeStyle = 'rgba(212, 165, 90, 0.14)';
+        ctx2d.lineWidth = 1;
+        ctx2d.font = '10px monospace';
+        ctx2d.fillStyle = 'rgba(235, 224, 204, 0.55)';
+        gridFreqs.forEach(function (f) {
+          const x = freqToX(f);
+          ctx2d.beginPath();
+          ctx2d.moveTo(x, 0);
+          ctx2d.lineTo(x, h - 16);
+          ctx2d.stroke();
+          const lbl = f >= 1000 ? (f / 1000) + 'k' : String(f);
+          ctx2d.fillText(lbl, Math.min(w - 22, Math.max(2, x - 8)), h - 4);
+        });
+
+        [-20, -40, -60, -80].forEach(function (db) {
+          const y = dbToY(db);
+          ctx2d.beginPath();
+          ctx2d.moveTo(0, y);
+          ctx2d.lineTo(w, y);
+          ctx2d.stroke();
+        });
+
+        if (masterFx && masterFx.analyser && masterFx.ctx) {
+          const an = masterFx.analyser;
+          const bins = an.frequencyBinCount;
+          if (!diagState.freqBuf || diagState.freqBuf.length !== bins) {
+            diagState.freqBuf = new Float32Array(bins);
+            diagState.peakHold = new Float32Array(bins);
+            diagState.peakHold.fill(-120);
+          }
+          an.getFloatFrequencyData(diagState.freqBuf);
+          const sr = masterFx.ctx.sampleRate;
+          const binHz = sr / an.fftSize;
+
+          for (let i = 1; i < bins; i++) {
+            const v = diagState.freqBuf[i];
+            if (isFinite(v) && v > diagState.peakHold[i]) {
+              diagState.peakHold[i] = v;
+            }
+          }
+
+          // Live-Spektrum zeichnen
+          ctx2d.beginPath();
+          let started = false;
+          for (let i = 1; i < bins; i++) {
+            const f = i * binHz;
+            if (f < minF || f > maxF) continue;
+            const x = freqToX(f);
+            const y = dbToY(diagState.freqBuf[i]);
+            if (!started) {
+              ctx2d.moveTo(x, y);
+              started = true;
+            } else {
+              ctx2d.lineTo(x, y);
+            }
+          }
+          ctx2d.strokeStyle = '#d4a55a';
+          ctx2d.lineWidth = 1.6;
+          ctx2d.stroke();
+
+          // Peak-Hold-Kurve zeichnen
+          ctx2d.beginPath();
+          started = false;
+          for (let i = 1; i < bins; i++) {
+            const f = i * binHz;
+            if (f < minF || f > maxF) continue;
+            const x = freqToX(f);
+            const y = dbToY(diagState.peakHold[i]);
+            if (!started) {
+              ctx2d.moveTo(x, y);
+              started = true;
+            } else {
+              ctx2d.lineTo(x, y);
+            }
+          }
+          ctx2d.strokeStyle = 'rgba(244, 114, 92, 0.85)';
+          ctx2d.lineWidth = 1.3;
+          ctx2d.stroke();
+
+          // Top-3 lokale Peaks aus Peak-Hold ermitteln
+          const candidates = [];
+          const minBin = Math.max(2, Math.floor(minF / binHz));
+          const maxBin = Math.min(bins - 2, Math.floor(maxF / binHz));
+          for (let i = minBin; i <= maxBin; i++) {
+            const v = diagState.peakHold[i];
+            if (v > -92 && v >= diagState.peakHold[i - 1] && v >= diagState.peakHold[i + 1]) {
+              candidates.push({ bin: i, freq: Math.round(i * binHz), db: v });
+            }
+          }
+          candidates.sort(function (a, b) { return b.db - a.db; });
+          const top3 = [];
+          for (let c = 0; c < candidates.length && top3.length < 3; c++) {
+            const cand = candidates[c];
+            const tooClose = top3.some(function (t) { return Math.abs(t.bin - cand.bin) < 10; });
+            if (!tooClose) top3.push(cand);
+          }
+          if (top3.length > 0) {
+            diagState.topPeaks = top3;
+            const el = document.getElementById('diagTopPeaks');
+            if (el) {
+              el.textContent = 'Top-3 Peaks: ' + top3.map(function (p, idx) {
+                return (idx + 1) + '. ' + p.freq + ' Hz (' + p.db.toFixed(1) + ' dB)';
+              }).join('  ·  ');
+            }
+          }
+        }
+
+        // Vertikale Marker-Linie für aktuelle Sweep-/Notch-Filterfrequenz
+        const mx = freqToX(diagState.freq);
+        ctx2d.save();
+        ctx2d.strokeStyle = diagState.filterMode === 'notch'
+          ? '#6ee7b7'
+          : (diagState.filterMode === 'boost' ? '#f87171' : 'rgba(255,255,255,0.45)');
+        ctx2d.lineWidth = 1.8;
+        ctx2d.setLineDash([4, 3]);
+        ctx2d.beginPath();
+        ctx2d.moveTo(mx, 0);
+        ctx2d.lineTo(mx, h - 16);
+        ctx2d.stroke();
+        ctx2d.setLineDash([]);
+        ctx2d.fillStyle = ctx2d.strokeStyle;
+        ctx2d.font = 'bold 11px monospace';
+        const tag = Math.round(diagState.freq) + ' Hz';
+        ctx2d.fillText(tag, Math.min(w - 58, Math.max(4, mx + 5)), 14);
+        ctx2d.restore();
+
+        diagState.rafId = requestAnimationFrame(drawDiagSpectrumFrame);
+      }
+
+      function openAudioDiagOverlay() {
+        const overlay = document.getElementById('audioDiagOverlay');
+        if (!overlay) return;
+        const ctx = ensureAudioContext();
+        if (ctx) ensureMasterFxChain(ctx);
+
+        diagState.open = true;
+        overlay.classList.add('open');
+
+        // Beim Öffnen standardmäßig "Cathedral" vorauswählen (dort ist Klicken am deutlichsten hörbar)
+        applySoundRoomPreset('cathedral', true);
+        resetDiagPeakHold();
+        syncAudioDiagUi();
+
+        if (diagState.rafId) cancelAnimationFrame(diagState.rafId);
+        diagState.rafId = requestAnimationFrame(drawDiagSpectrumFrame);
+      }
+
+      function closeAudioDiagOverlay() {
+        const overlay = document.getElementById('audioDiagOverlay');
+        if (overlay) overlay.classList.remove('open');
+        diagState.open = false;
+        stopDiagStrumLoop();
+        if (diagState.rafId) {
+          cancelAnimationFrame(diagState.rafId);
+          diagState.rafId = null;
+        }
       }
 
       function exportSoundSettingsJson() {
@@ -3701,6 +4246,49 @@
           });
         }
 
+        // Diagnose-Overlay Slider & Backdrop-Klick
+        const rngDiagFreq = document.getElementById('rngDiagFreq');
+        if (rngDiagFreq) {
+          rngDiagFreq.addEventListener('input', function () {
+            diagState.freq = Math.max(40, Math.min(16000, parseFloat(rngDiagFreq.value) || 3500));
+            syncAudioDiagUi();
+            applySoundSettingsToAudioGraph(false);
+          });
+        }
+        const rngDiagQ = document.getElementById('rngDiagQ');
+        if (rngDiagQ) {
+          rngDiagQ.addEventListener('input', function () {
+            diagState.q = Math.max(1.0, Math.min(30.0, parseFloat(rngDiagQ.value) || 8.0));
+            syncAudioDiagUi();
+            applySoundSettingsToAudioGraph(false);
+          });
+        }
+        const rngDiagGain = document.getElementById('rngDiagGain');
+        if (rngDiagGain) {
+          rngDiagGain.addEventListener('input', function () {
+            diagState.gainDb = Math.max(-30, Math.min(20, parseFloat(rngDiagGain.value) || 0));
+            syncAudioDiagUi();
+            applySoundSettingsToAudioGraph(false);
+          });
+        }
+        const rngDiagLoopSec = document.getElementById('rngDiagLoopSec');
+        if (rngDiagLoopSec) {
+          rngDiagLoopSec.addEventListener('input', function () {
+            diagState.loopSec = Math.max(1.2, Math.min(3.5, parseFloat(rngDiagLoopSec.value) || 2.0));
+            syncAudioDiagUi();
+            if (diagState.loopActive) {
+              stopDiagStrumLoop();
+              toggleDiagStrumLoop();
+            }
+          });
+        }
+        const diagOverlay = document.getElementById('audioDiagOverlay');
+        if (diagOverlay) {
+          diagOverlay.addEventListener('click', function (e) {
+            if (e.target === diagOverlay) closeAudioDiagOverlay();
+          });
+        }
+
         // Horizontales Lagen-Karussell Scroll-Synchronisation
         const carousel = document.getElementById('voicingCarousel');
         if (carousel) {
@@ -3828,6 +4416,60 @@
 
             case 'apply-sound-preset':
               applySoundRoomPreset(actionEl.getAttribute('data-preset'));
+              return;
+
+            case 'open-audio-diag':
+              openAudioDiagOverlay();
+              return;
+
+            case 'close-audio-diag':
+              closeAudioDiagOverlay();
+              return;
+
+            case 'diag-select-preset':
+              applySoundRoomPreset(actionEl.getAttribute('data-preset'));
+              resetDiagPeakHold();
+              return;
+
+            case 'diag-toggle-bypass': {
+              const stage = actionEl.getAttribute('data-stage');
+              if (stage === 'reverb') diagState.bypassReverb = !diagState.bypassReverb;
+              else if (stage === 'stereo') diagState.bypassStereo = !diagState.bypassStereo;
+              else if (stage === 'deess') diagState.bypassDeess = !diagState.bypassDeess;
+              else if (stage === 'eq') diagState.bypassEq = !diagState.bypassEq;
+              syncAudioDiagUi();
+              applySoundSettingsToAudioGraph(false);
+              return;
+            }
+
+            case 'diag-toggle-loop':
+              toggleDiagStrumLoop();
+              return;
+
+            case 'diag-filter-mode': {
+              const m = actionEl.getAttribute('data-mode');
+              diagState.filterMode = m;
+              if (m === 'boost') diagState.gainDb = 15.0;
+              else if (m === 'notch') diagState.gainDb = -24.0;
+              syncAudioDiagUi();
+              applySoundSettingsToAudioGraph(false);
+              return;
+            }
+
+            case 'diag-freq-step': {
+              const delta = parseFloat(actionEl.getAttribute('data-delta')) || 0;
+              diagState.freq = Math.max(40, Math.min(16000, Math.round(diagState.freq + delta)));
+              syncAudioDiagUi();
+              applySoundSettingsToAudioGraph(false);
+              return;
+            }
+
+            case 'diag-jump-peak':
+              jumpToStrongestClickPeak();
+              return;
+
+            case 'diag-reset-peaks':
+              resetDiagPeakHold();
               return;
 
             case 'reset-sound-studio':
