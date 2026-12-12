@@ -824,35 +824,21 @@
 
     .sound-preset-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       margin-top: 10px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       background: var(--bg-panel-sub);
       border: 1px solid var(--border-wood);
       border-radius: 11px;
     }
 
-    .sound-preset-badge {
-      display: inline-block;
-      min-width: 190px;
-      width: 190px;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex-shrink: 0;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      background: rgba(212, 165, 90, 0.16);
-      color: var(--brass-bright);
-      border: 1px solid var(--border-wood);
-    }
-
     .sound-preset-bar [data-action="apply-sound-preset"] {
+      padding: 4px 9px;
+      min-height: 28px;
+      font-size: 0.74rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -1088,19 +1074,16 @@
             </div>
           </div>
 
-          <!-- RAUM- & KLANG-PRESET-LEISTE -->
+          <!-- RAUM- & KLANG-PRESET-LEISTE (EINZEILIG) -->
           <div class="sound-preset-bar" aria-label="Raum- und Klang-Presets">
-            <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright); margin-right:2px;">Raum- &amp; Klang-Presets:</span>
-            <span id="activeSoundPresetBadge" class="sound-preset-badge">Benutzerdefiniert</span>
-            <div style="display:flex; flex-wrap:wrap; gap:5px; margin-left:auto;">
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="dry">Dry Close Mic</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="small-chamber">Small Chamber</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="chamber">Chamber</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="small-theatre">Small Theatre</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="concert-hall">Concert Hall</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="royal-albert">Royal Albert Hall</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="apply-sound-preset" data-preset="cathedral">Cathedral</button>
-            </div>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--brass-bright); white-space:nowrap; flex-shrink:0; margin-right:2px;">Raum- &amp; Klang-Presets:</span>
+            <button type="button" data-action="apply-sound-preset" data-preset="dry">Dry Close Mic</button>
+            <button type="button" data-action="apply-sound-preset" data-preset="small-chamber">Small Chamber</button>
+            <button type="button" data-action="apply-sound-preset" data-preset="chamber">Chamber</button>
+            <button type="button" data-action="apply-sound-preset" data-preset="small-theatre">Small Theatre</button>
+            <button type="button" data-action="apply-sound-preset" data-preset="concert-hall">Concert Hall</button>
+            <button type="button" data-action="apply-sound-preset" data-preset="royal-albert">Royal Albert Hall</button>
+            <button type="button" data-action="apply-sound-preset" data-preset="cathedral">Cathedral</button>
           </div>
 
           <div class="sound-settings-grid">
@@ -1975,26 +1958,23 @@
         const dataL = impulse.getChannelData(0);
         const dataR = impulse.getChannelData(1);
 
-        // Dekorrelierte Stereo-Hallfahne (Mono-Kern + unabhängige L/R-Diffusion je nach stereoWidth)
+        // Weiche, klickfreie Stereo-Hallfahne (ohne Einzelimpuls-Spikes, sanfter 8 ms Fade-In & 1-Pol-Glättung)
+        const fadeInSamples = Math.max(1, Math.floor(rate * 0.008));
+        let lpL = 0;
+        let lpR = 0;
         for (let i = 0; i < length; i++) {
           const t = i / length;
-          const env = Math.pow(1 - t, 2.35);
+          const fadeIn = i < fadeInSamples ? (i / fadeInSamples) : 1.0;
+          const env = fadeIn * Math.pow(1 - t, 2.5);
           const mono = (Math.random() * 2 - 1);
           const sideL = (Math.random() * 2 - 1);
           const sideR = (Math.random() * 2 - 1);
-          dataL[i] = (mono * (1 - width * 0.85) + sideL * (width * 0.95)) * env;
-          dataR[i] = (mono * (1 - width * 0.85) + sideR * (width * 0.95)) * env;
-        }
-
-        // Frühreflexionen mit zeitlichem L/R-Versatz für plastische Raumbreite
-        const erTapsL = [0.008, 0.017, 0.029, 0.043, 0.061];
-        const erTapsR = [0.012, 0.023, 0.036, 0.052, 0.071];
-        for (let k = 0; k < erTapsL.length; k++) {
-          const amp = (0.55 - k * 0.08) * (0.45 + width * 0.55);
-          const idxL = Math.floor(erTapsL[k] * (0.65 + size * 0.6) * rate);
-          const idxR = Math.floor(erTapsR[k] * (0.65 + size * 0.6) * rate);
-          if (idxL > 0 && idxL < length) dataL[idxL] += (k % 2 === 0 ? 1 : -1) * amp;
-          if (idxR > 0 && idxR < length) dataR[idxR] += (k % 2 === 0 ? -1 : 1) * amp;
+          const rawL = mono * (1 - width * 0.85) + sideL * (width * 0.90);
+          const rawR = mono * (1 - width * 0.85) + sideR * (width * 0.90);
+          lpL = lpL * 0.55 + rawL * 0.45;
+          lpR = lpR * 0.55 + rawR * 0.45;
+          dataL[i] = lpL * env;
+          dataR[i] = lpR * env;
         }
         return impulse;
       }
@@ -2034,15 +2014,11 @@
         const initWidth = typeof state.soundSettings.stereoWidth === 'number' ? state.soundSettings.stereoWidth : 0.65;
         convolver.buffer = buildReverbImpulse(ctx, state.soundSettings.reverbSize, initWidth);
 
-        // Stereo-Breiten-Diffusor nach dem Convolver (Haas-Versatz rechts + gegenphasige Raum-Dekorrelation)
+        // Reiner Feedforward-Stereo-Diffusor (einmaliges Haas-Delay max. 0.011 s rechts, keinerlei Feedback)
         const wetSplitter = ctx.createChannelSplitter(2);
         const wetMerger = ctx.createChannelMerger(2);
-        const wetHaasDelay = ctx.createDelay(0.05);
-        wetHaasDelay.delayTime.value = 0.011 * initWidth;
-        const wetCrossL = ctx.createGain();
-        const wetCrossR = ctx.createGain();
-        wetCrossL.gain.value = -0.18 * initWidth;
-        wetCrossR.gain.value = -0.18 * initWidth;
+        const wetHaasDelay = ctx.createDelay(0.02);
+        wetHaasDelay.delayTime.value = Math.min(0.011, 0.011 * initWidth);
 
         const outGain = ctx.createGain();
 
@@ -2058,10 +2034,6 @@
         wetSplitter.connect(wetMerger, 0, 0);
         wetSplitter.connect(wetHaasDelay, 1);
         wetHaasDelay.connect(wetMerger, 0, 1);
-        wetSplitter.connect(wetCrossR, 0);
-        wetCrossR.connect(wetMerger, 0, 1);
-        wetSplitter.connect(wetCrossL, 1);
-        wetCrossL.connect(wetMerger, 0, 0);
         wetMerger.connect(wetGain);
 
         dryGain.connect(outGain);
@@ -2080,8 +2052,6 @@
           wetGain: wetGain,
           convolver: convolver,
           wetHaasDelay: wetHaasDelay,
-          wetCrossL: wetCrossL,
-          wetCrossR: wetCrossR,
           outGain: outGain,
           lastReverbSize: state.soundSettings.reverbSize,
           lastStereoWidth: initWidth
@@ -2126,9 +2096,7 @@
         const dry = Math.max(0.30, 1 - s.reverbMix * 0.45);
         setParamNow(masterFx.dryGain.gain, dry);
         setParamNow(masterFx.wetGain.gain, wet);
-        setParamNow(masterFx.wetHaasDelay.delayTime, 0.011 * width);
-        setParamNow(masterFx.wetCrossL.gain, -0.18 * width);
-        setParamNow(masterFx.wetCrossR.gain, -0.18 * width);
+        setParamNow(masterFx.wetHaasDelay.delayTime, Math.min(0.011, 0.011 * width));
         setParamNow(masterFx.outGain.gain, dbToLinear(s.outputDb));
 
         if (masterFx.lastReverbSize !== s.reverbSize || masterFx.lastStereoWidth !== width) {
@@ -2437,14 +2405,27 @@
         osc2.connect(overtoneGain);
         overtoneGain.connect(filter);
         filter.connect(gain);
-        connectWithStringPan(ctx, gain, stringIdx, startTime, fx.input);
+        const panner = connectWithStringPan(ctx, gain, stringIdx, startTime, fx.input);
 
         osc1.start(startTime);
         osc2.start(startTime);
         osc1.stop(startTime + effectiveDur + 0.05);
         osc2.stop(startTime + effectiveDur + 0.05);
 
-        activeOscillators.push({ osc: osc1, gain: gain }, { osc: osc2, gain: gain });
+        const voiceEntry1 = { osc: osc1, gain: gain };
+        const voiceEntry2 = { osc: osc2, gain: gain };
+        activeOscillators.push(voiceEntry1, voiceEntry2);
+        osc1.onended = function () {
+          try {
+            osc1.disconnect();
+            osc2.disconnect();
+            overtoneGain.disconnect();
+            filter.disconnect();
+            gain.disconnect();
+            if (panner) panner.disconnect();
+          } catch (e) {}
+          activeOscillators = activeOscillators.filter(function (v) { return v !== voiceEntry1 && v !== voiceEntry2; });
+        };
       }
 
       function pluckGuitarString(midi, startTime, durationSec, velocity, stringIdx, targetDyn, attackFadeSec) {
@@ -2490,12 +2471,22 @@
             gain.gain.setValueAtTime(level, startTime + sustainEnd);
             gain.gain.exponentialRampToValueAtTime(0.0001, startTime + effectiveDur + releaseTail);
 
+            src.loop = false;
             src.connect(gain);
-            connectWithStringPan(ctx, gain, stringIdx, startTime, fx.input);
+            const panner = connectWithStringPan(ctx, gain, stringIdx, startTime, fx.input);
             src.start(startTime, onsetSec);
             src.stop(startTime + effectiveDur + releaseTail + 0.06);
 
-            activeOscillators.push({ src: src, gain: gain });
+            const voiceEntry = { src: src, gain: gain };
+            activeOscillators.push(voiceEntry);
+            src.onended = function () {
+              try {
+                src.disconnect();
+                gain.disconnect();
+                if (panner) panner.disconnect();
+              } catch (e) {}
+              activeOscillators = activeOscillators.filter(function (v) { return v !== voiceEntry; });
+            };
             return;
           }
         }
@@ -3477,11 +3468,7 @@
         const chkRing = document.getElementById('chkLetRing');
         if (chkRing) chkRing.checked = !!s.letRing;
 
-        const badge = document.getElementById('activeSoundPresetBadge');
         const activePresetObj = state.activeSoundPreset && SOUND_ROOM_PRESETS[state.activeSoundPreset];
-        if (badge) {
-          badge.textContent = activePresetObj ? activePresetObj.label : 'Benutzerdefiniert';
-        }
         document.querySelectorAll('[data-action="apply-sound-preset"]').forEach(function (btn) {
           const isMatch = !!activePresetObj && btn.getAttribute('data-preset') === state.activeSoundPreset;
           btn.classList.toggle('btn-active-pill', isMatch);
