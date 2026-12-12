@@ -740,6 +740,33 @@
       overflow: hidden;
     }
 
+    .axis-tile.fretboard-hidden .mini-vscroll-box,
+    .sketch-tile.fretboard-hidden .mini-vscroll-box {
+      display: none;
+    }
+
+    .axis-tile.fretboard-hidden,
+    .sketch-tile.fretboard-hidden {
+      min-height: auto;
+      padding-bottom: 8px;
+    }
+
+    .tile-compact-meta {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ivory-muted);
+      background: var(--bg-wood-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 7px;
+      padding: 4px 6px;
+      line-height: 1.35;
+    }
+
+    .axis-tile.fretboard-hidden .tile-compact-meta {
+      display: block;
+    }
+
     .mini-vscroll-track {
       max-height: 112px;
       overflow-y: auto;
@@ -1566,6 +1593,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button type="button" class="btn-teal" data-action="scroll-axis-center">◎ Alle Ebenen zentrieren</button>
+            <button type="button" data-action="toggle-all-tile-fretboards">🎸 Griffbretter ein/aus</button>
             <button type="button" data-action="load-lane-sketch" data-payload="a">+ Ebene (a) Kern in Sketch</button>
           </div>
         </div>
@@ -1638,6 +1666,7 @@
             </label>
             <button id="btnPlaySketchLoop" type="button" class="btn-brass" data-action="toggle-sketch-loop">▶ Sketch Loop</button>
             <button type="button" class="btn-danger" data-action="stop-all">■ Stopp</button>
+            <button type="button" data-action="toggle-all-tile-fretboards">🎸 Griffbretter ein/aus</button>
             <button type="button" data-action="clear-sketch">Leeren</button>
             <button type="button" class="btn-teal" data-action="export-sketch-midi">⬇ MIDI (.mid)</button>
           </div>
@@ -1951,6 +1980,8 @@
         editorFrets: [0, 2, 2, 0, 0, 0],
         axisLanes: { a: [], b: [], c: [] },
         lanePositions: { a: {}, b: {}, c: {} },
+        showMiniFretboards: true,
+        hiddenFretboards: {},
         sketchBpm: 76,
         tapMode: 'chord',
         soundDrawerOpen: false,
@@ -3792,6 +3823,20 @@
         }
       }
 
+      function isTileFretboardHidden(tileKey) {
+        if (tileKey in state.hiddenFretboards) {
+          return !!state.hiddenFretboards[tileKey];
+        }
+        return !state.showMiniFretboards;
+      }
+
+      function syncGlobalFretboardToggleButtons() {
+        document.querySelectorAll('[data-action="toggle-all-tile-fretboards"]').forEach(function (btn) {
+          btn.classList.toggle('btn-active-pill', !state.showMiniFretboards);
+          btn.title = state.showMiniFretboards ? 'Alle Mini-Griffbretter ausblenden' : 'Alle Mini-Griffbretter einblenden';
+        });
+      }
+
       function renderAllAxisLanes() {
         const parsedCenter = parseChord(state.centerSymbol) || parseChord('Em');
         buildThreeAxisLanes(parsedCenter);
@@ -3803,28 +3848,39 @@
           container.innerHTML = items.map(function (item, idx) {
             const dispSym = normalizeSymbolForDisplay(item.symbol);
             const posIdx = state.lanePositions[lane][idx] || 0;
+            const list = getVoicingsForSymbol(dispSym);
+            const safePos = Math.max(0, Math.min(list.length - 1, posIdx));
+            const activeV = list[safePos];
+            const tabShort = activeV.frets.map(function (f) { return f === -1 ? 'x' : f; }).join(' ');
+            const rhShort = activeV.pima.join('-');
             const tierCls = item.tier === 'core' ? 'tier-core' : (item.tier === 'color' ? 'tier-color' : '');
             const centerCls = item.isCenter ? 'is-center' : '';
+            const tileKey = lane + '-' + idx;
+            const isHidden = isTileFretboardHidden(tileKey);
+            const hiddenCls = isHidden ? 'fretboard-hidden' : '';
 
             return (
-              '<div id="axis-tile-' + lane + '-' + idx + '" class="axis-tile ' + tierCls + ' ' + centerCls + '" data-tile-chord="' + dispSym + '" data-tile-scope="' + lane + '" data-tile-idx="' + idx + '">' +
+              '<div id="axis-tile-' + lane + '-' + idx + '" class="axis-tile ' + tierCls + ' ' + centerCls + ' ' + hiddenCls + '" data-tile-chord="' + dispSym + '" data-tile-scope="' + lane + '" data-tile-idx="' + idx + '">' +
                 '<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem;">' +
                   '<span style="font-family:var(--font-mono); color:var(--ivory-muted);">' + item.stepLabel + '</span>' +
                   '<span style="color:var(--brass-bright); font-weight:700;">Bass: ' + item.bassName + '</span>' +
                 '</div>' +
                 '<div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">' +
                   '<strong style="font-family:var(--font-mono); font-size:1.02rem; color:var(--ivory-main);">' + dispSym + '</strong>' +
-                  '<div style="display:flex; gap:4px;">' +
+                  '<div style="display:flex; gap:3px;">' +
+                    '<button type="button" style="min-height:26px; padding:2px 5px; font-size:0.72rem;" data-action="toggle-tile-fretboard" data-tile-key="' + tileKey + '" title="' + (isHidden ? 'Mini-Griffbrett einblenden' : 'Mini-Griffbrett ausblenden') + '">' + (isHidden ? '🎸▸' : '🎸▾') + '</button>' +
                     '<button type="button" style="min-height:26px; padding:2px 6px; font-size:0.72rem;" data-action="center-chord" data-payload="' + dispSym + '" title="Im Spinnennetz zentrieren">◎</button>' +
                     '<button type="button" style="min-height:26px; padding:2px 6px; font-size:0.72rem;" data-action="add-lane-tile-sketch" data-scope="' + lane + '" data-idx="' + idx + '" title="In Sketch übernehmen">+</button>' +
                   '</div>' +
                 '</div>' +
                 renderMiniVScrollWidget(dispSym, posIdx, lane, idx) +
+                '<div class="tile-compact-meta">TAB: ' + tabShort + ' · RH: ' + rhShort + '</div>' +
               '</div>'
             );
           }).join('');
         });
 
+        syncGlobalFretboardToggleButtons();
         requestAnimationFrame(function () {
           syncMiniVScrollPositions();
           scrollAxisToCenter(true);
@@ -3858,12 +3914,16 @@
           const safePos = Math.max(0, Math.min(list.length - 1, item.posIdx || 0));
           const v = list[safePos];
           const tabLine = v.frets.map(function (f, s) { return STRING_NAMES[s] + ':' + (f === -1 ? 'x' : f); }).join(' ');
+          const tileKey = 'sketch-' + idx;
+          const isHidden = isTileFretboardHidden(tileKey);
+          const hiddenCls = isHidden ? 'fretboard-hidden' : '';
 
           return (
-            '<div id="sketch-tile-' + idx + '" class="sketch-tile" data-tile-chord="' + dispSym + '" data-tile-scope="sketch" data-tile-idx="' + idx + '">' +
+            '<div id="sketch-tile-' + idx + '" class="sketch-tile ' + hiddenCls + '" data-tile-chord="' + dispSym + '" data-tile-scope="sketch" data-tile-idx="' + idx + '">' +
               '<div style="display:flex; justify-content:space-between; align-items:center;">' +
                 '<span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--teal-accent);">Takt ' + (idx + 1) + '</span>' +
-                '<div style="display:flex; gap:4px;">' +
+                '<div style="display:flex; gap:3px;">' +
+                  '<button type="button" style="min-height:24px; padding:1px 5px; font-size:0.7rem;" data-action="toggle-tile-fretboard" data-tile-key="' + tileKey + '" title="' + (isHidden ? 'Mini-Griffbrett einblenden' : 'Mini-Griffbrett ausblenden') + '">' + (isHidden ? '🎸▸' : '🎸▾') + '</button>' +
                   '<button type="button" style="min-height:24px; padding:1px 6px; font-size:0.7rem;" data-action="center-chord" data-payload="' + dispSym + '" title="Im Spinnennetz öffnen">◎</button>' +
                   '<button type="button" style="min-height:24px; padding:1px 6px; font-size:0.7rem;" data-action="remove-sketch" data-payload="' + idx + '" title="Entfernen">✕</button>' +
                 '</div>' +
@@ -3878,6 +3938,7 @@
           );
         }).join('');
 
+        syncGlobalFretboardToggleButtons();
         requestAnimationFrame(syncMiniVScrollPositions);
       }
 
@@ -5669,6 +5730,37 @@
 
             case 'scroll-axis-center':
               scrollAxisToCenter(false);
+              return;
+
+            case 'toggle-tile-fretboard': {
+              const tileKey = actionEl.getAttribute('data-tile-key');
+              if (!tileKey) return;
+              const nextHidden = !isTileFretboardHidden(tileKey);
+              state.hiddenFretboards[tileKey] = nextHidden;
+              const tileEl = actionEl.closest('.axis-tile, .sketch-tile');
+              if (tileEl) {
+                tileEl.classList.toggle('fretboard-hidden', nextHidden);
+                actionEl.textContent = nextHidden ? '🎸▸' : '🎸▾';
+                actionEl.title = nextHidden ? 'Mini-Griffbrett einblenden' : 'Mini-Griffbrett ausblenden';
+                if (!nextHidden) requestAnimationFrame(syncMiniVScrollPositions);
+              }
+              return;
+            }
+
+            case 'toggle-all-tile-fretboards':
+              state.showMiniFretboards = !state.showMiniFretboards;
+              state.hiddenFretboards = {};
+              syncGlobalFretboardToggleButtons();
+              document.querySelectorAll('.axis-tile, .sketch-tile').forEach(function (tileEl) {
+                tileEl.classList.toggle('fretboard-hidden', !state.showMiniFretboards);
+                const tBtn = tileEl.querySelector('[data-action="toggle-tile-fretboard"]');
+                if (tBtn) {
+                  tBtn.textContent = state.showMiniFretboards ? '🎸▾' : '🎸▸';
+                  tBtn.title = state.showMiniFretboards ? 'Mini-Griffbrett ausblenden' : 'Mini-Griffbrett einblenden';
+                }
+              });
+              if (state.showMiniFretboards) requestAnimationFrame(syncMiniVScrollPositions);
+              showToast(state.showMiniFretboards ? 'Alle Mini-Griffbretter eingeblendet.' : 'Alle Mini-Griffbretter ausgeblendet (Kompaktansicht).');
               return;
 
             case 'step-mini-pos': {
