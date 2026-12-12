@@ -1025,6 +1025,24 @@
       color: #f6b0b0;
     }
 
+    .diag-delta-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .diag-delta-banner.active {
+      display: flex;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1668,7 +1686,7 @@
       <!-- ECHTZEIT-FREQUENZSPEKTRUM & PEAK-HOLD -->
       <div class="diag-section" style="display:flex; flex-direction:column; gap:7px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
-          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">Echtzeit-Spektrum (FFT 4096 · 50 Hz – 16 kHz) &amp; Peak-Hold</span>
+          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">Echtzeit-Spektrum (FFT 4096 · 40 Hz – 16 kHz), Peak-Hold &amp; Filter-Hüllkurve</span>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-jump-peak">🎯 Auf stärksten Klick-Peak springen</button>
             <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-reset-peaks">↺ Peak-Hold löschen</button>
@@ -1677,11 +1695,32 @@
         <div class="diag-canvas-wrap">
           <canvas id="diagSpectrumCanvas" width="920" height="200"></canvas>
         </div>
-        <div id="diagTopPeaks" style="font-family:var(--font-mono); font-size:0.73rem; color:var(--ivory-muted);">Top-3 Peaks: — (Strum auslösen, um Peaks zu erfassen)</div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <div id="diagTopPeaks" style="font-family:var(--font-mono); font-size:0.73rem; color:var(--ivory-muted);">Top-3 Peaks: — (Strum auslösen, um Peaks zu erfassen)</div>
+          <div id="diagFilterReadout" style="font-family:var(--font-mono); font-size:0.73rem; font-weight:700; color:var(--brass-bright);">3500 Hz · Q 8.0 · Bandbreite: 438 Hz</div>
+        </div>
       </div>
 
-      <!-- SCHMALBANDIGER SWEEP- & NOTCH-FILTER -->
+      <!-- ABHÖR-MODUS (NORMAL / DELTA-SOLO / BYPASS) & SCHMALBANDIGER SWEEP-/NOTCH-FILTER -->
       <div class="diag-section" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; padding-bottom:6px; border-bottom:1px solid var(--border-wood);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--brass-bright);">🎧 Abhör-Modus:</span>
+            <button id="btnDiagMonNormal" type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-monitor-mode" data-mon="normal">Normal / Notch</button>
+            <button id="btnDiagMonDelta" type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-monitor-mode" data-mon="delta">🎧 Delta-Solo (nur Störsignal)</button>
+            <button id="btnDiagMonBypass" type="button" class="btn-active-pill" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-monitor-mode" data-mon="bypass">Bypass</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:0.72rem; color:var(--ivory-muted); white-space:nowrap;">Delta-Solo-Pegel: <strong id="valDiagDeltaGain">+12.0 dB</strong></span>
+            <input id="rngDiagDeltaGain" type="range" min="0" max="24" step="0.5" value="12" style="width:105px;" />
+          </div>
+        </div>
+
+        <div id="diagDeltaBanner" class="diag-delta-banner" role="status">
+          <span>🎧 DELTA-SOLO AKTIV — Du hörst ausschließlich das isolierte schmale Filterband (Original-Korpus ausgeblendet).</span>
+          <span id="diagDeltaBannerInfo" style="font-family:var(--font-mono); white-space:nowrap;">3500 Hz · +12.0 dB</span>
+        </div>
+
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
           <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">Schmalbandiger Sweep- &amp; Notch-Filter (vor Master-Limiter)</span>
           <div style="display:flex; flex-wrap:wrap; gap:5px;">
@@ -2118,6 +2157,8 @@
         bypassStereo: false,
         bypassDeess: false,
         bypassEq: false,
+        monitorMode: 'bypass', // 'normal' | 'delta' | 'bypass'
+        deltaGainDb: 12.0,
         filterMode: 'bypass', // 'boost' | 'notch' | 'bypass'
         freq: 3500,
         q: 8.0,
@@ -2128,6 +2169,9 @@
         rafId: null,
         peakHold: null,
         freqBuf: null,
+        respFreqs: null,
+        respMag: null,
+        respPhase: null,
         topPeaks: []
       };
 
@@ -2255,7 +2299,7 @@
         const wetHaasDelay = ctx.createDelay(0.02);
         wetHaasDelay.delayTime.value = Math.min(0.011, 0.011 * initWidth);
 
-        // Summierknoten -> Schmalbandiger Diagnose-Sweep-/Notch-Filter -> Weicher Master-Limiter -> Output -> Analyser
+        // Summierknoten -> Parallele 3-Wege Abhör-Matrix (Normal/Notch | Delta-Solo Bandpass | Bypass) -> Limiter -> Output -> Analyser
         const diagSum = ctx.createGain();
         diagSum.gain.value = 1.0;
 
@@ -2264,6 +2308,21 @@
         diagFilter.frequency.value = diagState.freq;
         diagFilter.Q.value = diagState.q;
         diagFilter.gain.value = 0;
+
+        const diagDeltaFilter = ctx.createBiquadFilter();
+        diagDeltaFilter.type = 'bandpass';
+        diagDeltaFilter.frequency.value = diagState.freq;
+        diagDeltaFilter.Q.value = diagState.q;
+
+        const diagNormalGain = ctx.createGain();
+        const diagDeltaGain = ctx.createGain();
+        const diagBypassGain = ctx.createGain();
+        diagNormalGain.gain.value = 0;
+        diagDeltaGain.gain.value = 0;
+        diagBypassGain.gain.value = 1;
+
+        const diagMonitorSum = ctx.createGain();
+        diagMonitorSum.gain.value = 1.0;
 
         const masterLimiter = ctx.createDynamicsCompressor();
         masterLimiter.threshold.value = -3;
@@ -2296,8 +2355,22 @@
 
         dryGain.connect(diagSum);
         wetGain.connect(diagSum);
+
+        // Pfad 1: Normal / Notch-Cut
         diagSum.connect(diagFilter);
-        diagFilter.connect(masterLimiter);
+        diagFilter.connect(diagNormalGain);
+        diagNormalGain.connect(diagMonitorSum);
+
+        // Pfad 2: Delta-Solo (nur isoliertes Filterband)
+        diagSum.connect(diagDeltaFilter);
+        diagDeltaFilter.connect(diagDeltaGain);
+        diagDeltaGain.connect(diagMonitorSum);
+
+        // Pfad 3: Bypass (ungefiltert)
+        diagSum.connect(diagBypassGain);
+        diagBypassGain.connect(diagMonitorSum);
+
+        diagMonitorSum.connect(masterLimiter);
         masterLimiter.connect(outGain);
         outGain.connect(analyser);
         analyser.connect(ctx.destination);
@@ -2316,6 +2389,11 @@
           wetHaasDelay: wetHaasDelay,
           diagSum: diagSum,
           diagFilter: diagFilter,
+          diagDeltaFilter: diagDeltaFilter,
+          diagNormalGain: diagNormalGain,
+          diagDeltaGain: diagDeltaGain,
+          diagBypassGain: diagBypassGain,
+          diagMonitorSum: diagMonitorSum,
           masterLimiter: masterLimiter,
           outGain: outGain,
           analyser: analyser,
@@ -2374,11 +2452,24 @@
         setParamSmooth(masterFx.wetHaasDelay.delayTime, Math.min(0.011, 0.011 * effectiveWidth));
         setParamSmooth(masterFx.outGain.gain, dbToLinear(s.outputDb));
 
-        // Diagnose Sweep-/Notch-Filter
-        setParamSmooth(masterFx.diagFilter.frequency, Math.max(40, Math.min(16000, diagState.freq)));
-        setParamSmooth(masterFx.diagFilter.Q, Math.max(1.0, Math.min(30.0, diagState.q)));
+        // Diagnose Sweep-/Notch-Filter & parallele Delta-Solo Abhör-Matrix
+        const diagFreqClamped = Math.max(40, Math.min(16000, diagState.freq));
+        const diagQClamped = Math.max(1.0, Math.min(30.0, diagState.q));
+        setParamSmooth(masterFx.diagFilter.frequency, diagFreqClamped);
+        setParamSmooth(masterFx.diagFilter.Q, diagQClamped);
         const diagGain = diagState.filterMode === 'bypass' ? 0 : Math.max(-30, Math.min(20, diagState.gainDb));
         setParamSmooth(masterFx.diagFilter.gain, diagGain);
+
+        setParamSmooth(masterFx.diagDeltaFilter.frequency, diagFreqClamped);
+        setParamSmooth(masterFx.diagDeltaFilter.Q, diagQClamped);
+
+        const isDelta = diagState.monitorMode === 'delta';
+        const isNormal = diagState.monitorMode === 'normal';
+        const isBypass = diagState.monitorMode === 'bypass';
+        const deltaBoostLin = dbToLinear(Math.max(0, Math.min(24, diagState.deltaGainDb)));
+        setParamSmooth(masterFx.diagNormalGain.gain, isNormal ? 1.0 : 0.0);
+        setParamSmooth(masterFx.diagDeltaGain.gain, isDelta ? deltaBoostLin : 0.0);
+        setParamSmooth(masterFx.diagBypassGain.gain, isBypass ? 1.0 : 0.0);
 
         const needsIrRebuild = forceRebuild || masterFx.lastReverbSize !== s.reverbSize || masterFx.lastStereoWidth !== effectiveWidth;
         if (needsIrRebuild) {
@@ -3823,6 +3914,24 @@
         if (rngLoop) rngLoop.value = String(diagState.loopSec);
         if (valLoop) valLoop.textContent = diagState.loopSec.toFixed(1) + ' s';
 
+        ['normal', 'delta', 'bypass'].forEach(function (m) {
+          const id = m === 'normal' ? 'btnDiagMonNormal' : (m === 'delta' ? 'btnDiagMonDelta' : 'btnDiagMonBypass');
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('btn-active-pill', diagState.monitorMode === m);
+        });
+
+        const rngDeltaGain = document.getElementById('rngDiagDeltaGain');
+        const valDeltaGain = document.getElementById('valDiagDeltaGain');
+        if (rngDeltaGain) rngDeltaGain.value = String(diagState.deltaGainDb);
+        if (valDeltaGain) valDeltaGain.textContent = '+' + diagState.deltaGainDb.toFixed(1) + ' dB';
+
+        const deltaBanner = document.getElementById('diagDeltaBanner');
+        const deltaBannerInfo = document.getElementById('diagDeltaBannerInfo');
+        if (deltaBanner) deltaBanner.classList.toggle('active', diagState.monitorMode === 'delta');
+        if (deltaBannerInfo) {
+          deltaBannerInfo.textContent = Math.round(diagState.freq) + ' Hz · Q ' + diagState.q.toFixed(1) + ' · +' + diagState.deltaGainDb.toFixed(1) + ' dB';
+        }
+
         ['boost', 'notch', 'bypass'].forEach(function (m) {
           const id = m === 'boost' ? 'btnDiagModeBoost' : (m === 'notch' ? 'btnDiagModeNotch' : 'btnDiagModeBypass');
           const el = document.getElementById(id);
@@ -3843,6 +3952,12 @@
         const valGain = document.getElementById('valDiagGain');
         if (rngGain) rngGain.value = String(diagState.gainDb);
         if (valGain) valGain.textContent = (diagState.gainDb > 0 ? '+' : '') + diagState.gainDb.toFixed(1) + ' dB';
+
+        const bwHz = Math.max(1, Math.round(diagState.freq / Math.max(0.5, diagState.q)));
+        const readoutEl = document.getElementById('diagFilterReadout');
+        if (readoutEl) {
+          readoutEl.textContent = Math.round(diagState.freq) + ' Hz · Q ' + diagState.q.toFixed(1) + ' · Bandbreite: ' + bwHz + ' Hz';
+        }
       }
 
       function resetDiagPeakHold() {
@@ -3918,7 +4033,7 @@
         ctx2d.fillStyle = '#0d0906';
         ctx2d.fillRect(0, 0, w, h);
 
-        const minF = 50;
+        const minF = 40;
         const maxF = 16000;
         const logMin = Math.log10(minF);
         const logMax = Math.log10(maxF);
@@ -3931,8 +4046,8 @@
           return h - 18 - norm * (h - 26);
         };
 
-        // Frequenz-Raster (50 Hz - 16 kHz)
-        const gridFreqs = [50, 100, 250, 500, 1000, 2000, 4000, 8000, 16000];
+        // Frequenz-Raster (40 Hz - 16 kHz)
+        const gridFreqs = [40, 100, 250, 500, 1000, 2000, 4000, 8000, 16000];
         ctx2d.strokeStyle = 'rgba(212, 165, 90, 0.14)';
         ctx2d.lineWidth = 1;
         ctx2d.font = '10px monospace';
@@ -4038,6 +4153,81 @@
               }).join('  ·  ');
             }
           }
+
+          // Visuelle Echtzeit-Filter-Hüllkurve (Frequenzgang in dB via getFrequencyResponse)
+          const respN = 256;
+          if (!diagState.respFreqs || diagState.respFreqs.length !== respN) {
+            diagState.respFreqs = new Float32Array(respN);
+            diagState.respMag = new Float32Array(respN);
+            diagState.respPhase = new Float32Array(respN);
+            for (let k = 0; k < respN; k++) {
+              const frac = k / (respN - 1);
+              diagState.respFreqs[k] = Math.pow(10, logMin + frac * (logMax - logMin));
+            }
+          }
+
+          const refY = Math.round((h - 18) * 0.44);
+          const filterDbToY = function (db) {
+            const clampedDb = Math.max(-34, Math.min(24, db));
+            return Math.max(6, Math.min(h - 18, refY - clampedDb * ((h - 32) / 56)));
+          };
+
+          // 0 dB Referenzlinie für Filterkurve
+          ctx2d.save();
+          ctx2d.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx2d.setLineDash([3, 3]);
+          ctx2d.lineWidth = 1;
+          ctx2d.beginPath();
+          ctx2d.moveTo(0, refY);
+          ctx2d.lineTo(w, refY);
+          ctx2d.stroke();
+          ctx2d.setLineDash([]);
+          ctx2d.fillStyle = 'rgba(255, 255, 255, 0.48)';
+          ctx2d.font = '9px monospace';
+          ctx2d.fillText('0 dB', 4, refY - 3);
+
+          const activeFilterNode = diagState.monitorMode === 'delta'
+            ? masterFx.diagDeltaFilter
+            : (diagState.monitorMode === 'normal' ? masterFx.diagFilter : null);
+
+          if (activeFilterNode && typeof activeFilterNode.getFrequencyResponse === 'function') {
+            activeFilterNode.getFrequencyResponse(diagState.respFreqs, diagState.respMag, diagState.respPhase);
+
+            const isDeltaMode = diagState.monitorMode === 'delta';
+            const curveStroke = isDeltaMode ? '#38bdf8' : (diagState.filterMode === 'notch' ? '#34d399' : '#fbbf24');
+            const curveFill = isDeltaMode
+              ? 'rgba(56, 189, 248, 0.20)'
+              : (diagState.filterMode === 'notch' ? 'rgba(52, 211, 153, 0.18)' : 'rgba(251, 191, 36, 0.18)');
+
+            // Gefüllte Fläche bis zur 0 dB-Linie (bzw. Unterkante bei Bandpass)
+            const baselineY = isDeltaMode ? (h - 18) : refY;
+            ctx2d.beginPath();
+            ctx2d.moveTo(freqToX(diagState.respFreqs[0]), baselineY);
+            for (let k = 0; k < respN; k++) {
+              const mag = Math.max(1e-4, diagState.respMag[k]);
+              const db = 20 * Math.log10(mag);
+              ctx2d.lineTo(freqToX(diagState.respFreqs[k]), filterDbToY(db));
+            }
+            ctx2d.lineTo(freqToX(diagState.respFreqs[respN - 1]), baselineY);
+            ctx2d.closePath();
+            ctx2d.fillStyle = curveFill;
+            ctx2d.fill();
+
+            // Kontrastreiche Filter-Konturlinie
+            ctx2d.beginPath();
+            for (let k = 0; k < respN; k++) {
+              const mag = Math.max(1e-4, diagState.respMag[k]);
+              const db = 20 * Math.log10(mag);
+              const x = freqToX(diagState.respFreqs[k]);
+              const y = filterDbToY(db);
+              if (k === 0) ctx2d.moveTo(x, y);
+              else ctx2d.lineTo(x, y);
+            }
+            ctx2d.strokeStyle = curveStroke;
+            ctx2d.lineWidth = 2.2;
+            ctx2d.stroke();
+          }
+          ctx2d.restore();
         }
 
         // Vertikale Marker-Linie für aktuelle Sweep-/Notch-Filterfrequenz
@@ -4271,6 +4461,14 @@
             applySoundSettingsToAudioGraph(false);
           });
         }
+        const rngDiagDeltaGain = document.getElementById('rngDiagDeltaGain');
+        if (rngDiagDeltaGain) {
+          rngDiagDeltaGain.addEventListener('input', function () {
+            diagState.deltaGainDb = Math.max(0, Math.min(24, parseFloat(rngDiagDeltaGain.value) || 12));
+            syncAudioDiagUi();
+            applySoundSettingsToAudioGraph(false);
+          });
+        }
         const rngDiagLoopSec = document.getElementById('rngDiagLoopSec');
         if (rngDiagLoopSec) {
           rngDiagLoopSec.addEventListener('input', function () {
@@ -4446,11 +4644,35 @@
               toggleDiagStrumLoop();
               return;
 
+            case 'diag-monitor-mode': {
+              const mon = actionEl.getAttribute('data-mon');
+              if (mon === 'normal' || mon === 'delta' || mon === 'bypass') {
+                diagState.monitorMode = mon;
+                if (mon === 'normal' && diagState.filterMode === 'bypass') {
+                  diagState.filterMode = 'notch';
+                  diagState.gainDb = -24.0;
+                }
+                syncAudioDiagUi();
+                applySoundSettingsToAudioGraph(false);
+                if (mon === 'delta') {
+                  showToast('🎧 Delta-Solo aktiv — du hörst nur das isolierte Filterband.');
+                }
+              }
+              return;
+            }
+
             case 'diag-filter-mode': {
               const m = actionEl.getAttribute('data-mode');
               diagState.filterMode = m;
-              if (m === 'boost') diagState.gainDb = 15.0;
-              else if (m === 'notch') diagState.gainDb = -24.0;
+              if (m === 'boost') {
+                diagState.gainDb = 15.0;
+                if (diagState.monitorMode === 'bypass') diagState.monitorMode = 'normal';
+              } else if (m === 'notch') {
+                diagState.gainDb = -24.0;
+                if (diagState.monitorMode === 'bypass') diagState.monitorMode = 'normal';
+              } else if (m === 'bypass' && diagState.monitorMode === 'normal') {
+                diagState.monitorMode = 'bypass';
+              }
               syncAudioDiagUi();
               applySoundSettingsToAudioGraph(false);
               return;
