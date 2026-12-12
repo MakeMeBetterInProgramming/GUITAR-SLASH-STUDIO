@@ -512,6 +512,67 @@
       pointer-events: none;
       z-index: 0;
       border-radius: 13px;
+      transition: opacity 0.9s ease;
+    }
+
+    .web-photo-bg {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      animation: webKenBurns 36s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .web-photo-bg.active {
+      opacity: 0.48;
+    }
+
+    @keyframes webKenBurns {
+      0%   { transform: scale(1.00) translate(0%, 0%); }
+      50%  { transform: scale(1.06) translate(-1.4%, -1.0%); }
+      100% { transform: scale(1.09) translate(1.2%, 1.0%); }
+    }
+
+    .web-photo-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 13px;
+      background: radial-gradient(circle, rgba(6, 10, 18, 0.45) 0%, rgba(4, 6, 12, 0.88) 100%);
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .web-photo-vignette.active {
+      opacity: 1;
+    }
+
+    .stage-bg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+    }
+
+    .stage-bg-bar button {
+      padding: 4px 8px;
+      min-height: 27px;
+      font-size: 0.72rem;
+      white-space: nowrap;
     }
 
     #spiderSvgContainer {
@@ -1555,9 +1616,22 @@
           </div>
         </div>
 
+        <!-- KOMPAKTER BÜHNEN-HINTERGRUND-WÄHLER -->
+        <div class="stage-bg-bar" aria-label="Bühnen-Hintergrund wählen">
+          <span style="font-size:0.74rem; font-weight:700; color:var(--brass-bright); margin-right:2px; white-space:nowrap;">🎭 Bühne:</span>
+          <button type="button" class="btn-active-pill" data-action="set-stage-bg" data-bg="random">🎲 Zufall (Alle)</button>
+          <button type="button" data-action="set-stage-bg" data-bg="concert_guitar">🎸 Konzertgitarre</button>
+          <button type="button" data-action="set-stage-bg" data-bg="opera_house">🏛️ Opernhaus</button>
+          <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra">🎻 Orchester</button>
+          <button type="button" data-action="set-stage-bg" data-bg="chamber_hall">🎼 Kammermusik</button>
+          <button type="button" data-action="set-stage-bg" data-bg="island">🏝️ Inselwelt</button>
+        </div>
+
         <div id="spiderGrid" class="spider-grid">
           <!-- LINKS: SVG SPINNENNETZ -->
           <div id="webStage" class="web-stage">
+            <div id="webStagePhotoBg" class="web-photo-bg" aria-hidden="true"></div>
+            <div id="webStageVignette" class="web-photo-vignette" aria-hidden="true"></div>
             <svg id="webWorldBackdropSvg" class="web-world-svg" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <button id="btnWebStageReset" type="button" class="web-stage-reset-badge" data-action="reset-web-stage-scale" title="Bühnengröße auf 100 % (1:1) zurücksetzen">100 % · 1:1</button>
             <div id="spiderSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
@@ -2052,6 +2126,8 @@
         webRotZ: 0,
         webRotateSpace: false,
         webStageScale: 1.0,
+        stageBgMode: 'random',
+        stageBgActiveKey: 'concert_guitar',
         centerSymbol: 'Em',
         inspectedSymbol: 'Em',
         inspectedRole: 'Zentrum',
@@ -3461,6 +3537,73 @@
         if (!btn) return;
         btn.textContent = state.webRotateSpace ? '🌀 Rotation / Space: EIN' : '🌀 Rotation / Space: AUS';
         btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
+      }
+
+      // Fotorealistische Konzert-, Opernhaus-, Orchester- & Kammermusik-Hintergründe + Inselwelt
+      const STAGE_BG_SCENES = {
+        concert_guitar:     { label: 'Konzertgitarre', url: './assets/stage-bg/concert_guitar.webp' },
+        opera_house:        { label: 'Opernhaus',      url: './assets/stage-bg/opera_house.webp' },
+        symphony_orchestra: { label: 'Orchester',      url: './assets/stage-bg/symphony_orchestra.webp' },
+        chamber_hall:       { label: 'Kammermusik',    url: './assets/stage-bg/chamber_hall.webp' },
+        island:             { label: 'Inselwelt',      url: null }
+      };
+      const STAGE_BG_KEYS = ['concert_guitar', 'opera_house', 'symphony_orchestra', 'chamber_hall', 'island'];
+      let stageBgRandomTimer = null;
+
+      function applyStageBackdropScene(sceneKey) {
+        const scene = STAGE_BG_SCENES[sceneKey] || STAGE_BG_SCENES.concert_guitar;
+        state.stageBgActiveKey = sceneKey in STAGE_BG_SCENES ? sceneKey : 'concert_guitar';
+
+        const photoEl = document.getElementById('webStagePhotoBg');
+        const vigEl = document.getElementById('webStageVignette');
+        const worldEl = document.getElementById('webWorldBackdropSvg');
+
+        if (scene.url) {
+          if (photoEl) {
+            photoEl.style.backgroundImage = 'url("' + scene.url + '")';
+            photoEl.classList.add('active');
+          }
+          if (vigEl) vigEl.classList.add('active');
+          if (worldEl) worldEl.style.opacity = '0';
+        } else {
+          if (photoEl) photoEl.classList.remove('active');
+          if (vigEl) vigEl.classList.remove('active');
+          if (worldEl) worldEl.style.opacity = '1';
+        }
+      }
+
+      function setStageBgMode(mode, announce) {
+        state.stageBgMode = mode || 'random';
+        if (stageBgRandomTimer !== null) {
+          clearInterval(stageBgRandomTimer);
+          stageBgRandomTimer = null;
+        }
+
+        document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
+          btn.classList.toggle('btn-active-pill', btn.getAttribute('data-bg') === state.stageBgMode);
+        });
+
+        if (state.stageBgMode === 'random') {
+          const pickNext = function () {
+            const pool = STAGE_BG_KEYS.filter(function (k) { return k !== state.stageBgActiveKey; });
+            const chosen = pool[Math.floor(Math.random() * pool.length)] || 'concert_guitar';
+            if (chosen === 'island') generateRandomWorld(false);
+            applyStageBackdropScene(chosen);
+          };
+          pickNext();
+          stageBgRandomTimer = setInterval(function () {
+            if (state.activeTab === 'spider' && state.stageBgMode === 'random') {
+              pickNext();
+            }
+          }, 18000);
+          if (announce) showToast('🎭 Bühnen-Zufallswechsel aktiv (alle Szenen).');
+        } else {
+          if (state.stageBgMode === 'island') generateRandomWorld(false);
+          applyStageBackdropScene(state.stageBgMode);
+          if (announce && STAGE_BG_SCENES[state.stageBgMode]) {
+            showToast('🎭 Bühne: ' + STAGE_BG_SCENES[state.stageBgMode].label);
+          }
+        }
       }
 
       // Lebendige, zufällig animierte Ozean-, Insel-, Berg-, See-, Wolken- & Fischwelt (60 fps ohne DOM-Neuschreiben)
@@ -6249,7 +6392,12 @@
               return;
 
             case 'generate-new-world':
+              setStageBgMode('island', false);
               generateRandomWorld(true);
+              return;
+
+            case 'set-stage-bg':
+              setStageBgMode(actionEl.getAttribute('data-bg'), true);
               return;
 
             case 'reset-web-stage-scale':
@@ -6754,6 +6902,7 @@
         initEventListeners();
         generateRandomWorld(false);
         startWorldAnimation();
+        setStageBgMode('random', false);
         setCenterChord('Em', false);
         renderPortraitFretboardEditor();
         renderSketchDock();
