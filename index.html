@@ -3454,60 +3454,69 @@
 
         let svg = '<svg class="web-svg" viewBox="0 0 520 ' + (is3D ? 430 : 460) + '">';
 
-        // Gemeinsame SVG-Defs: Erdkugel (2D & 3D) + 3D-Glaskugeln
+        // Gemeinsame SVG-Defs: Soft-Glow-Filter, Erdkugel (2D & 3D) + samtige 5-Stufen-3D-Glaskugeln
         svg += '<defs>' +
+          '<filter id="orbSelectGlow" x="-45%" y="-45%" width="190%" height="190%">' +
+            '<feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur"/>' +
+            '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+          '</filter>' +
           '<clipPath id="earthClip"><circle cx="0" cy="0" r="46"/></clipPath>' +
           '<radialGradient id="earthAtmoGrad" cx="50%" cy="50%" r="50%">' +
-            '<stop offset="68%" stop-color="rgba(56, 189, 248, 0.42)"/>' +
-            '<stop offset="86%" stop-color="rgba(14, 165, 233, 0.16)"/>' +
+            '<stop offset="62%" stop-color="rgba(125, 211, 252, 0.45)"/>' +
+            '<stop offset="78%" stop-color="rgba(56, 189, 248, 0.20)"/>' +
+            '<stop offset="91%" stop-color="rgba(14, 165, 233, 0.06)"/>' +
             '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
           '</radialGradient>' +
-          '<radialGradient id="earthOceanGrad" cx="32%" cy="28%" r="72%" fx="28%" fy="22%">' +
-            '<stop offset="0%" stop-color="#60a5fa"/>' +
-            '<stop offset="32%" stop-color="#0284c7"/>' +
-            '<stop offset="72%" stop-color="#1e3a8a"/>' +
-            '<stop offset="100%" stop-color="#07142b"/>' +
+          '<radialGradient id="earthOceanGrad" cx="32%" cy="28%" r="72%" fx="32%" fy="28%">' +
+            '<stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.96"/>' +
+            '<stop offset="28%" stop-color="#0284c7" stop-opacity="0.94"/>' +
+            '<stop offset="62%" stop-color="#1e3a8a" stop-opacity="0.92"/>' +
+            '<stop offset="86%" stop-color="#0c1d42" stop-opacity="0.86"/>' +
+            '<stop offset="100%" stop-color="#061229" stop-opacity="0.62"/>' +
           '</radialGradient>' +
           '<radialGradient id="earthShadeGrad" cx="30%" cy="26%" r="72%">' +
-            '<stop offset="0%" stop-color="rgba(255, 255, 255, 0.10)"/>' +
-            '<stop offset="55%" stop-color="rgba(4, 12, 28, 0.08)"/>' +
-            '<stop offset="100%" stop-color="rgba(2, 8, 22, 0.62)"/>' +
+            '<stop offset="0%" stop-color="rgba(255, 255, 255, 0.08)"/>' +
+            '<stop offset="58%" stop-color="rgba(4, 12, 28, 0.08)"/>' +
+            '<stop offset="100%" stop-color="rgba(2, 8, 22, 0.56)"/>' +
           '</radialGradient>' +
           '<radialGradient id="earthTextVignette" cx="50%" cy="50%" r="50%">' +
-            '<stop offset="0%" stop-color="rgba(4, 10, 22, 0.56)"/>' +
-            '<stop offset="65%" stop-color="rgba(4, 10, 22, 0.24)"/>' +
+            '<stop offset="0%" stop-color="rgba(4, 10, 22, 0.54)"/>' +
+            '<stop offset="65%" stop-color="rgba(4, 10, 22, 0.22)"/>' +
             '<stop offset="100%" stop-color="rgba(4, 10, 22, 0)"/>' +
           '</radialGradient>';
 
         if (is3D) {
-          // Halbtransparente 3D-Glaskugel-Gradienten (stop-opacity 0.68..0.84) + Bühnen-Glow
+          // Samtige 5-Stufen-Radial-Gradienten mit weichem Randabfall (stop-opacity: 0.45 außen)
           svg += '<radialGradient id="web3dStageGlow" cx="50%" cy="48%" r="54%">' +
-              '<stop offset="0%" stop-color="rgba(45, 212, 191, 0.16)"/>' +
-              '<stop offset="48%" stop-color="rgba(212, 165, 90, 0.08)"/>' +
+              '<stop offset="0%" stop-color="rgba(45, 212, 191, 0.14)"/>' +
+              '<stop offset="48%" stop-color="rgba(212, 165, 90, 0.07)"/>' +
               '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
             '</radialGradient>' +
             '<radialGradient id="web3dGroundShadow" cx="50%" cy="50%" r="50%">' +
-              '<stop offset="0%" stop-color="rgba(0, 0, 0, 0.42)"/>' +
-              '<stop offset="65%" stop-color="rgba(0, 0, 0, 0.14)"/>' +
+              '<stop offset="0%" stop-color="rgba(0, 0, 0, 0.38)"/>' +
+              '<stop offset="60%" stop-color="rgba(0, 0, 0, 0.12)"/>' +
               '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
             '</radialGradient>' +
-            '<radialGradient id="orbGradCenter" cx="34%" cy="28%" r="68%" fx="30%" fy="22%">' +
-              '<stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.86"/>' +
-              '<stop offset="30%" stop-color="#14b8a6" stop-opacity="0.78"/>' +
-              '<stop offset="70%" stop-color="#0f4c5c" stop-opacity="0.74"/>' +
-              '<stop offset="100%" stop-color="#071922" stop-opacity="0.82"/>' +
+            '<radialGradient id="orbGradCenter" cx="34%" cy="28%" r="68%" fx="32%" fy="28%">' +
+              '<stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.86"/>' +
+              '<stop offset="28%" stop-color="#14b8a6" stop-opacity="0.80"/>' +
+              '<stop offset="58%" stop-color="#0f5c63" stop-opacity="0.72"/>' +
+              '<stop offset="84%" stop-color="#09303b" stop-opacity="0.58"/>' +
+              '<stop offset="100%" stop-color="#051820" stop-opacity="0.45"/>' +
             '</radialGradient>' +
-            '<radialGradient id="orbGradInner" cx="34%" cy="28%" r="68%" fx="28%" fy="22%">' +
-              '<stop offset="0%" stop-color="#99f6e4" stop-opacity="0.84"/>' +
-              '<stop offset="30%" stop-color="#0d9488" stop-opacity="0.74"/>' +
-              '<stop offset="72%" stop-color="#114b53" stop-opacity="0.70"/>' +
-              '<stop offset="100%" stop-color="#071e24" stop-opacity="0.78"/>' +
+            '<radialGradient id="orbGradInner" cx="34%" cy="28%" r="68%" fx="32%" fy="28%">' +
+              '<stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.86"/>' +
+              '<stop offset="26%" stop-color="#2dd4bf" stop-opacity="0.78"/>' +
+              '<stop offset="58%" stop-color="#0f766e" stop-opacity="0.72"/>' +
+              '<stop offset="84%" stop-color="#0b3e45" stop-opacity="0.60"/>' +
+              '<stop offset="100%" stop-color="#051a20" stop-opacity="0.45"/>' +
             '</radialGradient>' +
-            '<radialGradient id="orbGradOuter" cx="34%" cy="28%" r="68%" fx="28%" fy="22%">' +
-              '<stop offset="0%" stop-color="#fef3c7" stop-opacity="0.84"/>' +
-              '<stop offset="30%" stop-color="#dfa84c" stop-opacity="0.74"/>' +
-              '<stop offset="72%" stop-color="#8b5a1e" stop-opacity="0.70"/>' +
-              '<stop offset="100%" stop-color="#2c1907" stop-opacity="0.78"/>' +
+            '<radialGradient id="orbGradOuter" cx="34%" cy="28%" r="68%" fx="32%" fy="28%">' +
+              '<stop offset="0%" stop-color="#fef9c3" stop-opacity="0.86"/>' +
+              '<stop offset="26%" stop-color="#e5b869" stop-opacity="0.78"/>' +
+              '<stop offset="58%" stop-color="#a87128" stop-opacity="0.72"/>' +
+              '<stop offset="84%" stop-color="#5a3610" stop-opacity="0.60"/>' +
+              '<stop offset="100%" stop-color="#241305" stop-opacity="0.45"/>' +
             '</radialGradient>';
         }
         svg += '</defs>';
@@ -3568,13 +3577,19 @@
 
           let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + groupOp + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
           if (is3D) {
-            g += '<ellipse cx="0" cy="37" rx="22" ry="6" fill="url(#web3dGroundShadow)"/>';
-            g += '<circle cx="0" cy="0" r="33" fill="url(#orbGradOuter)" fill-opacity="' + fillOp + '" stroke="' + (sel ? '#fff7d6' : 'rgba(255, 226, 158, 0.72)') + '" stroke-width="' + (sel ? 2.8 : 1.5) + '"/>';
-            g += '<ellipse cx="-10" cy="-14" rx="11.5" ry="5.5" transform="rotate(-24 -10 -14)" fill="rgba(255, 255, 255, 0.52)"/>';
+            g += '<ellipse cx="0" cy="38" rx="23" ry="6.5" fill="url(#web3dGroundShadow)"/>';
+            if (sel) {
+              g += '<circle cx="0" cy="0" r="36" fill="none" stroke="rgba(253, 230, 138, 0.52)" stroke-width="2.6" filter="url(#orbSelectGlow)"/>';
+            }
+            g += '<circle cx="0" cy="0" r="33" fill="url(#orbGradOuter)" fill-opacity="' + fillOp + '" stroke="' + (sel ? 'rgba(255, 248, 220, 0.85)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
+            g += '<ellipse cx="-10" cy="-14" rx="11.5" ry="5.5" transform="rotate(-24 -10 -14)" fill="rgba(255, 255, 255, 0.28)"/>';
             g += '<text class="orb-label-main" x="0" y="-1" fill="#fffbeb" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
             g += '<text class="orb-label-sub" x="0" y="12" fill="#fde68a" font-size="7.8" font-weight="600" text-anchor="middle">' + node.role + '</text>';
           } else {
-            g += '<rect x="-43" y="-21" width="86" height="42" rx="10" fill="var(--svg-node-outer-fill)" stroke="' + (sel ? 'var(--brass-bright)' : 'var(--brass-main)') + '" stroke-width="' + (sel ? 2.6 : 1.4) + '"/>';
+            if (sel) {
+              g += '<rect x="-45" y="-23" width="90" height="46" rx="12" fill="none" stroke="rgba(253, 230, 138, 0.50)" stroke-width="2.2" filter="url(#orbSelectGlow)"/>';
+            }
+            g += '<rect x="-43" y="-21" width="86" height="42" rx="10" fill="var(--svg-node-outer-fill)" stroke="' + (sel ? 'rgba(253, 230, 138, 0.85)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
             g += '<text x="0" y="-2" fill="var(--brass-bright)" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
             g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
           }
@@ -3605,13 +3620,19 @@
 
           let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + groupOp + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
           if (is3D) {
-            g += '<ellipse cx="0" cy="38" rx="23" ry="6.5" fill="url(#web3dGroundShadow)"/>';
-            g += '<circle cx="0" cy="0" r="34" fill="url(#orbGradInner)" fill-opacity="' + fillOp + '" stroke="' + (sel ? '#ffffff' : 'rgba(153, 246, 228, 0.74)') + '" stroke-width="' + (sel ? 2.8 : 1.5) + '"/>';
-            g += '<ellipse cx="-11" cy="-14" rx="12" ry="5.8" transform="rotate(-24 -11 -14)" fill="rgba(255, 255, 255, 0.54)"/>';
+            g += '<ellipse cx="0" cy="39" rx="24" ry="6.5" fill="url(#web3dGroundShadow)"/>';
+            if (sel) {
+              g += '<circle cx="0" cy="0" r="37" fill="none" stroke="rgba(153, 246, 228, 0.55)" stroke-width="2.6" filter="url(#orbSelectGlow)"/>';
+            }
+            g += '<circle cx="0" cy="0" r="34" fill="url(#orbGradInner)" fill-opacity="' + fillOp + '" stroke="' + (sel ? 'rgba(255, 255, 255, 0.88)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
+            g += '<ellipse cx="-11" cy="-14" rx="12" ry="5.8" transform="rotate(-24 -11 -14)" fill="rgba(255, 255, 255, 0.28)"/>';
             g += '<text class="orb-label-main" x="0" y="-1" fill="#ffffff" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
             g += '<text class="orb-label-sub" x="0" y="12" fill="#ccfbf1" font-size="8" font-weight="600" text-anchor="middle">' + node.role + '</text>';
           } else {
-            g += '<rect x="-41" y="-21" width="82" height="42" rx="10" fill="var(--svg-node-inner-fill)" stroke="' + (sel ? 'var(--ivory-main)' : 'var(--teal-accent)') + '" stroke-width="' + (sel ? 2.6 : 1.5) + '"/>';
+            if (sel) {
+              g += '<rect x="-43" y="-23" width="86" height="46" rx="12" fill="none" stroke="rgba(153, 246, 228, 0.50)" stroke-width="2.2" filter="url(#orbSelectGlow)"/>';
+            }
+            g += '<rect x="-41" y="-21" width="82" height="42" rx="10" fill="var(--svg-node-inner-fill)" stroke="' + (sel ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
             g += '<text x="0" y="-2" fill="var(--ivory-main)" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
             g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
           }
@@ -3646,8 +3667,11 @@
         if (is3D) {
           centerG += '<ellipse cx="0" cy="52" rx="34" ry="9" fill="url(#web3dGroundShadow)"/>';
         }
-        // Atmosphären-Halo
-        centerG += '<circle cx="0" cy="0" r="54" fill="url(#earthAtmoGrad)"/>';
+        // Weich auslaufender Atmosphären-Halo (opacity 0.45 -> 0, ohne harten Rahmen)
+        centerG += '<circle cx="0" cy="0" r="58" fill="url(#earthAtmoGrad)"/>';
+        if (centerSel) {
+          centerG += '<circle cx="0" cy="0" r="48" fill="none" stroke="rgba(253, 230, 138, 0.48)" stroke-width="2.6" filter="url(#orbSelectGlow)"/>';
+        }
         // Ozean-Basis
         centerG += '<circle cx="0" cy="0" r="46" fill="url(#earthOceanGrad)"/>';
         // Rotierende Kontinente & Wolken innerhalb #earthClip
@@ -3656,14 +3680,16 @@
         centerG += '<g class="earth-continents" transform="translate(' + (earthShift + 180).toFixed(1) + ',0)">' + continentsStrip + '</g>';
         centerG += '<g transform="translate(' + cloudShift.toFixed(1) + ',0)">' + cloudsStrip + '</g>';
         centerG += '<g transform="translate(' + (cloudShift + 180).toFixed(1) + ',0)">' + cloudsStrip + '</g>';
-        // 3D-Tag/Nacht-Kugelschatten & Specular-Highlight
+        // 3D-Tag/Nacht-Kugelschatten & zartes Specular-Highlight
         centerG += '<circle cx="0" cy="0" r="46" fill="url(#earthShadeGrad)"/>';
-        centerG += '<ellipse cx="-15" cy="-19" rx="15" ry="7.2" transform="rotate(-24 -15 -19)" fill="rgba(255, 255, 255, 0.44)"/>';
+        centerG += '<ellipse cx="-15" cy="-19" rx="15" ry="7.2" transform="rotate(-24 -15 -19)" fill="rgba(255, 255, 255, 0.28)"/>';
         // Dezente dunkle Lesbarkeits-Vignette hinter dem Text
         centerG += '<circle cx="0" cy="1" r="36" fill="url(#earthTextVignette)"/>';
         centerG += '</g>';
-        // Feiner Atmosphären-/Auswahl-Rand
-        centerG += '<circle cx="0" cy="0" r="46" fill="none" stroke="' + (centerSel ? '#fde68a' : '#7dd3fc') + '" stroke-width="' + (centerSel ? 3.2 : 2.2) + '"/>';
+        // Kein harter Rahmen — nur bei Auswahl ein hauchfeiner 1.1px Lichtsaum
+        if (centerSel) {
+          centerG += '<circle cx="0" cy="0" r="46" fill="none" stroke="rgba(253, 230, 138, 0.72)" stroke-width="1.1"/>';
+        }
         // Gestochen scharfe Beschriftung
         centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#bae6fd" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
         centerG += '<text class="orb-label-main" x="0" y="5" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
