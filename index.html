@@ -3454,10 +3454,34 @@
 
         let svg = '<svg class="web-svg" viewBox="0 0 520 ' + (is3D ? 430 : 460) + '">';
 
+        // Gemeinsame SVG-Defs: Erdkugel (2D & 3D) + 3D-Glaskugeln
+        svg += '<defs>' +
+          '<clipPath id="earthClip"><circle cx="0" cy="0" r="46"/></clipPath>' +
+          '<radialGradient id="earthAtmoGrad" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="68%" stop-color="rgba(56, 189, 248, 0.42)"/>' +
+            '<stop offset="86%" stop-color="rgba(14, 165, 233, 0.16)"/>' +
+            '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="earthOceanGrad" cx="32%" cy="28%" r="72%" fx="28%" fy="22%">' +
+            '<stop offset="0%" stop-color="#60a5fa"/>' +
+            '<stop offset="32%" stop-color="#0284c7"/>' +
+            '<stop offset="72%" stop-color="#1e3a8a"/>' +
+            '<stop offset="100%" stop-color="#07142b"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="earthShadeGrad" cx="30%" cy="26%" r="72%">' +
+            '<stop offset="0%" stop-color="rgba(255, 255, 255, 0.10)"/>' +
+            '<stop offset="55%" stop-color="rgba(4, 12, 28, 0.08)"/>' +
+            '<stop offset="100%" stop-color="rgba(2, 8, 22, 0.62)"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="earthTextVignette" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="0%" stop-color="rgba(4, 10, 22, 0.56)"/>' +
+            '<stop offset="65%" stop-color="rgba(4, 10, 22, 0.24)"/>' +
+            '<stop offset="100%" stop-color="rgba(4, 10, 22, 0)"/>' +
+          '</radialGradient>';
+
         if (is3D) {
           // Halbtransparente 3D-Glaskugel-Gradienten (stop-opacity 0.68..0.84) + Bühnen-Glow
-          svg += '<defs>' +
-            '<radialGradient id="web3dStageGlow" cx="50%" cy="48%" r="54%">' +
+          svg += '<radialGradient id="web3dStageGlow" cx="50%" cy="48%" r="54%">' +
               '<stop offset="0%" stop-color="rgba(45, 212, 191, 0.16)"/>' +
               '<stop offset="48%" stop-color="rgba(212, 165, 90, 0.08)"/>' +
               '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
@@ -3484,8 +3508,11 @@
               '<stop offset="30%" stop-color="#dfa84c" stop-opacity="0.74"/>' +
               '<stop offset="72%" stop-color="#8b5a1e" stop-opacity="0.70"/>' +
               '<stop offset="100%" stop-color="#2c1907" stop-opacity="0.78"/>' +
-            '</radialGradient>' +
-          '</defs>';
+            '</radialGradient>';
+        }
+        svg += '</defs>';
+
+        if (is3D) {
 
           svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="248" ry="190" fill="url(#web3dStageGlow)"/>';
           // Echt 3D-projizierte Orbital-Ringe (drehen sich um alle 3 Raumachsen mit!)
@@ -3597,20 +3624,50 @@
         const pCenterNode = is3D
           ? project3DPoint(0, -18, 0, rotX, rotY, rotZ, cx, cy)
           : { sx: cx, sy: cy, z: 0, scale: 1.0 };
-        let centerG = '<g class="web-node" transform="translate(' + pCenterNode.sx.toFixed(1) + ',' + pCenterNode.sy.toFixed(1) + ') scale(' + pCenterNode.scale.toFixed(3) + ')" opacity="1.00" data-web-symbol="' + centerDisp + '" data-web-role="Zentrum">';
+
+        // Nahtlose Eigenrotation der Kontinente & Wolkenstreifen über die Erdkugel
+        const earthNorm = (((rotY % 360) + 360) % 360) / 360;
+        const earthShift = -(earthNorm * 180);
+        const cloudShift = -(((earthNorm * 1.25) % 1) * 180);
+        const continentsStrip =
+          // Amerika (links)
+          '<path d="M-76,-28 C-68,-34 -56,-30 -52,-20 C-48,-12 -58,-4 -54,4 C-46,12 -44,24 -52,32 C-60,36 -66,24 -68,14 C-72,4 -82,-12 -76,-28 Z" fill="#34d399" fill-opacity="0.62"/>' +
+          // Europa & Afrika (Mitte)
+          '<path d="M-18,-30 C-4,-34 14,-28 18,-18 C12,-10 22,-4 24,8 C22,22 10,34 0,32 C-8,28 -10,14 -16,6 C-24,-2 -26,-20 -18,-30 Z" fill="#10b981" fill-opacity="0.66"/>' +
+          '<path d="M-4,-8 C8,-12 18,-4 16,8 C14,18 6,24 -2,20 C-8,14 -10,-2 -4,-8 Z" fill="#d97706" fill-opacity="0.32"/>' +
+          // Asien & Australien (rechts)
+          '<path d="M36,-28 C52,-34 74,-26 84,-14 C88,-4 78,6 68,8 C58,10 44,4 38,-6 C32,-14 30,-22 36,-28 Z" fill="#34d399" fill-opacity="0.60"/>' +
+          '<path d="M64,16 C74,14 84,20 82,28 C78,34 66,34 62,26 C60,22 60,18 64,16 Z" fill="#eab308" fill-opacity="0.46"/>';
+        const cloudsStrip =
+          '<path d="M-70,-16 Q-40,-22 -14,-14 Q16,-6 44,-16 Q72,-24 94,-14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M-54,18 Q-20,10 12,18 Q44,26 78,16" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3.6" stroke-linecap="round"/>';
+
+        let centerG = '<g class="web-node earth-center-node" transform="translate(' + pCenterNode.sx.toFixed(1) + ',' + pCenterNode.sy.toFixed(1) + ') scale(' + pCenterNode.scale.toFixed(3) + ')" opacity="1.00" data-web-symbol="' + centerDisp + '" data-web-role="Zentrum">';
         if (is3D) {
-          centerG += '<ellipse cx="0" cy="50" rx="32" ry="8.5" fill="url(#web3dGroundShadow)"/>';
-          centerG += '<circle cx="0" cy="0" r="46" fill="url(#orbGradCenter)" fill-opacity="0.82" stroke="' + (centerSel ? '#fde68a' : '#5eead4') + '" stroke-width="3.0"/>';
-          centerG += '<ellipse cx="-14" cy="-19" rx="15.5" ry="7.5" transform="rotate(-24 -14 -19)" fill="rgba(255, 255, 255, 0.54)"/>';
-          centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#99f6e4" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
-          centerG += '<text class="orb-label-main" x="0" y="5" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
-          centerG += '<text class="orb-label-sub" x="0" y="21" fill="#fde68a" font-size="9.2" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
-        } else {
-          centerG += '<circle cx="0" cy="0" r="45" fill="var(--svg-center-fill)" stroke="' + (centerSel ? 'var(--brass-bright)' : 'var(--teal-accent)') + '" stroke-width="3.2"/>';
-          centerG += '<text x="0" y="-15" fill="var(--teal-accent)" font-size="8.5" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
-          centerG += '<text x="0" y="5" fill="var(--ivory-main)" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
-          centerG += '<text x="0" y="20" fill="var(--brass-bright)" font-size="9.5" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
+          centerG += '<ellipse cx="0" cy="52" rx="34" ry="9" fill="url(#web3dGroundShadow)"/>';
         }
+        // Atmosphären-Halo
+        centerG += '<circle cx="0" cy="0" r="54" fill="url(#earthAtmoGrad)"/>';
+        // Ozean-Basis
+        centerG += '<circle cx="0" cy="0" r="46" fill="url(#earthOceanGrad)"/>';
+        // Rotierende Kontinente & Wolken innerhalb #earthClip
+        centerG += '<g clip-path="url(#earthClip)">';
+        centerG += '<g class="earth-continents" transform="translate(' + earthShift.toFixed(1) + ',0)">' + continentsStrip + '</g>';
+        centerG += '<g class="earth-continents" transform="translate(' + (earthShift + 180).toFixed(1) + ',0)">' + continentsStrip + '</g>';
+        centerG += '<g transform="translate(' + cloudShift.toFixed(1) + ',0)">' + cloudsStrip + '</g>';
+        centerG += '<g transform="translate(' + (cloudShift + 180).toFixed(1) + ',0)">' + cloudsStrip + '</g>';
+        // 3D-Tag/Nacht-Kugelschatten & Specular-Highlight
+        centerG += '<circle cx="0" cy="0" r="46" fill="url(#earthShadeGrad)"/>';
+        centerG += '<ellipse cx="-15" cy="-19" rx="15" ry="7.2" transform="rotate(-24 -15 -19)" fill="rgba(255, 255, 255, 0.44)"/>';
+        // Dezente dunkle Lesbarkeits-Vignette hinter dem Text
+        centerG += '<circle cx="0" cy="1" r="36" fill="url(#earthTextVignette)"/>';
+        centerG += '</g>';
+        // Feiner Atmosphären-/Auswahl-Rand
+        centerG += '<circle cx="0" cy="0" r="46" fill="none" stroke="' + (centerSel ? '#fde68a' : '#7dd3fc') + '" stroke-width="' + (centerSel ? 3.2 : 2.2) + '"/>';
+        // Gestochen scharfe Beschriftung
+        centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#bae6fd" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
+        centerG += '<text class="orb-label-main" x="0" y="5" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
+        centerG += '<text class="orb-label-sub" x="0" y="21" fill="#fde68a" font-size="9.2" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
         centerG += '</g>';
         renderNodes.push({ depth: pCenterNode.z, svg: centerG });
 
