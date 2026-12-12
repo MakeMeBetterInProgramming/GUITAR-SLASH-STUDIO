@@ -1727,14 +1727,14 @@
       <!-- VOLLBANDIGES 3D-WASSERFALL-SPEKTROGRAMM (40 Hz - 16 kHz × ZEIT × ENERGIE) -->
       <div class="diag-section" style="display:flex; flex-direction:column; gap:7px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
-          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">3D-Wasserfall-Spektrogramm (40 Hz – 16 kHz · Zeitverlauf 0 – 2500 ms)</span>
+          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">3D-Wasserfall-Spektrogramm (40 Hz – 16 kHz · Zeitverlauf 0 – 9 s)</span>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
             <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; color:var(--ivory-muted); cursor:pointer;">
               <input id="chkDiagHarmonics" type="checkbox" checked style="accent-color:var(--brass-main);" />
               <span>Harmonische (2×, 3×, 4× f₀)</span>
             </label>
             <button id="btnDiagFreeze" type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-toggle-freeze">⏸ Spektrogramm einfrieren</button>
-            <button id="btnDiagRecordWav" type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-record-wav">⬇ 3s WAV (48 kHz) aufnehmen &amp; speichern</button>
+            <button id="btnDiagRecordWav" type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-record-wav">⬇ 9s WAV (48 kHz) aufnehmen &amp; speichern</button>
           </div>
         </div>
         <div class="diag-waterfall-wrap">
@@ -4043,9 +4043,9 @@
         const btnWav = document.getElementById('btnDiagRecordWav');
         if (btnWav) {
           btnWav.disabled = !!diagState.recordingWav;
-          btnWav.textContent = diagState.recordingWav
-            ? '⏺ Aufnahme läuft (3 s)…'
-            : '⬇ 3s WAV (48 kHz) aufnehmen & speichern';
+          if (!diagState.recordingWav) {
+            btnWav.textContent = '⬇ 9s WAV (48 kHz) aufnehmen & speichern';
+          }
         }
       }
 
@@ -4169,12 +4169,22 @@
         diagState.recordingWav = true;
         syncAudioDiagUi();
 
-        const durationSec = 3.0;
+        const durationSec = 9.0;
         const srcRate = ctx.sampleRate || 48000;
         const targetFrames = Math.ceil(srcRate * durationSec);
         const chunksL = [];
         const chunksR = [];
         let captured = 0;
+
+        const recStartPerf = performance.now();
+        const btnWav = document.getElementById('btnDiagRecordWav');
+        if (btnWav) btnWav.textContent = '⏺ Aufnahme läuft (0.0 / 9.0 s)…';
+        const progressTimer = setInterval(function () {
+          if (!diagState.recordingWav) return;
+          const elapsed = Math.min(durationSec, (performance.now() - recStartPerf) / 1000);
+          const b = document.getElementById('btnDiagRecordWav');
+          if (b) b.textContent = '⏺ Aufnahme läuft (' + elapsed.toFixed(1) + ' / 9.0 s)…';
+        }, 200);
 
         const recNode = ctx.createScriptProcessor(4096, 2, 2);
         const silentSink = ctx.createGain();
@@ -4184,6 +4194,7 @@
         const finalize = function () {
           if (finished) return;
           finished = true;
+          clearInterval(progressTimer);
           try {
             fx.outGain.disconnect(recNode);
             recNode.disconnect();
@@ -4206,7 +4217,7 @@
           const blob = encodeWav16BitStereo(outL, outR, 48000);
           const presetSlug = state.activeSoundPreset || 'custom';
           const modeSlug = diagState.monitorMode === 'delta' ? ('delta-' + Math.round(diagState.freq) + 'Hz') : diagState.monitorMode;
-          const fileName = 'guitar-slash-' + presetSlug + '-' + modeSlug + '-48kHz.wav';
+          const fileName = 'guitar-slash-' + presetSlug + '-' + modeSlug + '-9s-48kHz.wav';
 
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
@@ -4219,7 +4230,7 @@
 
           diagState.recordingWav = false;
           syncAudioDiagUi();
-          showToast('⬇ 3s WAV (48 kHz Stereo) gespeichert: ' + fileName);
+          showToast('⬇ 9s WAV (48 kHz Stereo) gespeichert: ' + fileName);
         };
 
         recNode.onaudioprocess = function (ev) {
@@ -4238,9 +4249,9 @@
         recNode.connect(silentSink);
         silentSink.connect(ctx.destination);
 
-        // Sofort einen Down-Strum des aktuellen Akkords für die 3s-Aufnahme auslösen
+        // Sofort einen Down-Strum des aktuellen Akkords für die 9s-Aufnahme auslösen
         playChordBySymbol(state.inspectedSymbol || state.centerSymbol, 'chord', state.activeLageIdx);
-        setTimeout(finalize, Math.round((durationSec + 0.35) * 1000));
+        setTimeout(finalize, Math.round((durationSec + 0.45) * 1000));
       }
 
       function drawDiagWaterfallAndScope() {
@@ -4252,7 +4263,7 @@
         const maxF = 16000;
         const logMin = Math.log10(minF);
         const logMax = Math.log10(maxF);
-        const maxTimeMs = 2500;
+        const maxTimeMs = 9000;
         const wfCols = 240;
 
         // 1. Aktuelles Spektrum- und Zeitdomänen-Frame aufnehmen (sofern nicht eingefroren)
@@ -4323,18 +4334,24 @@
           }
         }
 
-        // Millisekunden-Zeitskala (0, +50, +100, +200, +500, +1000, +1500, +2000 ms)
+        // Sekunden-/Millisekunden-Zeitskala (0 s, 1 s, 2 s, 3 s, 4.5 s, 6 s, 7.5 s, 9 s)
         wfCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
         wfCtx.lineWidth = 1;
         wfCtx.font = '9px monospace';
         wfCtx.fillStyle = 'rgba(235, 224, 204, 0.72)';
-        [0, 50, 100, 200, 500, 1000, 1500, 2000].forEach(function (ms) {
+        const formatTimeTick = function (ms) {
+          if (ms === 0) return '0 s';
+          const sec = ms / 1000;
+          return (sec % 1 === 0 ? sec.toFixed(0) : sec.toFixed(1)) + ' s';
+        };
+        [0, 1000, 2000, 3000, 4500, 6000, 7500, 9000].forEach(function (ms) {
           const y = timeToY(ms);
           wfCtx.beginPath();
           wfCtx.moveTo(0, y);
           wfCtx.lineTo(ww, y);
           wfCtx.stroke();
-          wfCtx.fillText(ms === 0 ? '0 ms' : '+' + ms + ' ms', 4, Math.min(wh - 18, y + 10));
+          const labelY = ms === 9000 ? Math.max(10, y - 3) : Math.min(wh - 18, y + 10);
+          wfCtx.fillText(formatTimeTick(ms), 4, labelY);
         });
 
         // Frequenz-Skala am unteren Rand
@@ -4406,7 +4423,8 @@
           }
           const chEl = document.getElementById('diagCrosshairInfo');
           if (chEl) {
-            chEl.textContent = 'Fadenkreuz: ' + hFreq + ' Hz · +' + hMs + ' ms · ' + (hDb !== null ? hDb.toFixed(1) + ' dB' : '— dB');
+            const secStr = (hMs / 1000).toFixed(2) + ' s';
+            chEl.textContent = 'Fadenkreuz: ' + hFreq + ' Hz · +' + hMs + ' ms (' + secStr + ') · ' + (hDb !== null ? hDb.toFixed(1) + ' dB' : '— dB');
           }
         }
 
@@ -4429,13 +4447,15 @@
 
         scCtx.font = '9px monospace';
         scCtx.fillStyle = 'rgba(235, 224, 204, 0.55)';
-        [0, 100, 250, 500, 1000, 1500, 2000].forEach(function (ms) {
+        [0, 1000, 2000, 3000, 4500, 6000, 7500, 9000].forEach(function (ms) {
           const x = (ms / maxTimeMs) * sw;
           scCtx.beginPath();
           scCtx.moveTo(x, 0);
           scCtx.lineTo(x, sh - 16);
           scCtx.stroke();
-          scCtx.fillText(ms + ' ms', Math.min(sw - 34, x + 2), sh - 4);
+          const sec = ms / 1000;
+          const lbl = (sec % 1 === 0 ? sec.toFixed(0) : sec.toFixed(1)) + ' s';
+          scCtx.fillText(lbl, Math.min(sw - 26, x + 2), sh - 4);
         });
 
         const scFrames = diagState.scopeFrames;
