@@ -473,9 +473,13 @@
        ========================================================================= */
     .spider-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(320px, calc(560px * var(--web-stage-scale, 1))) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
+    }
+
+    .spider-grid.stage-expanded {
+      grid-template-columns: 1fr;
     }
 
     @media (max-width: 960px) {
@@ -490,20 +494,73 @@
       background: var(--bg-panel-sub);
       border: 1px solid var(--border-wood);
       border-radius: 14px;
-      padding: 10px;
+      padding: 10px 10px 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .web-svg {
-      width: 100%;
-      max-width: 540px;
+      width: min(100%, calc(540px * var(--web-stage-scale, 1)));
+      max-width: none;
       height: auto;
       display: block;
       user-select: none;
       touch-action: none;
       cursor: grab;
+    }
+
+    .web-resize-handle {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 165, 90, 0.35);
+      background: rgba(24, 16, 10, 0.65);
+      color: var(--brass-bright);
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: nwse-resize;
+      touch-action: none;
+      user-select: none;
+      z-index: 6;
+      opacity: 0.75;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .web-resize-handle:hover {
+      opacity: 1;
+      border-color: var(--brass-bright);
+    }
+
+    .web-stage-reset-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      background: rgba(24, 16, 10, 0.78);
+      border: 1px solid var(--brass-main);
+      color: var(--brass-bright);
+      z-index: 6;
+      display: none;
+    }
+
+    .web-stage-reset-badge.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .web-svg.is-dragging {
@@ -1471,16 +1528,18 @@
           </div>
         </div>
 
-        <div class="spider-grid">
+        <div id="spiderGrid" class="spider-grid">
           <!-- LINKS: SVG SPINNENNETZ -->
-          <div class="web-stage">
+          <div id="webStage" class="web-stage">
+            <button id="btnWebStageReset" type="button" class="web-stage-reset-badge" data-action="reset-web-stage-scale" title="Bühnengröße auf 100 % (1:1) zurücksetzen">100 % · 1:1</button>
             <div id="spiderSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:6px; font-size:0.72rem; color:var(--ivory-muted);">
               <span>● <strong>Mitte:</strong> Center Chord</span>
               <span style="color:var(--teal-accent);">● <strong>Innerer Ring:</strong> 6 harmonische Nachbarn</span>
               <span style="color:var(--brass-bright);">● <strong>Äußerer Ring:</strong> 6 Slash-Chord-Umkehrungen</span>
-              <span>• <strong>Ziehen:</strong> Drehen · <strong>Doppelklick:</strong> Zentrieren</span>
+              <span>• <strong>Ziehen:</strong> Drehen · <strong>Doppelklick:</strong> Zentrieren · <strong>Ecke/Ctrl+Rad:</strong> Skalieren</span>
             </div>
+            <button id="webStageResizeHandle" type="button" class="web-resize-handle" title="Ziehen zum stufenlosen Skalieren · Doppelklick = 100 % (1:1)" aria-label="Spinnennetz-Bühne skalieren">◢</button>
           </div>
 
           <!-- RECHTS: LAGEN-GRIFFBRETT INSPEKTOR -->
@@ -1963,6 +2022,7 @@
         webRotY: 0,
         webRotZ: 0,
         webRotateSpace: false,
+        webStageScale: 1.0,
         centerSymbol: 'Em',
         inspectedSymbol: 'Em',
         inspectedRole: 'Zentrum',
@@ -3346,6 +3406,26 @@
 
       let webRotateRaf = null;
       let webRotateLastTs = 0;
+
+      function applyWebStageScale(scale) {
+        const clamped = Math.max(0.65, Math.min(1.85, Number(scale) || 1.0));
+        state.webStageScale = Math.round(clamped * 100) / 100;
+        const grid = document.getElementById('spiderGrid');
+        const stage = document.getElementById('webStage');
+        if (grid) {
+          grid.style.setProperty('--web-stage-scale', String(state.webStageScale));
+          grid.classList.toggle('stage-expanded', state.webStageScale > 1.25);
+        }
+        if (stage) {
+          stage.style.setProperty('--web-stage-scale', String(state.webStageScale));
+        }
+        const resetBtn = document.getElementById('btnWebStageReset');
+        if (resetBtn) {
+          const isDefault = Math.abs(state.webStageScale - 1.0) < 0.02;
+          resetBtn.classList.toggle('visible', !isDefault);
+          resetBtn.textContent = Math.round(state.webStageScale * 100) + ' % · 1:1';
+        }
+      }
 
       function syncWebRotateButtonUi() {
         const btn = document.getElementById('btnWebRotate');
@@ -5883,6 +5963,10 @@
               toggleWebRotateSpace();
               return;
 
+            case 'reset-web-stage-scale':
+              applyWebStageScale(1.0);
+              return;
+
             case 'prev-lage':
             case 'next-lage':
             case 'goto-lage': {
@@ -6122,7 +6206,40 @@
         let startX = 0;
         let startY = 0;
         let webDrag = { active: false, dragged: false, startX: 0, startY: 0, startRotX: 38, startRotY: 0, startRotZ: 0 };
-        let webPinchTwist = { active: false, startAngle: 0, startRotZ: 0 };
+        let webPinchTwist = { active: false, startAngle: 0, startRotZ: 0, startDist: 0, startScale: 1.0 };
+        let webResizeDrag = { active: false, startX: 0, startY: 0, startScale: 1.0 };
+
+        // Stufenloses Resize-Handle unten rechts an .web-stage (strikt entkoppelt von 3D-Drehung & Klicks)
+        const resizeHandle = document.getElementById('webStageResizeHandle');
+        if (resizeHandle) {
+          resizeHandle.addEventListener('pointerdown', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            webResizeDrag = {
+              active: true,
+              startX: e.clientX,
+              startY: e.clientY,
+              startScale: state.webStageScale || 1.0
+            };
+          });
+          resizeHandle.addEventListener('dblclick', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            applyWebStageScale(1.0);
+          });
+        }
+
+        // Optionales Ctrl/Alt + Mausrad-Zoomen auf .web-stage
+        const webStageEl = document.getElementById('webStage');
+        if (webStageEl) {
+          webStageEl.addEventListener('wheel', function (e) {
+            if (e.ctrlKey || e.altKey) {
+              e.preventDefault();
+              const nextScale = (state.webStageScale || 1.0) - e.deltaY * 0.0012;
+              applyWebStageScale(nextScale);
+            }
+          }, { passive: false });
+        }
 
         function clearPressState() {
           if (pressTimer) {
@@ -6210,6 +6327,15 @@
         });
 
         document.addEventListener('pointermove', function (e) {
+          if (webResizeDrag.active) {
+            e.preventDefault();
+            const dx = e.clientX - webResizeDrag.startX;
+            const dy = e.clientY - webResizeDrag.startY;
+            const deltaScale = (dx + dy) * 0.0028;
+            applyWebStageScale(webResizeDrag.startScale + deltaScale);
+            return;
+          }
+
           if (webDrag.active) {
             const dx = e.clientX - webDrag.startX;
             const dy = e.clientY - webDrag.startY;
@@ -6249,6 +6375,10 @@
         }
 
         document.addEventListener('pointerup', function () {
+          if (webResizeDrag.active) {
+            webResizeDrag.active = false;
+            return;
+          }
           const wasDragged = webDrag.dragged;
           finishWebDrag();
           if (wasDragged) {
@@ -6269,15 +6399,17 @@
           clearPressState();
         });
 
-        // 2-Finger-Drehung auf Touchscreens = Z-Achsen-Roll (360°)
+        // 2-Finger-Drehung & Pinch-Zoom auf Touchscreens
         document.addEventListener('touchstart', function (e) {
-          if (state.webDim === '3d' && e.touches && e.touches.length === 2 && e.target.closest('#spiderSvgContainer .web-svg')) {
+          if (e.touches && e.touches.length === 2 && e.target.closest('#webStage')) {
             const dx = e.touches[1].clientX - e.touches[0].clientX;
             const dy = e.touches[1].clientY - e.touches[0].clientY;
             webPinchTwist = {
               active: true,
               startAngle: Math.atan2(dy, dx) * 180 / Math.PI,
-              startRotZ: state.webRotZ || 0
+              startRotZ: state.webRotZ || 0,
+              startDist: Math.hypot(dx, dy) || 1,
+              startScale: state.webStageScale || 1.0
             };
           }
         }, { passive: true });
@@ -6286,9 +6418,15 @@
           if (webPinchTwist.active && e.touches && e.touches.length === 2) {
             const dx = e.touches[1].clientX - e.touches[0].clientX;
             const dy = e.touches[1].clientY - e.touches[0].clientY;
-            const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-            state.webRotZ = ((webPinchTwist.startRotZ + (ang - webPinchTwist.startAngle)) % 360 + 360) % 360;
-            renderSpiderView();
+            const dist = Math.hypot(dx, dy) || webPinchTwist.startDist;
+            if (Math.abs(dist - webPinchTwist.startDist) > 8) {
+              applyWebStageScale(webPinchTwist.startScale * (dist / webPinchTwist.startDist));
+            }
+            if (state.webDim === '3d') {
+              const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+              state.webRotZ = ((webPinchTwist.startRotZ + (ang - webPinchTwist.startAngle)) % 360 + 360) % 360;
+              renderSpiderView();
+            }
           }
         }, { passive: true });
 
