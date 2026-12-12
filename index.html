@@ -1186,7 +1186,7 @@
                   <span>Reverb Mix (Konzertsaal-Anteil)</span>
                   <strong id="valReverbMix">18 %</strong>
                 </div>
-                <input id="rngReverbMix" type="range" min="0" max="0.65" step="0.02" value="0.18" data-sound-param="reverbMix" />
+                <input id="rngReverbMix" type="range" min="0" max="0.80" step="0.02" value="0.18" data-sound-param="reverbMix" />
               </div>
 
               <div class="sound-slider-row">
@@ -1913,31 +1913,31 @@
       const SOUND_ROOM_PRESETS = {
         'dry': {
           label: 'Dry Close Mic',
-          params: { reverbMix: 0.00, reverbSize: 0.35, stereoWidth: 0.25, highShelfDb: -2.5, lowShelfDb: 0.0, lowpassHz: 12000, deessAmount: 0.50, letRing: false }
+          params: { reverbMix: 0.00, reverbSize: 0.25, stereoWidth: 0.25, highShelfDb: -2.0, lowShelfDb: 0.0, lowpassHz: 13500, deessAmount: 0.50, letRing: false }
         },
         'small-chamber': {
           label: 'Small Chamber',
-          params: { reverbMix: 0.14, reverbSize: 0.32, stereoWidth: 0.45, highShelfDb: -2.0, lowShelfDb: 0.5, lowpassHz: 13500, deessAmount: 0.45, letRing: true }
+          params: { reverbMix: 0.18, reverbSize: 0.32, stereoWidth: 0.45, highShelfDb: -1.5, lowShelfDb: 0.5, lowpassHz: 14000, deessAmount: 0.45, letRing: true }
         },
         'chamber': {
           label: 'Chamber',
-          params: { reverbMix: 0.22, reverbSize: 0.54, stereoWidth: 0.60, highShelfDb: -2.5, lowShelfDb: 1.0, lowpassHz: 12000, deessAmount: 0.50, letRing: true }
+          params: { reverbMix: 0.28, reverbSize: 0.50, stereoWidth: 0.62, highShelfDb: -2.5, lowShelfDb: 1.5, lowpassHz: 12000, deessAmount: 0.50, letRing: true }
         },
         'small-theatre': {
           label: 'Small Theatre',
-          params: { reverbMix: 0.28, reverbSize: 0.68, stereoWidth: 0.72, highShelfDb: -3.0, lowShelfDb: 1.5, lowpassHz: 11000, deessAmount: 0.55, letRing: true }
+          params: { reverbMix: 0.36, reverbSize: 0.65, stereoWidth: 0.74, highShelfDb: -3.0, lowShelfDb: 2.0, lowpassHz: 11000, deessAmount: 0.55, letRing: true }
         },
         'concert-hall': {
           label: 'Concert Hall',
-          params: { reverbMix: 0.36, reverbSize: 0.80, stereoWidth: 0.85, highShelfDb: -3.5, lowShelfDb: 2.0, lowpassHz: 10500, deessAmount: 0.60, letRing: true }
+          params: { reverbMix: 0.46, reverbSize: 0.78, stereoWidth: 0.86, highShelfDb: -3.5, lowShelfDb: 2.5, lowpassHz: 10000, deessAmount: 0.60, letRing: true }
         },
         'royal-albert': {
           label: 'Royal Albert Hall',
-          params: { reverbMix: 0.44, reverbSize: 0.90, stereoWidth: 0.92, highShelfDb: -4.0, lowShelfDb: 2.5, lowpassHz: 9500, deessAmount: 0.65, letRing: true }
+          params: { reverbMix: 0.56, reverbSize: 0.90, stereoWidth: 0.94, highShelfDb: -4.5, lowShelfDb: 3.0, lowpassHz: 8800, deessAmount: 0.65, letRing: true }
         },
         'cathedral': {
           label: 'Cathedral',
-          params: { reverbMix: 0.54, reverbSize: 0.98, stereoWidth: 1.00, highShelfDb: -1.5, lowShelfDb: 2.0, lowpassHz: 13000, deessAmount: 0.40, letRing: true }
+          params: { reverbMix: 0.68, reverbSize: 1.00, stereoWidth: 1.00, highShelfDb: -1.0, lowShelfDb: 2.5, lowpassHz: 13000, deessAmount: 0.40, letRing: true }
         }
       };
 
@@ -1949,33 +1949,81 @@
       }
 
       function buildReverbImpulse(ctx, sizeNorm, stereoWidth) {
-        const size = Math.max(0.1, Math.min(1.0, typeof sizeNorm === 'number' ? sizeNorm : 0.68));
+        const size = Math.max(0.20, Math.min(1.0, typeof sizeNorm === 'number' ? sizeNorm : 0.68));
         const width = Math.max(0.0, Math.min(1.0, typeof stereoWidth === 'number' ? stereoWidth : 0.65));
-        const seconds = 0.45 + size * 2.15;
+        const tSize = Math.max(0, Math.min(1, (size - 0.25) / 0.75));
+        // Nachhallzeit: 0.35 s (Dry/Small Chamber) bis 4.60 s (Cathedral)
+        const seconds = 0.35 + Math.pow(tSize, 1.35) * 4.25;
         const rate = ctx.sampleRate;
         const length = Math.max(1, Math.floor(rate * seconds));
         const impulse = ctx.createBuffer(2, length, rate);
         const dataL = impulse.getChannelData(0);
         const dataR = impulse.getChannelData(1);
 
-        // Weiche, klickfreie Stereo-Hallfahne (ohne Einzelimpuls-Spikes, sanfter 8 ms Fade-In & 1-Pol-Glättung)
-        const fadeInSamples = Math.max(1, Math.floor(rate * 0.008));
+        // 1. Dichte, weiche Stereo-Frühreflexionen in den ersten 80 ms (gefensterte Mikro-Cluster, völlig klickfrei)
+        const erEndSample = Math.min(length, Math.floor(rate * 0.080));
+        const erFadeIn = Math.max(1, Math.floor(rate * 0.006));
+        let erLpL = 0;
+        let erLpR = 0;
+
+        // 2. Dichter, unperiodischer diffuser Nachhall mit zeitabhängiger Höhendämpfung
+        const decayPower = 2.15 + (1 - tSize) * 0.95;
+        const tailFadeOut = Math.max(1, Math.floor(rate * 0.035));
         let lpL = 0;
         let lpR = 0;
+
         for (let i = 0; i < length; i++) {
           const t = i / length;
-          const fadeIn = i < fadeInSamples ? (i / fadeInSamples) : 1.0;
-          const env = fadeIn * Math.pow(1 - t, 2.5);
-          const mono = (Math.random() * 2 - 1);
-          const sideL = (Math.random() * 2 - 1);
-          const sideR = (Math.random() * 2 - 1);
-          const rawL = mono * (1 - width * 0.85) + sideL * (width * 0.90);
-          const rawR = mono * (1 - width * 0.85) + sideR * (width * 0.90);
-          lpL = lpL * 0.55 + rawL * 0.45;
-          lpR = lpR * 0.55 + rawR * 0.45;
-          dataL[i] = lpL * env;
-          dataR[i] = lpR * env;
+          const mono = Math.random() * 2 - 1;
+          const sideL = Math.random() * 2 - 1;
+          const sideR = Math.random() * 2 - 1;
+          const rawL = mono * (1 - width * 0.85) + sideL * (width * 0.92);
+          const rawR = mono * (1 - width * 0.85) + sideR * (width * 0.92);
+
+          // Progressive Höhendämpfung im Nachhall (anfangs offen/luftig, später warm)
+          const damp = Math.min(0.86, 0.22 + t * (0.48 + (1 - tSize) * 0.16));
+          lpL = lpL * damp + rawL * (1 - damp);
+          lpR = lpR * damp + rawR * (1 - damp);
+
+          const fadeIn = i < erFadeIn ? (i / erFadeIn) : 1.0;
+          const fadeOut = (length - i) < tailFadeOut ? ((length - i) / tailFadeOut) : 1.0;
+          const tailEnv = fadeIn * fadeOut * Math.pow(1 - t, decayPower);
+
+          let outL = lpL * tailEnv;
+          let outR = lpR * tailEnv;
+
+          // Weiche, dichte Early-Reflection-Hüllkurve (erste 80 ms) für direkte Holz-/Raum-Plastizität
+          if (i < erEndSample) {
+            const erT = i / erEndSample;
+            const erEnv = Math.sin(erT * Math.PI) * (1 - erT * 0.45) * (0.42 + (1 - tSize) * 0.28);
+            const erRawL = (Math.random() * 2 - 1) * (0.55 + width * 0.45);
+            const erRawR = (Math.random() * 2 - 1) * (0.55 + width * 0.45);
+            erLpL = erLpL * 0.45 + erRawL * 0.55;
+            erLpR = erLpR * 0.45 + erRawR * 0.55;
+            outL += erLpL * erEnv * fadeIn;
+            outR += erLpR * erEnv * fadeIn;
+          }
+
+          dataL[i] = outL;
+          dataR[i] = outR;
         }
+
+        // Sanfte Energie-Normierung, damit kurze und lange Räume konsistent druckvoll klingen
+        let sumSq = 0;
+        const step = Math.max(1, Math.floor(length / 4096));
+        let count = 0;
+        for (let i = 0; i < length; i += step) {
+          sumSq += dataL[i] * dataL[i] + dataR[i] * dataR[i];
+          count += 2;
+        }
+        const rms = Math.sqrt(sumSq / Math.max(1, count));
+        const targetRms = 0.115 / Math.pow(Math.max(0.35, seconds), 0.22);
+        const normGain = rms > 0.0001 ? Math.min(3.0, targetRms / rms) : 1.0;
+        for (let i = 0; i < length; i++) {
+          dataL[i] *= normGain;
+          dataR[i] *= normGain;
+        }
+
         return impulse;
       }
 
@@ -2004,9 +2052,9 @@
         deessPeak.gain.value = 0;
 
         const deessComp = ctx.createDynamicsCompressor();
-        deessComp.attack.value = 0.004;
-        deessComp.release.value = 0.065;
-        deessComp.knee.value = 6;
+        deessComp.attack.value = 0.015;
+        deessComp.release.value = 0.12;
+        deessComp.knee.value = 12;
 
         const dryGain = ctx.createGain();
         const wetGain = ctx.createGain();
@@ -2061,7 +2109,7 @@
         return masterFx;
       }
 
-      function applySoundSettingsToAudioGraph(persist) {
+      function applySoundSettingsToAudioGraph(persist, forceRebuild) {
         const s = state.soundSettings;
         if (persist) {
           try {
@@ -2075,31 +2123,37 @@
         if (!masterFx || !masterFx.ctx) return;
         const now = masterFx.ctx.currentTime;
 
-        const setParamNow = function (param, value) {
-          param.cancelScheduledValues(now);
-          param.setValueAtTime(value, now);
+        const setParamSmooth = function (param, value) {
+          if (typeof param.cancelAndHoldAtTime === 'function') {
+            param.cancelAndHoldAtTime(now);
+          } else {
+            const cur = param.value;
+            param.cancelScheduledValues(now);
+            param.setValueAtTime(cur, now);
+          }
+          param.linearRampToValueAtTime(value, now + 0.012);
         };
 
-        setParamNow(masterFx.lowShelf.gain, s.lowShelfDb);
-        setParamNow(masterFx.highShelf.gain, s.highShelfDb);
-        setParamNow(masterFx.lowpass.frequency, Math.max(1500, Math.min(20000, s.lowpassHz)));
+        setParamSmooth(masterFx.lowShelf.gain, s.lowShelfDb);
+        setParamSmooth(masterFx.highShelf.gain, s.highShelfDb);
+        setParamSmooth(masterFx.lowpass.frequency, Math.max(1500, Math.min(20000, s.lowpassHz)));
 
-        // Frequenzselektiver De-Esser bei 4800 Hz (bis -14 dB Absenkung) + Dynamik-Kompressor
+        // Weicher frequenzselektiver De-Esser bei 4800 Hz (bis -14 dB Absenkung) + sanfter Kompressor
         const threshNorm = Math.max(0.25, Math.min(1.0, (-s.deessThresholdDb - 6) / 30));
         const deessCutDb = -(Math.max(0, Math.min(1, s.deessAmount)) * 14 * threshNorm);
-        setParamNow(masterFx.deessPeak.gain, deessCutDb);
-        setParamNow(masterFx.deessComp.threshold, s.deessThresholdDb);
-        setParamNow(masterFx.deessComp.ratio, 1 + (s.deessAmount * 7));
+        setParamSmooth(masterFx.deessPeak.gain, deessCutDb);
+        setParamSmooth(masterFx.deessComp.threshold, s.deessThresholdDb);
+        setParamSmooth(masterFx.deessComp.ratio, 1 + (s.deessAmount * 5));
 
         const width = Math.max(0.0, Math.min(1.0, typeof s.stereoWidth === 'number' ? s.stereoWidth : 0.65));
-        const wet = s.reverbMix > 0 ? Math.min(1.0, s.reverbMix * 1.15) : 0;
-        const dry = Math.max(0.30, 1 - s.reverbMix * 0.45);
-        setParamNow(masterFx.dryGain.gain, dry);
-        setParamNow(masterFx.wetGain.gain, wet);
-        setParamNow(masterFx.wetHaasDelay.delayTime, Math.min(0.011, 0.011 * width));
-        setParamNow(masterFx.outGain.gain, dbToLinear(s.outputDb));
+        const wet = s.reverbMix > 0 ? Math.min(1.25, s.reverbMix * 1.45) : 0;
+        const dry = Math.max(0.32, 1 - s.reverbMix * 0.42);
+        setParamSmooth(masterFx.dryGain.gain, dry);
+        setParamSmooth(masterFx.wetGain.gain, wet);
+        setParamSmooth(masterFx.wetHaasDelay.delayTime, Math.min(0.011, 0.011 * width));
+        setParamSmooth(masterFx.outGain.gain, dbToLinear(s.outputDb));
 
-        if (masterFx.lastReverbSize !== s.reverbSize || masterFx.lastStereoWidth !== width) {
+        if (forceRebuild || masterFx.lastReverbSize !== s.reverbSize || masterFx.lastStereoWidth !== width) {
           masterFx.lastReverbSize = s.reverbSize;
           masterFx.lastStereoWidth = width;
           masterFx.convolver.buffer = buildReverbImpulse(masterFx.ctx, s.reverbSize, width);
@@ -2323,19 +2377,10 @@
         }
         activeLoopKey = null;
 
-        const ctx = audioCtx;
-        const now = ctx ? ctx.currentTime : 0;
-        while (activeOscillators.length > 0) {
-          const entry = activeOscillators.pop();
-          try {
-            if (ctx && entry.gain) {
-              entry.gain.gain.cancelScheduledValues(now);
-              entry.gain.gain.setValueAtTime(Math.max(0.0001, entry.gain.gain.value), now);
-              entry.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
-            }
-            if (entry.osc) entry.osc.stop(now + 0.04);
-            if (entry.src) entry.src.stop(now + 0.04);
-          } catch (e) {}
+        if (audioCtx) {
+          fadeOutRunningVoices(audioCtx);
+        } else {
+          activeOscillators = [];
         }
 
         document.querySelectorAll('.playing').forEach(function (el) {
@@ -2453,29 +2498,30 @@
             const dynTrim = dbToLinear(layerDb);
 
             const onsetSec = typeof match.entry.onsetSec === 'number' ? match.entry.onsetSec : 0;
-            const remainingDur = Math.max(0.25, match.entry.buffer.duration - onsetSec);
-            const effectiveDur = state.soundSettings.letRing
-              ? Math.min(3.8, Math.max(durationSec, remainingDur))
-              : 0.85;
+            const remainingDur = Math.max(0.16, match.entry.buffer.duration - onsetSec);
+            const fadeOutDur = 0.09;
+            // Ausblenden zwingend 90 ms vor dem tatsächlichen Buffer-Ende einplanen (kein Abreißen!)
+            const maxSafeHold = Math.max(0.06, remainingDur - fadeOutDur - 0.01);
+            const targetDur = state.soundSettings.letRing
+              ? Math.min(3.8, maxSafeHold)
+              : Math.min(0.85, maxSafeHold);
 
             const level = Math.min(1.5, Math.max(0.06, (velocity || 0.22) * 3.1 * dynTrim));
-            const rampIn = Math.max(0.002, typeof attackFadeSec === 'number' ? attackFadeSec : 0.008);
-            const sustainEnd = state.soundSettings.letRing
-              ? Math.max(rampIn + 0.22, effectiveDur - 0.24)
-              : Math.max(rampIn + 0.14, effectiveDur - 0.35);
-            const releaseTail = state.soundSettings.letRing ? 0.20 : 0.12;
+            const rampIn = Math.max(0.016, typeof attackFadeSec === 'number' ? attackFadeSec : 0.016);
+            const fadeStart = startTime + Math.max(rampIn + 0.02, targetDur);
+            const fadeEnd = Math.min(startTime + remainingDur - 0.006, fadeStart + fadeOutDur);
 
-            // Sanftes Einblenden verhindert harte Klicks/Holpern beim Strum
+            // Klickfreies Ein- und Ausblenden jeder Sample-Stimme
             gain.gain.setValueAtTime(0.0001, startTime);
             gain.gain.linearRampToValueAtTime(level, startTime + rampIn);
-            gain.gain.setValueAtTime(level, startTime + sustainEnd);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + effectiveDur + releaseTail);
+            gain.gain.setValueAtTime(level, fadeStart);
+            gain.gain.exponentialRampToValueAtTime(0.0001, fadeEnd);
 
             src.loop = false;
             src.connect(gain);
             const panner = connectWithStringPan(ctx, gain, stringIdx, startTime, fx.input);
             src.start(startTime, onsetSec);
-            src.stop(startTime + effectiveDur + releaseTail + 0.06);
+            src.stop(fadeEnd + 0.005);
 
             const voiceEntry = { src: src, gain: gain };
             activeOscillators.push(voiceEntry);
@@ -2502,11 +2548,19 @@
         activeOscillators = [];
         old.forEach(function (entry) {
           try {
-            entry.gain.gain.cancelScheduledValues(now);
-            entry.gain.gain.setValueAtTime(Math.max(0.0001, entry.gain.gain.value), now);
-            entry.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
-            if (entry.osc) entry.osc.stop(now + 0.065);
-            if (entry.src) entry.src.stop(now + 0.065);
+            if (entry.gain && entry.gain.gain) {
+              const g = entry.gain.gain;
+              if (typeof g.cancelAndHoldAtTime === 'function') {
+                g.cancelAndHoldAtTime(now);
+              } else {
+                const cur = Math.max(0.0001, g.value);
+                g.cancelScheduledValues(now);
+                g.setValueAtTime(cur, now);
+              }
+              g.linearRampToValueAtTime(0.0001, now + 0.065);
+            }
+            if (entry.osc) entry.osc.stop(now + 0.08);
+            if (entry.src) entry.src.stop(now + 0.08);
           } catch (e) {}
         });
       }
@@ -3487,7 +3541,7 @@
         state.activeSoundPreset = presetKey;
 
         syncSoundSettingsModalUi();
-        applySoundSettingsToAudioGraph(true);
+        applySoundSettingsToAudioGraph(true, true);
         playChordBySymbol(state.inspectedSymbol || state.centerSymbol, state.tapMode, state.activeLageIdx);
         showToast('Raum-Preset aktiv: ' + preset.label);
       }
