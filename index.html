@@ -496,24 +496,9 @@
       align-items: center;
     }
 
-    .web-kinematics-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      margin-bottom: 8px;
-      padding: 6px 10px;
-      background: var(--bg-wood-card);
-      border: 1px solid var(--border-wood);
-      border-radius: 10px;
-      font-size: 0.72rem;
-    }
-
     .web-svg {
       width: 100%;
-      max-width: 530px;
+      max-width: 540px;
       height: auto;
       display: block;
       user-select: none;
@@ -523,6 +508,20 @@
 
     .web-svg.is-dragging {
       cursor: grabbing;
+    }
+
+    .orb-label-main {
+      paint-order: stroke;
+      stroke: rgba(8, 5, 3, 0.82);
+      stroke-width: 2.8px;
+      stroke-linejoin: round;
+    }
+
+    .orb-label-sub {
+      paint-order: stroke;
+      stroke: rgba(8, 5, 3, 0.78);
+      stroke-width: 2.2px;
+      stroke-linejoin: round;
     }
 
     .web-node {
@@ -1464,6 +1463,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button id="btnWeb2D" type="button" class="btn-active-pill" data-action="set-web-dim" data-payload="2d">2D-Netz</button>
             <button id="btnWeb3D" type="button" data-action="set-web-dim" data-payload="3d">3D-Perspektive</button>
+            <button id="btnWebRotate" type="button" data-action="toggle-web-rotate" title="Sanfte Raum-Rotation (14°/s) ein- oder ausschalten">🌀 Rotation / Space: AUS</button>
             <button type="button" data-action="center-chord" data-payload="Em">Em</button>
             <button type="button" data-action="center-chord" data-payload="Am/G">Am/G</button>
             <button type="button" data-action="center-chord" data-payload="C/E">C/E</button>
@@ -1474,26 +1474,12 @@
         <div class="spider-grid">
           <!-- LINKS: SVG SPINNENNETZ -->
           <div class="web-stage">
-            <div class="web-kinematics-bar" aria-label="2D/3D Spinnennetz-Steuerung">
-              <button type="button" style="padding:3px 7px; font-size:0.72rem;" data-action="web-rotate-step" data-delta="-30" title="30° gegen den Uhrzeigersinn drehen">⟲ -30°</button>
-              <button type="button" style="padding:3px 7px; font-size:0.72rem;" data-action="web-rotate-reset" title="Rotation &amp; 3D-Neigung zurücksetzen">0° Reset</button>
-              <button type="button" style="padding:3px 7px; font-size:0.72rem;" data-action="web-rotate-step" data-delta="30" title="30° im Uhrzeigersinn drehen">⟳ +30°</button>
-              <label style="display:inline-flex; align-items:center; gap:5px; color:var(--ivory-muted);">
-                <span>Drehung: <strong id="valWebYaw" style="color:var(--brass-bright); font-family:var(--font-mono);">0°</strong></span>
-                <input id="rngWebYaw" type="range" min="0" max="360" step="1" value="0" style="width:76px;" />
-              </label>
-              <label id="wrapWebPitch" style="display:inline-flex; align-items:center; gap:5px; color:var(--ivory-muted);">
-                <span>3D-Neigung: <strong id="valWebPitch" style="color:var(--teal-accent); font-family:var(--font-mono);">52°</strong></span>
-                <input id="rngWebPitch" type="range" min="15" max="75" step="1" value="52" style="width:70px;" />
-              </label>
-              <button id="btnWebAutoRotate" type="button" style="padding:3px 8px; font-size:0.72rem;" data-action="web-toggle-autorotate" title="Sanfte automatische Rotation umschalten">🔄 Auto-Rotate</button>
-            </div>
             <div id="spiderSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:6px; font-size:0.72rem; color:var(--ivory-muted);">
               <span>● <strong>Mitte:</strong> Center Chord</span>
               <span style="color:var(--teal-accent);">● <strong>Innerer Ring:</strong> 6 harmonische Nachbarn</span>
               <span style="color:var(--brass-bright);">● <strong>Äußerer Ring:</strong> 6 Slash-Chord-Umkehrungen</span>
-              <span>• <strong>Ziehen:</strong> Drehen/Kippen · <strong>Doppelklick:</strong> Zentrieren</span>
+              <span>• <strong>Ziehen:</strong> Drehen · <strong>Doppelklick:</strong> Zentrieren</span>
             </div>
           </div>
 
@@ -1971,8 +1957,8 @@
         activeTab: 'spider',
         webDim: '2d',
         webYawDeg: 0,
-        webPitchDeg: 52,
-        webAutoRotate: false,
+        webPitchDeg: 48,
+        webRotateSpace: false,
         centerSymbol: 'Em',
         inspectedSymbol: 'Em',
         inspectedRole: 'Zentrum',
@@ -3321,58 +3307,47 @@
         };
       }
 
-      let webAutoRotateRaf = null;
-      let webAutoRotateLastTs = 0;
+      let webRotateRaf = null;
+      let webRotateLastTs = 0;
 
-      function syncWebKinematicsUi() {
-        const yaw = ((Math.round(state.webYawDeg || 0) % 360) + 360) % 360;
-        const pitch = Math.max(15, Math.min(75, Math.round(state.webPitchDeg || 52)));
-        const rngYaw = document.getElementById('rngWebYaw');
-        const valYaw = document.getElementById('valWebYaw');
-        if (rngYaw) rngYaw.value = String(yaw);
-        if (valYaw) valYaw.textContent = yaw + '°';
-
-        const rngPitch = document.getElementById('rngWebPitch');
-        const valPitch = document.getElementById('valWebPitch');
-        const wrapPitch = document.getElementById('wrapWebPitch');
-        if (rngPitch) {
-          rngPitch.value = String(pitch);
-          rngPitch.disabled = state.webDim !== '3d';
-        }
-        if (valPitch) valPitch.textContent = pitch + '°';
-        if (wrapPitch) wrapPitch.style.opacity = state.webDim === '3d' ? '1' : '0.45';
-
-        const btnAuto = document.getElementById('btnWebAutoRotate');
-        if (btnAuto) btnAuto.classList.toggle('btn-active-pill', !!state.webAutoRotate);
+      function syncWebRotateButtonUi() {
+        const btn = document.getElementById('btnWebRotate');
+        if (!btn) return;
+        btn.textContent = state.webRotateSpace ? '🌀 Rotation / Space: EIN' : '🌀 Rotation / Space: AUS';
+        btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
       }
 
-      function stopWebAutoRotate() {
-        state.webAutoRotate = false;
-        if (webAutoRotateRaf !== null) {
-          cancelAnimationFrame(webAutoRotateRaf);
-          webAutoRotateRaf = null;
+      function stopWebRotateSpace(resetToRest) {
+        state.webRotateSpace = false;
+        if (webRotateRaf !== null) {
+          cancelAnimationFrame(webRotateRaf);
+          webRotateRaf = null;
         }
-        syncWebKinematicsUi();
+        if (resetToRest) {
+          state.webYawDeg = 0;
+          state.webPitchDeg = 48;
+        }
+        syncWebRotateButtonUi();
+        if (resetToRest) renderSpiderView();
       }
 
-      function toggleWebAutoRotate() {
-        if (state.webAutoRotate) {
-          stopWebAutoRotate();
+      function toggleWebRotateSpace() {
+        if (state.webRotateSpace) {
+          stopWebRotateSpace(true);
           return;
         }
-        state.webAutoRotate = true;
-        webAutoRotateLastTs = performance.now();
-        syncWebKinematicsUi();
+        state.webRotateSpace = true;
+        webRotateLastTs = performance.now();
+        syncWebRotateButtonUi();
         const step = function (ts) {
-          if (!state.webAutoRotate) return;
-          const dt = Math.min(0.08, Math.max(0, (ts - webAutoRotateLastTs) / 1000));
-          webAutoRotateLastTs = ts;
-          state.webYawDeg = (state.webYawDeg + dt * 18) % 360;
-          syncWebKinematicsUi();
+          if (!state.webRotateSpace) return;
+          const dt = Math.min(0.08, Math.max(0, (ts - webRotateLastTs) / 1000));
+          webRotateLastTs = ts;
+          state.webYawDeg = (state.webYawDeg + dt * 14) % 360;
           renderSpiderView();
-          webAutoRotateRaf = requestAnimationFrame(step);
+          webRotateRaf = requestAnimationFrame(step);
         };
-        webAutoRotateRaf = requestAnimationFrame(step);
+        webRotateRaf = requestAnimationFrame(step);
       }
 
       function renderSpiderView() {
@@ -3381,50 +3356,111 @@
         const is3D = state.webDim === '3d';
 
         const yawRad = ((state.webYawDeg || 0) * Math.PI) / 180;
-        const pitchDeg = Math.max(15, Math.min(75, typeof state.webPitchDeg === 'number' ? state.webPitchDeg : 52));
+        const basePitch = Math.max(18, Math.min(72, typeof state.webPitchDeg === 'number' ? state.webPitchDeg : 48));
+        const pitchDeg = is3D && state.webRotateSpace
+          ? Math.max(22, Math.min(68, basePitch + Math.sin(yawRad * 0.5) * 3.5))
+          : basePitch;
         const pitchSin = Math.sin((pitchDeg * Math.PI) / 180);
         const tiltFactor = 1 - pitchSin;
 
         const cx = 260;
-        const cy = is3D ? 215 : 230;
-        const rxIn = 115;
-        const rxOut = 205;
-        const ryIn = is3D ? Math.max(28, rxIn * pitchSin) : rxIn;
-        const ryOut = is3D ? Math.max(50, rxOut * pitchSin) : rxOut;
+        const cy = is3D ? 210 : 230;
+        const rxIn = 116;
+        const rxOut = 204;
+        const ryIn = is3D ? Math.max(36, rxIn * pitchSin) : rxIn;
+        const ryOut = is3D ? Math.max(66, rxOut * pitchSin) : rxOut;
 
         const elevCenter = is3D ? (-14 * tiltFactor) : 0;
         const elevInner = is3D ? (-4 * tiltFactor) : 0;
         const elevOuter = is3D ? (6 * tiltFactor) : 0;
 
-        let svg = '<svg class="web-svg" viewBox="0 0 520 ' + (is3D ? 420 : 460) + '">';
-        svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevInner).toFixed(1) + '" rx="' + rxIn + '" ry="' + ryIn.toFixed(1) + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
-        svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevOuter).toFixed(1) + '" rx="' + rxOut + '" ry="' + ryOut.toFixed(1) + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+        let svg = '<svg class="web-svg" viewBox="0 0 520 ' + (is3D ? 430 : 460) + '">';
 
+        if (is3D) {
+          // 3D-Glanzkugel-Gradienten, Bühnen-Glow & Bodenschatten
+          svg += '<defs>' +
+            '<radialGradient id="web3dStageGlow" cx="50%" cy="48%" r="54%">' +
+              '<stop offset="0%" stop-color="rgba(45, 212, 191, 0.16)"/>' +
+              '<stop offset="48%" stop-color="rgba(212, 165, 90, 0.08)"/>' +
+              '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="web3dGroundShadow" cx="50%" cy="50%" r="50%">' +
+              '<stop offset="0%" stop-color="rgba(0, 0, 0, 0.52)"/>' +
+              '<stop offset="65%" stop-color="rgba(0, 0, 0, 0.20)"/>' +
+              '<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="orbGradCenter" cx="34%" cy="28%" r="68%" fx="30%" fy="22%">' +
+              '<stop offset="0%" stop-color="#a7f3d0"/>' +
+              '<stop offset="28%" stop-color="#14b8a6"/>' +
+              '<stop offset="68%" stop-color="#0f4c5c"/>' +
+              '<stop offset="100%" stop-color="#071922"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="orbGradInner" cx="34%" cy="28%" r="68%" fx="28%" fy="22%">' +
+              '<stop offset="0%" stop-color="#99f6e4"/>' +
+              '<stop offset="30%" stop-color="#0d9488"/>' +
+              '<stop offset="72%" stop-color="#114b53"/>' +
+              '<stop offset="100%" stop-color="#071e24"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="orbGradOuter" cx="34%" cy="28%" r="68%" fx="28%" fy="22%">' +
+              '<stop offset="0%" stop-color="#fef3c7"/>' +
+              '<stop offset="30%" stop-color="#dfa84c"/>' +
+              '<stop offset="72%" stop-color="#8b5a1e"/>' +
+              '<stop offset="100%" stop-color="#2c1907"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="ringDepthGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="rgba(212, 165, 90, 0.16)"/>' +
+              '<stop offset="55%" stop-color="rgba(212, 165, 90, 0.36)"/>' +
+              '<stop offset="100%" stop-color="rgba(212, 165, 90, 0.72)"/>' +
+            '</linearGradient>' +
+          '</defs>';
+
+          // Stimmungsvoller tiefenperspektivischer Bühnen-Glow & Boden-Orbital-Aura
+          svg += '<ellipse cx="' + cx + '" cy="' + (cy + 8) + '" rx="248" ry="188" fill="url(#web3dStageGlow)"/>';
+          svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevOuter + 36).toFixed(1) + '" rx="' + (rxOut + 12) + '" ry="' + (ryOut * 0.96).toFixed(1) + '" fill="none" stroke="rgba(212, 165, 90, 0.10)" stroke-width="1.2"/>';
+          svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevInner).toFixed(1) + '" rx="' + rxIn + '" ry="' + ryIn.toFixed(1) + '" fill="none" stroke="url(#ringDepthGrad)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+          svg += '<ellipse cx="' + cx + '" cy="' + (cy + elevOuter).toFixed(1) + '" rx="' + rxOut + '" ry="' + ryOut.toFixed(1) + '" fill="none" stroke="url(#ringDepthGrad)" stroke-width="1.8" stroke-dasharray="5 4"/>';
+        } else {
+          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rxIn + '" ry="' + ryIn.toFixed(1) + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+          svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rxOut + '" ry="' + ryOut.toFixed(1) + '" fill="none" stroke="var(--svg-web-ring)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+        }
+
+        // Verbindungslinien (im 3D-Modus nach hinten feiner & transparenter)
         for (let i = 0; i < 6; i++) {
           const ang = ((i * 60 - 90) * Math.PI) / 180 + yawRad;
           const x2 = cx + rxOut * Math.cos(ang);
           const y2 = cy + elevOuter + ryOut * Math.sin(ang);
-          svg += '<line x1="' + cx + '" y1="' + (cy + elevCenter).toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--svg-web-spoke)" stroke-width="1.3"/>';
+          const normD = (Math.sin(ang) + 1) * 0.5;
+          const sOp = is3D ? (0.22 + 0.58 * normD).toFixed(2) : '1';
+          const sW = is3D ? (0.9 + 1.0 * normD).toFixed(2) : '1.3';
+          svg += '<line x1="' + cx + '" y1="' + (cy + elevCenter).toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--svg-web-spoke)" stroke-width="' + sW + '" stroke-opacity="' + sOp + '"/>';
         }
 
-        // Alle 13 Knoten sammeln und im 3D-Modus per Painter's Algorithm (Z-Sortierung) rendern
+        // Alle 13 Knoten sammeln und per Painter's Algorithm (Z-Sortierung hinten -> vorne) rendern
         const renderNodes = [];
 
         neighbors.outer.forEach(function (node, idx) {
           const ang = ((idx * 60 - 60) * Math.PI) / 180 + yawRad;
           const nx = cx + rxOut * Math.cos(ang);
           const ny = cy + elevOuter + ryOut * Math.sin(ang);
-          const depth = Math.sin(ang); // -1 (hinten) .. +1 (vorne)
+          const depth = Math.sin(ang);
           const normDepth = (depth + 1) * 0.5;
           const dispSym = normalizeSymbolForDisplay(node.symbol);
           const sel = normalizeSymbolForDisplay(state.inspectedSymbol) === dispSym;
-          const scale = is3D ? (0.76 + 0.36 * normDepth) : 1.0;
-          const opacity = is3D ? (0.62 + 0.38 * normDepth) : 1.0;
+          const scale = is3D ? (0.76 + 0.42 * normDepth) : 1.0;
+          const opacity = is3D ? (0.58 + 0.42 * normDepth) : 1.0;
 
           let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + opacity.toFixed(2) + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
-          g += '<rect x="-43" y="-21" width="86" height="42" rx="10" fill="var(--svg-node-outer-fill)" stroke="' + (sel ? 'var(--brass-bright)' : 'var(--brass-main)') + '" stroke-width="' + (sel ? 2.6 : 1.4) + '"/>';
-          g += '<text x="0" y="-2" fill="var(--brass-bright)" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
-          g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
+          if (is3D) {
+            g += '<ellipse cx="0" cy="38" rx="24" ry="7" fill="url(#web3dGroundShadow)"/>';
+            g += '<circle cx="0" cy="0" r="33" fill="url(#orbGradOuter)" stroke="' + (sel ? '#fff7d6' : 'rgba(255, 226, 158, 0.55)') + '" stroke-width="' + (sel ? 2.8 : 1.3) + '"/>';
+            g += '<ellipse cx="-10" cy="-14" rx="11" ry="5.5" transform="rotate(-24 -10 -14)" fill="rgba(255, 255, 255, 0.42)"/>';
+            g += '<text class="orb-label-main" x="0" y="-1" fill="#fffbeb" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
+            g += '<text class="orb-label-sub" x="0" y="12" fill="#fde68a" font-size="7.8" font-weight="600" text-anchor="middle">' + node.role + '</text>';
+          } else {
+            g += '<rect x="-43" y="-21" width="86" height="42" rx="10" fill="var(--svg-node-outer-fill)" stroke="' + (sel ? 'var(--brass-bright)' : 'var(--brass-main)') + '" stroke-width="' + (sel ? 2.6 : 1.4) + '"/>';
+            g += '<text x="0" y="-2" fill="var(--brass-bright)" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
+            g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
+          }
           g += '</g>';
           renderNodes.push({ depth: depth * 1.15, svg: g });
         });
@@ -3437,13 +3473,21 @@
           const normDepth = (depth + 1) * 0.5;
           const dispSym = normalizeSymbolForDisplay(node.symbol);
           const sel = normalizeSymbolForDisplay(state.inspectedSymbol) === dispSym;
-          const scale = is3D ? (0.82 + 0.28 * normDepth) : 1.0;
-          const opacity = is3D ? (0.72 + 0.28 * normDepth) : 1.0;
+          const scale = is3D ? (0.80 + 0.34 * normDepth) : 1.0;
+          const opacity = is3D ? (0.68 + 0.32 * normDepth) : 1.0;
 
           let g = '<g class="web-node" transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') scale(' + scale.toFixed(3) + ')" opacity="' + opacity.toFixed(2) + '" data-web-symbol="' + dispSym + '" data-web-role="' + node.role + '">';
-          g += '<rect x="-41" y="-21" width="82" height="42" rx="10" fill="var(--svg-node-inner-fill)" stroke="' + (sel ? 'var(--ivory-main)' : 'var(--teal-accent)') + '" stroke-width="' + (sel ? 2.6 : 1.5) + '"/>';
-          g += '<text x="0" y="-2" fill="var(--ivory-main)" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
-          g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
+          if (is3D) {
+            g += '<ellipse cx="0" cy="39" rx="25" ry="7" fill="url(#web3dGroundShadow)"/>';
+            g += '<circle cx="0" cy="0" r="34" fill="url(#orbGradInner)" stroke="' + (sel ? '#ffffff' : 'rgba(153, 246, 228, 0.58)') + '" stroke-width="' + (sel ? 2.8 : 1.4) + '"/>';
+            g += '<ellipse cx="-11" cy="-14" rx="11.5" ry="5.8" transform="rotate(-24 -11 -14)" fill="rgba(255, 255, 255, 0.44)"/>';
+            g += '<text class="orb-label-main" x="0" y="-1" fill="#ffffff" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
+            g += '<text class="orb-label-sub" x="0" y="12" fill="#ccfbf1" font-size="8" font-weight="600" text-anchor="middle">' + node.role + '</text>';
+          } else {
+            g += '<rect x="-41" y="-21" width="82" height="42" rx="10" fill="var(--svg-node-inner-fill)" stroke="' + (sel ? 'var(--ivory-main)' : 'var(--teal-accent)') + '" stroke-width="' + (sel ? 2.6 : 1.5) + '"/>';
+            g += '<text x="0" y="-2" fill="var(--ivory-main)" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + dispSym + '</text>';
+            g += '<text x="0" y="11" fill="var(--ivory-muted)" font-size="8.5" text-anchor="middle">' + node.role + '</text>';
+          }
           g += '</g>';
           renderNodes.push({ depth: depth * 0.72, svg: g });
         });
@@ -3451,20 +3495,29 @@
         const centerDisp = parsedCenter.symbol;
         const centerSel = normalizeSymbolForDisplay(state.inspectedSymbol) === centerDisp;
         let centerG = '<g class="web-node" transform="translate(' + cx + ',' + (cy + elevCenter).toFixed(1) + ')" opacity="1.00" data-web-symbol="' + centerDisp + '" data-web-role="Zentrum">';
-        centerG += '<circle cx="0" cy="0" r="45" fill="var(--svg-center-fill)" stroke="' + (centerSel ? 'var(--brass-bright)' : 'var(--teal-accent)') + '" stroke-width="3.2"/>';
-        centerG += '<text x="0" y="-15" fill="var(--teal-accent)" font-size="8.5" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
-        centerG += '<text x="0" y="5" fill="var(--ivory-main)" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
-        centerG += '<text x="0" y="20" fill="var(--brass-bright)" font-size="9.5" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
+        if (is3D) {
+          centerG += '<ellipse cx="0" cy="52" rx="34" ry="9" fill="url(#web3dGroundShadow)"/>';
+          centerG += '<circle cx="0" cy="0" r="46" fill="url(#orbGradCenter)" stroke="' + (centerSel ? '#fde68a' : '#5eead4') + '" stroke-width="3.0"/>';
+          centerG += '<ellipse cx="-14" cy="-19" rx="15" ry="7.5" transform="rotate(-24 -14 -19)" fill="rgba(255, 255, 255, 0.45)"/>';
+          centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#99f6e4" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
+          centerG += '<text class="orb-label-main" x="0" y="5" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
+          centerG += '<text class="orb-label-sub" x="0" y="21" fill="#fde68a" font-size="9.2" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
+        } else {
+          centerG += '<circle cx="0" cy="0" r="45" fill="var(--svg-center-fill)" stroke="' + (centerSel ? 'var(--brass-bright)' : 'var(--teal-accent)') + '" stroke-width="3.2"/>';
+          centerG += '<text x="0" y="-15" fill="var(--teal-accent)" font-size="8.5" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
+          centerG += '<text x="0" y="5" fill="var(--ivory-main)" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + centerDisp + '</text>';
+          centerG += '<text x="0" y="20" fill="var(--brass-bright)" font-size="9.5" font-weight="bold" text-anchor="middle">Bass: ' + parsedCenter.bassName + '</text>';
+        }
         centerG += '</g>';
         renderNodes.push({ depth: 0, svg: centerG });
 
-        // Z-Sortierung (hinten -> vorne), damit vordere Knoten hintere korrekt überlagern
+        // Z-Sortierung (Painter's Algorithm: hinten -> vorne)
         renderNodes.sort(function (a, b) { return a.depth - b.depth; });
         renderNodes.forEach(function (item) { svg += item.svg; });
 
         svg += '</svg>';
         document.getElementById('spiderSvgContainer').innerHTML = svg;
-        syncWebKinematicsUi();
+        syncWebRotateButtonUi();
         renderInspectedVoicingCarousel();
       }
 
@@ -5304,22 +5357,6 @@
           });
         }
 
-        const rngWebYaw = document.getElementById('rngWebYaw');
-        if (rngWebYaw) {
-          rngWebYaw.addEventListener('input', function () {
-            if (state.webAutoRotate) stopWebAutoRotate();
-            state.webYawDeg = ((parseFloat(rngWebYaw.value) || 0) % 360 + 360) % 360;
-            renderSpiderView();
-          });
-        }
-        const rngWebPitch = document.getElementById('rngWebPitch');
-        if (rngWebPitch) {
-          rngWebPitch.addEventListener('input', function () {
-            state.webPitchDeg = Math.max(15, Math.min(75, parseFloat(rngWebPitch.value) || 52));
-            renderSpiderView();
-          });
-        }
-
         // Horizontales Lagen-Karussell Scroll-Synchronisation
         const carousel = document.getElementById('voicingCarousel');
         if (carousel) {
@@ -5641,23 +5678,8 @@
               renderSpiderView();
               return;
 
-            case 'web-rotate-step': {
-              if (state.webAutoRotate) stopWebAutoRotate();
-              const delta = parseFloat(actionEl.getAttribute('data-delta')) || 0;
-              state.webYawDeg = (((state.webYawDeg || 0) + delta) % 360 + 360) % 360;
-              renderSpiderView();
-              return;
-            }
-
-            case 'web-rotate-reset':
-              stopWebAutoRotate();
-              state.webYawDeg = 0;
-              state.webPitchDeg = 52;
-              renderSpiderView();
-              return;
-
-            case 'web-toggle-autorotate':
-              toggleWebAutoRotate();
+            case 'toggle-web-rotate':
+              toggleWebRotateSpace();
               return;
 
             case 'prev-lage':
@@ -5962,11 +5984,10 @@
               if (!webDrag.dragged) {
                 webDrag.dragged = true;
                 clearPressState();
-                if (state.webAutoRotate) stopWebAutoRotate();
               }
               state.webYawDeg = ((webDrag.startYaw + dx * 0.55) % 360 + 360) % 360;
               if (state.webDim === '3d') {
-                state.webPitchDeg = Math.max(15, Math.min(75, webDrag.startPitch + dy * 0.32));
+                state.webPitchDeg = Math.max(18, Math.min(72, webDrag.startPitch + dy * 0.30));
               }
               renderSpiderView();
               const svgEl = document.querySelector('#spiderSvgContainer .web-svg');

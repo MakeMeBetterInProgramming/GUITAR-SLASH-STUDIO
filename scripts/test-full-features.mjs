@@ -80,23 +80,26 @@ async function run() {
     /webDim\s*:\s*['"]2d['"]/.test(html),
     'Requires #btnWeb2D, #btnWeb3D, and state.webDim');
 
-  check('2. Tab 1: Spider 2D/3D', '2D/3D Rotation (webYawDeg), 3D Pitch (webPitchDeg), Auto-Rotate & Controls',
-    /webYawDeg\s*:/.test(html) && /webPitchDeg\s*:/.test(html) &&
-    html.includes('data-action="web-rotate-step"') &&
-    html.includes('data-action="web-rotate-reset"') &&
-    html.includes('id="rngWebYaw"') &&
-    html.includes('id="rngWebPitch"') &&
-    html.includes('data-action="web-toggle-autorotate"'),
-    'Requires Yaw/Pitch state, step/reset/auto-rotate buttons, and sliders');
+  check('2. Tab 1: Spider 2D/3D', 'Single Rotation / Space toggle (#btnWebRotate, 14°/s, drag rotation)',
+    html.includes('id="btnWebRotate"') &&
+    html.includes('data-action="toggle-web-rotate"') &&
+    /webRotateSpace\s*:/.test(html) &&
+    /webYawDeg\s*:/.test(html) &&
+    /webPitchDeg\s*:/.test(html) &&
+    !html.includes('id="rngWebYaw"'),
+    'Requires single #btnWebRotate toggle without granular sliders');
 
-  check('2. Tab 1: Spider 2D/3D', 'Drag-to-rotate on SVG + Z-sorting + depth scaling & opacity',
+  check('2. Tab 1: Spider 2D/3D', '3D glossy orbs (<radialGradient>, highlights, ground shadows, Z-sorting, depth scale & opacity)',
     /webDrag/.test(html) &&
-    renderSpiderSrc.includes('webYawDeg') &&
-    renderSpiderSrc.includes('webPitchDeg') &&
+    renderSpiderSrc.includes('orbGradCenter') &&
+    renderSpiderSrc.includes('orbGradInner') &&
+    renderSpiderSrc.includes('orbGradOuter') &&
+    renderSpiderSrc.includes('web3dGroundShadow') &&
+    renderSpiderSrc.includes('web3dStageGlow') &&
     renderSpiderSrc.includes('.sort(') &&
     renderSpiderSrc.includes('opacity') &&
     renderSpiderSrc.includes('scale('),
-    'Requires pointer drag rotation, Z-sorting, depth scale & opacity');
+    'Requires 3D glossy orbs, stage glow, ground shadow, drag rotation, and Painter\'s Algorithm Z-sorting');
 
   check('2. Tab 1: Spider 2D/3D', 'Node gestures: short tap (<10px), long-press (>=340ms), double-click/tap centering',
     html.includes('triggerTileOrNodeAction') &&
