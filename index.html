@@ -1006,14 +1006,37 @@
     .diag-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 200px;
+      height: 185px;
       background: #0d0906;
       border: 1px solid var(--border-wood);
       border-radius: 10px;
       overflow: hidden;
     }
 
-    .diag-canvas-wrap canvas {
+    .diag-waterfall-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #09070a;
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .diag-scope-wrap {
+      position: relative;
+      width: 100%;
+      height: 108px;
+      background: #0a0907;
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .diag-canvas-wrap canvas,
+    .diag-waterfall-wrap canvas,
+    .diag-scope-wrap canvas {
       width: 100%;
       height: 100%;
       display: block;
@@ -1701,6 +1724,36 @@
         </div>
       </div>
 
+      <!-- VOLLBANDIGES 3D-WASSERFALL-SPEKTROGRAMM (40 Hz - 16 kHz × ZEIT × ENERGIE) -->
+      <div class="diag-section" style="display:flex; flex-direction:column; gap:7px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">3D-Wasserfall-Spektrogramm (40 Hz – 16 kHz · Zeitverlauf 0 – 2500 ms)</span>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; color:var(--ivory-muted); cursor:pointer;">
+              <input id="chkDiagHarmonics" type="checkbox" checked style="accent-color:var(--brass-main);" />
+              <span>Harmonische (2×, 3×, 4× f₀)</span>
+            </label>
+            <button id="btnDiagFreeze" type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-toggle-freeze">⏸ Spektrogramm einfrieren</button>
+            <button id="btnDiagRecordWav" type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="diag-record-wav">⬇ 3s WAV (48 kHz) aufnehmen &amp; speichern</button>
+          </div>
+        </div>
+        <div class="diag-waterfall-wrap">
+          <canvas id="diagWaterfallCanvas" width="920" height="190"></canvas>
+        </div>
+        <div id="diagCrosshairInfo" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ivory-muted);">Fadenkreuz: Maus über Spektrogramm bewegen für Frequenz (Hz), Zeitversatz (ms) &amp; Pegel (dB).</div>
+      </div>
+
+      <!-- ZEITDOMÄNEN-OSZILLOSKOP (WELLENFORM & ECHO-ABSTANDSMESSUNG Δt) -->
+      <div class="diag-section" style="display:flex; flex-direction:column; gap:6px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <span style="font-size:0.76rem; font-weight:700; color:var(--brass-bright);">Zeitdomänen-Oszilloskop (Wellenform &amp; Echo-Abstandsmessung Δt)</span>
+          <div id="diagDeltaTInfo" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--brass-bright);">Δt-Messung: — (Strum auslösen)</div>
+        </div>
+        <div class="diag-scope-wrap">
+          <canvas id="diagScopeCanvas" width="920" height="108"></canvas>
+        </div>
+      </div>
+
       <!-- ABHÖR-MODUS (NORMAL / DELTA-SOLO / BYPASS) & SCHMALBANDIGER SWEEP-/NOTCH-FILTER -->
       <div class="diag-section" style="display:flex; flex-direction:column; gap:8px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; padding-bottom:6px; border-bottom:1px solid var(--border-wood);">
@@ -1742,6 +1795,12 @@
               <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="-10">-10 Hz</button>
               <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="10">+10 Hz</button>
               <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-step" data-delta="100">+100 Hz</button>
+            </div>
+            <div style="display:flex; gap:5px; margin-top:4px;">
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-mult" data-mult="0.5">÷2</button>
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-mult" data-mult="2">×2</button>
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-mult" data-mult="3">×3</button>
+              <button type="button" style="flex:1; padding:3px 6px; font-size:0.71rem;" data-action="diag-freq-mult" data-mult="4">×4</button>
             </div>
           </div>
 
@@ -2163,15 +2222,23 @@
         freq: 3500,
         q: 8.0,
         gainDb: 15.0,
+        showHarmonics: true,
+        frozen: false,
+        recordingWav: false,
         loopActive: false,
         loopSec: 2.0,
         loopTimerId: null,
         rafId: null,
         peakHold: null,
         freqBuf: null,
+        timeBuf: null,
         respFreqs: null,
         respMag: null,
         respPhase: null,
+        lastStrumPerfMs: 0,
+        wfFrames: [],
+        scopeFrames: [],
+        wfHover: null,
         topPeaks: []
       };
 
@@ -2908,6 +2975,13 @@
 
         // Vorherige Stimmen weich ausblenden, damit Akkordwechsel nie übersteuern oder stolpern
         fadeOutRunningVoices(ctx);
+
+        // Falls Diagnose-Fenster offen & nicht eingefroren -> Zeitachse für Wasserfall & Oszilloskop starten
+        if (diagState.open && !diagState.frozen) {
+          diagState.lastStrumPerfMs = performance.now();
+          diagState.wfFrames = [];
+          diagState.scopeFrames = [];
+        }
 
         // 35 ms Vorlauf-Puffer verhindert Web-Audio-Jittern bei mehrstimmigen Akkorden
         const now = ctx.currentTime + 0.035;
@@ -3957,6 +4031,22 @@
         if (readoutEl) {
           readoutEl.textContent = Math.round(diagState.freq) + ' Hz · Q ' + diagState.q.toFixed(1) + ' · Bandbreite: ' + bwHz + ' Hz';
         }
+
+        const btnFreeze = document.getElementById('btnDiagFreeze');
+        if (btnFreeze) {
+          btnFreeze.textContent = diagState.frozen ? '▶ Spektrogramm weiterlaufen' : '⏸ Spektrogramm einfrieren';
+          btnFreeze.classList.toggle('btn-active-pill', !!diagState.frozen);
+        }
+        const chkHarm = document.getElementById('chkDiagHarmonics');
+        if (chkHarm) chkHarm.checked = !!diagState.showHarmonics;
+
+        const btnWav = document.getElementById('btnDiagRecordWav');
+        if (btnWav) {
+          btnWav.disabled = !!diagState.recordingWav;
+          btnWav.textContent = diagState.recordingWav
+            ? '⏺ Aufnahme läuft (3 s)…'
+            : '⬇ 3s WAV (48 kHz) aufnehmen & speichern';
+        }
       }
 
       function resetDiagPeakHold() {
@@ -3991,6 +4081,429 @@
         };
         trigger();
         diagState.loopTimerId = setInterval(trigger, Math.round(diagState.loopSec * 1000));
+      }
+
+      function dbToHeatmapRgb(db) {
+        const norm = Math.max(0, Math.min(1, (db + 102) / 82));
+        let r = 0, g = 0, b = 0;
+        if (norm < 0.25) {
+          const u = norm / 0.25;
+          r = Math.round(8 + u * 10);
+          g = Math.round(10 + u * 35);
+          b = Math.round(28 + u * 95);
+        } else if (norm < 0.52) {
+          const u = (norm - 0.25) / 0.27;
+          r = Math.round(18 + u * 20);
+          g = Math.round(45 + u * 165);
+          b = Math.round(123 + u * 92);
+        } else if (norm < 0.78) {
+          const u = (norm - 0.52) / 0.26;
+          r = Math.round(38 + u * 207);
+          g = Math.round(210 - u * 20);
+          b = Math.round(215 - u * 165);
+        } else {
+          const u = (norm - 0.78) / 0.22;
+          r = Math.round(245 + u * 10);
+          g = Math.round(190 - u * 135);
+          b = Math.round(50 - u * 20);
+        }
+        return [r, g, b];
+      }
+
+      function encodeWav16BitStereo(leftArr, rightArr, sampleRate) {
+        const numFrames = Math.min(leftArr.length, rightArr.length);
+        const dataSize = numFrames * 4;
+        const buf = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buf);
+        const writeStr = function (offset, str) {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 2, true); // Stereo
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 4, true);
+        view.setUint16(32, 4, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        let pos = 44;
+        for (let i = 0; i < numFrames; i++) {
+          const sL = Math.max(-1, Math.min(1, leftArr[i]));
+          const sR = Math.max(-1, Math.min(1, rightArr[i]));
+          view.setInt16(pos, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+          view.setInt16(pos + 2, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+          pos += 4;
+        }
+        return new Blob([buf], { type: 'audio/wav' });
+      }
+
+      function resampleChannelLinear(src, srcRate, dstRate) {
+        if (srcRate === dstRate) return src;
+        const ratio = srcRate / dstRate;
+        const dstLen = Math.max(1, Math.floor(src.length / ratio));
+        const out = new Float32Array(dstLen);
+        for (let i = 0; i < dstLen; i++) {
+          const pos = i * ratio;
+          const idx = Math.floor(pos);
+          const frac = pos - idx;
+          const a = src[idx] || 0;
+          const b = src[Math.min(src.length - 1, idx + 1)] || a;
+          out[i] = a + (b - a) * frac;
+        }
+        return out;
+      }
+
+      function recordDiagWav48k() {
+        if (diagState.recordingWav) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const fx = ensureMasterFxChain(ctx);
+        if (!fx || !fx.outGain) return;
+
+        diagState.recordingWav = true;
+        syncAudioDiagUi();
+
+        const durationSec = 3.0;
+        const srcRate = ctx.sampleRate || 48000;
+        const targetFrames = Math.ceil(srcRate * durationSec);
+        const chunksL = [];
+        const chunksR = [];
+        let captured = 0;
+
+        const recNode = ctx.createScriptProcessor(4096, 2, 2);
+        const silentSink = ctx.createGain();
+        silentSink.gain.value = 0;
+
+        let finished = false;
+        const finalize = function () {
+          if (finished) return;
+          finished = true;
+          try {
+            fx.outGain.disconnect(recNode);
+            recNode.disconnect();
+            silentSink.disconnect();
+          } catch (e) {}
+
+          const totalLen = Math.min(targetFrames, captured);
+          const mergedL = new Float32Array(totalLen);
+          const mergedR = new Float32Array(totalLen);
+          let offset = 0;
+          for (let c = 0; c < chunksL.length && offset < totalLen; c++) {
+            const take = Math.min(chunksL[c].length, totalLen - offset);
+            mergedL.set(chunksL[c].subarray(0, take), offset);
+            mergedR.set(chunksR[c].subarray(0, take), offset);
+            offset += take;
+          }
+
+          const outL = resampleChannelLinear(mergedL, srcRate, 48000);
+          const outR = resampleChannelLinear(mergedR, srcRate, 48000);
+          const blob = encodeWav16BitStereo(outL, outR, 48000);
+          const presetSlug = state.activeSoundPreset || 'custom';
+          const modeSlug = diagState.monitorMode === 'delta' ? ('delta-' + Math.round(diagState.freq) + 'Hz') : diagState.monitorMode;
+          const fileName = 'guitar-slash-' + presetSlug + '-' + modeSlug + '-48kHz.wav';
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+
+          diagState.recordingWav = false;
+          syncAudioDiagUi();
+          showToast('⬇ 3s WAV (48 kHz Stereo) gespeichert: ' + fileName);
+        };
+
+        recNode.onaudioprocess = function (ev) {
+          if (finished) return;
+          const inL = ev.inputBuffer.getChannelData(0);
+          const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
+          chunksL.push(new Float32Array(inL));
+          chunksR.push(new Float32Array(inR));
+          captured += inL.length;
+          if (captured >= targetFrames) {
+            finalize();
+          }
+        };
+
+        fx.outGain.connect(recNode);
+        recNode.connect(silentSink);
+        silentSink.connect(ctx.destination);
+
+        // Sofort einen Down-Strum des aktuellen Akkords für die 3s-Aufnahme auslösen
+        playChordBySymbol(state.inspectedSymbol || state.centerSymbol, 'chord', state.activeLageIdx);
+        setTimeout(finalize, Math.round((durationSec + 0.35) * 1000));
+      }
+
+      function drawDiagWaterfallAndScope() {
+        const wfCanvas = document.getElementById('diagWaterfallCanvas');
+        const scCanvas = document.getElementById('diagScopeCanvas');
+        if (!wfCanvas || !scCanvas) return;
+
+        const minF = 40;
+        const maxF = 16000;
+        const logMin = Math.log10(minF);
+        const logMax = Math.log10(maxF);
+        const maxTimeMs = 2500;
+        const wfCols = 240;
+
+        // 1. Aktuelles Spektrum- und Zeitdomänen-Frame aufnehmen (sofern nicht eingefroren)
+        if (!diagState.frozen && masterFx && masterFx.analyser && masterFx.ctx && diagState.lastStrumPerfMs > 0) {
+          const tMs = performance.now() - diagState.lastStrumPerfMs;
+          if (tMs >= 0 && tMs <= maxTimeMs) {
+            const an = masterFx.analyser;
+            const sr = masterFx.ctx.sampleRate;
+            const binHz = sr / an.fftSize;
+
+            if (diagState.freqBuf && diagState.freqBuf.length > 0) {
+              const rowDb = new Float32Array(wfCols);
+              for (let c = 0; c < wfCols; c++) {
+                const frac = c / (wfCols - 1);
+                const f = Math.pow(10, logMin + frac * (logMax - logMin));
+                const bin = Math.min(diagState.freqBuf.length - 1, Math.max(1, Math.round(f / binHz)));
+                const v = diagState.freqBuf[bin];
+                rowDb[c] = isFinite(v) ? v : -105;
+              }
+              diagState.wfFrames.push({ tMs: tMs, rowDb: rowDb });
+            }
+
+            if (!diagState.timeBuf || diagState.timeBuf.length !== an.fftSize) {
+              diagState.timeBuf = new Float32Array(an.fftSize);
+            }
+            an.getFloatTimeDomainData(diagState.timeBuf);
+            let minV = 0, maxV = 0, sumSq = 0;
+            for (let i = 0; i < diagState.timeBuf.length; i += 4) {
+              const v = diagState.timeBuf[i];
+              if (v < minV) minV = v;
+              if (v > maxV) maxV = v;
+              sumSq += v * v;
+            }
+            const rms = Math.sqrt(sumSq / (diagState.timeBuf.length / 4));
+            diagState.scopeFrames.push({ tMs: tMs, minVal: minV, maxVal: maxV, rms: rms });
+          }
+        }
+
+        // 2. 3D-Wasserfall-Spektrogramm rendern (40 Hz - 16 kHz × 0 - 2500 ms)
+        const wfCtx = wfCanvas.getContext('2d');
+        const ww = wfCanvas.width;
+        const wh = wfCanvas.height;
+        const freqToX = function (f) {
+          const clamped = Math.max(minF, Math.min(maxF, f));
+          return ((Math.log10(clamped) - logMin) / (logMax - logMin)) * ww;
+        };
+        const timeToY = function (ms) {
+          return Math.max(0, Math.min(wh - 16, (ms / maxTimeMs) * (wh - 16)));
+        };
+
+        wfCtx.fillStyle = '#09070a';
+        wfCtx.fillRect(0, 0, ww, wh);
+
+        const frames = diagState.wfFrames;
+        const colW = ww / wfCols;
+        for (let r = 0; r < frames.length; r++) {
+          const fr = frames[r];
+          const y0 = timeToY(fr.tMs);
+          const nextT = (r + 1 < frames.length) ? frames[r + 1].tMs : Math.min(maxTimeMs, fr.tMs + 28);
+          const rowH = Math.max(2, timeToY(nextT) - y0 + 0.8);
+          const rowDb = fr.rowDb;
+          for (let c = 0; c < wfCols; c++) {
+            const db = rowDb[c];
+            if (db <= -96) continue;
+            const rgb = dbToHeatmapRgb(db);
+            wfCtx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+            wfCtx.fillRect(c * colW, y0, colW + 0.7, rowH);
+          }
+        }
+
+        // Millisekunden-Zeitskala (0, +50, +100, +200, +500, +1000, +1500, +2000 ms)
+        wfCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        wfCtx.lineWidth = 1;
+        wfCtx.font = '9px monospace';
+        wfCtx.fillStyle = 'rgba(235, 224, 204, 0.72)';
+        [0, 50, 100, 200, 500, 1000, 1500, 2000].forEach(function (ms) {
+          const y = timeToY(ms);
+          wfCtx.beginPath();
+          wfCtx.moveTo(0, y);
+          wfCtx.lineTo(ww, y);
+          wfCtx.stroke();
+          wfCtx.fillText(ms === 0 ? '0 ms' : '+' + ms + ' ms', 4, Math.min(wh - 18, y + 10));
+        });
+
+        // Frequenz-Skala am unteren Rand
+        [40, 100, 250, 500, 1000, 2000, 4000, 8000, 16000].forEach(function (f) {
+          const x = freqToX(f);
+          wfCtx.strokeStyle = 'rgba(212, 165, 90, 0.12)';
+          wfCtx.beginPath();
+          wfCtx.moveTo(x, 0);
+          wfCtx.lineTo(x, wh - 16);
+          wfCtx.stroke();
+          wfCtx.fillStyle = 'rgba(235, 224, 204, 0.55)';
+          const lbl = f >= 1000 ? (f / 1000) + 'k' : String(f);
+          wfCtx.fillText(lbl, Math.min(ww - 22, Math.max(2, x - 8)), wh - 4);
+        });
+
+        // Marker-Linie für f0 + optionale Harmonische (2x, 3x, 4x f0)
+        wfCtx.save();
+        const f0 = diagState.freq;
+        const drawMarker = function (freqHz, label, color, dashed) {
+          if (freqHz < minF || freqHz > maxF) return;
+          const mx = freqToX(freqHz);
+          wfCtx.strokeStyle = color;
+          wfCtx.lineWidth = dashed ? 1.2 : 1.7;
+          wfCtx.setLineDash(dashed ? [4, 4] : [6, 3]);
+          wfCtx.beginPath();
+          wfCtx.moveTo(mx, 0);
+          wfCtx.lineTo(mx, wh - 16);
+          wfCtx.stroke();
+          wfCtx.setLineDash([]);
+          wfCtx.fillStyle = color;
+          wfCtx.font = 'bold 10px monospace';
+          wfCtx.fillText(label, Math.min(ww - 46, Math.max(46, mx + 4)), dashed ? 24 : 12);
+        };
+        drawMarker(f0, 'f₀ ' + Math.round(f0) + 'Hz', '#38bdf8', false);
+        if (diagState.showHarmonics) {
+          drawMarker(f0 * 2, '2×', 'rgba(251, 191, 36, 0.85)', true);
+          drawMarker(f0 * 3, '3×', 'rgba(251, 146, 60, 0.80)', true);
+          drawMarker(f0 * 4, '4×', 'rgba(248, 113, 113, 0.78)', true);
+        }
+        wfCtx.restore();
+
+        // Maus-Fadenkreuz auf dem Spektrogramm
+        if (diagState.wfHover) {
+          const hx = diagState.wfHover.x;
+          const hy = diagState.wfHover.y;
+          wfCtx.save();
+          wfCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+          wfCtx.lineWidth = 1;
+          wfCtx.beginPath();
+          wfCtx.moveTo(hx, 0);
+          wfCtx.lineTo(hx, wh - 16);
+          wfCtx.moveTo(0, hy);
+          wfCtx.lineTo(ww, hy);
+          wfCtx.stroke();
+          wfCtx.restore();
+
+          const hFreq = Math.round(Math.pow(10, logMin + (hx / ww) * (logMax - logMin)));
+          const hMs = Math.round(Math.max(0, Math.min(maxTimeMs, (hy / (wh - 16)) * maxTimeMs)));
+          let hDb = null;
+          if (frames.length > 0) {
+            let bestFr = frames[0];
+            let bestDiff = Math.abs(frames[0].tMs - hMs);
+            for (let r = 1; r < frames.length; r++) {
+              const d = Math.abs(frames[r].tMs - hMs);
+              if (d < bestDiff) { bestDiff = d; bestFr = frames[r]; }
+            }
+            const col = Math.max(0, Math.min(wfCols - 1, Math.round((hx / ww) * (wfCols - 1))));
+            hDb = bestFr.rowDb[col];
+          }
+          const chEl = document.getElementById('diagCrosshairInfo');
+          if (chEl) {
+            chEl.textContent = 'Fadenkreuz: ' + hFreq + ' Hz · +' + hMs + ' ms · ' + (hDb !== null ? hDb.toFixed(1) + ' dB' : '— dB');
+          }
+        }
+
+        // 3. Zeitdomänen-Oszilloskop & Echo-Abstandsmessung Δt rendern
+        const scCtx = scCanvas.getContext('2d');
+        const sw = scCanvas.width;
+        const sh = scCanvas.height;
+        const midY = (sh - 16) / 2;
+
+        scCtx.fillStyle = '#0a0907';
+        scCtx.fillRect(0, 0, sw, sh);
+
+        // Nulllinie & Zeit-Raster
+        scCtx.strokeStyle = 'rgba(212, 165, 90, 0.16)';
+        scCtx.lineWidth = 1;
+        scCtx.beginPath();
+        scCtx.moveTo(0, midY);
+        scCtx.lineTo(sw, midY);
+        scCtx.stroke();
+
+        scCtx.font = '9px monospace';
+        scCtx.fillStyle = 'rgba(235, 224, 204, 0.55)';
+        [0, 100, 250, 500, 1000, 1500, 2000].forEach(function (ms) {
+          const x = (ms / maxTimeMs) * sw;
+          scCtx.beginPath();
+          scCtx.moveTo(x, 0);
+          scCtx.lineTo(x, sh - 16);
+          scCtx.stroke();
+          scCtx.fillText(ms + ' ms', Math.min(sw - 34, x + 2), sh - 4);
+        });
+
+        const scFrames = diagState.scopeFrames;
+        if (scFrames.length > 0) {
+          // Automatische Skalierung für gute Sichtbarkeit auch bei leisem Delta-Solo
+          let maxAbs = 0.05;
+          for (let i = 0; i < scFrames.length; i++) {
+            const a = Math.max(Math.abs(scFrames[i].minVal), Math.abs(scFrames[i].maxVal));
+            if (a > maxAbs) maxAbs = a;
+          }
+          const scaleY = (midY - 6) / maxAbs;
+
+          scCtx.fillStyle = diagState.monitorMode === 'delta' ? 'rgba(56, 189, 248, 0.35)' : 'rgba(212, 165, 90, 0.35)';
+          scCtx.strokeStyle = diagState.monitorMode === 'delta' ? '#38bdf8' : '#d4a55a';
+          scCtx.lineWidth = 1.4;
+
+          for (let i = 0; i < scFrames.length; i++) {
+            const sf = scFrames[i];
+            const x = (sf.tMs / maxTimeMs) * sw;
+            const yTop = midY - sf.maxVal * scaleY;
+            const yBot = midY - sf.minVal * scaleY;
+            scCtx.fillRect(x, yTop, 3, Math.max(2, yBot - yTop));
+          }
+
+          // Hauptpeak (0..180 ms) & stärksten Folge-Impuls (> Hauptpeak + 25 ms) für Δt finden
+          let mainPeak = null;
+          for (let i = 0; i < scFrames.length; i++) {
+            const sf = scFrames[i];
+            if (sf.tMs <= 180) {
+              if (!mainPeak || sf.rms > mainPeak.rms) mainPeak = sf;
+            }
+          }
+          let echoPeak = null;
+          if (mainPeak && mainPeak.rms > 0.002) {
+            for (let i = 1; i < scFrames.length - 1; i++) {
+              const sf = scFrames[i];
+              if (sf.tMs < mainPeak.tMs + 30) continue;
+              if (sf.rms > mainPeak.rms * 0.18 && sf.rms >= scFrames[i - 1].rms && sf.rms >= scFrames[i + 1].rms) {
+                if (!echoPeak || sf.rms > echoPeak.rms) echoPeak = sf;
+              }
+            }
+          }
+
+          const dtEl = document.getElementById('diagDeltaTInfo');
+          if (mainPeak) {
+            const mx = (mainPeak.tMs / maxTimeMs) * sw;
+            scCtx.strokeStyle = '#fbbf24';
+            scCtx.beginPath();
+            scCtx.moveTo(mx, 0);
+            scCtx.lineTo(mx, sh - 16);
+            scCtx.stroke();
+
+            if (echoPeak) {
+              const ex = (echoPeak.tMs / maxTimeMs) * sw;
+              scCtx.strokeStyle = '#f87171';
+              scCtx.beginPath();
+              scCtx.moveTo(ex, 0);
+              scCtx.lineTo(ex, sh - 16);
+              scCtx.stroke();
+              const dtMs = Math.round(echoPeak.tMs - mainPeak.tMs);
+              if (dtEl) {
+                dtEl.textContent = 'Hauptpeak: +' + Math.round(mainPeak.tMs) + ' ms · Folge-Impuls: +' + Math.round(echoPeak.tMs) + ' ms · Δt = ' + dtMs + ' ms';
+              }
+            } else if (dtEl) {
+              dtEl.textContent = 'Hauptpeak: +' + Math.round(mainPeak.tMs) + ' ms · Kein periodischer Folge-Impuls erkannt';
+            }
+          }
+        }
       }
 
       function jumpToStrongestClickPeak() {
@@ -4248,6 +4761,8 @@
         ctx2d.fillText(tag, Math.min(w - 58, Math.max(4, mx + 5)), 14);
         ctx2d.restore();
 
+        drawDiagWaterfallAndScope();
+
         diagState.rafId = requestAnimationFrame(drawDiagSpectrumFrame);
       }
 
@@ -4485,6 +5000,27 @@
             if (e.target === diagOverlay) closeAudioDiagOverlay();
           });
         }
+        const chkDiagHarmonics = document.getElementById('chkDiagHarmonics');
+        if (chkDiagHarmonics) {
+          chkDiagHarmonics.addEventListener('change', function () {
+            diagState.showHarmonics = chkDiagHarmonics.checked;
+          });
+        }
+        const wfCanvas = document.getElementById('diagWaterfallCanvas');
+        if (wfCanvas) {
+          wfCanvas.addEventListener('mousemove', function (e) {
+            const rect = wfCanvas.getBoundingClientRect();
+            const scaleX = wfCanvas.width / Math.max(1, rect.width);
+            const scaleY = wfCanvas.height / Math.max(1, rect.height);
+            diagState.wfHover = {
+              x: (e.clientX - rect.left) * scaleX,
+              y: (e.clientY - rect.top) * scaleY
+            };
+          });
+          wfCanvas.addEventListener('mouseleave', function () {
+            diagState.wfHover = null;
+          });
+        }
 
         // Horizontales Lagen-Karussell Scroll-Synchronisation
         const carousel = document.getElementById('voicingCarousel');
@@ -4684,6 +5220,23 @@
               applySoundSettingsToAudioGraph(false);
               return;
             }
+
+            case 'diag-freq-mult': {
+              const mult = parseFloat(actionEl.getAttribute('data-mult')) || 1;
+              diagState.freq = Math.max(40, Math.min(16000, Math.round((diagState.freq * mult) / 10) * 10));
+              syncAudioDiagUi();
+              applySoundSettingsToAudioGraph(false);
+              return;
+            }
+
+            case 'diag-toggle-freeze':
+              diagState.frozen = !diagState.frozen;
+              syncAudioDiagUi();
+              return;
+
+            case 'diag-record-wav':
+              recordDiagWav48k();
+              return;
 
             case 'diag-jump-peak':
               jumpToStrongestClickPeak();
