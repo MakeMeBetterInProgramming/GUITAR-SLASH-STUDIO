@@ -1431,21 +1431,34 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">Guitar Slash Studio <span style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span class="offline-pill">100% Offline</span></h1>
-            <p class="brand-sub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse • 2026-12-12 · 14:06 CET</p>
+            <h1 class="brand-title">Guitar Slash Studio <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
+            <p class="brand-sub" data-i18n="brandSub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse</p>
           </div>
         </div>
 
         <div class="controls-cluster">
+          <!-- 0. Sprach-Auswahl (6 Sprachen, localStorage-persistiert) -->
+          <div class="control-group" title="Sprache / Language / Idioma / Lingua / Langue">
+            <span class="control-label">🌐</span>
+            <select id="selectLanguage" aria-label="Sprache wählen">
+              <option value="de">Deutsch</option>
+              <option value="en">English (US)</option>
+              <option value="es">Español</option>
+              <option value="it">Italiano</option>
+              <option value="pt">Português</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+
           <!-- 1. Preset-Skin-Selector -->
           <div class="control-group" title="Farb- und Kontrast-Theme wählen">
-            <span class="control-label">Skin</span>
+            <span class="control-label" data-i18n="skinLabel">Skin</span>
             <select id="selectSkin" aria-label="Preset-Skin wählen">
-              <option value="palisander">Palisander &amp; Messing</option>
-              <option value="fichte-hell">Fichte Hell (Tageslicht)</option>
-              <option value="ebenholz-studio">Ebenholz Studio</option>
-              <option value="zeder-warm">Zeder Warm</option>
-              <option value="kontrast-stage">Hoher Kontrast (Bühne)</option>
+              <option value="palisander" data-i18n="skin_palisander">Palisander &amp; Messing</option>
+              <option value="fichte-hell" data-i18n="skin_fichte">Fichte Hell (Tageslicht)</option>
+              <option value="ebenholz-studio" data-i18n="skin_ebenholz">Ebenholz Studio</option>
+              <option value="zeder-warm" data-i18n="skin_zeder">Zeder Warm</option>
+              <option value="kontrast-stage" data-i18n="skin_kontrast">Hoher Kontrast (Bühne)</option>
             </select>
           </div>
 
@@ -1482,19 +1495,19 @@
           <!-- Stopp -->
           <button type="button" class="btn-danger" data-action="stop-all" title="Alle Töne &amp; Loops sofort stoppen">
             <span>■</span>
-            <span>Stopp</span>
+            <span data-i18n="btnStop">Stopp</span>
           </button>
 
           <!-- Direkter Hilfe-Button im Header -->
           <button type="button" class="btn-brass" style="padding:6px 10px;" data-action="open-context-help" data-payload="sec-header" title="Bedienungsanleitung &amp; Erläuterungen öffnen">
             <span>📖</span>
-            <span>Hilfe</span>
+            <span data-i18n="btnHelp">Hilfe</span>
           </button>
 
           <!-- Credits & Lic. Button im Header -->
           <button id="btnHeaderCredits" type="button" style="padding:6px 10px;" data-action="open-credits-modal" title="Credits, Sample-Nachweise &amp; offizieller GNU-GPLv3-Lizenztext">
             <span>⚖️</span>
-            <span>Credits &amp; Lic.</span>
+            <span data-i18n="btnCredits">Credits &amp; Lic.</span>
           </button>
         </div>
       </div>
@@ -1506,21 +1519,21 @@
         <div class="sound-drawer-card">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:8px;">
             <div>
-              <h2 style="margin:0; font-size:0.98rem; color:var(--brass-bright);">🎛️ Audio-, Strum- &amp; Klangeinstellungen (Auf-/Zuklappbar)</h2>
-              <p style="margin:2px 0 0 0; font-size:0.73rem; color:var(--ivory-muted);">Live-Abstimmung für weichen Konzertgitarren-Strum, Arpeggio-Tempo, EQ, Hiss-Filter, De-Esser &amp; Hall</p>
+              <h2 style="margin:0; font-size:0.98rem; color:var(--brass-bright);" data-i18n="soundDrawerTitle">🎛️ Audio-, Strum- &amp; Klangeinstellungen (Auf-/Zuklappbar)</h2>
+              <p style="margin:2px 0 0 0; font-size:0.73rem; color:var(--ivory-muted);" data-i18n="soundDrawerSub">Live-Abstimmung für weichen Konzertgitarren-Strum, Arpeggio-Tempo, EQ, Hiss-Filter, De-Esser &amp; Hall</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-strum">🎸 Test-Strum</button>
-              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-settings">🎶 Test-Arpeggio</button>
-              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="open-audio-diag">🔬 Klick-Analyse &amp; Sweep-Filter</button>
-              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-sound" title="Hilfe zu Audio, Strum &amp; Hall-Presets">? Hilfe</button>
-              <button type="button" class="btn-brass" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-sound-drawer">▴ Einklappen</button>
+              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-strum" data-i18n="btnTestStrum">🎸 Test-Strum</button>
+              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-settings" data-i18n="btnTestArp">🎶 Test-Arpeggio</button>
+              <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="open-audio-diag" data-i18n="btnOpenDiag">🔬 Klick-Analyse &amp; Sweep-Filter</button>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-sound" data-i18n="helpPill" title="Hilfe zu Audio, Strum &amp; Hall-Presets">? Hilfe</button>
+              <button type="button" class="btn-brass" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-sound-drawer" data-i18n="btnCollapse">▴ Einklappen</button>
             </div>
           </div>
 
           <!-- RAUM- & KLANG-PRESET-LEISTE (EINZEILIG) -->
           <div class="sound-preset-bar" aria-label="Raum- und Klang-Presets">
-            <span style="font-size:0.75rem; font-weight:700; color:var(--brass-bright); white-space:nowrap; flex-shrink:0; margin-right:2px;">Raum- &amp; Klang-Presets:</span>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--brass-bright); white-space:nowrap; flex-shrink:0; margin-right:2px;" data-i18n="roomPresetsLabel">Raum- &amp; Klang-Presets:</span>
             <button type="button" data-action="apply-sound-preset" data-preset="dry">Dry Close Mic</button>
             <button type="button" data-action="apply-sound-preset" data-preset="small-chamber">Small Chamber</button>
             <button type="button" data-action="apply-sound-preset" data-preset="chamber">Chamber</button>
@@ -1533,11 +1546,11 @@
           <div class="sound-settings-grid">
             <!-- BLOCK 1: STRUM & ARPEGGIO SPIELWEISE -->
             <div class="sound-param-box">
-              <strong style="font-size:0.8rem; color:var(--brass-bright);">1. Strum &amp; Arpeggio Anschlag</strong>
+              <strong style="font-size:0.8rem; color:var(--brass-bright);" data-i18n="sndBlk1">1. Strum &amp; Arpeggio Anschlag</strong>
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Gesamt-Strum-Zeit (Down-Strum)</span>
+                  <span data-i18n="lblStrumTotal">Gesamt-Strum-Zeit (Down-Strum)</span>
                   <strong id="valStrumTotal">42 ms</strong>
                 </div>
                 <input id="rngStrumTotal" type="range" min="12" max="120" step="1" value="42" data-sound-param="strumTotalMs" />
@@ -1545,7 +1558,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Bass→Diskant-Kopplung</span>
+                  <span data-i18n="lblStrumBassGap">Bass→Diskant-Kopplung</span>
                   <strong id="valStrumBassGap">55 %</strong>
                 </div>
                 <input id="rngStrumBassGap" type="range" min="0.10" max="1.00" step="0.05" value="0.55" data-sound-param="strumBassGapComp" />
@@ -1553,7 +1566,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Strum-Verlauf (Linearität)</span>
+                  <span data-i18n="lblStrumCurve">Strum-Verlauf (Linearität)</span>
                   <strong id="valStrumCurve">0.00 (Linear)</strong>
                 </div>
                 <input id="rngStrumCurve" type="range" min="-0.50" max="0.50" step="0.05" value="0" data-sound-param="strumCurve" />
@@ -1561,7 +1574,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Anschlag-Weichheit (Attack)</span>
+                  <span data-i18n="lblStrumAttack">Anschlag-Weichheit (Attack)</span>
                   <strong id="valStrumAttack">12 ms</strong>
                 </div>
                 <input id="rngStrumAttack" type="range" min="2" max="35" step="1" value="12" data-sound-param="strumAttackMs" />
@@ -1569,7 +1582,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Arpeggio-Abstand (p-i-m-a)</span>
+                  <span data-i18n="lblArpStep">Arpeggio-Abstand (p-i-m-a)</span>
                   <strong id="valArpStep">155 ms</strong>
                 </div>
                 <input id="rngArpStep" type="range" min="95" max="240" step="5" value="155" data-sound-param="arpStepMs" />
@@ -1578,19 +1591,19 @@
               <label style="display:flex; align-items:flex-start; gap:8px; margin-top:4px; font-size:0.76rem; cursor:pointer; background:var(--bg-wood-card); padding:7px 9px; border-radius:9px; border:1px solid var(--border-wood);">
                 <input id="chkLetRing" type="checkbox" checked style="margin-top:2px; accent-color:var(--brass-main);" />
                 <span>
-                  <strong>Let Ring (Natürliches Ausklingen)</strong><br/>
-                  <span style="font-size:0.7rem; color:var(--ivory-muted);">Saiten klingen voll aus, statt hart abgeschnitten zu werden.</span>
+                  <strong data-i18n="lblLetRing">Let Ring (Natürliches Ausklingen)</strong><br/>
+                  <span style="font-size:0.7rem; color:var(--ivory-muted);" data-i18n="lblLetRingSub">Saiten klingen voll aus, statt hart abgeschnitten zu werden.</span>
                 </span>
               </label>
             </div>
 
             <!-- BLOCK 2: EQ & HISS-FILTER -->
             <div class="sound-param-box">
-              <strong style="font-size:0.8rem; color:var(--brass-bright);">2. Klangfarbe &amp; Rauschfilter (EQ)</strong>
+              <strong style="font-size:0.8rem; color:var(--brass-bright);" data-i18n="sndBlk2">2. Klangfarbe &amp; Rauschfilter (EQ)</strong>
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>High-Shelf (Nylon-Wärme)</span>
+                  <span data-i18n="lblHighShelf">High-Shelf (Nylon-Wärme)</span>
                   <strong id="valHighShelf">-2.5 dB</strong>
                 </div>
                 <input id="rngHighShelf" type="range" min="-10" max="6" step="0.5" value="-2.5" data-sound-param="highShelfDb" />
@@ -1598,7 +1611,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Low-Shelf (Korpus-Fundament)</span>
+                  <span data-i18n="lblLowShelf">Low-Shelf (Korpus-Fundament)</span>
                   <strong id="valLowShelf">0.0 dB</strong>
                 </div>
                 <input id="rngLowShelf" type="range" min="-8" max="8" step="0.5" value="0" data-sound-param="lowShelfDb" />
@@ -1606,7 +1619,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Lowpass-Filter (gegen Hiss)</span>
+                  <span data-i18n="lblLowpass">Lowpass-Filter (gegen Hiss)</span>
                   <strong id="valLowpass">12000 Hz</strong>
                 </div>
                 <input id="rngLowpass" type="range" min="1500" max="20000" step="250" value="12000" data-sound-param="lowpassHz" />
@@ -1614,7 +1627,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Master-Ausgangspegel</span>
+                  <span data-i18n="lblOutputDb">Master-Ausgangspegel</span>
                   <strong id="valOutputDb">0.0 dB</strong>
                 </div>
                 <input id="rngOutputDb" type="range" min="-12" max="9" step="0.5" value="0" data-sound-param="outputDb" />
@@ -1623,11 +1636,11 @@
 
             <!-- BLOCK 3: RAUMHALL (REVERB) & DE-ESSER -->
             <div class="sound-param-box">
-              <strong style="font-size:0.8rem; color:var(--brass-bright);">3. Raumhall (Reverb) &amp; De-Esser</strong>
+              <strong style="font-size:0.8rem; color:var(--brass-bright);" data-i18n="sndBlk3">3. Raumhall (Reverb) &amp; De-Esser</strong>
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Reverb Mix (Konzertsaal-Anteil)</span>
+                  <span data-i18n="lblReverbMix">Reverb Mix (Konzertsaal-Anteil)</span>
                   <strong id="valReverbMix">18 %</strong>
                 </div>
                 <input id="rngReverbMix" type="range" min="0" max="0.80" step="0.02" value="0.18" data-sound-param="reverbMix" />
@@ -1635,7 +1648,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Reverb Size (Raumgröße / Ausklang)</span>
+                  <span data-i18n="lblReverbSize">Reverb Size (Raumgröße / Ausklang)</span>
                   <strong id="valReverbSize">0.68</strong>
                 </div>
                 <input id="rngReverbSize" type="range" min="0.2" max="1.0" step="0.02" value="0.68" data-sound-param="reverbSize" />
@@ -1643,7 +1656,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>Stereo-Breite (Bühne)</span>
+                  <span data-i18n="lblStereoWidth">Stereo-Breite (Bühne)</span>
                   <strong id="valStereoWidth">65 %</strong>
                 </div>
                 <input id="rngStereoWidth" type="range" min="0" max="1" step="0.05" value="0.65" data-sound-param="stereoWidth" />
@@ -1651,7 +1664,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>De-Esser Stärke (gegen scharfes Forte)</span>
+                  <span data-i18n="lblDeessAmount">De-Esser Stärke (gegen scharfes Forte)</span>
                   <strong id="valDeessAmount">50 %</strong>
                 </div>
                 <input id="rngDeessAmount" type="range" min="0" max="1" step="0.05" value="0.5" data-sound-param="deessAmount" />
@@ -1659,7 +1672,7 @@
 
               <div class="sound-slider-row">
                 <div class="sound-slider-head">
-                  <span>De-Esser Schwelle (Threshold)</span>
+                  <span data-i18n="lblDeessThresh">De-Esser Schwelle (Threshold)</span>
                   <strong id="valDeessThresh">-24 dB</strong>
                 </div>
                 <input id="rngDeessThresh" type="range" min="-36" max="-10" step="1" value="-24" data-sound-param="deessThresholdDb" />
@@ -1669,7 +1682,7 @@
             <!-- BLOCK 4: DYNAMIK-LAYER FEINABGLEICH & PRESETS -->
             <div class="sound-param-box" style="justify-content:space-between;">
               <div style="display:flex; flex-direction:column; gap:8px;">
-                <strong style="font-size:0.8rem; color:var(--brass-bright);">4. Dynamikstufen (p / mf / f) &amp; Presets</strong>
+                <strong style="font-size:0.8rem; color:var(--brass-bright);" data-i18n="sndBlk4">4. Dynamikstufen (p / mf / f) &amp; Presets</strong>
 
                 <div class="sound-slider-row">
                   <div class="sound-slider-head">
@@ -1698,12 +1711,12 @@
 
               <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-studio">🎙️ Studio-Standard</button>
-                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-dry">Dry (0 % Hall)</button>
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-studio" data-i18n="btnStudioStd">🎙️ Studio-Standard</button>
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="reset-sound-dry" data-i18n="btnDryZero">Dry (0 % Hall)</button>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="export-sound-json">💾 Audio-Setup speichern (.json)</button>
-                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="import-sound-json">📂 Audio-Setup laden (.json)</button>
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="export-sound-json" data-i18n="btnExportAudio">💾 Audio-Setup speichern (.json)</button>
+                  <button type="button" style="flex:1; font-size:0.74rem;" data-action="import-sound-json" data-i18n="btnImportAudio">📂 Audio-Setup laden (.json)</button>
                   <input id="inputLoadSoundJson" type="file" accept=".json,application/json" style="display:none;" />
                 </div>
               </div>
@@ -1717,23 +1730,23 @@
         <div class="tab-buttons" role="tablist">
           <button id="tabBtnSpider" type="button" class="tab-btn active" data-action="switch-tab" data-payload="spider">
             <span>🕸️</span>
-            <span>1. Spinnennetz &amp; Lagen</span>
+            <span data-i18n="tabSpider">1. Spinnennetz &amp; Lagen</span>
           </button>
           <button id="tabBtnEditor" type="button" class="tab-btn" data-action="switch-tab" data-payload="editor">
             <span>🎸</span>
-            <span>2. Griffbrett Chord Editor</span>
+            <span data-i18n="tabEditor">2. Griffbrett Chord Editor</span>
           </button>
           <button id="tabBtnAxis" type="button" class="tab-btn" data-action="switch-tab" data-payload="axis">
             <span>🎼</span>
-            <span>3. 3-Ebenen-Bass-Achse</span>
+            <span data-i18n="tabAxis">3. 3-Ebenen-Bass-Achse</span>
           </button>
         </div>
 
         <div class="center-chord-banner">
-          <span style="font-size:0.72rem; color:var(--ivory-muted);">Center Chord:</span>
+          <span style="font-size:0.72rem; color:var(--ivory-muted);" data-i18n="centerChordLabel">Center Chord:</span>
           <input id="centerChordInput" type="text" value="Em" style="width:94px; font-family:var(--font-mono); font-weight:800;" aria-label="Center Chord direkt eingeben" />
-          <button type="button" class="btn-brass" style="padding:5px 10px;" data-action="apply-center-input">Setzen</button>
-          <button type="button" class="btn-teal" style="padding:5px 10px;" data-action="play-center-chord">▶ Anhören</button>
+          <button type="button" class="btn-brass" style="padding:5px 10px;" data-action="apply-center-input" data-i18n="btnSet">Setzen</button>
+          <button type="button" class="btn-teal" style="padding:5px 10px;" data-action="play-center-chord" data-i18n="btnListen">▶ Anhören</button>
         </div>
       </div>
 
@@ -1744,16 +1757,16 @@
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <div>
             <h2 class="section-title">
-              <span>Harmonisches Akkord-Spinnennetz</span>
-              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-spider" title="Hilfe zum Spinnennetz">? Hilfe</button>
+              <span data-i18n="spiderTitle">Harmonisches Akkord-Spinnennetz</span>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-spider" data-i18n="helpPill" title="Hilfe zum Spinnennetz">? Hilfe</button>
             </h2>
-            <p class="section-sub">Kurzer Tipp auf einen Knoten = gewählter Modus (Chord/Arpeggio) &amp; Lagen-Inspektor • Gedrückthalten = Gegen-Modus.</p>
+            <p class="section-sub" data-i18n="spiderSub">Kurzer Tipp auf einen Knoten = gewählter Modus (Chord/Arpeggio) &amp; Lagen-Inspektor • Gedrückthalten = Gegen-Modus.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button id="btnWeb2D" type="button" class="btn-active-pill" data-action="set-web-dim" data-payload="2d">2D-Netz</button>
-            <button id="btnWeb3D" type="button" data-action="set-web-dim" data-payload="3d">3D-Perspektive</button>
+            <button id="btnWeb2D" type="button" class="btn-active-pill" data-action="set-web-dim" data-payload="2d" data-i18n="btnWeb2D">2D-Netz</button>
+            <button id="btnWeb3D" type="button" data-action="set-web-dim" data-payload="3d" data-i18n="btnWeb3D">3D-Perspektive</button>
             <button id="btnWebRotate" type="button" data-action="toggle-web-rotate" title="Sanfte Raum-Rotation (14°/s) ein- oder ausschalten">🌀 Rotation / Space: AUS</button>
-            <button id="btnNewWorld" type="button" data-action="generate-new-world" title="Neue zufällige Insel-, Berg-, Wolken- &amp; Fischwelt generieren">🎲 Neue Welt</button>
+            <button id="btnNewWorld" type="button" data-action="generate-new-world" data-i18n="btnNewWorld" title="Neue zufällige Insel-, Berg-, Wolken- &amp; Fischwelt generieren">🎲 Neue Welt</button>
             <button type="button" data-action="center-chord" data-payload="Em">Em</button>
             <button type="button" data-action="center-chord" data-payload="Am/G">Am/G</button>
             <button type="button" data-action="center-chord" data-payload="C/E">C/E</button>
@@ -1763,15 +1776,15 @@
 
         <!-- KOMPAKTER BÜHNEN-HINTERGRUND-WÄHLER -->
         <div class="stage-bg-bar" aria-label="Bühnen-Hintergrund wählen">
-          <span style="font-size:0.74rem; font-weight:700; color:var(--brass-bright); margin-right:2px; white-space:nowrap;">🎭 Bühne:</span>
+          <span style="font-size:0.74rem; font-weight:700; color:var(--brass-bright); margin-right:2px; white-space:nowrap;" data-i18n="stageLabel">🎭 Bühne:</span>
           <select id="selectStageBg" aria-label="Bühnen- und Komponisten-Hintergrund wählen" style="padding:4px 8px; font-size:0.75rem; min-height:28px; max-width:265px;"></select>
-          <button id="btnStageBgNext" type="button" data-action="next-stage-bg" title="Nächstes verfügbares Bühnenmotiv anzeigen">⏭ Nächstes</button>
-          <button type="button" class="btn-active-pill" data-action="set-stage-bg" data-bg="random">🎲 Zufall</button>
-          <button id="btnStageBgGuitar" type="button" data-action="cycle-guitar-bg" title="Durch alle 11 Konzertgitarren- &amp; Salon-Motive schalten">🎸 Gitarre</button>
-          <button type="button" data-action="set-stage-bg" data-bg="opera_house">🏛️ Opernhaus</button>
-          <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra">🎻 Orchester</button>
-          <button type="button" data-action="set-stage-bg" data-bg="island">🏝️ Inselwelt</button>
-          <button id="btnStageBgComposers" type="button" data-action="cycle-composer-bg" title="Zwischen den 10 Komponisten-Motiven wechseln">🎼 Komponisten</button>
+          <button id="btnStageBgNext" type="button" data-action="next-stage-bg" data-i18n="btnNextMotif" title="Nächstes verfügbares Bühnenmotiv anzeigen">⏭ Nächstes</button>
+          <button type="button" class="btn-active-pill" data-action="set-stage-bg" data-bg="random" data-i18n="btnStageRandom">🎲 Zufall</button>
+          <button id="btnStageBgGuitar" type="button" data-action="cycle-guitar-bg" data-i18n="btnStageGuitar" title="Durch alle 11 Konzertgitarren- &amp; Salon-Motive schalten">🎸 Gitarre</button>
+          <button type="button" data-action="set-stage-bg" data-bg="opera_house" data-i18n="btnStageOpera">🏛️ Opernhaus</button>
+          <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra" data-i18n="btnStageOrchestra">🎻 Orchester</button>
+          <button type="button" data-action="set-stage-bg" data-bg="island" data-i18n="btnStageIsland">🏝️ Inselwelt</button>
+          <button id="btnStageBgComposers" type="button" data-action="cycle-composer-bg" data-i18n="btnStageComposers" title="Zwischen den 10 Komponisten-Motiven wechseln">🎼 Komponisten</button>
           <div style="display:flex; gap:5px; margin-left:auto;">
             <button id="btnToggleStageBgDrawer" type="button" data-action="toggle-stage-bg-drawer" aria-expanded="false">🖼️ Bühne &amp; 3D ▾</button>
           </div>
@@ -1781,29 +1794,29 @@
         <section id="stageBgSettingsDrawer" class="stage-bg-drawer" aria-label="Bühnen-Hintergrund und 3D-Atmosphäre">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:7px;">
             <div>
-              <strong style="font-size:0.86rem; color:var(--brass-bright);">🖼️ Bühnen-Hintergrund &amp; 3D-Atmosphäre</strong>
+              <strong style="font-size:0.86rem; color:var(--brass-bright);" data-i18n="stageDrawerTitle">🖼️ Bühnen-Hintergrund &amp; 3D-Atmosphäre</strong>
               <span id="stageBgActiveLabel" style="margin-left:8px; font-size:0.72rem; color:var(--ivory-muted);">Aktiv: Konzertgitarre</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
               <button id="btnStageAutoCycle" type="button" class="btn-active-pill" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-auto-cycle">Automatischer Bildwechsel: EIN</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="reset-stage-bg-settings" title="Setzt nur die Parameter des aktuell angezeigten Hintergrundbildes zurück">↺ Bild-Standard</button>
-              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-stage-bg" title="Hilfe zu Bühnen-Hintergründen &amp; 3D-Atmosphäre">? Hilfe</button>
-              <button type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-bg-drawer">▴ Einklappen</button>
+              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="reset-stage-bg-settings" data-i18n="btnResetImgStd" title="Setzt nur die Parameter des aktuell angezeigten Hintergrundbildes zurück">↺ Bild-Standard</button>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-stage-bg" data-i18n="helpPill" title="Hilfe zu Bühnen-Hintergründen &amp; 3D-Atmosphäre">? Hilfe</button>
+              <button type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-bg-drawer" data-i18n="btnCollapse">▴ Einklappen</button>
             </div>
           </div>
 
           <div class="stage-bg-settings-grid">
             <div class="sound-slider-row">
               <div class="sound-slider-head">
-                <span>Motiv-Auswahl (Komponisten &amp; Säle)</span>
-                <button type="button" style="padding:2px 7px; min-height:22px; font-size:0.69rem;" data-action="stage-bg-next">⏭ Nächstes Motiv</button>
+                <span data-i18n="lblBgMotif">Motiv-Auswahl (Komponisten &amp; Säle)</span>
+                <button type="button" style="padding:2px 7px; min-height:22px; font-size:0.69rem;" data-action="stage-bg-next" data-i18n="btnNextMotif">⏭ Nächstes</button>
               </div>
               <select id="selectStageBgMotif" style="width:100%; padding:5px 8px; font-size:0.76rem;"></select>
             </div>
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
-                <span>Transparenz / Deckkraft</span>
+                <span data-i18n="lblBgOpacity">Transparenz / Deckkraft</span>
                 <strong id="valBgOpacity">48 %</strong>
               </div>
               <input id="rngBgOpacity" type="range" min="0" max="0.90" step="0.02" value="0.48" data-stage-param="bgOpacity" />
@@ -1811,7 +1824,7 @@
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
-                <span>Weichzeichner (Depth-of-Field)</span>
+                <span data-i18n="lblBgBlur">Weichzeichner (Depth-of-Field)</span>
                 <strong id="valBgBlur">2.5 px</strong>
               </div>
               <input id="rngBgBlur" type="range" min="0" max="14" step="0.5" value="2.5" data-stage-param="bgBlurPx" />
@@ -1819,7 +1832,7 @@
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
-                <span>Helligkeit / Kontrast-Abdunklung</span>
+                <span data-i18n="lblBgBrightness">Helligkeit / Kontrast-Abdunklung</span>
                 <strong id="valBgBrightness">50 %</strong>
               </div>
               <input id="rngBgBrightness" type="range" min="0.20" max="1.00" step="0.02" value="0.50" data-stage-param="bgBrightness" />
@@ -1827,7 +1840,7 @@
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
-                <span>Wechselgeschwindigkeit</span>
+                <span data-i18n="lblBgCycleSec">Wechselgeschwindigkeit</span>
                 <strong id="valBgCycleSec">18 s</strong>
               </div>
               <input id="rngBgCycleSec" type="range" min="5" max="60" step="1" value="18" data-stage-param="bgCycleSec" />
@@ -1835,7 +1848,7 @@
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
-                <span>Bewegungs- &amp; Parallax-Intensität</span>
+                <span data-i18n="lblBgMotion">Bewegungs- &amp; Parallax-Intensität</span>
                 <strong id="valBgMotion">100 %</strong>
               </div>
               <input id="rngBgMotion" type="range" min="0" max="1.50" step="0.05" value="1.00" data-stage-param="bgMotionAmount" />
@@ -1855,10 +1868,10 @@
             <button id="btnWebStageReset" type="button" class="web-stage-reset-badge" data-action="reset-web-stage-scale" title="Bühnengröße auf 100 % (1:1) zurücksetzen">100 % · 1:1</button>
             <div id="spiderSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
             <div class="web-stage-legend" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:6px; font-size:0.72rem; color:rgba(226, 232, 240, 0.78);">
-              <span>● <strong>Mitte:</strong> Center Chord</span>
-              <span style="color:#5eead4;">● <strong>Innerer Ring:</strong> 6 harmonische Nachbarn</span>
-              <span style="color:#fde68a;">● <strong>Äußerer Ring:</strong> 6 Slash-Chord-Umkehrungen</span>
-              <span>• <strong>Ziehen:</strong> Drehen · <strong>Doppelklick:</strong> Zentrieren · <strong>Ecke/Ctrl+Rad:</strong> Skalieren</span>
+              <span data-i18n="legCenter">● Mitte: Center Chord</span>
+              <span style="color:#5eead4;" data-i18n="legInner">● Innerer Ring: 6 harmonische Nachbarn</span>
+              <span style="color:#fde68a;" data-i18n="legOuter">● Äußerer Ring: 6 Slash-Chord-Umkehrungen</span>
+              <span data-i18n="legGestures">• Ziehen: Drehen · Doppelklick: Zentrieren · Ecke/Ctrl+Rad: Skalieren</span>
             </div>
             <button id="webStageResizeHandle" type="button" class="web-resize-handle web-stage-resize-handle" title="Ziehen zum stufenlosen Skalieren · Doppelklick = 100 % (1:1)" aria-label="Spinnennetz-Bühne skalieren">◢</button>
           </div>
@@ -1867,7 +1880,7 @@
           <div class="inspector-box">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
-                <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--teal-accent); font-weight:800;">Lagen-Griffbrett Inspektor</span>
+                <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--teal-accent); font-weight:800;" data-i18n="inspectorTitle">Lagen-Griffbrett Inspektor</span>
                 <div style="display:flex; align-items:baseline; gap:8px; margin-top:2px;">
                   <strong id="inspectedChordTitle" style="font-family:var(--font-mono); font-size:1.38rem; color:var(--ivory-main);">Em</strong>
                   <span id="inspectedChordRole" style="font-size:0.76rem; color:var(--brass-bright); font-weight:700;">Zentrum</span>
@@ -1890,11 +1903,11 @@
 
             <!-- Aktionen für gewählte Lage -->
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <button type="button" class="btn-brass" data-action="play-active-lage-chord">🎸 Chord (Strum)</button>
-              <button type="button" class="btn-teal" data-action="play-active-lage-arp">🎶 Arpeggio (p-i-m-a)</button>
-              <button type="button" data-action="center-inspected-chord">◎ Im Netz zentrieren</button>
-              <button type="button" data-action="add-active-lage-sketch">+ In Sketch (diese Lage)</button>
-              <button type="button" style="grid-column:1 / -1;" data-action="open-active-lage-editor">🎸 Griff in Griffbrett Chord Editor öffnen</button>
+              <button type="button" class="btn-brass" data-action="play-active-lage-chord" data-i18n="btnChordStrum">🎸 Chord (Strum)</button>
+              <button type="button" class="btn-teal" data-action="play-active-lage-arp" data-i18n="btnArpPima">🎶 Arpeggio (p-i-m-a)</button>
+              <button type="button" data-action="center-inspected-chord" data-i18n="btnCenterInWeb">◎ Im Netz zentrieren</button>
+              <button type="button" data-action="add-active-lage-sketch" data-i18n="btnAddSketchLage">+ In Sketch (diese Lage)</button>
+              <button type="button" style="grid-column:1 / -1;" data-action="open-active-lage-editor" data-i18n="btnOpenInEditor">🎸 Griff in Griffbrett Chord Editor öffnen</button>
             </div>
           </div>
         </div>
@@ -1907,16 +1920,16 @@
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <div>
             <h2 class="section-title">
-              <span>Interaktiver Griffbrett Chord Editor (Hochformat)</span>
-              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-editor" title="Hilfe zum Griffbrett Chord Editor">? Hilfe</button>
+              <span data-i18n="editorTitle">Interaktiver Griffbrett Chord Editor (Hochformat)</span>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-editor" data-i18n="helpPill" title="Hilfe zum Griffbrett Chord Editor">? Hilfe</button>
             </h2>
-            <p class="section-sub">Tippe auf Bünde (1–14), Leersaiten (O) oder Stummschaltung (X) – die Akkord-Erkennung &amp; Slash-Treffer aktualisieren sich sofort.</p>
+            <p class="section-sub" data-i18n="editorSub">Tippe auf Bünde (1–14), Leersaiten (O) oder Stummschaltung (X) – die Akkord-Erkennung &amp; Slash-Treffer aktualisieren sich sofort.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" data-action="editor-clear">Saiten leeren (X)</button>
-            <button type="button" data-action="editor-open-all">Alle Leersaiten (O)</button>
-            <button type="button" class="btn-brass" data-action="editor-play-chord">🎸 Griff spielen</button>
-            <button type="button" class="btn-teal" data-action="editor-play-arp">🎶 Zupfen (p-i-m-a)</button>
+            <button type="button" data-action="editor-clear" data-i18n="btnEditorClear">Saiten leeren (X)</button>
+            <button type="button" data-action="editor-open-all" data-i18n="btnEditorOpenAll">Alle Leersaiten (O)</button>
+            <button type="button" class="btn-brass" data-action="editor-play-chord" data-i18n="btnEditorPlayChord">🎸 Griff spielen</button>
+            <button type="button" class="btn-teal" data-action="editor-play-arp" data-i18n="btnEditorPlayArp">🎶 Zupfen (p-i-m-a)</button>
           </div>
         </div>
 
@@ -1924,8 +1937,8 @@
           <!-- LINKS: HOCHFORMAT GRIFFBRETT -->
           <div class="portrait-fretboard-card">
             <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.74rem; color:var(--ivory-muted);">
-              <span>Saite 6 (E) → Saite 1 (e)</span>
-              <span style="font-family:var(--font-mono); color:var(--brass-bright);">Bünde 0–14</span>
+              <span data-i18n="editorStringsDir">Saite 6 (E) → Saite 1 (e)</span>
+              <span style="font-family:var(--font-mono); color:var(--brass-bright);" data-i18n="editorFretsRange">Bünde 0–14</span>
             </div>
             <div id="portraitFretboardContainer" style="width:100%; display:flex; justify-content:center;"></div>
           </div>
@@ -1936,8 +1949,8 @@
 
             <div style="background:var(--bg-panel-sub); border:1px solid var(--border-wood); border-radius:14px; padding:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <strong style="font-size:0.86rem; color:var(--brass-bright);">Erkannte Akkorde &amp; Slash-Interpretationen</strong>
-                <span style="font-size:0.72rem; color:var(--ivory-muted);">Klick = Übernehmen &amp; Anhören</span>
+                <strong style="font-size:0.86rem; color:var(--brass-bright);" data-i18n="editorMatchesTitle">Erkannte Akkorde &amp; Slash-Interpretationen</strong>
+                <span style="font-size:0.72rem; color:var(--ivory-muted);" data-i18n="editorMatchesHint">Klick = Übernehmen &amp; Anhören</span>
               </div>
               <div id="editorMatchesList" class="editor-hit-list"></div>
             </div>
@@ -1952,15 +1965,15 @@
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <div>
             <h2 class="section-title">
-              <span>3-Ebenen-Bass-Achse &amp; Slash-Kadenzen</span>
-              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-axis" title="Hilfe zur 3-Ebenen-Bass-Achse">? Hilfe</button>
+              <span data-i18n="axisTitle">3-Ebenen-Bass-Achse &amp; Slash-Kadenzen</span>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-axis" data-i18n="helpPill" title="Hilfe zur 3-Ebenen-Bass-Achse">? Hilfe</button>
             </h2>
-            <p class="section-sub"><strong>Horizontal</strong> wischen = Bassbewegung (-11 HT ← Center → +11 HT) • <strong>Vertikal</strong> innerhalb einer Grifftabelle scrollen (oder ▲/▼) = Griffbrett-Lage wechseln.</p>
+            <p class="section-sub" data-i18n="axisSub">Horizontal wischen = Bassbewegung (-11 HT ← Center → +11 HT) • Vertikal innerhalb einer Grifftabelle scrollen (oder ▲/▼) = Griffbrett-Lage wechseln.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="btn-teal" data-action="scroll-axis-center">◎ Alle Ebenen zentrieren</button>
-            <button type="button" data-action="toggle-all-tile-fretboards">🎸 Griffbretter ein/aus</button>
-            <button type="button" data-action="load-lane-sketch" data-payload="a">+ Ebene (a) Kern in Sketch</button>
+            <button type="button" class="btn-teal" data-action="scroll-axis-center" data-i18n="btnAxisCenterAll">◎ Alle Ebenen zentrieren</button>
+            <button type="button" data-action="toggle-all-tile-fretboards" data-i18n="btnToggleAllFrets">🎸 Griffbretter ein/aus</button>
+            <button type="button" data-action="load-lane-sketch" data-payload="a" data-i18n="btnLoadLaneA">+ Ebene (a) Kern in Sketch</button>
           </div>
         </div>
 
@@ -1968,13 +1981,13 @@
         <div class="axis-lane-block">
           <div class="axis-lane-header">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="lane-badge">Ebene a</span>
-              <strong style="font-size:0.86rem;">23-Halbton-Bass-Achse (-11 HT ← Center → +11 HT)</strong>
+              <span class="lane-badge" data-i18n="laneABadge">Ebene a</span>
+              <strong style="font-size:0.86rem;" data-i18n="laneATitle">23-Halbton-Bass-Achse (-11 HT ← Center → +11 HT)</strong>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnLaneFretA" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="a">🎸 Griffbretter: EIN</button>
-              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-desc">◀ Absteigend</button>
-              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-asc">Aufsteigend ▶</button>
+              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-desc" data-i18n="btnDesc">◀ Absteigend</button>
+              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-asc" data-i18n="btnAsc">Aufsteigend ▶</button>
             </div>
           </div>
           <div id="axisLaneA" class="axis-h-strip"></div>
@@ -1984,13 +1997,13 @@
         <div class="axis-lane-block">
           <div class="axis-lane-header">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="lane-badge" style="border-color:var(--teal-accent); color:var(--teal-accent); background:var(--teal-soft);">Ebene b</span>
-              <strong style="font-size:0.86rem;">Harmonische Slash-Kadenzen &amp; Stimmführungs-Wege</strong>
+              <span class="lane-badge" style="border-color:var(--teal-accent); color:var(--teal-accent); background:var(--teal-soft);" data-i18n="laneBBadge">Ebene b</span>
+              <strong style="font-size:0.86rem;" data-i18n="laneBTitle">Harmonische Slash-Kadenzen &amp; Stimmführungs-Wege</strong>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnLaneFretB" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="b">🎸 Griffbretter: EIN</button>
-              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="b-all">▶ Kadenz abspielen</button>
-              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="b">+ In Sketch</button>
+              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="b-all" data-i18n="btnPlayCadence">▶ Kadenz abspielen</button>
+              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="b" data-i18n="btnInSketch">+ In Sketch</button>
             </div>
           </div>
           <div id="axisLaneB" class="axis-h-strip"></div>
@@ -2000,13 +2013,13 @@
         <div class="axis-lane-block" style="margin-bottom:0;">
           <div class="axis-lane-header">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="lane-badge">Ebene c</span>
-              <strong style="font-size:0.86rem;">Orgelpunkt / Pedalbass (0 HT bis +11 HT über fixem Basston)</strong>
+              <span class="lane-badge" data-i18n="laneCBadge">Ebene c</span>
+              <strong style="font-size:0.86rem;" data-i18n="laneCTitle">Orgelpunkt / Pedalbass (0 HT bis +11 HT über fixem Basston)</strong>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnLaneFretC" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="c">🎸 Griffbretter: EIN</button>
-              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="c-all">▶ Pedalbass spielen</button>
-              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="c">+ Kern in Sketch</button>
+              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="c-all" data-i18n="btnPlayPedal">▶ Pedalbass spielen</button>
+              <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="c" data-i18n="btnCoreInSketch">+ Kern in Sketch</button>
             </div>
           </div>
           <div id="axisLaneC" class="axis-h-strip"></div>
@@ -2020,24 +2033,24 @@
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <h3 class="section-title" style="margin:0;">
-              <span>🎼 Sketch-Leiste (Progression Dock)</span>
+              <span data-i18n="sketchTitle">🎼 Sketch-Leiste (Progression Dock)</span>
               <span id="sketchCountLabel" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--brass-bright);">(4/12)</span>
-              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-sketch" title="Hilfe zur Sketch-Leiste">? Hilfe</button>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-sketch" data-i18n="helpPill" title="Hilfe zur Sketch-Leiste">? Hilfe</button>
             </h3>
-            <span style="font-size:0.74rem; color:var(--ivory-muted);">Jede Kachel merkt sich ihre eigene Griffbrett-Lage (vertikal scrollen / ▲▼).</span>
+            <span style="font-size:0.74rem; color:var(--ivory-muted);" data-i18n="sketchSub">Jede Kachel merkt sich ihre eigene Griffbrett-Lage (vertikal scrollen / ▲▼).</span>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
             <label style="font-size:0.74rem; color:var(--ivory-muted); display:inline-flex; align-items:center; gap:4px;">
-              <span>Tempo:</span>
+              <span data-i18n="tempoLabel">Tempo:</span>
               <input id="sketchBpmInput" type="number" min="40" max="180" value="76" style="width:62px; padding:4px 6px;" />
               <span>BPM</span>
             </label>
-            <button id="btnPlaySketchLoop" type="button" class="btn-brass" data-action="toggle-sketch-loop">▶ Sketch Loop</button>
-            <button type="button" class="btn-danger" data-action="stop-all">■ Stopp</button>
-            <button type="button" data-action="toggle-all-tile-fretboards">🎸 Griffbretter ein/aus</button>
-            <button type="button" data-action="clear-sketch">Leeren</button>
-            <button type="button" class="btn-teal" data-action="export-sketch-midi">⬇ MIDI (.mid)</button>
+            <button id="btnPlaySketchLoop" type="button" class="btn-brass" data-action="toggle-sketch-loop" data-i18n="btnSketchLoop">▶ Sketch Loop</button>
+            <button type="button" class="btn-danger" data-action="stop-all" data-i18n="btnStopIcon">■ Stopp</button>
+            <button type="button" data-action="toggle-all-tile-fretboards" data-i18n="btnToggleAllFrets">🎸 Griffbretter ein/aus</button>
+            <button type="button" data-action="clear-sketch" data-i18n="btnClear">Leeren</button>
+            <button type="button" class="btn-teal" data-action="export-sketch-midi" data-i18n="btnExportMidi">⬇ MIDI (.mid)</button>
           </div>
         </div>
 
@@ -2050,22 +2063,22 @@
       <section id="manualRoot" class="card manual-section">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
           <div>
-            <h3 class="section-title" style="margin:0;">📖 Interaktive Bedienungsanleitung &amp; Musikmethodik</h3>
-            <p class="section-sub" style="margin:2px 0 0 0;">Schritt-für-Schritt-Referenz aller Funktionen. Tippe auf ein Kapitel oder auf <strong>„? Hilfe“</strong> in jedem Bereich, um direkt dorthin zu springen.</p>
+            <h3 class="section-title" style="margin:0;" data-i18n="manualTitle">📖 Interaktive Bedienungsanleitung &amp; Musikmethodik</h3>
+            <p class="section-sub" style="margin:2px 0 0 0;" data-i18n="manualSub">Schritt-für-Schritt-Referenz aller Funktionen. Tippe auf ein Kapitel oder auf „? Hilfe“ in jedem Bereich, um direkt dorthin zu springen.</p>
           </div>
-          <button type="button" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-manual-collapse">Ein-/Ausklappen</button>
+          <button type="button" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-manual-collapse" data-i18n="btnToggleManual">Ein-/Ausklappen</button>
         </div>
 
         <nav class="manual-toc" aria-label="Kapitel-Schnellnavigation der Bedienungsanleitung">
-          <button type="button" data-action="open-context-help" data-payload="sec-header">1. Kopfzeile &amp; Gesten</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-sound">2. Audio-Engine &amp; Hall</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-spider">3. 2D/3D-Spinnennetz</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-stage-bg">4. Bühnen &amp; Komponisten</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-editor">5. Chord Editor</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-axis">6. 3-Ebenen-Bass-Achse</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-sketch">7. Sketch &amp; MIDI</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-diag">8. Analyse &amp; WAV</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-credits-security">9. Sicherheit &amp; Lizenzen</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-header" data-i18n="toc1">1. Kopfzeile &amp; Gesten</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-sound" data-i18n="toc2">2. Audio-Engine &amp; Hall</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-spider" data-i18n="toc3">3. 2D/3D-Spinnennetz</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-stage-bg" data-i18n="toc4">4. Bühnen &amp; Komponisten</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-editor" data-i18n="toc5">5. Chord Editor</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-axis" data-i18n="toc6">6. 3-Ebenen-Bass-Achse</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-sketch" data-i18n="toc7">7. Sketch &amp; MIDI</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-diag" data-i18n="toc8">8. Analyse &amp; WAV</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-credits-security" data-i18n="toc9">9. Sicherheit &amp; Lizenzen</button>
         </nav>
 
         <div id="manualCardsGrid" class="manual-grid">
@@ -2333,30 +2346,30 @@
     <div class="credits-modal">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:10px;">
         <div>
-          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);">⚖️ Credits &amp; Lic. — Guitar Slash Studio</h2>
-          <p style="margin:3px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);">Urheber, Audio-Sample-Nachweise, Web-Standards &amp; offizieller GNU-GPLv3-Lizenztext</p>
+          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio</h2>
+          <p style="margin:3px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);" data-i18n="creditsSub">Urheber, Audio-Sample-Nachweise, Web-Standards &amp; offizieller GNU-GPLv3-Lizenztext</p>
         </div>
-        <button id="btnCloseCreditsModal" type="button" class="btn-brass" style="padding:5px 11px; font-size:0.76rem;" data-action="close-credits-modal" aria-label="Credits-Dialog schließen">✕ Schließen</button>
+        <button id="btnCloseCreditsModal" type="button" class="btn-brass" style="padding:5px 11px; font-size:0.76rem;" data-action="close-credits-modal" data-i18n="btnClose" aria-label="Credits-Dialog schließen">✕ Schließen</button>
       </div>
 
       <div class="credits-grid">
         <div class="credits-card">
-          <h3>🎼 App-Konzept, Musiktheorie-Engine &amp; Entwicklung</h3>
-          <p style="margin:0;"><strong>Frank Kuempel</strong><br/>Copyright © 2026 Frank Kuempel.<br/>Quellcode lizenziert unter der <strong>GNU General Public License v3.0 (GPLv3)</strong>.</p>
+          <h3 data-i18n="credAppTitle">🎼 App-Konzept, Musiktheorie-Engine &amp; Entwicklung</h3>
+          <p style="margin:0;" data-i18n="credAppBody">Frank Kuempel — Copyright © 2026 Frank Kuempel. Quellcode lizenziert unter der GNU General Public License v3.0 (GPLv3).</p>
         </div>
         <div class="credits-card">
-          <h3>🎙️ Konzertgitarren-Multi-Samples (./samples/)</h3>
-          <p style="margin:0;">Aufgenommen &amp; eingespielt von <strong>Gisbert Keller</strong>.<br/>Lizenziert unter <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong> — Namensnennung erforderlich.</p>
+          <h3 data-i18n="credSamplesTitle">🎙️ Konzertgitarren-Multi-Samples (./samples/)</h3>
+          <p style="margin:0;" data-i18n="credSamplesBody">Aufgenommen &amp; eingespielt von Gisbert Keller. Lizenziert unter Creative Commons Attribution 4.0 International (CC BY 4.0) — Namensnennung erforderlich.</p>
         </div>
         <div class="credits-card">
-          <h3>🛡️ Verwendete Web-Standards &amp; Datenschutz</h3>
-          <p style="margin:0;">100 % eigenständiges <strong>HTML5, CSS3, Vanilla JavaScript, SVG &amp; Web Audio API</strong>.<br/>Keine externen Drittanbieter-Tracker, keine Fremd-CDNs, strikte offline-fähige Content-Security-Policy.</p>
+          <h3 data-i18n="credWebTitle">🛡️ Verwendete Web-Standards &amp; Datenschutz</h3>
+          <p style="margin:0;" data-i18n="credWebBody">100 % eigenständiges HTML5, CSS3, Vanilla JavaScript, SVG &amp; Web Audio API. Keine externen Drittanbieter-Tracker, keine Fremd-CDNs, strikte offline-fähige Content-Security-Policy.</p>
         </div>
       </div>
 
       <div class="credits-card" style="display:flex; flex-direction:column; gap:8px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
-          <h3 style="margin:0;">📜 GNU General Public License v3.0 (Offizieller Lizenztext)</h3>
+          <h3 style="margin:0;" data-i18n="credGplTitle">📜 GNU General Public License v3.0 (Offizieller Lizenztext)</h3>
           <span id="gplLicenseSourceBadge" style="font-size:0.7rem; font-family:var(--font-mono); color:var(--teal-accent);">Offline eingebettet · Verbatim FSF GPLv3</span>
         </div>
         <pre id="gplLicenseTextBox" class="gpl-license-box" tabindex="0" aria-label="Offizieller Text der GNU General Public License Version 3.0"></pre>
@@ -3060,6 +3073,713 @@ Public License instead of this License.  But first, please read
           .replace(/'/g, '&#39;');
       }
 
+      const SUPPORTED_LANGS = ['de', 'en', 'es', 'it', 'pt', 'fr'];
+
+      const I18N_STRINGS = {
+        de: {
+          byAuthor: 'von Frank Kuempel', offlinePill: '100% Offline',
+          brandSub: 'Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor & 3-Ebenen-Bass-Achse',
+          skinLabel: 'Skin', skin_palisander: 'Palisander & Messing', skin_fichte: 'Fichte Hell (Tageslicht)', skin_ebenholz: 'Ebenholz Studio', skin_zeder: 'Zeder Warm', skin_kontrast: 'Hoher Kontrast (Bühne)',
+          btnSoundOpen: '🎛️ Klang ▴', btnSoundClosed: '🎛️ Klang ▾',
+          tapChord: 'Tippen: Chord', tapArp: 'Tippen: Arpeggio',
+          accSharp: 'Vorzeichen: ♯', accFlat: 'Vorzeichen: ♭',
+          btnStop: 'Stopp', btnStopIcon: '■ Stopp', btnHelp: 'Hilfe', btnCredits: 'Credits & Lic.', helpPill: '? Hilfe',
+          tabSpider: '1. Spinnennetz & Lagen', tabEditor: '2. Griffbrett Chord Editor', tabAxis: '3. 3-Ebenen-Bass-Achse',
+          centerChordLabel: 'Center Chord:', btnSet: 'Setzen', btnListen: '▶ Anhören',
+          spiderTitle: 'Harmonisches Akkord-Spinnennetz',
+          spiderSub: 'Kurzer Tipp auf einen Knoten = gewählter Modus (Chord/Arpeggio) & Lagen-Inspektor • Gedrückthalten = Gegen-Modus.',
+          btnWeb2D: '2D-Netz', btnWeb3D: '3D-Perspektive', btnNewWorld: '🎲 Neue Welt',
+          rotOn: '🌀 Rotation / Space: EIN', rotOff: '🌀 Rotation / Space: AUS',
+          stageLabel: '🎭 Bühne:', btnNextMotif: '⏭ Nächstes', btnStageRandom: '🎲 Zufall', btnStageGuitar: '🎸 Gitarre',
+          btnStageOpera: '🏛️ Opernhaus', btnStageOrchestra: '🎻 Orchester', btnStageIsland: '🏝️ Inselwelt', btnStageComposers: '🎼 Komponisten',
+          btnStageDrawerOpen: '🖼️ Bühne & 3D ▴', btnStageDrawerClosed: '🖼️ Bühne & 3D ▾',
+          stageDrawerTitle: '🖼️ Bühnen-Hintergrund & 3D-Atmosphäre',
+          autoCycleOn: 'Automatischer Bildwechsel: EIN', autoCycleOff: 'Automatischer Bildwechsel: AUS',
+          btnResetImgStd: '↺ Bild-Standard', btnCollapse: '▴ Einklappen',
+          lblBgMotif: 'Motiv-Auswahl (Komponisten & Säle)', lblBgOpacity: 'Transparenz / Deckkraft',
+          lblBgBlur: 'Weichzeichner (Depth-of-Field)', lblBgBrightness: 'Helligkeit / Kontrast-Abdunklung',
+          lblBgCycleSec: 'Wechselgeschwindigkeit', lblBgMotion: 'Bewegungs- & Parallax-Intensität',
+          grpRandomWorlds: 'Zufall & Welten', grpGuitars: 'Konzertgitarre & Salons', grpStages: 'Opernhaus & Konzertsaal', grpComposers: 'Komponisten (Portraits)',
+          optRandomAll: '🎲 Zufall (Alle wechseln)', activePrefix: 'Aktiv:', customProfileTag: 'eigenes Profil',
+          legCenter: '● Mitte: Center Chord', legInner: '● Innerer Ring: 6 harmonische Nachbarn',
+          legOuter: '● Äußerer Ring: 6 Slash-Chord-Umkehrungen', legGestures: '• Ziehen: Drehen · Doppelklick: Zentrieren · Ecke/Ctrl+Rad: Skalieren',
+          inspectorTitle: 'Lagen-Griffbrett Inspektor', posLabel: 'Lage', bassLabel: 'Basston', bassShort: 'Bass',
+          tonesLabel: 'Töne', rightHandLabel: 'Rechte Hand',
+          btnChordStrum: '🎸 Chord (Strum)', btnArpPima: '🎶 Arpeggio (p-i-m-a)', btnCenterInWeb: '◎ Im Netz zentrieren',
+          btnAddSketchLage: '+ In Sketch (diese Lage)', btnOpenInEditor: '🎸 Griff in Griffbrett Chord Editor öffnen',
+          editorTitle: 'Interaktiver Griffbrett Chord Editor (Hochformat)',
+          editorSub: 'Tippe auf Bünde (1–14), Leersaiten (O) oder Stummschaltung (X) – die Akkord-Erkennung & Slash-Treffer aktualisieren sich sofort.',
+          btnEditorClear: 'Saiten leeren (X)', btnEditorOpenAll: 'Alle Leersaiten (O)', btnEditorPlayChord: '🎸 Griff spielen', btnEditorPlayArp: '🎶 Zupfen (p-i-m-a)',
+          editorStringsDir: 'Saite 6 (E) → Saite 1 (e)', editorFretsRange: 'Bünde 0–14',
+          editorMatchesTitle: 'Erkannte Akkorde & Slash-Interpretationen', editorMatchesHint: 'Klick = Übernehmen & Anhören',
+          editorEmpty: 'Keine Saite gegriffen. Tippe auf das Griffbrett links, um Töne zu setzen.',
+          editorCurrentGrip: 'Aktueller Griff', editorFreeVoicing: 'Freies Voicing', editorNoMatch: 'Noch keine eindeutige Akkordformel – füge 1–2 weitere Töne hinzu.',
+          editorRootPos: 'Grundst.', editorSlash: 'Slash', editorToWeb: '◎ Ins Spinnennetz',
+          axisTitle: '3-Ebenen-Bass-Achse & Slash-Kadenzen',
+          axisSub: 'Horizontal wischen = Bassbewegung (-11 HT ← Center → +11 HT) • Vertikal innerhalb einer Grifftabelle scrollen (oder ▲/▼) = Griffbrett-Lage wechseln.',
+          btnAxisCenterAll: '◎ Alle Ebenen zentrieren', btnToggleAllFrets: '🎸 Griffbretter ein/aus', btnLoadLaneA: '+ Ebene (a) Kern in Sketch',
+          laneABadge: 'Ebene a', laneATitle: '23-Halbton-Bass-Achse (-11 HT ← Center → +11 HT)',
+          laneBBadge: 'Ebene b', laneBTitle: 'Harmonische Slash-Kadenzen & Stimmführungs-Wege',
+          laneCBadge: 'Ebene c', laneCTitle: 'Orgelpunkt / Pedalbass (0 HT bis +11 HT über fixem Basston)',
+          laneFretOn: '🎸 Griffbretter: EIN', laneFretOff: '🎸 Griffbretter: AUS',
+          btnDesc: '◀ Absteigend', btnAsc: 'Aufsteigend ▶', btnPlayCadence: '▶ Kadenz abspielen', btnPlayPedal: '▶ Pedalbass spielen',
+          btnInSketch: '+ In Sketch', btnCoreInSketch: '+ Kern in Sketch',
+          sketchTitle: '🎼 Sketch-Leiste (Progression Dock)', sketchSub: 'Jede Kachel merkt sich ihre eigene Griffbrett-Lage (vertikal scrollen / ▲▼).',
+          tempoLabel: 'Tempo:', btnSketchLoop: '▶ Sketch Loop', btnSketchRunning: '■ Läuft…', btnClear: 'Leeren', btnExportMidi: '⬇ MIDI (.mid)',
+          barLabel: 'Takt', sketchEmpty: 'Noch keine Akkorde in der Sketch-Leiste. Tippe bei einem Akkord auf „+“.',
+          soundDrawerTitle: '🎛️ Audio-, Strum- & Klangeinstellungen (Auf-/Zuklappbar)',
+          soundDrawerSub: 'Live-Abstimmung für weichen Konzertgitarren-Strum, Arpeggio-Tempo, EQ, Hiss-Filter, De-Esser & Hall',
+          btnTestStrum: '🎸 Test-Strum', btnTestArp: '🎶 Test-Arpeggio', btnOpenDiag: '🔬 Klick-Analyse & Sweep-Filter',
+          roomPresetsLabel: 'Raum- & Klang-Presets:', sndBlk1: '1. Strum & Arpeggio Anschlag', sndBlk2: '2. Klangfarbe & Rauschfilter (EQ)',
+          sndBlk3: '3. Raumhall (Reverb) & De-Esser', sndBlk4: '4. Dynamikstufen (p / mf / f) & Presets',
+          lblStrumTotal: 'Gesamt-Strum-Zeit (Down-Strum)', lblStrumBassGap: 'Bass→Diskant-Kopplung', lblStrumCurve: 'Strum-Verlauf (Linearität)',
+          lblStrumAttack: 'Anschlag-Weichheit (Attack)', lblArpStep: 'Arpeggio-Abstand (p-i-m-a)',
+          lblLetRing: 'Let Ring (Natürliches Ausklingen)', lblLetRingSub: 'Saiten klingen voll aus, statt hart abgeschnitten zu werden.',
+          lblHighShelf: 'High-Shelf (Nylon-Wärme)', lblLowShelf: 'Low-Shelf (Korpus-Fundament)', lblLowpass: 'Lowpass-Filter (gegen Hiss)',
+          lblOutputDb: 'Master-Ausgangspegel', lblReverbMix: 'Reverb Mix (Konzertsaal-Anteil)', lblReverbSize: 'Reverb Size (Raumgröße / Ausklang)',
+          lblStereoWidth: 'Stereo-Breite (Bühne)', lblDeessAmount: 'De-Esser Stärke (gegen scharfes Forte)', lblDeessThresh: 'De-Esser Schwelle (Threshold)',
+          btnStudioStd: '🎙️ Studio-Standard', btnDryZero: 'Dry (0 % Hall)', btnExportAudio: '💾 Audio-Setup speichern (.json)', btnImportAudio: '📂 Audio-Setup laden (.json)',
+          manualTitle: '📖 Interaktive Bedienungsanleitung & Musikmethodik',
+          manualSub: 'Schritt-für-Schritt-Referenz aller Funktionen. Tippe auf ein Kapitel oder auf „? Hilfe“ in jedem Bereich, um direkt dorthin zu springen.',
+          btnToggleManual: 'Ein-/Ausklappen',
+          toc1: '1. Kopfzeile & Gesten', toc2: '2. Audio-Engine & Hall', toc3: '3. 2D/3D-Spinnennetz', toc4: '4. Bühnen & Komponisten',
+          toc5: '5. Chord Editor', toc6: '6. 3-Ebenen-Bass-Achse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sicherheit & Lizenzen',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio',
+          creditsSub: 'Urheber, Audio-Sample-Nachweise, Web-Standards & offizieller GNU-GPLv3-Lizenztext',
+          btnClose: '✕ Schließen',
+          credAppTitle: '🎼 App-Konzept, Musiktheorie-Engine & Entwicklung',
+          credAppBody: 'Frank Kuempel — Copyright © 2026 Frank Kuempel. Quellcode lizenziert unter der GNU General Public License v3.0 (GPLv3).',
+          credSamplesTitle: '🎙️ Konzertgitarren-Multi-Samples (./samples/)',
+          credSamplesBody: 'Aufgenommen & eingespielt von Gisbert Keller. Lizenziert unter Creative Commons Attribution 4.0 International (CC BY 4.0) — Namensnennung erforderlich.',
+          credWebTitle: '🛡️ Verwendete Web-Standards & Datenschutz',
+          credWebBody: '100 % eigenständiges HTML5, CSS3, Vanilla JavaScript, SVG & Web Audio API. Keine externen Drittanbieter-Tracker, keine Fremd-CDNs, strikte offline-fähige Content-Security-Policy.',
+          credGplTitle: '📜 GNU General Public License v3.0 (Offizieller Lizenztext)',
+          diagTitle: '🔬 Klick- & Frequenz-Analyse (Sweep- & Notch-Filter)',
+          diagSub: 'Isoliere Hall-, Stereo-, De-Esser- & EQ-Stufen live, finde Störfrequenzen im 4096-FFT-Spektrum und filtere sie chirurgisch heraus.',
+          centerNodeTop: 'ZENTRUM',
+          qual_maj: 'Dur', qual_m: 'Moll', qual_7: 'Dominant 7', qual_maj7: 'Major 7', qual_m7: 'Moll 7',
+          qual_m7b5: 'Halbvermindert', qual_dim7: 'Vermindert 7', qual_dim: 'Vermindert', qual_sus4: 'Sus4',
+          qual_sus2: 'Sus2', qual_6: 'Dur 6', qual_m6: 'Moll 6', qual_add9: 'Add9',
+          role_Zentrum: 'Zentrum', role_Parallele: 'Parallele', role_Subdom: 'Subdom.', role_Dominante: 'Dominante',
+          role_Quartsext: 'Quartsext', role_Terzbass: 'Terzbass', role_Septimbass: 'Septimbass', role_Dorisch: 'Dorisch', role_Neapolit: 'Neapolit.',
+          toastLangChanged: '🌐 Sprache: Deutsch'
+        },
+        en: {
+          byAuthor: 'by Frank Kuempel', offlinePill: '100% Offline',
+          brandSub: 'Classical Concert Guitar (p · i · m · a) • 2D/3D Spider Web, Chord Editor & 3-Layer Bass Axis',
+          skinLabel: 'Skin', skin_palisander: 'Rosewood & Brass', skin_fichte: 'Spruce Light (Daylight)', skin_ebenholz: 'Ebony Studio', skin_zeder: 'Warm Cedar', skin_kontrast: 'High Contrast (Stage)',
+          btnSoundOpen: '🎛️ Sound ▴', btnSoundClosed: '🎛️ Sound ▾',
+          tapChord: 'Tap: Chord', tapArp: 'Tap: Arpeggio',
+          accSharp: 'Accidentals: ♯', accFlat: 'Accidentals: ♭',
+          btnStop: 'Stop', btnStopIcon: '■ Stop', btnHelp: 'Help', btnCredits: 'Credits & Lic.', helpPill: '? Help',
+          tabSpider: '1. Spider Web & Voicings', tabEditor: '2. Fretboard Chord Editor', tabAxis: '3. 3-Layer Bass Axis',
+          centerChordLabel: 'Center Chord:', btnSet: 'Set', btnListen: '▶ Listen',
+          spiderTitle: 'Harmonic Chord Spider Web',
+          spiderSub: 'Short tap on a node = selected mode (Chord/Arpeggio) & Voicing Inspector • Long-press = opposite mode.',
+          btnWeb2D: '2D Web', btnWeb3D: '3D Perspective', btnNewWorld: '🎲 New World',
+          rotOn: '🌀 Rotation / Space: ON', rotOff: '🌀 Rotation / Space: OFF',
+          stageLabel: '🎭 Stage:', btnNextMotif: '⏭ Next', btnStageRandom: '🎲 Random', btnStageGuitar: '🎸 Guitar',
+          btnStageOpera: '🏛️ Opera House', btnStageOrchestra: '🎻 Orchestra', btnStageIsland: '🏝️ Island World', btnStageComposers: '🎼 Composers',
+          btnStageDrawerOpen: '🖼️ Stage & 3D ▴', btnStageDrawerClosed: '🖼️ Stage & 3D ▾',
+          stageDrawerTitle: '🖼️ Stage Background & 3D Atmosphere',
+          autoCycleOn: 'Auto Image Cycle: ON', autoCycleOff: 'Auto Image Cycle: OFF',
+          btnResetImgStd: '↺ Image Default', btnCollapse: '▴ Collapse',
+          lblBgMotif: 'Motif Selection (Composers & Halls)', lblBgOpacity: 'Opacity / Transparency',
+          lblBgBlur: 'Blur (Depth-of-Field)', lblBgBrightness: 'Brightness / Contrast Dimming',
+          lblBgCycleSec: 'Cycle Interval', lblBgMotion: 'Motion & Parallax Intensity',
+          grpRandomWorlds: 'Random & Worlds', grpGuitars: 'Concert Guitar & Salons', grpStages: 'Opera House & Concert Hall', grpComposers: 'Composers (Portraits)',
+          optRandomAll: '🎲 Random (Cycle All)', activePrefix: 'Active:', customProfileTag: 'custom profile',
+          legCenter: '● Center: Center Chord', legInner: '● Inner Ring: 6 Harmonic Neighbors',
+          legOuter: '● Outer Ring: 6 Slash Chord Inversions', legGestures: '• Drag: Rotate · Double-click: Center · Corner/Ctrl+Wheel: Scale',
+          inspectorTitle: 'Voicing Fretboard Inspector', posLabel: 'Pos.', bassLabel: 'Bass Note', bassShort: 'Bass',
+          tonesLabel: 'Notes', rightHandLabel: 'Right Hand',
+          btnChordStrum: '🎸 Chord (Strum)', btnArpPima: '🎶 Arpeggio (p-i-m-a)', btnCenterInWeb: '◎ Center in Web',
+          btnAddSketchLage: '+ To Sketch (this pos.)', btnOpenInEditor: '🎸 Open Voicing in Chord Editor',
+          editorTitle: 'Interactive Fretboard Chord Editor (Portrait)',
+          editorSub: 'Tap frets (1–14), open strings (O) or muted strings (X) – chord recognition & slash matches update live.',
+          btnEditorClear: 'Clear Strings (X)', btnEditorOpenAll: 'All Open (O)', btnEditorPlayChord: '🎸 Play Chord', btnEditorPlayArp: '🎶 Pluck (p-i-m-a)',
+          editorStringsDir: 'String 6 (E) → String 1 (e)', editorFretsRange: 'Frets 0–14',
+          editorMatchesTitle: 'Detected Chords & Slash Interpretations', editorMatchesHint: 'Click = Apply & Listen',
+          editorEmpty: 'No strings fretted. Tap the fretboard on the left to place notes.',
+          editorCurrentGrip: 'Current Voicing', editorFreeVoicing: 'Free Voicing', editorNoMatch: 'No unique chord formula yet – add 1–2 more notes.',
+          editorRootPos: 'Root pos.', editorSlash: 'Slash', editorToWeb: '◎ To Spider Web',
+          axisTitle: '3-Layer Bass Axis & Slash Cadences',
+          axisSub: 'Swipe horizontally = bass movement (-11 ST ← Center → +11 ST) • Scroll vertically inside any tile (or ▲/▼) = switch voicing.',
+          btnAxisCenterAll: '◎ Center All Layers', btnToggleAllFrets: '🎸 Fretboards On/Off', btnLoadLaneA: '+ Layer (a) Core to Sketch',
+          laneABadge: 'Layer a', laneATitle: '23-Semitone Bass Axis (-11 ST ← Center → +11 ST)',
+          laneBBadge: 'Layer b', laneBTitle: 'Harmonic Slash Cadences & Voice-Leading Paths',
+          laneCBadge: 'Layer c', laneCTitle: 'Pedal Bass / Organ Point (0 ST to +11 ST over fixed bass)',
+          laneFretOn: '🎸 Fretboards: ON', laneFretOff: '🎸 Fretboards: OFF',
+          btnDesc: '◀ Descending', btnAsc: 'Ascending ▶', btnPlayCadence: '▶ Play Cadence', btnPlayPedal: '▶ Play Pedal Bass',
+          btnInSketch: '+ To Sketch', btnCoreInSketch: '+ Core to Sketch',
+          sketchTitle: '🎼 Sketch Bar (Progression Dock)', sketchSub: 'Each bar remembers its own fretboard voicing (scroll vertically / ▲▼).',
+          tempoLabel: 'Tempo:', btnSketchLoop: '▶ Sketch Loop', btnSketchRunning: '■ Running…', btnClear: 'Clear', btnExportMidi: '⬇ MIDI (.mid)',
+          barLabel: 'Bar', sketchEmpty: 'No chords in the Sketch Bar yet. Tap “+” on any chord.',
+          soundDrawerTitle: '🎛️ Audio, Strum & Sound Settings (Collapsible)',
+          soundDrawerSub: 'Live tuning for smooth classical guitar strum, arpeggio timing, EQ, hiss filter, de-esser & reverb',
+          btnTestStrum: '🎸 Test Strum', btnTestArp: '🎶 Test Arpeggio', btnOpenDiag: '🔬 Click Analysis & Sweep Filter',
+          roomPresetsLabel: 'Room & Sound Presets:', sndBlk1: '1. Strum & Arpeggio Attack', sndBlk2: '2. Tone & Noise Filter (EQ)',
+          sndBlk3: '3. Room Reverb & De-Esser', sndBlk4: '4. Dynamic Layers (p / mf / f) & Presets',
+          lblStrumTotal: 'Total Strum Time (Down-Strum)', lblStrumBassGap: 'Bass→Treble Coupling', lblStrumCurve: 'Strum Curve (Linearity)',
+          lblStrumAttack: 'Attack Softness', lblArpStep: 'Arpeggio Spacing (p-i-m-a)',
+          lblLetRing: 'Let Ring (Natural Sustain)', lblLetRingSub: 'Strings ring out naturally instead of cutting off abruptly.',
+          lblHighShelf: 'High-Shelf (Nylon Warmth)', lblLowShelf: 'Low-Shelf (Body Warmth)', lblLowpass: 'Lowpass Filter (Anti-Hiss)',
+          lblOutputDb: 'Master Output Level', lblReverbMix: 'Reverb Mix (Concert Hall)', lblReverbSize: 'Reverb Size (Room Decay)',
+          lblStereoWidth: 'Stereo Width (Stage)', lblDeessAmount: 'De-Esser Amount (Tame Forte)', lblDeessThresh: 'De-Esser Threshold',
+          btnStudioStd: '🎙️ Studio Default', btnDryZero: 'Dry (0% Reverb)', btnExportAudio: '💾 Save Audio Setup (.json)', btnImportAudio: '📂 Load Audio Setup (.json)',
+          manualTitle: '📖 Interactive User Manual & Music Methodology',
+          manualSub: 'Step-by-step reference of every feature. Tap a chapter or “? Help” in any section to jump straight there.',
+          btnToggleManual: 'Expand / Collapse',
+          toc1: '1. Header & Gestures', toc2: '2. Audio Engine & Reverb', toc3: '3. 2D/3D Spider Web', toc4: '4. Stages & Composers',
+          toc5: '5. Chord Editor', toc6: '6. 3-Layer Bass Axis', toc7: '7. Sketch & MIDI', toc8: '8. Analysis & WAV', toc9: '9. Security & Licenses',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio',
+          creditsSub: 'Authors, Audio Sample Attributions, Web Standards & Official GNU GPLv3 License Text',
+          btnClose: '✕ Close',
+          credAppTitle: '🎼 App Concept, Music Theory Engine & Development',
+          credAppBody: 'Frank Kuempel — Copyright © 2026 Frank Kuempel. Source code licensed under the GNU General Public License v3.0 (GPLv3).',
+          credSamplesTitle: '🎙️ Classical Guitar Multi-Samples (./samples/)',
+          credSamplesBody: 'Performed & recorded by Gisbert Keller. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) — attribution required.',
+          credWebTitle: '🛡️ Web Standards & Privacy',
+          credWebBody: '100% self-contained HTML5, CSS3, Vanilla JavaScript, SVG & Web Audio API. No external trackers, no third-party CDNs, strict offline Content-Security-Policy.',
+          credGplTitle: '📜 GNU General Public License v3.0 (Official License Text)',
+          diagTitle: '🔬 Click & Frequency Analysis (Sweep & Notch Filter)',
+          diagSub: 'Isolate reverb, stereo, de-esser & EQ stages live, locate frequencies in the 4096-FFT spectrum and notch them out.',
+          centerNodeTop: 'CENTER',
+          qual_maj: 'Major', qual_m: 'Minor', qual_7: 'Dominant 7', qual_maj7: 'Major 7', qual_m7: 'Minor 7',
+          qual_m7b5: 'Half-diminished', qual_dim7: 'Diminished 7', qual_dim: 'Diminished', qual_sus4: 'Sus4',
+          qual_sus2: 'Sus2', qual_6: 'Major 6', qual_m6: 'Minor 6', qual_add9: 'Add9',
+          role_Zentrum: 'Center', role_Parallele: 'Relative', role_Subdom: 'Subdom.', role_Dominante: 'Dominant',
+          role_Quartsext: '6/4 Inv.', role_Terzbass: '3rd Bass', role_Septimbass: '7th Bass', role_Dorisch: 'Dorian', role_Neapolit: 'Neapolit.',
+          toastLangChanged: '🌐 Language: English (US)'
+        },
+        es: {
+          byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline',
+          brandSub: 'Guitarra Clásica de Concierto (p · i · m · a) • Red 2D/3D, Editor de Acordes y Eje de Bajo de 3 Niveles',
+          skinLabel: 'Tema', skin_palisander: 'Palosanto y Latón', skin_fichte: 'Abeto Claro (Día)', skin_ebenholz: 'Ébano Estudio', skin_zeder: 'Cedro Cálido', skin_kontrast: 'Alto Contraste (Escenario)',
+          btnSoundOpen: '🎛️ Sonido ▴', btnSoundClosed: '🎛️ Sonido ▾',
+          tapChord: 'Toque: Acorde', tapArp: 'Toque: Arpegio',
+          accSharp: 'Alteraciones: ♯', accFlat: 'Alteraciones: ♭',
+          btnStop: 'Parar', btnStopIcon: '■ Parar', btnHelp: 'Ayuda', btnCredits: 'Créditos y Lic.', helpPill: '? Ayuda',
+          tabSpider: '1. Red Armónica y Posiciones', tabEditor: '2. Editor de Diapasón', tabAxis: '3. Eje de Bajo (3 Niveles)',
+          centerChordLabel: 'Acorde Central:', btnSet: 'Fijar', btnListen: '▶ Escuchar',
+          spiderTitle: 'Red Armónica de Acordes',
+          spiderSub: 'Toque corto = modo activo (Acorde/Arpegio) e Inspector • Pulsación larga = modo opuesto.',
+          btnWeb2D: 'Red 2D', btnWeb3D: 'Perspectiva 3D', btnNewWorld: '🎲 Nuevo Mundo',
+          rotOn: '🌀 Rotación / Espacio: SÍ', rotOff: '🌀 Rotación / Espacio: NO',
+          stageLabel: '🎭 Escenario:', btnNextMotif: '⏭ Siguiente', btnStageRandom: '🎲 Aleatorio', btnStageGuitar: '🎸 Guitarra',
+          btnStageOpera: '🏛️ Ópera', btnStageOrchestra: '🎻 Orquesta', btnStageIsland: '🏝️ Islas', btnStageComposers: '🎼 Compositores',
+          btnStageDrawerOpen: '🖼️ Escenario 3D ▴', btnStageDrawerClosed: '🖼️ Escenario 3D ▾',
+          stageDrawerTitle: '🖼️ Fondo de Escenario y Atmósfera 3D',
+          autoCycleOn: 'Cambio automático: SÍ', autoCycleOff: 'Cambio automático: NO',
+          btnResetImgStd: '↺ Restablecer imagen', btnCollapse: '▴ Plegar',
+          lblBgMotif: 'Selección de motivo (Compositores y Salas)', lblBgOpacity: 'Transparencia / Opacidad',
+          lblBgBlur: 'Desenfoque (Profundidad)', lblBgBrightness: 'Brillo / Contraste',
+          lblBgCycleSec: 'Velocidad de cambio', lblBgMotion: 'Intensidad de movimiento y Parallax',
+          grpRandomWorlds: 'Aleatorio y Mundos', grpGuitars: 'Guitarra Clásica y Salones', grpStages: 'Ópera y Sala de Conciertos', grpComposers: 'Compositores (Retratos)',
+          optRandomAll: '🎲 Aleatorio (Cambiar todos)', activePrefix: 'Activo:', customProfileTag: 'perfil propio',
+          legCenter: '● Centro: Acorde Central', legInner: '● Anillo interior: 6 vecinos armónicos',
+          legOuter: '● Anillo exterior: 6 inversiones Slash', legGestures: '• Arrastrar: Girar · Doble clic: Centrar · Esquina/Ctrl+Rueda: Escalar',
+          inspectorTitle: 'Inspector de Posiciones', posLabel: 'Pos.', bassLabel: 'Nota de bajo', bassShort: 'Bajo',
+          tonesLabel: 'Notas', rightHandLabel: 'Mano derecha',
+          btnChordStrum: '🎸 Acorde (Rasgueo)', btnArpPima: '🎶 Arpegio (p-i-m-a)', btnCenterInWeb: '◎ Centrar en la red',
+          btnAddSketchLage: '+ Al Sketch (esta pos.)', btnOpenInEditor: '🎸 Abrir postura en el Editor',
+          editorTitle: 'Editor Interactivo de Acordes en Diapasón (Vertical)',
+          editorSub: 'Toca trastes (1–14), cuerdas al aire (O) o silenciadas (X) – el reconocimiento se actualiza al instante.',
+          btnEditorClear: 'Limpiar cuerdas (X)', btnEditorOpenAll: 'Todas al aire (O)', btnEditorPlayChord: '🎸 Tocar acorde', btnEditorPlayArp: '🎶 Pulsar (p-i-m-a)',
+          editorStringsDir: 'Cuerda 6 (E) → Cuerda 1 (e)', editorFretsRange: 'Trastes 0–14',
+          editorMatchesTitle: 'Acordes e Interpretaciones Slash Detectados', editorMatchesHint: 'Clic = Aplicar y escuchar',
+          editorEmpty: 'Ninguna cuerda pulsada. Toca el diapasón a la izquierda para colocar notas.',
+          editorCurrentGrip: 'Postura actual', editorFreeVoicing: 'Voicing libre', editorNoMatch: 'Aún no hay fórmula única – añade 1–2 notas más.',
+          editorRootPos: 'Fundam.', editorSlash: 'Slash', editorToWeb: '◎ A la Red',
+          axisTitle: 'Eje de Bajo de 3 Niveles y Cadencias Slash',
+          axisSub: 'Deslizar horizontal = movimiento del bajo (-11 ST ← Centro → +11 ST) • Vertical en cada ficha (▲/▼) = cambiar posición.',
+          btnAxisCenterAll: '◎ Centrar todos los niveles', btnToggleAllFrets: '🎸 Diapasones sí/no', btnLoadLaneA: '+ Núcleo (a) al Sketch',
+          laneABadge: 'Nivel a', laneATitle: 'Eje de Bajo de 23 Semitonos (-11 ST ← Centro → +11 ST)',
+          laneBBadge: 'Nivel b', laneBTitle: 'Cadencias Slash Armónicas y Conducción de Voces',
+          laneCBadge: 'Nivel c', laneCTitle: 'Bajo Pedal (0 ST a +11 ST sobre bajo fijo)',
+          laneFretOn: '🎸 Diapasones: SÍ', laneFretOff: '🎸 Diapasones: NO',
+          btnDesc: '◀ Descendente', btnAsc: 'Ascendente ▶', btnPlayCadence: '▶ Tocar cadencia', btnPlayPedal: '▶ Tocar pedal',
+          btnInSketch: '+ Al Sketch', btnCoreInSketch: '+ Núcleo al Sketch',
+          sketchTitle: '🎼 Barra Sketch (Progresión)', sketchSub: 'Cada compás guarda su propia posición en el diapasón (vertical / ▲▼).',
+          tempoLabel: 'Tempo:', btnSketchLoop: '▶ Bucle Sketch', btnSketchRunning: '■ Reproduciendo…', btnClear: 'Vaciar', btnExportMidi: '⬇ MIDI (.mid)',
+          barLabel: 'Compás', sketchEmpty: 'Aún no hay acordes en el Sketch. Toca “+” en cualquier acorde.',
+          soundDrawerTitle: '🎛️ Ajustes de Audio, Rasgueo y Sonido',
+          soundDrawerSub: 'Ajuste en vivo de rasgueo clásico, arpegio, EQ, filtro anti-ruido, De-Esser y reverberación',
+          btnTestStrum: '🎸 Probar rasgueo', btnTestArp: '🎶 Probar arpegio', btnOpenDiag: '🔬 Análisis de Clics y Filtro',
+          roomPresetsLabel: 'Presets de Sala y Sonido:', sndBlk1: '1. Ataque de Rasgueo y Arpegio', sndBlk2: '2. Tono y Filtro de Ruido (EQ)',
+          sndBlk3: '3. Reverberación de Sala y De-Esser', sndBlk4: '4. Dinámica (p / mf / f) y Presets',
+          lblStrumTotal: 'Duración total de rasgueo', lblStrumBassGap: 'Acoplamiento Bajo→Agudos', lblStrumCurve: 'Curva de rasgueo (Linealidad)',
+          lblStrumAttack: 'Suavidad de ataque', lblArpStep: 'Intervalo de arpegio (p-i-m-a)',
+          lblLetRing: 'Let Ring (Resonancia natural)', lblLetRingSub: 'Las cuerdas resuenan libremente sin cortarse bruscamente.',
+          lblHighShelf: 'High-Shelf (Calidez Nylon)', lblLowShelf: 'Low-Shelf (Cuerpo grave)', lblLowpass: 'Filtro paso bajo (Anti-Hiss)',
+          lblOutputDb: 'Nivel de salida maestro', lblReverbMix: 'Mezcla Reverb (Sala)', lblReverbSize: 'Tamaño Reverb (Cola)',
+          lblStereoWidth: 'Amplitud Estéreo (Escenario)', lblDeessAmount: 'Fuerza De-Esser (Forte)', lblDeessThresh: 'Umbral De-Esser',
+          btnStudioStd: '🎙️ Estándar Estudio', btnDryZero: 'Seco (0% Hall)', btnExportAudio: '💾 Guardar audio (.json)', btnImportAudio: '📂 Cargar audio (.json)',
+          manualTitle: '📖 Manual Interactivo y Metodología Musical',
+          manualSub: 'Referencia paso a paso de todas las funciones. Toca un capítulo o “? Ayuda” en cualquier sección.',
+          btnToggleManual: 'Mostrar / Ocultar',
+          toc1: '1. Cabecera y Gestos', toc2: '2. Motor de Audio', toc3: '3. Red 2D/3D', toc4: '4. Escenarios y Compositores',
+          toc5: '5. Editor de Acordes', toc6: '6. Eje de Bajo', toc7: '7. Sketch y MIDI', toc8: '8. Análisis y WAV', toc9: '9. Seguridad y Licencias',
+          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio',
+          creditsSub: 'Autores, muestras de audio, estándares web y texto oficial de GNU GPLv3',
+          btnClose: '✕ Cerrar',
+          credAppTitle: '🎼 Concepto, Motor Armónico y Desarrollo',
+          credAppBody: 'Frank Kuempel — Copyright © 2026 Frank Kuempel. Código fuente bajo licencia GNU General Public License v3.0 (GPLv3).',
+          credSamplesTitle: '🎙️ Muestras de Guitarra Clásica (./samples/)',
+          credSamplesBody: 'Interpretado y grabado por Gisbert Keller. Licencia Creative Commons Attribution 4.0 International (CC BY 4.0).',
+          credWebTitle: '🛡️ Estándares Web y Privacidad',
+          credWebBody: '100% HTML5, CSS3, JavaScript puro, SVG y Web Audio API. Sin rastreadores ni CDNs externos, CSP estricta offline.',
+          credGplTitle: '📜 GNU General Public License v3.0 (Texto oficial)',
+          diagTitle: '🔬 Análisis de Clics y Frecuencias (Filtro Sweep / Notch)',
+          diagSub: 'Aísla etapas de reverb, estéreo, de-esser y EQ en vivo en el espectro FFT 4096.',
+          centerNodeTop: 'CENTRO',
+          qual_maj: 'Mayor', qual_m: 'Menor', qual_7: 'Dominante 7', qual_maj7: 'Mayor 7', qual_m7: 'Menor 7',
+          qual_m7b5: 'Semidisminuido', qual_dim7: 'Disminuido 7', qual_dim: 'Disminuido', qual_sus4: 'Sus4',
+          qual_sus2: 'Sus2', qual_6: 'Mayor 6', qual_m6: 'Menor 6', qual_add9: 'Add9',
+          role_Zentrum: 'Centro', role_Parallele: 'Relativo', role_Subdom: 'Subdom.', role_Dominante: 'Dominante',
+          role_Quartsext: 'Inv. 6/4', role_Terzbass: 'Bajo 3ª', role_Septimbass: 'Bajo 7ª', role_Dorisch: 'Dórico', role_Neapolit: 'Napolit.',
+          toastLangChanged: '🌐 Idioma: Español'
+        },
+        it: {
+          byAuthor: 'di Frank Kuempel', offlinePill: '100% Offline',
+          brandSub: 'Chitarra Classica da Concerto (p · i · m · a) • Rete 2D/3D, Editor Accordi e Asse del Basso a 3 Livelli',
+          skinLabel: 'Tema', skin_palisander: 'Palissandro e Ottone', skin_fichte: 'Abete Chiaro (Giorno)', skin_ebenholz: 'Ebano Studio', skin_zeder: 'Cedro Caldo', skin_kontrast: 'Alto Contrasto (Palco)',
+          btnSoundOpen: '🎛️ Suono ▴', btnSoundClosed: '🎛️ Suono ▾',
+          tapChord: 'Tocco: Accordo', tapArp: 'Tocco: Arpeggio',
+          accSharp: 'Alterazioni: ♯', accFlat: 'Alterazioni: ♭',
+          btnStop: 'Stop', btnStopIcon: '■ Stop', btnHelp: 'Guida', btnCredits: 'Crediti e Lic.', helpPill: '? Guida',
+          tabSpider: '1. Rete Armonica e Posizioni', tabEditor: '2. Editor Tastiera', tabAxis: '3. Asse del Basso (3 Livelli)',
+          centerChordLabel: 'Accordo Centrale:', btnSet: 'Imposta', btnListen: '▶ Ascolta',
+          spiderTitle: 'Rete Armonica degli Accordi',
+          spiderSub: 'Tocco breve = modalità attiva (Accordo/Arpeggio) e Ispettore • Pressione lunga = modalità opposta.',
+          btnWeb2D: 'Rete 2D', btnWeb3D: 'Prospettiva 3D', btnNewWorld: '🎲 Nuovo Mondo',
+          rotOn: '🌀 Rotazione / Spazio: ON', rotOff: '🌀 Rotazione / Spazio: OFF',
+          stageLabel: '🎭 Palco:', btnNextMotif: '⏭ Successivo', btnStageRandom: '🎲 Casuale', btnStageGuitar: '🎸 Chitarra',
+          btnStageOpera: '🏛️ Teatro d’Opera', btnStageOrchestra: '🎻 Orchestra', btnStageIsland: '🏝️ Isole', btnStageComposers: '🎼 Compositori',
+          btnStageDrawerOpen: '🖼️ Palco & 3D ▴', btnStageDrawerClosed: '🖼️ Palco & 3D ▾',
+          stageDrawerTitle: '🖼️ Sfondo Palco & Atmosfera 3D',
+          autoCycleOn: 'Cambio automatico: ON', autoCycleOff: 'Cambio automatico: OFF',
+          btnResetImgStd: '↺ Standard immagine', btnCollapse: '▴ Chiudi',
+          lblBgMotif: 'Scelta motivo (Compositori e Sale)', lblBgOpacity: 'Trasparenza / Opacità',
+          lblBgBlur: 'Sfocatura (Profondità)', lblBgBrightness: 'Luminosità / Contrasto',
+          lblBgCycleSec: 'Velocità cambio', lblBgMotion: 'Intensità movimento e Parallax',
+          grpRandomWorlds: 'Casuale e Mondi', grpGuitars: 'Chitarra Classica e Salotti', grpStages: 'Teatro d’Opera e Sala', grpComposers: 'Compositori (Ritratti)',
+          optRandomAll: '🎲 Casuale (Tutti)', activePrefix: 'Attivo:', customProfileTag: 'profilo personale',
+          legCenter: '● Centro: Accordo Centrale', legInner: '● Anello interno: 6 vicini armonici',
+          legOuter: '● Anello esterno: 6 rivolti Slash', legGestures: '• Trascina: Ruota · Doppio clic: Centra · Angolo/Ctrl+Rotella: Scala',
+          inspectorTitle: 'Ispettore Posizioni Tastiera', posLabel: 'Pos.', bassLabel: 'Nota di basso', bassShort: 'Basso',
+          tonesLabel: 'Note', rightHandLabel: 'Mano destra',
+          btnChordStrum: '🎸 Accordo (Strum)', btnArpPima: '🎶 Arpeggio (p-i-m-a)', btnCenterInWeb: '◎ Centra nella rete',
+          btnAddSketchLage: '+ Nello Sketch (pos.)', btnOpenInEditor: '🎸 Apri posizione nell’Editor',
+          editorTitle: 'Editor Interattivo di Accordi su Tastiera (Verticale)',
+          editorSub: 'Tocca i tasti (1–14), corde a vuoto (O) o mute (X) – il riconoscimento si aggiorna in tempo reale.',
+          btnEditorClear: 'Svuota corde (X)', btnEditorOpenAll: 'Tutte a vuoto (O)', btnEditorPlayChord: '🎸 Suona accordo', btnEditorPlayArp: '🎶 Pizzica (p-i-m-a)',
+          editorStringsDir: 'Corda 6 (E) → Corda 1 (e)', editorFretsRange: 'Tasti 0–14',
+          editorMatchesTitle: 'Accordi e Interpretazioni Slash Rilevati', editorMatchesHint: 'Clic = Applica e ascolta',
+          editorEmpty: 'Nessuna corda premuta. Tocca la tastiera a sinistra per inserire le note.',
+          editorCurrentGrip: 'Posizione attuale', editorFreeVoicing: 'Voicing libero', editorNoMatch: 'Nessuna formula univoca – aggiungi 1–2 note.',
+          editorRootPos: 'Fondam.', editorSlash: 'Slash', editorToWeb: '◎ Nella Rete',
+          axisTitle: 'Asse del Basso a 3 Livelli e Cadenze Slash',
+          axisSub: 'Scorri in orizzontale = movimento del basso (-11 ST ← Centro → +11 ST) • Verticale nella scheda (▲/▼) = cambia posizione.',
+          btnAxisCenterAll: '◎ Centra tutti i livelli', btnToggleAllFrets: '🎸 Tastiere on/off', btnLoadLaneA: '+ Nucleo (a) nello Sketch',
+          laneABadge: 'Livello a', laneATitle: 'Asse del Basso 23 Semitoni (-11 ST ← Centro → +11 ST)',
+          laneBBadge: 'Livello b', laneBTitle: 'Cadenze Slash Armoniche e Condotta delle Voci',
+          laneCBadge: 'Livello c', laneCTitle: 'Pedale di Basso (0 ST a +11 ST su basso fisso)',
+          laneFretOn: '🎸 Tastiere: ON', laneFretOff: '🎸 Tastiere: OFF',
+          btnDesc: '◀ Discendente', btnAsc: 'Ascendente ▶', btnPlayCadence: '▶ Suona cadenza', btnPlayPedal: '▶ Suona pedale',
+          btnInSketch: '+ Nello Sketch', btnCoreInSketch: '+ Nucleo nello Sketch',
+          sketchTitle: '🎼 Barra Sketch (Progressione)', sketchSub: 'Ogni misura ricorda la propria posizione sulla tastiera (verticale / ▲▼).',
+          tempoLabel: 'Tempo:', btnSketchLoop: '▶ Loop Sketch', btnSketchRunning: '■ In corso…', btnClear: 'Svuota', btnExportMidi: '⬇ MIDI (.mid)',
+          barLabel: 'Misura', sketchEmpty: 'Nessun accordo nella barra Sketch. Tocca “+” su un accordo.',
+          soundDrawerTitle: '🎛️ Impostazioni Audio, Strum e Suono',
+          soundDrawerSub: 'Regolazione dal vivo di strum classico, arpeggio, EQ, filtro anti-fruscio, De-Esser e riverbero',
+          btnTestStrum: '🎸 Test Strum', btnTestArp: '🎶 Test Arpeggio', btnOpenDiag: '🔬 Analisi Click e Filtro Sweep',
+          roomPresetsLabel: 'Preset Sala e Suono:', sndBlk1: '1. Attacco Strum e Arpeggio', sndBlk2: '2. Timbro e Filtro Rumore (EQ)',
+          sndBlk3: '3. Riverbero e De-Esser', sndBlk4: '4. Livelli Dinamici (p / mf / f) e Preset',
+          lblStrumTotal: 'Durata totale Strum', lblStrumBassGap: 'Accoppiamento Bassi→Acuti', lblStrumCurve: 'Curva Strum (Linearità)',
+          lblStrumAttack: 'Morbidezza attacco', lblArpStep: 'Intervallo Arpeggio (p-i-m-a)',
+          lblLetRing: 'Let Ring (Risonanza naturale)', lblLetRingSub: 'Le corde risuonano liberamente senza tagli bruschi.',
+          lblHighShelf: 'High-Shelf (Calore Nylon)', lblLowShelf: 'Low-Shelf (Corpo bassi)', lblLowpass: 'Filtro Passa-Basso (Anti-Hiss)',
+          lblOutputDb: 'Livello uscita master', lblReverbMix: 'Mix Riverbero (Sala)', lblReverbSize: 'Dimensione Riverbero',
+          lblStereoWidth: 'Ampiezza Stereo (Palco)', lblDeessAmount: 'Intensità De-Esser', lblDeessThresh: 'Soglia De-Esser',
+          btnStudioStd: '🎙️ Standard Studio', btnDryZero: 'Asciutto (0% Hall)', btnExportAudio: '💾 Salva audio (.json)', btnImportAudio: '📂 Carica audio (.json)',
+          manualTitle: '📖 Guida Interattiva e Metodologia Musicale',
+          manualSub: 'Riferimento passo dopo passo di tutte le funzioni. Tocca un capitolo o “? Guida” in ogni sezione.',
+          btnToggleManual: 'Espandi / Riduci',
+          toc1: '1. Intestazione e Gesti', toc2: '2. Motore Audio', toc3: '3. Rete 2D/3D', toc4: '4. Palchi e Compositori',
+          toc5: '5. Editor Accordi', toc6: '6. Asse del Basso', toc7: '7. Sketch e MIDI', toc8: '8. Analisi e WAV', toc9: '9. Sicurezza e Licenze',
+          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio',
+          creditsSub: 'Autori, campioni audio, standard web e testo ufficiale GNU GPLv3',
+          btnClose: '✕ Chiudi',
+          credAppTitle: '🎼 Concept, Motore Armonico e Sviluppo',
+          credAppBody: 'Frank Kuempel — Copyright © 2026 Frank Kuempel. Codice sorgente sotto licenza GNU General Public License v3.0 (GPLv3).',
+          credSamplesTitle: '🎙️ Campioni Chitarra Classica (./samples/)',
+          credSamplesBody: 'Suonato e registrato da Gisbert Keller. Licenza Creative Commons Attribution 4.0 International (CC BY 4.0).',
+          credWebTitle: '🛡️ Standard Web e Privacy',
+          credWebBody: '100% HTML5, CSS3, Vanilla JavaScript, SVG e Web Audio API. Nessun tracker o CDN esterno, CSP rigorosa offline.',
+          credGplTitle: '📜 GNU General Public License v3.0 (Testo ufficiale)',
+          diagTitle: '🔬 Analisi Click e Frequenze (Filtro Sweep / Notch)',
+          diagSub: 'Isola riverbero, stereo, de-esser ed EQ dal vivo nello spettro FFT 4096.',
+          centerNodeTop: 'CENTRO',
+          qual_maj: 'Maggiore', qual_m: 'Minore', qual_7: 'Dominante 7', qual_maj7: 'Maggiore 7', qual_m7: 'Minore 7',
+          qual_m7b5: 'Semidiminuito', qual_dim7: 'Diminuito 7', qual_dim: 'Diminuito', qual_sus4: 'Sus4',
+          qual_sus2: 'Sus2', qual_6: 'Maggiore 6', qual_m6: 'Minore 6', qual_add9: 'Add9',
+          role_Zentrum: 'Centro', role_Parallele: 'Relativo', role_Subdom: 'Sottodom.', role_Dominante: 'Dominante',
+          role_Quartsext: 'Riv. 6/4', role_Terzbass: 'Basso 3ª', role_Septimbass: 'Basso 7ª', role_Dorisch: 'Dorico', role_Neapolit: 'Napolet.',
+          toastLangChanged: '🌐 Lingua: Italiano'
+        },
+        pt: {
+          byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline',
+          brandSub: 'Violão Clássico de Concerto (p · i · m · a) • Rede 2D/3D, Editor de Acordes e Eixo de Baixo em 3 Níveis',
+          skinLabel: 'Tema', skin_palisander: 'Jacarandá e Latão', skin_fichte: 'Abeto Claro (Dia)', skin_ebenholz: 'Ébano Estúdio', skin_zeder: 'Cedro Quente', skin_kontrast: 'Alto Contraste (Palco)',
+          btnSoundOpen: '🎛️ Som ▴', btnSoundClosed: '🎛️ Som ▾',
+          tapChord: 'Toque: Acorde', tapArp: 'Toque: Arpejo',
+          accSharp: 'Acidentes: ♯', accFlat: 'Acidentes: ♭',
+          btnStop: 'Parar', btnStopIcon: '■ Parar', btnHelp: 'Ajuda', btnCredits: 'Créditos e Lic.', helpPill: '? Ajuda',
+          tabSpider: '1. Rede Harmônica e Posições', tabEditor: '2. Editor de Braço', tabAxis: '3. Eixo de Baixo (3 Níveis)',
+          centerChordLabel: 'Acorde Central:', btnSet: 'Definir', btnListen: '▶ Ouvir',
+          spiderTitle: 'Rede Harmônica de Acordes',
+          spiderSub: 'Toque curto = modo ativo (Acorde/Arpejo) e Inspetor • Pressão longa = modo oposto.',
+          btnWeb2D: 'Rede 2D', btnWeb3D: 'Perspectiva 3D', btnNewWorld: '🎲 Novo Mundo',
+          rotOn: '🌀 Rotação / Espaço: SIM', rotOff: '🌀 Rotação / Espaço: NÃO',
+          stageLabel: '🎭 Palco:', btnNextMotif: '⏭ Próximo', btnStageRandom: '🎲 Aleatório', btnStageGuitar: '🎸 Violão',
+          btnStageOpera: '🏛️ Ópera', btnStageOrchestra: '🎻 Orquestra', btnStageIsland: '🏝️ Ilhas', btnStageComposers: '🎼 Compositores',
+          btnStageDrawerOpen: '🖼️ Palco & 3D ▴', btnStageDrawerClosed: '🖼️ Palco & 3D ▾',
+          stageDrawerTitle: '🖼️ Fundo de Palco e Atmosfera 3D',
+          autoCycleOn: 'Troca automática: SIM', autoCycleOff: 'Troca automática: NÃO',
+          btnResetImgStd: '↺ Padrão da imagem', btnCollapse: '▴ Recolher',
+          lblBgMotif: 'Escolha de motivo (Compositores e Salas)', lblBgOpacity: 'Transparência / Opacidade',
+          lblBgBlur: 'Desfoque (Profundidade)', lblBgBrightness: 'Brilho / Contraste',
+          lblBgCycleSec: 'Velocidade de troca', lblBgMotion: 'Intensidade de movimento e Parallax',
+          grpRandomWorlds: 'Aleatório e Mundos', grpGuitars: 'Violão Clássico e Salões', grpStages: 'Ópera e Sala de Concertos', grpComposers: 'Compositores (Retratos)',
+          optRandomAll: '🎲 Aleatório (Alternar todos)', activePrefix: 'Ativo:', customProfileTag: 'perfil próprio',
+          legCenter: '● Centro: Acorde Central', legInner: '● Anel interno: 6 vizinhos harmônicos',
+          legOuter: '● Anel externo: 6 inversões Slash', legGestures: '• Arrastar: Girar · Duplo clique: Centralizar · Canto/Ctrl+Roda: Escalar',
+          inspectorTitle: 'Inspetor de Posições do Braço', posLabel: 'Pos.', bassLabel: 'Nota do baixo', bassShort: 'Baixo',
+          tonesLabel: 'Notas', rightHandLabel: 'Mão direita',
+          btnChordStrum: '🎸 Acorde (Strum)', btnArpPima: '🎶 Arpejo (p-i-m-a)', btnCenterInWeb: '◎ Centralizar na rede',
+          btnAddSketchLage: '+ No Sketch (esta pos.)', btnOpenInEditor: '🎸 Abrir acorde no Editor',
+          editorTitle: 'Editor Interativo de Acordes no Braço (Vertical)',
+          editorSub: 'Toque casas (1–14), cordas soltas (O) ou abafadas (X) – o reconhecimento atualiza na hora.',
+          btnEditorClear: 'Limpar cordas (X)', btnEditorOpenAll: 'Todas soltas (O)', btnEditorPlayChord: '🎸 Tocar acorde', btnEditorPlayArp: '🎶 Dedilhar (p-i-m-a)',
+          editorStringsDir: 'Corda 6 (E) → Corda 1 (e)', editorFretsRange: 'Casas 0–14',
+          editorMatchesTitle: 'Acordes e Interpretações Slash Detectados', editorMatchesHint: 'Clique = Aplicar e ouvir',
+          editorEmpty: 'Nenhuma corda pressionada. Toque no braço à esquerda para inserir notas.',
+          editorCurrentGrip: 'Posição atual', editorFreeVoicing: 'Voicing livre', editorNoMatch: 'Ainda sem fórmula única – adicione 1–2 notas.',
+          editorRootPos: 'Fundam.', editorSlash: 'Slash', editorToWeb: '◎ Para a Rede',
+          axisTitle: 'Eixo de Baixo em 3 Níveis e Cadências Slash',
+          axisSub: 'Deslize horizontal = movimento do baixo (-11 ST ← Centro → +11 ST) • Vertical em cada cartão (▲/▼) = trocar posição.',
+          btnAxisCenterAll: '◎ Centralizar níveis', btnToggleAllFrets: '🎸 Diagramas sim/não', btnLoadLaneA: '+ Núcleo (a) no Sketch',
+          laneABadge: 'Nível a', laneATitle: 'Eixo de Baixo de 23 Semitons (-11 ST ← Centro → +11 ST)',
+          laneBBadge: 'Nível b', laneBTitle: 'Cadências Slash Harmônicas e Condução de Vozes',
+          laneCBadge: 'Nível c', laneCTitle: 'Baixo Pedal (0 ST a +11 ST sobre baixo fixo)',
+          laneFretOn: '🎸 Diagramas: SIM', laneFretOff: '🎸 Diagramas: NÃO',
+          btnDesc: '◀ Descendente', btnAsc: 'Ascendente ▶', btnPlayCadence: '▶ Tocar cadência', btnPlayPedal: '▶ Tocar pedal',
+          btnInSketch: '+ No Sketch', btnCoreInSketch: '+ Núcleo no Sketch',
+          sketchTitle: '🎼 Barra Sketch (Progressão)', sketchSub: 'Cada compasso guarda sua própria posição no braço (vertical / ▲▼).',
+          tempoLabel: 'Tempo:', btnSketchLoop: '▶ Loop Sketch', btnSketchRunning: '■ Tocando…', btnClear: 'Limpar', btnExportMidi: '⬇ MIDI (.mid)',
+          barLabel: 'Compasso', sketchEmpty: 'Nenhum acorde no Sketch ainda. Toque em “+” em qualquer acorde.',
+          soundDrawerTitle: '🎛️ Ajustes de Áudio, Strum e Som',
+          soundDrawerSub: 'Ajuste ao vivo de strum clássico, arpejo, EQ, filtro anti-chiado, De-Esser e reverb',
+          btnTestStrum: '🎸 Testar Strum', btnTestArp: '🎶 Testar Arpejo', btnOpenDiag: '🔬 Análise de Cliques e Filtro',
+          roomPresetsLabel: 'Presets de Sala e Som:', sndBlk1: '1. Ataque de Strum e Arpejo', sndBlk2: '2. Timbre e Filtro de Ruído (EQ)',
+          sndBlk3: '3. Reverb de Sala e De-Esser', sndBlk4: '4. Dinâmica (p / mf / f) e Presets',
+          lblStrumTotal: 'Tempo total de Strum', lblStrumBassGap: 'Acoplamento Baixo→Agudos', lblStrumCurve: 'Curva de Strum (Linearidade)',
+          lblStrumAttack: 'Suavidade do ataque', lblArpStep: 'Intervalo do arpejo (p-i-m-a)',
+          lblLetRing: 'Let Ring (Ressonância natural)', lblLetRingSub: 'As cordas ressoam livremente em vez de cortar bruscamente.',
+          lblHighShelf: 'High-Shelf (Calor Nylon)', lblLowShelf: 'Low-Shelf (Corpo grave)', lblLowpass: 'Filtro Passa-Baixa (Anti-Hiss)',
+          lblOutputDb: 'Nível de saída master', lblReverbMix: 'Mix Reverb (Sala)', lblReverbSize: 'Tamanho Reverb (Cauda)',
+          lblStereoWidth: 'Largura Estéreo (Palco)', lblDeessAmount: 'Força De-Esser (Forte)', lblDeessThresh: 'Limiar De-Esser',
+          btnStudioStd: '🎙️ Padrão Estúdio', btnDryZero: 'Seco (0% Hall)', btnExportAudio: '💾 Salvar áudio (.json)', btnImportAudio: '📂 Carregar áudio (.json)',
+          manualTitle: '📖 Manual Interativo e Metodologia Musical',
+          manualSub: 'Referência passo a passo de todas as funções. Toque em um capítulo ou em “? Ajuda” em qualquer seção.',
+          btnToggleManual: 'Expandir / Recolher',
+          toc1: '1. Cabeçalho e Gestos', toc2: '2. Motor de Áudio', toc3: '3. Rede 2D/3D', toc4: '4. Palcos e Compositores',
+          toc5: '5. Editor de Acordes', toc6: '6. Eixo de Baixo', toc7: '7. Sketch e MIDI', toc8: '8. Análise e WAV', toc9: '9. Segurança e Licenças',
+          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio',
+          creditsSub: 'Autores, amostras de áudio, padrões web e texto oficial da GNU GPLv3',
+          btnClose: '✕ Fechar',
+          credAppTitle: '🎼 Conceito, Motor Harmônico e Desenvolvimento',
+          credAppBody: 'Frank Kuempel — Copyright © 2026 Frank Kuempel. Código-fonte sob licença GNU General Public License v3.0 (GPLv3).',
+          credSamplesTitle: '🎙️ Amostras de Violão Clássico (./samples/)',
+          credSamplesBody: 'Gravado e executado por Gisbert Keller. Licença Creative Commons Attribution 4.0 International (CC BY 4.0).',
+          credWebTitle: '🛡️ Padrões Web e Privacidade',
+          credWebBody: '100% HTML5, CSS3, Vanilla JavaScript, SVG e Web Audio API. Sem rastreadores nem CDNs externos, CSP offline rigorosa.',
+          credGplTitle: '📜 GNU General Public License v3.0 (Texto oficial)',
+          diagTitle: '🔬 Análise de Cliques e Frequências (Filtro Sweep / Notch)',
+          diagSub: 'Isole reverb, estéreo, de-esser e EQ ao vivo no espectro FFT 4096.',
+          centerNodeTop: 'CENTRO',
+          qual_maj: 'Maior', qual_m: 'Menor', qual_7: 'Dominante 7', qual_maj7: 'Maior 7', qual_m7: 'Menor 7',
+          qual_m7b5: 'Meio-diminuto', qual_dim7: 'Diminuto 7', qual_dim: 'Diminuto', qual_sus4: 'Sus4',
+          qual_sus2: 'Sus2', qual_6: 'Maior 6', qual_m6: 'Menor 6', qual_add9: 'Add9',
+          role_Zentrum: 'Centro', role_Parallele: 'Relativo', role_Subdom: 'Subdom.', role_Dominante: 'Dominante',
+          role_Quartsext: 'Inv. 6/4', role_Terzbass: 'Baixo 3ª', role_Septimbass: 'Baixo 7ª', role_Dorisch: 'Dórico', role_Neapolit: 'Napolit.',
+          toastLangChanged: '🌐 Idioma: Português'
+        },
+        fr: {
+          byAuthor: 'par Frank Kuempel', offlinePill: '100% Hors-ligne',
+          brandSub: 'Guitare Classique de Concert (p · i · m · a) • Toile 2D/3D, Éditeur d’Accords & Axe de Basse 3 Niveaux',
+          skinLabel: 'Thème', skin_palisander: 'Palissandre & Laiton', skin_fichte: 'Épicéa Clair (Jour)', skin_ebenholz: 'Ébène Studio', skin_zeder: 'Cèdre Chaud', skin_kontrast: 'Haut Contraste (Scène)',
+          btnSoundOpen: '🎛️ Son ▴', btnSoundClosed: '🎛️ Son ▾',
+          tapChord: 'Clic : Accord', tapArp: 'Clic : Arpège',
+          accSharp: 'Altérations : ♯', accFlat: 'Altérations : ♭',
+          btnStop: 'Stop', btnStopIcon: '■ Stop', btnHelp: 'Aide', btnCredits: 'Crédits & Lic.', helpPill: '? Aide',
+          tabSpider: '1. Toile Harmonique & Positions', tabEditor: '2. Éditeur de Manche', tabAxis: '3. Axe de Basse (3 Niveaux)',
+          centerChordLabel: 'Accord Central :', btnSet: 'Appliquer', btnListen: '▶ Écouter',
+          spiderTitle: 'Toile Harmonique d’Accords',
+          spiderSub: 'Clic court = mode actif (Accord/Arpège) & Inspecteur • Appui long = mode opposé.',
+          btnWeb2D: 'Toile 2D', btnWeb3D: 'Perspective 3D', btnNewWorld: '🎲 Nouveau Monde',
+          rotOn: '🌀 Rotation / Espace : OUI', rotOff: '🌀 Rotation / Espace : NON',
+          stageLabel: '🎭 Scène :', btnNextMotif: '⏭ Suivant', btnStageRandom: '🎲 Aléatoire', btnStageGuitar: '🎸 Guitare',
+          btnStageOpera: '🏛️ Opéra', btnStageOrchestra: '🎻 Orchestre', btnStageIsland: '🏝️ Îles', btnStageComposers: '🎼 Compositeurs',
+          btnStageDrawerOpen: '🖼️ Scène & 3D ▴', btnStageDrawerClosed: '🖼️ Scène & 3D ▾',
+          stageDrawerTitle: '🖼️ Fond de Scène & Atmosphère 3D',
+          autoCycleOn: 'Changement auto : OUI', autoCycleOff: 'Changement auto : NON',
+          btnResetImgStd: '↺ Standard image', btnCollapse: '▴ Replier',
+          lblBgMotif: 'Choix du motif (Compositeurs & Salles)', lblBgOpacity: 'Transparence / Opacité',
+          lblBgBlur: 'Flou (Profondeur de champ)', lblBgBrightness: 'Luminosité / Contraste',
+          lblBgCycleSec: 'Vitesse de changement', lblBgMotion: 'Intensité mouvement & Parallaxe',
+          grpRandomWorlds: 'Aléatoire & Mondes', grpGuitars: 'Guitare Classique & Salons', grpStages: 'Opéra & Salle de Concert', grpComposers: 'Compositeurs (Portraits)',
+          optRandomAll: '🎲 Aléatoire (Tout alterner)', activePrefix: 'Actif :', customProfileTag: 'profil dédié',
+          legCenter: '● Centre : Accord Central', legInner: '● Anneau interne : 6 voisins harmoniques',
+          legOuter: '● Anneau externe : 6 renversements Slash', legGestures: '• Glisser : Tourner · Double-clic : Centrer · Coin/Ctrl+Molette : Zoomer',
+          inspectorTitle: 'Inspecteur de Positions', posLabel: 'Pos.', bassLabel: 'Note de basse', bassShort: 'Basse',
+          tonesLabel: 'Notes', rightHandLabel: 'Main droite',
+          btnChordStrum: '🎸 Accord (Strum)', btnArpPima: '🎶 Arpège (p-i-m-a)', btnCenterInWeb: '◎ Centrer dans la toile',
+          btnAddSketchLage: '+ Au Sketch (cette pos.)', btnOpenInEditor: '🎸 Ouvrir dans l’Éditeur',
+          editorTitle: 'Éditeur Interactif d’Accords sur Manche (Vertical)',
+          editorSub: 'Touchez les frettes (1–14), cordes à vide (O) ou étouffées (X) – l’analyse se met à jour en direct.',
+          btnEditorClear: 'Vider cordes (X)', btnEditorOpenAll: 'Toutes à vide (O)', btnEditorPlayChord: '🎸 Jouer accord', btnEditorPlayArp: '🎶 Pincer (p-i-m-a)',
+          editorStringsDir: 'Corde 6 (E) → Corde 1 (e)', editorFretsRange: 'Frettes 0–14',
+          editorMatchesTitle: 'Accords & Interprétations Slash Détectés', editorMatchesHint: 'Clic = Appliquer & écouter',
+          editorEmpty: 'Aucune corde frettée. Touchez le manche à gauche pour placer des notes.',
+          editorCurrentGrip: 'Position actuelle', editorFreeVoicing: 'Voicing libre', editorNoMatch: 'Pas encore de formule unique – ajoutez 1–2 notes.',
+          editorRootPos: 'Fondam.', editorSlash: 'Slash', editorToWeb: '◎ Vers la Toile',
+          axisTitle: 'Axe de Basse 3 Niveaux & Cadences Slash',
+          axisSub: 'Balayer horizontalement = basse (-11 DT ← Centre → +11 DT) • Verticalement dans chaque carte (▲/▼) = changer de position.',
+          btnAxisCenterAll: '◎ Centrer tous les niveaux', btnToggleAllFrets: '🎸 Diagrammes oui/non', btnLoadLaneA: '+ Noyau (a) au Sketch',
+          laneABadge: 'Niveau a', laneATitle: 'Axe de Basse 23 Demi-tons (-11 DT ← Centre → +11 DT)',
+          laneBBadge: 'Niveau b', laneBTitle: 'Cadences Slash Harmoniques & Conduite des Voix',
+          laneCBadge: 'Niveau c', laneCTitle: 'Pédale de Basse (0 DT à +11 DT sur basse fixe)',
+          laneFretOn: '🎸 Diagrammes : OUI', laneFretOff: '🎸 Diagrammes : NON',
+          btnDesc: '◀ Descendant', btnAsc: 'Ascendant ▶', btnPlayCadence: '▶ Jouer cadence', btnPlayPedal: '▶ Jouer pédale',
+          btnInSketch: '+ Au Sketch', btnCoreInSketch: '+ Noyau au Sketch',
+          sketchTitle: '🎼 Barre Sketch (Progression)', sketchSub: 'Chaque mesure mémorise sa propre position (vertical / ▲▼).',
+          tempoLabel: 'Tempo :', btnSketchLoop: '▶ Boucle Sketch', btnSketchRunning: '■ Lecture…', btnClear: 'Vider', btnExportMidi: '⬇ MIDI (.mid)',
+          barLabel: 'Mesure', sketchEmpty: 'Aucun accord dans le Sketch. Cliquez sur « + » sur un accord.',
+          soundDrawerTitle: '🎛️ Réglages Audio, Strum & Son',
+          soundDrawerSub: 'Réglage en direct du strum classique, arpège, EQ, filtre anti-souffle, De-Esser & réverbe',
+          btnTestStrum: '🎸 Test Strum', btnTestArp: '🎶 Test Arpège', btnOpenDiag: '🔬 Analyse Clics & Filtre Sweep',
+          roomPresetsLabel: 'Préréglages Salle & Son :', sndBlk1: '1. Attaque Strum & Arpège', sndBlk2: '2. Timbre & Filtre Bruit (EQ)',
+          sndBlk3: '3. Réverbération & De-Esser', sndBlk4: '4. Dynamique (p / mf / f) & Presets',
+          lblStrumTotal: 'Durée totale du Strum', lblStrumBassGap: 'Couplage Basse→Aigus', lblStrumCurve: 'Courbe Strum (Linéarité)',
+          lblStrumAttack: 'Douceur d’attaque', lblArpStep: 'Espacement arpège (p-i-m-a)',
+          lblLetRing: 'Let Ring (Résonance naturelle)', lblLetRingSub: 'Les cordes résonnent librement sans coupure brusque.',
+          lblHighShelf: 'High-Shelf (Chaleur Nylon)', lblLowShelf: 'Low-Shelf (Corps graves)', lblLowpass: 'Filtre Passe-Bas (Anti-Hiss)',
+          lblOutputDb: 'Niveau de sortie maître', lblReverbMix: 'Mix Réverbe (Salle)', lblReverbSize: 'Taille Réverbe (Durée)',
+          lblStereoWidth: 'Largeur Stéréo (Scène)', lblDeessAmount: 'Force De-Esser (Forte)', lblDeessThresh: 'Seuil De-Esser',
+          btnStudioStd: '🎙️ Standard Studio', btnDryZero: 'Sec (0% Hall)', btnExportAudio: '💾 Sauver audio (.json)', btnImportAudio: '📂 Charger audio (.json)',
+          manualTitle: '📖 Manuel Interactif & Méthodologie Musicale',
+          manualSub: 'Référence pas à pas de toutes les fonctions. Cliquez sur un chapitre ou « ? Aide » dans chaque section.',
+          btnToggleManual: 'Déplier / Replier',
+          toc1: '1. En-tête & Gestes', toc2: '2. Moteur Audio', toc3: '3. Toile 2D/3D', toc4: '4. Scènes & Compositeurs',
+          toc5: '5. Éditeur d’Accords', toc6: '6. Axe de Basse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sécurité & Licences',
+          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio',
+          creditsSub: 'Auteurs, échantillons audio, standards web & texte officiel GNU GPLv3',
+          btnClose: '✕ Fermer',
+          credAppTitle: '🎼 Concept, Moteur Harmonique & Développement',
+          credAppBody: 'Frank Kuempel — Copyright © 2026 Frank Kuempel. Code source sous licence GNU General Public License v3.0 (GPLv3).',
+          credSamplesTitle: '🎙️ Échantillons Guitare Classique (./samples/)',
+          credSamplesBody: 'Joué et enregistré par Gisbert Keller. Licence Creative Commons Attribution 4.0 International (CC BY 4.0).',
+          credWebTitle: '🛡️ Standards Web & Confidentialité',
+          credWebBody: '100% HTML5, CSS3, Vanilla JavaScript, SVG & Web Audio API. Aucun traceur ni CDN externe, CSP stricte hors-ligne.',
+          credGplTitle: '📜 GNU General Public License v3.0 (Texte officiel)',
+          diagTitle: '🔬 Analyse de Clics & Fréquences (Filtre Sweep / Notch)',
+          diagSub: 'Isolez réverbe, stéréo, de-esser & EQ en direct dans le spectre FFT 4096.',
+          centerNodeTop: 'CENTRE',
+          qual_maj: 'Majeur', qual_m: 'Mineur', qual_7: 'Dominante 7', qual_maj7: 'Majeur 7', qual_m7: 'Mineur 7',
+          qual_m7b5: 'Demi-diminué', qual_dim7: 'Diminué 7', qual_dim: 'Diminué', qual_sus4: 'Sus4',
+          qual_sus2: 'Sus2', qual_6: 'Majeur 6', qual_m6: 'Mineur 6', qual_add9: 'Add9',
+          role_Zentrum: 'Centre', role_Parallele: 'Relatif', role_Subdom: 'Sous-dom.', role_Dominante: 'Dominante',
+          role_Quartsext: 'Renv. 6/4', role_Terzbass: 'Basse 3ce', role_Septimbass: 'Basse 7e', role_Dorisch: 'Dorien', role_Neapolit: 'Napolit.',
+          toastLangChanged: '🌐 Langue : Français'
+        }
+      };
+
+      const I18N_MANUAL_SUMMARIES = {
+        en: {
+          'sec-header': ['1. Header, Skins, Zoom, Accidentals & Gestures', ['Switch between 5 concert-guitar skins, sharp/flat accidentals (international B notation) and UI zoom (A−/A+/100%).', 'Short tap plays the active mode (Chord Strum or p-i-m-a Arpeggio); long-press (≥ 340 ms) plays the opposite mode.', 'Enter any chord or slash symbol in Center Chord; ■ Stop silences all voices click-free.']],
+          'sec-sound': ['2. Classical Guitar Audio Engine, 7 Room Presets & Sound Panel', ['Loads 111 velocity-layered multi-samples (p/mf/f, round-robin, auto onset calibration & RAM de-clicker) with synth fallback.', '7 one-click room presets (default: Chamber) plus live controls for down-strum timing, bass→treble coupling, EQ, lowpass, de-esser, stereo width & JSON save/load.']],
+          'sec-spider': ['3. Tab 1: 2D/3D Spider Web, 360° Kinematics & Voicing Inspector', ['Rotating Earth globe = Center Chord; inner teal ring = 6 harmonic neighbors; outer brass ring = 6 slash inversions.', 'Drag freely in 3D (X/Y, Shift+Drag = Z) or enable 🌀 Rotation / Space; resize stage smoothly (65%–185%) via bottom-right handle or Ctrl/Alt+Wheel.', 'Short tap opens the swipeable Voicing Carousel with p-i-m-a fingering, Sketch & Editor actions; double-click centers the chord.']],
+          'sec-stage-bg': ['4. Stage Backgrounds, Composer Portraits & 3D Atmosphere', ['4 categories: Random & Worlds (animated islands), Concert Guitar & Salons (11 scenes), Opera & Halls (3 scenes), and 10 real Wikimedia Composer Portraits.', 'Live sliders for opacity, depth-of-field blur, brightness, cycle speed & parallax motion — automatically saved per individual image in localStorage (↺ Image Default resets only the current image).']],
+          'sec-editor': ['5. Tab 2: Portrait Fretboard Chord Editor (6×14)', ['Tap frets 1–14, open (O) or muted (X) strings for instant chord & slash chord detection with classical p-i-m-a fingering.']],
+          'sec-axis': ['6. Tab 3: 3-Layer Bass Axis (a / b / c) & Fretboard Toggles', ['Swipe horizontally across chromatic bass (-11..+11 ST), cadences, and pedal bass; scroll vertically inside each tile (▲/▼) to change voicings.', 'Toggle mini-fretboards per tile (🎸▾/🎸▸), per layer (a/b/c), or globally while keeping all tiles playable.']],
+          'sec-sketch': ['7. Sketch Bar & Standard MIDI Export (.mid)', ['Store up to 12 bars with individual voicings, adjust BPM, play loops, toggle fretboards per bar, and export standard .mid files for any DAW.']],
+          'sec-diag': ['8. Audio Diagnostics, 9s Waterfall, Delta-Solo & 48 kHz WAV (🔬)', ['4096-FFT spectrum with peak-hold & live filter curve, stage bypasses, strum loop, narrow sweep/notch filter (Q 1–30), 🎧 Delta-Solo difference monitor, 9s 3D waterfall spectrogram, oscilloscope & 9s 48 kHz stereo WAV export.']],
+          'sec-credits-security': ['9. Offline Architecture, OWASP Security & Licenses (⚖️ Credits & Lic.)', ['100% offline vanilla HTML5/CSS3/JS/SVG/Web Audio with strict CSP, DOM-XSS escaping, and validated localStorage/JSON imports.', 'Source code: Frank Kuempel (GNU GPLv3). 111 Guitar Samples: Gisbert Keller (CC BY 4.0). Full official GPLv3 text available offline under ⚖️ Credits & Lic.']]
+        },
+        es: {
+          'sec-header': ['1. Cabecera, Temas, Zoom, Alteraciones y Gestos', ['5 temas visuales, alteraciones ♯/♭ (notación internacional B) y zoom (A−/A+/100%).', 'Toque corto = modo activo (Acorde/Arpegio); pulsación larga (≥ 340 ms) = modo opuesto. ■ Parar silencia todo sin clics.']],
+          'sec-sound': ['2. Motor de Audio, 7 Presets de Sala y Panel de Sonido', ['111 muestras reales de guitarra clásica (p/mf/f, De-Clicker RAM) con sintetizador de respaldo y 7 presets de sala (estándar: Chamber).', 'Control en vivo de rasgueo homogéneo, arpegio, EQ, filtro paso bajo, De-Esser, amplitud estéreo y guardar/cargar JSON.']],
+          'sec-spider': ['3. Red Armónica 2D/3D, Rotación 360° e Inspector', ['Globo terráqueo central = Acorde Central; anillo interior = 6 vecinos; anillo exterior = 6 inversiones Slash.', 'Arrastra en 3D (X/Y, Shift = Z), activa 🌀 Rotación / Espacio o escala la escena (65%–185%) desde la esquina inferior derecha.']],
+          'sec-stage-bg': ['4. Escenarios, Retratos de Compositores y Atmósfera 3D', ['4 categorías: Aleatorio/Islas, Guitarra y Salones (11), Ópera/Salas (3) y 10 retratos reales de compositores.', 'Transparencia, desenfoque, brillo y parallax se guardan automáticamente por cada imagen en localStorage.']],
+          'sec-editor': ['5. Editor de Acordes en Diapasón (6×14)', ['Toca trastes 1–14, cuerdas al aire (O) o silenciadas (X) para detectar acordes, inversiones Slash y digitación p-i-m-a.']],
+          'sec-axis': ['6. Eje de Bajo de 3 Niveles (a / b / c)', ['Nivel a: bajo cromático (-11..+11 ST); b: cadencias; c: bajo pedal. Desliza verticalmente en cada ficha (▲/▼) y oculta/muestra diapasones individualmente o por nivel.']],
+          'sec-sketch': ['7. Barra Sketch y Exportación MIDI (.mid)', ['Hasta 12 compases con posición propia, BPM, bucle y descarga en formato MIDI estándar (.mid) para tu DAW.']],
+          'sec-diag': ['8. Diagnóstico de Audio, Cascada 9s, Delta-Solo y WAV 48 kHz', ['Espectro FFT 4096, filtro Sweep/Notch (Q 1–30), escucha diferencial 🎧 Delta-Solo, espectrograma 3D de 9s, osciloscopio y exportación WAV 48 kHz.']],
+          'sec-credits-security': ['9. Arquitectura Offline, Seguridad OWASP y Licencias', ['100% offline con CSP estricta y protección DOM-XSS. Código: Frank Kuempel (GNU GPLv3); Muestras: Gisbert Keller (CC BY 4.0).']]
+        },
+        it: {
+          'sec-header': ['1. Intestazione, Temi, Zoom, Alterazioni e Gesti', ['5 temi visivi, alterazioni ♯/♭ (notazione internazionale B) e zoom (A−/A+/100%).', 'Tocco breve = modalità attiva (Accordo/Arpeggio); pressione lunga (≥ 340 ms) = modalità opposta.']],
+          'sec-sound': ['2. Motore Audio, 7 Preset di Sala e Pannello Suono', ['111 campioni reali di chitarra classica (p/mf/f, De-Clicker RAM) con synth di riserva e 7 preset di sala (predefinito: Chamber).', 'Controllo dal vivo di strum omogeneo, arpeggio, EQ, passa-basso, De-Esser, ampiezza stereo e salva/carica JSON.']],
+          'sec-spider': ['3. Rete 2D/3D, Rotazione 360° e Ispettore Posizioni', ['Globo terrestre centrale = Accordo Centrale; anello interno = 6 vicini; anello esterno = 6 rivolti Slash.', 'Trascina in 3D (X/Y, Shift = Z), attiva 🌀 Rotazione / Spazio o ridimensiona il palco (65%–185%).']],
+          'sec-stage-bg': ['4. Sfondi Palco, Ritratti Compositori e Atmosfera 3D', ['4 categorie: Casuale/Isole, Chitarra e Salotti (11), Opera/Sale (3) e 10 ritratti autentici di compositori.', 'Opacità, sfocatura, luminosità e parallasse vengono salvati automaticamente per singola immagine nel localStorage.']],
+          'sec-editor': ['5. Editor Accordi su Tastiera (6×14)', ['Tocca tasti 1–14, corde a vuoto (O) o mute (X) per riconoscimento istantaneo e diteggiatura p-i-m-a.']],
+          'sec-axis': ['6. Asse del Basso a 3 Livelli (a / b / c)', ['Livello a: basso cromatico (-11..+11 ST); b: cadenze; c: pedale. Scorri verticalmente in ogni scheda e attiva/disattiva le tastiere per scheda o livello.']],
+          'sec-sketch': ['7. Barra Sketch ed Esportazione MIDI (.mid)', ['Fino a 12 misure con posizione dedicata, BPM, loop ed esportazione MIDI standard (.mid).']],
+          'sec-diag': ['8. Diagnostica Audio, Spettrogramma 9s, Delta-Solo e WAV', ['FFT 4096, filtro Sweep/Notch (Q 1–30), ascolto differenziale 🎧 Delta-Solo, cascata 3D 9s, oscilloscopio ed export WAV 48 kHz.']],
+          'sec-credits-security': ['9. Architettura Offline, Sicurezza OWASP e Licenze', ['100% offline con CSP rigorosa e protezione DOM-XSS. Codice: Frank Kuempel (GNU GPLv3); Campioni: Gisbert Keller (CC BY 4.0).']]
+        },
+        pt: {
+          'sec-header': ['1. Cabeçalho, Temas, Zoom, Acidentes e Gestos', ['5 temas visuais, acidentes ♯/♭ (notação internacional B) e zoom (A−/A+/100%).', 'Toque curto = modo ativo (Acorde/Arpejo); pressão longa (≥ 340 ms) = modo oposto.']],
+          'sec-sound': ['2. Motor de Áudio, 7 Presets de Sala e Painel de Som', ['111 amostras reais de violão clássico (p/mf/f, De-Clicker RAM) com synth reserva e 7 presets de sala (padrão: Chamber).', 'Controle ao vivo de strum homogêneo, arpejo, EQ, passa-baixa, De-Esser, largura estéreo e salvar/carregar JSON.']],
+          'sec-spider': ['3. Rede 2D/3D, Rotação 360° e Inspetor de Posições', ['Globo terrestre central = Acorde Central; anel interno = 6 vizinhos; anel externo = 6 inversões Slash.', 'Arraste em 3D (X/Y, Shift = Z), ative 🌀 Rotação / Espaço ou redimensione o palco (65%–185%).']],
+          'sec-stage-bg': ['4. Fundos de Palco, Retratos de Compositores e 3D', ['4 categorias: Aleatório/Ilhas, Violão e Salões (11), Ópera/Salas (3) e 10 retratos reais de compositores.', 'Transparência, desfoque, brilho e paralaxe são salvos automaticamente para cada imagem no localStorage.']],
+          'sec-editor': ['5. Editor de Acordes no Braço (6×14)', ['Toque casas 1–14, cordas soltas (O) ou abafadas (X) para detecção ao vivo e dedilhado p-i-m-a.']],
+          'sec-axis': ['6. Eixo de Baixo em 3 Níveis (a / b / c)', ['Nível a: baixo cromático (-11..+11 ST); b: cadências; c: pedal. Role verticalmente em cada cartão e alterne diagramas individualmente ou por nível.']],
+          'sec-sketch': ['7. Barra Sketch e Exportação MIDI (.mid)', ['Até 12 compassos com posição própria, BPM, loop e exportação MIDI padrão (.mid).']],
+          'sec-diag': ['8. Diagnóstico de Áudio, Cascata 9s, Delta-Solo e WAV', ['FFT 4096, filtro Sweep/Notch (Q 1–30), monitor 🎧 Delta-Solo, espectrograma 3D 9s, osciloscópio e exportação WAV 48 kHz.']],
+          'sec-credits-security': ['9. Arquitetura Offline, Segurança OWASP e Licenças', ['100% offline com CSP rigorosa e proteção DOM-XSS. Código: Frank Kuempel (GNU GPLv3); Amostras: Gisbert Keller (CC BY 4.0).']]
+        },
+        fr: {
+          'sec-header': ['1. En-tête, Thèmes, Zoom, Altérations & Gestes', ['5 thèmes visuels, altérations ♯/♭ (notation internationale B) et zoom (A−/A+/100%).', 'Clic court = mode actif (Accord/Arpège) ; appui long (≥ 340 ms) = mode opposé.']],
+          'sec-sound': ['2. Moteur Audio, 7 Préréglages de Salle & Panneau Son', ['111 échantillons réels de guitare classique (p/mf/f, De-Clicker RAM) avec synthé de secours et 7 salles (défaut : Chamber).', 'Réglage en direct du strum homogène, arpège, EQ, passe-bas, De-Esser, largeur stéréo et import/export JSON.']],
+          'sec-spider': ['3. Toile 2D/3D, Rotation 360° & Inspecteur', ['Globe terrestre central = Accord Central ; anneau interne = 6 voisins ; anneau externe = 6 renversements Slash.', 'Glissez en 3D (X/Y, Shift = Z), activez 🌀 Rotation / Espace ou redimensionnez la scène (65%–185%).']],
+          'sec-stage-bg': ['4. Fonds de Scène, Portraits de Compositeurs & 3D', ['4 catégories : Aléatoire/Îles, Guitare & Salons (11), Opéra/Salles (3) et 10 portraits réels de compositeurs.', 'Opacité, flou, luminosité et parallaxe sont enregistrés automatiquement par image dans localStorage.']],
+          'sec-editor': ['5. Éditeur d’Accords sur Manche (6×14)', ['Touchez les frettes 1–14, cordes à vide (O) ou étouffées (X) pour une analyse immédiate et le doigté p-i-m-a.']],
+          'sec-axis': ['6. Axe de Basse 3 Niveaux (a / b / c)', ['Niveau a : basse chromatique (-11..+11 DT) ; b : cadences ; c : pédale. Faites défiler verticalement chaque carte et affichez/masquez les diagrammes par carte ou niveau.']],
+          'sec-sketch': ['7. Barre Sketch & Export MIDI (.mid)', ['Jusqu’à 12 mesures avec position propre, BPM, boucle et export MIDI standard (.mid).']],
+          'sec-diag': ['8. Diagnostic Audio, Cascade 9s, Delta-Solo & WAV 48 kHz', ['FFT 4096, filtre Sweep/Notch (Q 1–30), écoute différentielle 🎧 Delta-Solo, spectrogramme 3D 9s, oscilloscope et export WAV 48 kHz.']],
+          'sec-credits-security': ['9. Architecture Hors-ligne, Sécurité OWASP & Licences', ['100% hors-ligne avec CSP stricte et protection DOM-XSS. Code : Frank Kuempel (GNU GPLv3) ; Échantillons : Gisbert Keller (CC BY 4.0).']]
+        }
+      };
+
+      let initialGermanManualHtml = null;
+
+      function t(key, vars) {
+        const lang = (state && SUPPORTED_LANGS.indexOf(state.lang) !== -1) ? state.lang : 'de';
+        const dict = I18N_STRINGS[lang] || I18N_STRINGS.de;
+        let str = (dict && Object.prototype.hasOwnProperty.call(dict, key))
+          ? dict[key]
+          : (Object.prototype.hasOwnProperty.call(I18N_STRINGS.de, key) ? I18N_STRINGS.de[key] : key);
+        if (vars && typeof vars === 'object') {
+          Object.keys(vars).forEach(function (vk) {
+            str = str.replace(new RegExp('\\{' + vk + '\\}', 'g'), String(vars[vk]));
+          });
+        }
+        return str;
+      }
+
+      function trQuality(qualityKey, fallbackLabel) {
+        const k = 'qual_' + qualityKey;
+        const val = t(k);
+        return val === k ? (fallbackLabel || qualityKey) : val;
+      }
+
+      function trRole(rawRole) {
+        if (!rawRole) return '';
+        const norm = String(rawRole).replace(/\./g, '').trim();
+        const k = 'role_' + norm;
+        const val = t(k);
+        return val === k ? rawRole : val;
+      }
+
+      function loadSavedLanguage() {
+        try {
+          const raw = localStorage.getItem('gss_language_v1');
+          if (raw && SUPPORTED_LANGS.indexOf(raw) !== -1) {
+            state.lang = raw;
+          }
+        } catch (e) {}
+      }
+
+      function saveLanguage() {
+        try {
+          if (SUPPORTED_LANGS.indexOf(state.lang) !== -1) {
+            localStorage.setItem('gss_language_v1', state.lang);
+          }
+        } catch (e) {}
+      }
+
+      function renderManualLanguage() {
+        const grid = document.getElementById('manualCardsGrid');
+        if (!grid) return;
+        if (initialGermanManualHtml === null) {
+          initialGermanManualHtml = grid.innerHTML;
+        }
+        if (state.lang === 'de') {
+          grid.innerHTML = initialGermanManualHtml;
+          return;
+        }
+        const chapters = I18N_MANUAL_SUMMARIES[state.lang] || I18N_MANUAL_SUMMARIES.en;
+        const order = ['sec-header', 'sec-sound', 'sec-spider', 'sec-stage-bg', 'sec-editor', 'sec-axis', 'sec-sketch', 'sec-diag', 'sec-credits-security'];
+        grid.innerHTML = order.map(function (id) {
+          const entry = chapters[id] || I18N_MANUAL_SUMMARIES.en[id];
+          const title = entry ? entry[0] : id;
+          const bullets = entry ? entry[1] : [];
+          return (
+            '<article id="' + escapeHtml(id) + '" class="manual-card">' +
+              '<h4>' + escapeHtml(title) + '</h4>' +
+              '<ul>' + bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') + '</ul>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function applyLanguage(lang, persist, announce) {
+        const safeLang = SUPPORTED_LANGS.indexOf(lang) !== -1 ? lang : 'de';
+        state.lang = safeLang;
+        document.documentElement.lang = safeLang;
+        if (persist) saveLanguage();
+
+        const langSel = document.getElementById('selectLanguage');
+        if (langSel) langSel.value = safeLang;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+
+        // Dynamische Buttons & Labels aktualisieren
+        const tapLbl = document.getElementById('tapModeLabel');
+        if (tapLbl) tapLbl.textContent = state.tapMode === 'chord' ? t('tapChord') : t('tapArp');
+        const accLbl = document.getElementById('accidentalLabel');
+        if (accLbl) accLbl.textContent = state.accidentalMode === 'sharp' ? t('accSharp') : t('accFlat');
+        const sndBtn = document.getElementById('btnToggleSoundDrawer');
+        if (sndBtn) sndBtn.textContent = state.soundDrawerOpen ? t('btnSoundOpen') : t('btnSoundClosed');
+        const stgBtn = document.getElementById('btnToggleStageBgDrawer');
+        if (stgBtn) stgBtn.textContent = state.stageBgDrawerOpen ? t('btnStageDrawerOpen') : t('btnStageDrawerClosed');
+        const footerCred = document.getElementById('btnFooterCredits');
+        if (footerCred) footerCred.textContent = '⚖️ ' + t('btnCredits');
+
+        const diagTitleEl = document.querySelector('#audioDiagOverlay h2');
+        if (diagTitleEl) diagTitleEl.textContent = t('diagTitle');
+        const diagSubEl = document.querySelector('#audioDiagOverlay h2 + p');
+        if (diagSubEl) diagSubEl.textContent = t('diagSub');
+
+        populateStageBgMotifSelect();
+        syncWebRotateButtonUi();
+        syncStageBgSettingsUi();
+        syncGlobalFretboardToggleButtons();
+        renderManualLanguage();
+        renderSpiderView();
+        renderPortraitFretboardEditor();
+        renderAllAxisLanes();
+        renderSketchDock();
+
+        if (announce) showToast(t('toastLangChanged'));
+      }
+
       const MAX_JSON_IMPORT_BYTES = 51200; // 50 KB Sicherheitslimit
 
       const SOUND_SETTINGS_SCHEMA = Object.assign(Object.create(null), {
@@ -3224,6 +3944,7 @@ Public License instead of this License.  But first, please read
          2. ZENTRALER ANWENDUNGSZUSTAND
          ========================================================================= */
       const state = {
+        lang: 'de',
         skin: 'palisander',
         accidentalMode: 'sharp',
         zoomPercent: 100,
@@ -4655,7 +5376,7 @@ Public License instead of this License.  But first, please read
       function syncWebRotateButtonUi() {
         const btn = document.getElementById('btnWebRotate');
         if (!btn) return;
-        btn.textContent = state.webRotateSpace ? '🌀 Rotation / Space: EIN' : '🌀 Rotation / Space: AUS';
+        btn.textContent = state.webRotateSpace ? t('rotOn') : t('rotOff');
         btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
       }
 
@@ -4705,26 +5426,26 @@ Public License instead of this License.  But first, please read
         const composers = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'composer'; });
         const worlds = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'world'; });
 
-        let html = '<optgroup label="Zufall &amp; Welten">';
-        html += '<option value="random">🎲 Zufall (Alle wechseln)</option>';
+        let html = '<optgroup label="' + escapeHtml(t('grpRandomWorlds')) + '">';
+        html += '<option value="random">' + escapeHtml(t('optRandomAll')) + '</option>';
         worlds.forEach(function (item) {
           html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
         html += '</optgroup>';
 
-        html += '<optgroup label="Konzertgitarre &amp; Salons">';
+        html += '<optgroup label="' + escapeHtml(t('grpGuitars')) + '">';
         guitars.forEach(function (item) {
           html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
         html += '</optgroup>';
 
-        html += '<optgroup label="Opernhaus &amp; Konzertsaal">';
+        html += '<optgroup label="' + escapeHtml(t('grpStages')) + '">';
         stages.forEach(function (item) {
           html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
         html += '</optgroup>';
 
-        html += '<optgroup label="Komponisten (Portraits)">';
+        html += '<optgroup label="' + escapeHtml(t('grpComposers')) + '">';
         composers.forEach(function (item) {
           html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
@@ -4872,7 +5593,7 @@ Public License instead of this License.  But first, please read
 
         const btnAuto = document.getElementById('btnStageAutoCycle');
         if (btnAuto) {
-          btnAuto.textContent = s.bgAutoCycle ? 'Automatischer Bildwechsel: EIN' : 'Automatischer Bildwechsel: AUS';
+          btnAuto.textContent = s.bgAutoCycle ? t('autoCycleOn') : t('autoCycleOff');
           btnAuto.classList.toggle('btn-active-pill', !!s.bgAutoCycle);
         }
 
@@ -4880,7 +5601,7 @@ Public License instead of this License.  But first, please read
         const activeScene = STAGE_BG_SCENES[state.stageBgActiveKey];
         if (activeLbl && activeScene) {
           const hasCustom = Object.prototype.hasOwnProperty.call(state.stageBgPerImageSettings, activeScene.key);
-          activeLbl.textContent = 'Aktiv: ' + activeScene.label + (hasCustom ? ' · eigenes Profil' : '');
+          activeLbl.textContent = t('activePrefix') + ' ' + activeScene.label + (hasCustom ? ' · ' + t('customProfileTag') : '');
         }
 
         document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
@@ -4906,7 +5627,7 @@ Public License instead of this License.  But first, please read
         if (btn) {
           btn.classList.toggle('btn-brass', state.stageBgDrawerOpen);
           btn.setAttribute('aria-expanded', state.stageBgDrawerOpen ? 'true' : 'false');
-          btn.textContent = state.stageBgDrawerOpen ? '🖼️ Bühne & 3D ▴' : '🖼️ Bühne & 3D ▾';
+          btn.textContent = state.stageBgDrawerOpen ? t('btnStageDrawerOpen') : t('btnStageDrawerClosed');
         }
         if (state.stageBgDrawerOpen) syncStageBgSettingsUi();
       }
@@ -5658,14 +6379,14 @@ Public License instead of this License.  But first, please read
             g += '<circle cx="0" cy="0" r="33" fill="url(#orbGradOuter)" fill-opacity="' + fillOp + '" stroke="' + (sel ? 'rgba(255, 248, 220, 0.85)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
             g += '<ellipse cx="-10" cy="-14" rx="11.5" ry="5.5" transform="rotate(-24 -10 -14)" fill="rgba(255, 255, 255, 0.28)"/>';
             g += '<text class="orb-label-main" x="0" y="-1" fill="#fffbeb" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + escapeHtml(dispSym) + '</text>';
-            g += '<text class="orb-label-sub" x="0" y="12" fill="#fde68a" font-size="7.8" font-weight="600" text-anchor="middle">' + escapeHtml(node.role) + '</text>';
+            g += '<text class="orb-label-sub" x="0" y="12" fill="#fde68a" font-size="7.8" font-weight="600" text-anchor="middle">' + escapeHtml(trRole(node.role)) + '</text>';
           } else {
             if (sel) {
               g += '<rect x="-45" y="-23" width="90" height="46" rx="12" fill="none" stroke="rgba(253, 230, 138, 0.50)" stroke-width="2.2" filter="url(#orbSelectGlow)"/>';
             }
             g += '<rect x="-43" y="-21" width="86" height="42" rx="10" fill="rgba(34, 24, 14, 0.84)" stroke="' + (sel ? 'rgba(253, 230, 138, 0.85)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
             g += '<text class="orb-label-main" x="0" y="-2" fill="#fde68a" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">' + escapeHtml(dispSym) + '</text>';
-            g += '<text class="orb-label-sub" x="0" y="11" fill="#cbd5e1" font-size="8.5" text-anchor="middle">' + escapeHtml(node.role) + '</text>';
+            g += '<text class="orb-label-sub" x="0" y="11" fill="#cbd5e1" font-size="8.5" text-anchor="middle">' + escapeHtml(trRole(node.role)) + '</text>';
           }
           g += '</g>';
           renderNodes.push({ depth: zDepth, svg: g });
@@ -5701,14 +6422,14 @@ Public License instead of this License.  But first, please read
             g += '<circle cx="0" cy="0" r="34" fill="url(#orbGradInner)" fill-opacity="' + fillOp + '" stroke="' + (sel ? 'rgba(255, 255, 255, 0.88)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
             g += '<ellipse cx="-11" cy="-14" rx="12" ry="5.8" transform="rotate(-24 -11 -14)" fill="rgba(255, 255, 255, 0.28)"/>';
             g += '<text class="orb-label-main" x="0" y="-1" fill="#ffffff" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + escapeHtml(dispSym) + '</text>';
-            g += '<text class="orb-label-sub" x="0" y="12" fill="#ccfbf1" font-size="8" font-weight="600" text-anchor="middle">' + escapeHtml(node.role) + '</text>';
+            g += '<text class="orb-label-sub" x="0" y="12" fill="#ccfbf1" font-size="8" font-weight="600" text-anchor="middle">' + escapeHtml(trRole(node.role)) + '</text>';
           } else {
             if (sel) {
               g += '<rect x="-43" y="-23" width="86" height="46" rx="12" fill="none" stroke="rgba(153, 246, 228, 0.50)" stroke-width="2.2" filter="url(#orbSelectGlow)"/>';
             }
             g += '<rect x="-41" y="-21" width="82" height="42" rx="10" fill="rgba(14, 38, 44, 0.86)" stroke="' + (sel ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.16)') + '" stroke-width="' + (sel ? '1.1' : '0.6') + '"/>';
             g += '<text class="orb-label-main" x="0" y="-2" fill="#ffffff" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">' + escapeHtml(dispSym) + '</text>';
-            g += '<text class="orb-label-sub" x="0" y="11" fill="#99f6e4" font-size="8.5" text-anchor="middle">' + escapeHtml(node.role) + '</text>';
+            g += '<text class="orb-label-sub" x="0" y="11" fill="#99f6e4" font-size="8.5" text-anchor="middle">' + escapeHtml(trRole(node.role)) + '</text>';
           }
           g += '</g>';
           renderNodes.push({ depth: zDepth, svg: g });
@@ -5766,9 +6487,9 @@ Public License instead of this License.  But first, please read
           centerG += '<circle cx="0" cy="0" r="46" fill="none" stroke="rgba(253, 230, 138, 0.72)" stroke-width="1.1"/>';
         }
         // Gestochen scharfe Beschriftung
-        centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#bae6fd" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">ZENTRUM</text>';
+        centerG += '<text class="orb-label-sub" x="0" y="-15" fill="#bae6fd" font-size="8.2" font-weight="bold" letter-spacing="1" text-anchor="middle">' + escapeHtml(t('centerNodeTop')) + '</text>';
         centerG += '<text class="orb-label-main" x="0" y="5" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">' + escapeHtml(centerDisp) + '</text>';
-        centerG += '<text class="orb-label-sub" x="0" y="21" fill="#fde68a" font-size="9.2" font-weight="bold" text-anchor="middle">Bass: ' + escapeHtml(parsedCenter.bassName) + '</text>';
+        centerG += '<text class="orb-label-sub" x="0" y="21" fill="#fde68a" font-size="9.2" font-weight="bold" text-anchor="middle">' + escapeHtml(t('bassShort')) + ': ' + escapeHtml(parsedCenter.bassName) + '</text>';
         centerG += '</g>';
         renderNodes.push({ depth: pCenterNode.z, svg: centerG });
 
@@ -5788,8 +6509,8 @@ Public License instead of this License.  But first, please read
         if (state.activeLageIdx >= voicings.length) state.activeLageIdx = 0;
 
         document.getElementById('inspectedChordTitle').textContent = parsed.symbol;
-        document.getElementById('inspectedChordRole').textContent = state.inspectedRole;
-        document.getElementById('inspectedChordMeta').textContent = parsed.qualityLabel + ' • Basston: ' + parsed.bassName;
+        document.getElementById('inspectedChordRole').textContent = trRole(state.inspectedRole);
+        document.getElementById('inspectedChordMeta').textContent = trQuality(parsed.qualityKey, parsed.qualityLabel) + ' • ' + t('bassLabel') + ': ' + parsed.bassName;
 
         const carousel = document.getElementById('voicingCarousel');
         carousel.innerHTML = voicings.map(function (v, idx) {
@@ -5821,15 +6542,15 @@ Public License instead of this License.  But first, please read
 
       function updateInspectedLageFooter(voicings, parsed) {
         const v = voicings[state.activeLageIdx] || voicings[0];
-        document.getElementById('inspectedLageBadge').textContent = 'Lage ' + (state.activeLageIdx + 1) + '/' + voicings.length;
+        document.getElementById('inspectedLageBadge').textContent = t('posLabel') + ' ' + (state.activeLageIdx + 1) + '/' + voicings.length;
         const tabStr = v.frets.map(function (f, s) { return STRING_NAMES[s] + ':' + (f === -1 ? 'x' : f); }).join(' ');
         const notesStr = v.midiNotes.map(function (m) { return midiToNoteLabel(m); }).join(' · ');
         const rhStr = v.activeStrings.map(function (s) { return STRING_FULL_NAMES[s] + ':' + RIGHT_HAND_FINGERS[s]; }).join(' · ');
 
         document.getElementById('inspectedVoicingDetails').innerHTML =
           '<div>TAB: <strong style="color:var(--ivory-main);">' + escapeHtml(tabStr) + '</strong></div>' +
-          '<div>Töne: <span style="color:var(--teal-accent);">' + escapeHtml(notesStr) + '</span></div>' +
-          '<div>Rechte Hand: <strong style="color:var(--brass-bright);">' + escapeHtml(rhStr) + '</strong></div>';
+          '<div>' + escapeHtml(t('tonesLabel')) + ': <span style="color:var(--teal-accent);">' + escapeHtml(notesStr) + '</span></div>' +
+          '<div>' + escapeHtml(t('rightHandLabel')) + ': <strong style="color:var(--brass-bright);">' + escapeHtml(rhStr) + '</strong></div>';
       }
 
       /* =========================================================================
@@ -5957,24 +6678,24 @@ Public License instead of this License.  But first, please read
 
         const primBox = document.getElementById('editorPrimaryAnalysis');
         if (analysis.sounding.length === 0) {
-          primBox.innerHTML = '<span style="color:var(--ivory-muted); font-size:0.84rem;">Keine Saite gegriffen. Tippe auf das Griffbrett links, um Töne zu setzen.</span>';
+          primBox.innerHTML = '<span style="color:var(--ivory-muted); font-size:0.84rem;">' + escapeHtml(t('editorEmpty')) + '</span>';
         } else {
           const notesLine = analysis.sounding.map(function (n) {
             return STRING_FULL_NAMES[n.stringIdx] + ':' + midiToNoteLabel(n.midi) + ' (' + RIGHT_HAND_FINGERS[n.stringIdx] + ')';
           }).join(' · ');
-          const mainName = topMatch ? topMatch.symbol : 'Freies Voicing';
-          const mainDesc = topMatch ? (topMatch.qualityLabel + ' • Basston: ' + pcToNoteName(analysis.bassPc)) : ('Basston: ' + pcToNoteName(analysis.bassPc));
+          const mainName = topMatch ? topMatch.symbol : t('editorFreeVoicing');
+          const mainDesc = topMatch ? (trQuality(topMatch.qualityKey, topMatch.qualityLabel) + ' • ' + t('bassLabel') + ': ' + pcToNoteName(analysis.bassPc)) : (t('bassLabel') + ': ' + pcToNoteName(analysis.bassPc));
 
           primBox.innerHTML =
             '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">' +
               '<div>' +
-                '<span style="font-size:0.7rem; text-transform:uppercase; color:var(--teal-accent); font-weight:800;">Aktueller Griff</span>' +
+                '<span style="font-size:0.7rem; text-transform:uppercase; color:var(--teal-accent); font-weight:800;">' + escapeHtml(t('editorCurrentGrip')) + '</span>' +
                 '<div style="font-family:var(--font-mono); font-size:1.55rem; font-weight:800; color:var(--brass-bright);">' + escapeHtml(mainName) + '</div>' +
                 '<div style="font-size:0.78rem; color:var(--ivory-muted);">' + escapeHtml(mainDesc) + '</div>' +
               '</div>' +
               '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-                (topMatch ? '<button type="button" class="btn-brass" data-action="center-chord" data-payload="' + escapeHtml(topMatch.symbol) + '">◎ Ins Spinnennetz</button>' : '') +
-                (topMatch ? '<button type="button" data-action="add-sketch" data-payload="' + escapeHtml(topMatch.symbol) + '">+ In Sketch</button>' : '') +
+                (topMatch ? '<button type="button" class="btn-brass" data-action="center-chord" data-payload="' + escapeHtml(topMatch.symbol) + '">' + escapeHtml(t('editorToWeb')) + '</button>' : '') +
+                (topMatch ? '<button type="button" data-action="add-sketch" data-payload="' + escapeHtml(topMatch.symbol) + '">' + escapeHtml(t('btnInSketch')) + '</button>' : '') +
               '</div>' +
             '</div>' +
             '<div style="margin-top:8px; font-family:var(--font-mono); font-size:0.74rem; color:var(--ivory-main); background:var(--bg-wood-card); padding:7px 9px; border-radius:9px; border:1px solid var(--border-wood);">' + escapeHtml(notesLine) + '</div>';
@@ -5982,16 +6703,16 @@ Public License instead of this License.  But first, please read
 
         const listBox = document.getElementById('editorMatchesList');
         if (analysis.matches.length === 0) {
-          listBox.innerHTML = '<div style="font-size:0.78rem; color:var(--ivory-dim);">Noch keine eindeutige Akkordformel – füge 1–2 weitere Töne hinzu.</div>';
+          listBox.innerHTML = '<div style="font-size:0.78rem; color:var(--ivory-dim);">' + escapeHtml(t('editorNoMatch')) + '</div>';
         } else {
           listBox.innerHTML = analysis.matches.map(function (m) {
             return (
               '<div class="hit-card" data-action="center-chord" data-payload="' + escapeHtml(m.symbol) + '">' +
                 '<div style="display:flex; justify-content:space-between; align-items:center;">' +
                   '<strong style="font-family:var(--font-mono); font-size:1.05rem; color:var(--brass-bright);">' + escapeHtml(m.symbol) + '</strong>' +
-                  '<span style="font-size:0.68rem; padding:2px 6px; border-radius:6px; background:var(--teal-soft); color:var(--teal-accent);">' + (m.isSlash ? 'Slash' : 'Grundst.') + '</span>' +
+                  '<span style="font-size:0.68rem; padding:2px 6px; border-radius:6px; background:var(--teal-soft); color:var(--teal-accent);">' + escapeHtml(m.isSlash ? t('editorSlash') : t('editorRootPos')) + '</span>' +
                 '</div>' +
-                '<span style="font-size:0.74rem; color:var(--ivory-muted);">' + escapeHtml(m.qualityLabel) + ' • Bass ' + escapeHtml(pcToNoteName(m.bassPc)) + '</span>' +
+                '<span style="font-size:0.74rem; color:var(--ivory-muted);">' + escapeHtml(trQuality(m.qualityKey, m.qualityLabel)) + ' • ' + escapeHtml(t('bassShort')) + ' ' + escapeHtml(pcToNoteName(m.bassPc)) + '</span>' +
               '</div>'
             );
           }).join('');
@@ -6153,7 +6874,7 @@ Public License instead of this License.  But first, please read
           const btn = document.getElementById('btnLaneFret' + lane.toUpperCase());
           if (!btn) return;
           const isShown = !!state.laneShowFretboards[lane];
-          btn.textContent = isShown ? '🎸 Griffbretter: EIN' : '🎸 Griffbretter: AUS';
+          btn.textContent = isShown ? t('laneFretOn') : t('laneFretOff');
           btn.classList.toggle('btn-active-pill', !isShown);
         });
       }
@@ -6192,7 +6913,7 @@ Public License instead of this License.  But first, please read
               '<div id="axis-tile-' + lane + '-' + idx + '" class="axis-tile ' + tierCls + ' ' + centerCls + ' ' + hiddenCls + '" data-tile-chord="' + escapeHtml(dispSym) + '" data-tile-scope="' + lane + '" data-tile-idx="' + idx + '">' +
                 '<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem;">' +
                   '<span style="font-family:var(--font-mono); color:var(--ivory-muted);">' + escapeHtml(item.stepLabel) + '</span>' +
-                  '<span style="color:var(--brass-bright); font-weight:700;">Bass: ' + escapeHtml(item.bassName) + '</span>' +
+                  '<span style="color:var(--brass-bright); font-weight:700;">' + escapeHtml(t('bassShort')) + ': ' + escapeHtml(item.bassName) + '</span>' +
                 '</div>' +
                 '<div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">' +
                   '<strong style="font-family:var(--font-mono); font-size:1.02rem; color:var(--ivory-main);">' + escapeHtml(dispSym) + '</strong>' +
@@ -6233,7 +6954,7 @@ Public License instead of this License.  But first, please read
         document.getElementById('sketchCountLabel').textContent = '(' + state.sketch.length + '/12)';
 
         if (state.sketch.length === 0) {
-          strip.innerHTML = '<div style="width:100%; display:flex; align-items:center; justify-content:center; color:var(--ivory-dim); font-size:0.82rem;">Noch keine Akkorde in der Sketch-Leiste. Tippe bei einem Akkord auf „+“.</div>';
+          strip.innerHTML = '<div style="width:100%; display:flex; align-items:center; justify-content:center; color:var(--ivory-dim); font-size:0.82rem;">' + escapeHtml(t('sketchEmpty')) + '</div>';
           return;
         }
 
@@ -6250,7 +6971,7 @@ Public License instead of this License.  But first, please read
           return (
             '<div id="sketch-tile-' + idx + '" class="sketch-tile ' + hiddenCls + '" data-tile-chord="' + escapeHtml(dispSym) + '" data-tile-scope="sketch" data-tile-idx="' + idx + '">' +
               '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-                '<span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--teal-accent);">Takt ' + (idx + 1) + '</span>' +
+                '<span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--teal-accent);">' + escapeHtml(t('barLabel')) + ' ' + (idx + 1) + '</span>' +
                 '<div style="display:flex; gap:3px;">' +
                   '<button type="button" style="min-height:24px; padding:1px 5px; font-size:0.7rem;" data-action="toggle-tile-fretboard" data-tile-key="' + escapeHtml(tileKey) + '" title="' + (isHidden ? 'Mini-Griffbrett einblenden' : 'Mini-Griffbrett ausblenden') + '">' + (isHidden ? '🎸▸' : '🎸▾') + '</button>' +
                   '<button type="button" style="min-height:24px; padding:1px 6px; font-size:0.7rem;" data-action="center-chord" data-payload="' + escapeHtml(dispSym) + '" title="Im Spinnennetz öffnen">◎</button>' +
@@ -7530,7 +8251,7 @@ Public License instead of this License.  But first, please read
         if (btn) {
           btn.classList.toggle('btn-brass', state.soundDrawerOpen);
           btn.setAttribute('aria-expanded', state.soundDrawerOpen ? 'true' : 'false');
-          btn.textContent = state.soundDrawerOpen ? '🎛️ Klang ▴' : '🎛️ Klang ▾';
+          btn.textContent = state.soundDrawerOpen ? t('btnSoundOpen') : t('btnSoundClosed');
         }
         if (state.soundDrawerOpen) {
           syncSoundSettingsModalUi();
@@ -7541,6 +8262,13 @@ Public License instead of this License.  But first, please read
          12. EVENT-LISTENER & TIPPEN-VS.-HALTEN GESTENLOGIK
          ========================================================================= */
       function initEventListeners() {
+        const selLang = document.getElementById('selectLanguage');
+        if (selLang) {
+          selLang.addEventListener('change', function () {
+            applyLanguage(selLang.value, true, true);
+          });
+        }
+
         document.getElementById('selectSkin').addEventListener('change', function (e) {
           applySkin(e.target.value);
         });
@@ -7773,17 +8501,17 @@ Public License instead of this License.  But first, please read
               state.tapMode = state.tapMode === 'chord' ? 'arp' : 'chord';
               const isArp = state.tapMode === 'arp';
               document.getElementById('tapModeIcon').textContent = isArp ? '🎶' : '🎸';
-              document.getElementById('tapModeLabel').textContent = isArp ? 'Tippen: Arpeggio' : 'Tippen: Chord';
+              document.getElementById('tapModeLabel').textContent = isArp ? t('tapArp') : t('tapChord');
               actionEl.classList.toggle('btn-brass', !isArp);
               actionEl.classList.toggle('btn-teal', isArp);
               playChordBySymbol(state.inspectedSymbol || state.centerSymbol, state.tapMode, state.activeLageIdx);
-              showToast(isArp ? 'Tippen spielt jetzt Arpeggio (p-i-m-a) · Halten = Chord' : 'Tippen spielt jetzt Chord (Strum) · Halten = Arpeggio');
+              showToast(isArp ? t('tapArp') + ' (p-i-m-a)' : t('tapChord') + ' (Strum)');
               return;
             }
 
             case 'toggle-accidentals': {
               state.accidentalMode = state.accidentalMode === 'sharp' ? 'flat' : 'sharp';
-              document.getElementById('accidentalLabel').textContent = state.accidentalMode === 'sharp' ? 'Vorzeichen: ♯' : 'Vorzeichen: ♭';
+              document.getElementById('accidentalLabel').textContent = state.accidentalMode === 'sharp' ? t('accSharp') : t('accFlat');
               state.centerSymbol = normalizeSymbolForDisplay(state.centerSymbol);
               state.inspectedSymbol = normalizeSymbolForDisplay(state.inspectedSymbol);
               document.getElementById('centerChordInput').value = state.centerSymbol;
@@ -8591,6 +9319,7 @@ Public License instead of this License.  But first, please read
          13. START DER ANWENDUNG
          ========================================================================= */
       function initApp() {
+        loadSavedLanguage();
         loadSavedSoundSettings();
         loadSavedStageBgSettings();
         applySkin('palisander');
@@ -8606,6 +9335,7 @@ Public License instead of this License.  But first, please read
         setCenterChord('Em', false);
         renderPortraitFretboardEditor();
         renderSketchDock();
+        applyLanguage(state.lang, false, false);
         initMultiSampleBank();
       }
 
