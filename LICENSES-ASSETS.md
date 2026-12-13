@@ -19,9 +19,25 @@ Dieses Dokument führt sämtliche Bestandteile des Repositories **Guitar Slash S
 
 ## 3. Bühnen-Hintergrundbilder (`./assets/stage-bg/`)
 
-- **Umfang:** Fotorealistische Konzertsaal-, Opernhaus-, Orchester-, Gitarren- und Komponisten-Motive (`concert_guitar.webp`, `opera_house.webp`, `symphony_orchestra.webp`, `chamber_hall.webp` sowie optionale Komponisten-Motive in `assets/stage-bg/`).
+### 3a. Konzertsaal-, Opernhaus- & Orchester-Motive (`.webp`)
+- **Umfang:** `concert_guitar.webp`, `opera_house.webp`, `symphony_orchestra.webp`, `chamber_hall.webp`
 - **Herkunft:** Eigene bzw. KI-generierte Motive, exklusiv erstellt für **Guitar Slash Studio** (Copyright © 2026 Frank Kuempel).
-- **Verwendung:** Frei nutzbar im Rahmen von **Guitar Slash Studio**; keine fremden Stock-Lizenzen oder Drittanbieter-Bildrechte enthalten.
+
+### 3b. Komponisten-Portraits (`.jpg` via Wikimedia Commons)
+Alle 10 historischen bzw. frei lizenzierten Portraits der Gitarrenmeister wurden über **Wikimedia Commons** bezogen und für die 2D/3D-Bühne auf `1280×960` (Low-Key-Rahmen & Vignette) aufbereitet:
+
+| Datei | Komponist | Quelle (Wikimedia Commons) | Urheber | Lizenz |
+| :--- | :--- | :--- | :--- | :--- |
+| `tarrega_study.jpg` | Francisco Tárrega | `File:Francisco Tárrega full.jpg` | Unbekannt (historisch) | Public Domain |
+| `sor_vienna.jpg` | Fernando Sor | `File:Fernando_Sor.jpg` | Godefroy Engelmann / Joseph Bordes | Public Domain |
+| `carcassi_florence.jpg` | Matteo Carcassi | `File:Matteo_Carcassi_(1792-1853).jpg` | Unbekannt (historisch) | Public Domain |
+| `giuliani_chamber.jpg` | Mauro Giuliani | `File:Mauro_Giuliani.jpeg` | NYPL Digital Gallery (historisch) | Public Domain |
+| `barrios_cathedral.jpg` | Agustín Barrios | `File:Agustín_Barrios_1922.jpg` | Unbekannt (1922) | Public Domain |
+| `villalobos_rio.jpg` | Heitor Villa-Lobos | `File:Heitor Villa-lobos TA.jpg` | Fritz Cohen | Public Domain |
+| `albeniz_alhambra.jpg` | Isaac Albéniz | `File:Isaac_Albéniz,_de_Napoleon.jpg` | Napoleón (Barcelona) | Public Domain |
+| `rodrigo_aranjuez.jpg` | Joaquín Rodrigo | `File:Joaquin_Rodrigo_en_Rosario.JPG` | Mrexcel | CC BY-SA 4.0 |
+| `brouwer_havana.jpg` | Leo Brouwer | `File:Leo Brouwer, 1980, Bestanddeelnr 931-1669 (cropped).jpg` | Hans van Dijk / Anefo | CC0 |
+| `segovia_luthier.jpg` | Andrés Segovia | `File:Andres Segovia in het Concertgebouw, Bestanddeelnr 914-4770.jpg` | Jack de Nijs / Anefo | CC0 |
 
 ## 4. Lizenz-Kompatibilitätsprüfung
 
@@ -30,4 +46,5 @@ Dieses Dokument führt sämtliche Bestandteile des Repositories **Guitar Slash S
 | Web-App & Musiktheorie-Engine | `index.html` | Frank Kuempel | GNU GPLv3 | Ja (Quellcode) |
 | Automatisierte Testskripte | `scripts/*.mjs` | Frank Kuempel | GNU GPLv3 | Ja (Node-Built-ins) |
 | Konzertgitarren-Multi-Samples | `samples/*.ogg` | Gisbert Keller | CC BY 4.0 | Ja (Medien-Asset, sauber getrennt dokumentiert) |
-| Bühnen-Hintergründe | `assets/stage-bg/*` | Frank Kuempel | Eigene / KI-Motive | Ja |
+| Konzertsaal-Hintergründe | `assets/stage-bg/*.webp` | Frank Kuempel | Eigene / KI-Motive | Ja |
+| Komponisten-Portraits | `assets/stage-bg/*.jpg` | Wikimedia Commons (s. Tabelle 3b) | Public Domain / CC0 / CC BY-SA 4.0 | Ja (sauber attribuiert) |
