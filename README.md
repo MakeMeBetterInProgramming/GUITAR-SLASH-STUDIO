@@ -1,6 +1,6 @@
-# Guitar Slash Studio
+# Guitar Slash Studio v1.0
 
-**Guitar Slash Studio** ist eine vollständig offline-fähige Web-App für klassische Konzertgitarre, Slash-Chords, Stimmführung und harmonische Exploration — umgesetzt in 100 % eigenständigem HTML5, CSS3, Vanilla JavaScript, SVG und der Web Audio API (ohne externe Frameworks, CDNs oder Tracker).
+**Guitar Slash Studio v1.0** ist eine vollständig offline-fähige, 6-sprachige (`de`, `en`, `es`, `it`, `pt`, `fr`) Web-App für klassische Konzertgitarre, Slash-Chords, Stimmführung und harmonische Exploration — umgesetzt in 100 % eigenständigem HTML5, CSS3, Vanilla JavaScript, SVG und der Web Audio API (ohne externe Frameworks, CDNs oder Tracker).
 
 ## Highlights
 
