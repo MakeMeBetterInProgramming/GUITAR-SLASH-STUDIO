@@ -1749,7 +1749,7 @@
           <select id="selectStageBg" aria-label="Bühnen- und Komponisten-Hintergrund wählen" style="padding:4px 8px; font-size:0.75rem; min-height:28px; max-width:265px;"></select>
           <button id="btnStageBgNext" type="button" data-action="next-stage-bg" title="Nächstes verfügbares Bühnenmotiv anzeigen">⏭ Nächstes</button>
           <button type="button" class="btn-active-pill" data-action="set-stage-bg" data-bg="random">🎲 Zufall</button>
-          <button type="button" data-action="set-stage-bg" data-bg="concert_guitar">🎸 Gitarre</button>
+          <button id="btnStageBgGuitar" type="button" data-action="cycle-guitar-bg" title="Durch alle 11 Konzertgitarren- &amp; Salon-Motive schalten">🎸 Gitarre</button>
           <button type="button" data-action="set-stage-bg" data-bg="opera_house">🏛️ Opernhaus</button>
           <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra">🎻 Orchester</button>
           <button type="button" data-action="set-stage-bg" data-bg="island">🏝️ Inselwelt</button>
@@ -4575,23 +4575,37 @@ Public License instead of this License.  But first, please read
         btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
       }
 
-      // Erweiterte Bühnen-Hintergrund-Bibliothek (Konzertsäle, Opernhaus, 10 Komponisten-Motive & Inselwelt)
+      // Erweiterte Bühnen-Hintergrund-Bibliothek (Konzertgitarre & Salons, Opernhaus/Orchester, 10 Komponisten-Portraits & Inselwelt)
       const STAGE_BACKGROUNDS = [
-        { id: 'concert_guitar',     key: 'concert_guitar',     category: 'stage',    label: '🎸 Konzertgitarre (Bühnenlicht)',          url: './assets/stage-bg/concert_guitar.webp' },
-        { id: 'opera_house',        key: 'opera_house',        category: 'stage',    label: '🏛️ Historisches Opernhaus',                url: './assets/stage-bg/opera_house.webp' },
-        { id: 'symphony_orchestra', key: 'symphony_orchestra', category: 'stage',    label: '🎻 Großes Sinfonieorchester',              url: './assets/stage-bg/symphony_orchestra.webp' },
-        { id: 'chamber_hall',       key: 'chamber_hall',       category: 'stage',    label: '🎼 Intimer Kammermusiksaal',               url: './assets/stage-bg/chamber_hall.webp' },
-        { id: 'tarrega_study',      key: 'tarrega_study',      category: 'composer', label: '🇪🇸 Francisco Tárrega (Spanischer Salon)',  url: './assets/stage-bg/tarrega_study.jpg' },
-        { id: 'sor_vienna',         key: 'sor_vienna',         category: 'composer', label: '🇦🇹 Fernando Sor (Klassisches Wien)',       url: './assets/stage-bg/sor_vienna.jpg' },
-        { id: 'carcassi_florence',  key: 'carcassi_florence',  category: 'composer', label: '🇮🇹 Matteo Carcassi (Florenz Abendlicht)',  url: './assets/stage-bg/carcassi_florence.jpg' },
-        { id: 'giuliani_chamber',   key: 'giuliani_chamber',   category: 'composer', label: '🎻 Mauro Giuliani (Wiener Kammermusik)',   url: './assets/stage-bg/giuliani_chamber.jpg' },
-        { id: 'barrios_cathedral',  key: 'barrios_cathedral',  category: 'composer', label: '⛪ Agustín Barrios (La Catedral)',          url: './assets/stage-bg/barrios_cathedral.jpg' },
-        { id: 'villalobos_rio',     key: 'villalobos_rio',     category: 'composer', label: '🇧🇷 Heitor Villa-Lobos (Rio Konzertnacht)', url: './assets/stage-bg/villalobos_rio.jpg' },
-        { id: 'albeniz_alhambra',   key: 'albeniz_alhambra',   category: 'composer', label: '🕌 Isaac Albéniz (Alhambra Nacht)',        url: './assets/stage-bg/albeniz_alhambra.jpg' },
-        { id: 'rodrigo_aranjuez',   key: 'rodrigo_aranjuez',   category: 'composer', label: '🌿 Joaquín Rodrigo (Aranjuez Bühne)',      url: './assets/stage-bg/rodrigo_aranjuez.jpg' },
-        { id: 'brouwer_havana',     key: 'brouwer_havana',     category: 'composer', label: '🇨🇺 Leo Brouwer (Havanna Moderne)',         url: './assets/stage-bg/brouwer_havana.jpg' },
-        { id: 'segovia_luthier',    key: 'segovia_luthier',    category: 'composer', label: '🪵 Andrés Segovia (Meisterwerkstatt)',     url: './assets/stage-bg/segovia_luthier.jpg' },
-        { id: 'island',             key: 'island',             category: 'world',    label: '🏝️ Animierte Inselwelt',                   url: null }
+        // Kategorie: Konzertgitarre & Salons (11 Motive)
+        { id: 'concert_guitar',         key: 'concert_guitar',         category: 'guitar',   label: '🎸 Konzertgitarre (Bühnenlicht)',        url: './assets/stage-bg/concert_guitar.webp' },
+        { id: 'stage_spanish_salon',    key: 'stage_spanish_salon',    category: 'guitar',   label: '🎸 Spanischer Gitarren-Salon',           url: './assets/stage-bg/stage_spanish_salon.jpg' },
+        { id: 'stage_vienna_salon',     key: 'stage_vienna_salon',     category: 'guitar',   label: '🎸 Klassisches Wien (Musiksalon)',       url: './assets/stage-bg/stage_vienna_salon.jpg' },
+        { id: 'stage_florence_parlor',  key: 'stage_florence_parlor',  category: 'guitar',   label: '🎸 Florenz Abendlicht (Salon)',          url: './assets/stage-bg/stage_florence_parlor.jpg' },
+        { id: 'stage_vienna_chamber',   key: 'stage_vienna_chamber',   category: 'guitar',   label: '🎸 Wiener Kammermusik-Saal',             url: './assets/stage-bg/stage_vienna_chamber.jpg' },
+        { id: 'stage_cathedral_hall',   key: 'stage_cathedral_hall',   category: 'guitar',   label: '🎸 Kathedrale bei Nacht (Akustik)',      url: './assets/stage-bg/stage_cathedral_hall.jpg' },
+        { id: 'stage_rio_concert',      key: 'stage_rio_concert',      category: 'guitar',   label: '🎸 Rio Konzertnacht (Palisander)',       url: './assets/stage-bg/stage_rio_concert.jpg' },
+        { id: 'stage_alhambra_night',   key: 'stage_alhambra_night',   category: 'guitar',   label: '🎸 Alhambra Hof bei Nacht',              url: './assets/stage-bg/stage_alhambra_night.jpg' },
+        { id: 'stage_aranjuez_stage',   key: 'stage_aranjuez_stage',   category: 'guitar',   label: '🎸 Aranjuez Konzertbühne',               url: './assets/stage-bg/stage_aranjuez_stage.jpg' },
+        { id: 'stage_havana_modern',    key: 'stage_havana_modern',    category: 'guitar',   label: '🎸 Havanna Moderne (Salon)',             url: './assets/stage-bg/stage_havana_modern.jpg' },
+        { id: 'stage_luthier_workshop', key: 'stage_luthier_workshop', category: 'guitar',   label: '🎸 Meisterwerkstatt (Gitarrenbau)',      url: './assets/stage-bg/stage_luthier_workshop.jpg' },
+        // Kategorie: Opernhaus & Konzertsaal (3 Motive)
+        { id: 'opera_house',            key: 'opera_house',            category: 'stage',    label: '🏛️ Historisches Opernhaus',              url: './assets/stage-bg/opera_house.webp' },
+        { id: 'symphony_orchestra',     key: 'symphony_orchestra',     category: 'stage',    label: '🎻 Großes Sinfonieorchester',            url: './assets/stage-bg/symphony_orchestra.webp' },
+        { id: 'chamber_hall',           key: 'chamber_hall',           category: 'stage',    label: '🎼 Intimer Kammermusiksaal',             url: './assets/stage-bg/chamber_hall.webp' },
+        // Kategorie: Komponisten (Portraits — 10 Motive)
+        { id: 'tarrega_study',          key: 'tarrega_study',          category: 'composer', label: '🇪🇸 Francisco Tárrega (Portrait)',        url: './assets/stage-bg/tarrega_study.jpg' },
+        { id: 'sor_vienna',             key: 'sor_vienna',             category: 'composer', label: '🇦🇹 Fernando Sor (Portrait)',             url: './assets/stage-bg/sor_vienna.jpg' },
+        { id: 'carcassi_florence',      key: 'carcassi_florence',      category: 'composer', label: '🇮🇹 Matteo Carcassi (Portrait)',          url: './assets/stage-bg/carcassi_florence.jpg' },
+        { id: 'giuliani_chamber',       key: 'giuliani_chamber',       category: 'composer', label: '🎻 Mauro Giuliani (Portrait)',           url: './assets/stage-bg/giuliani_chamber.jpg' },
+        { id: 'barrios_cathedral',      key: 'barrios_cathedral',      category: 'composer', label: '⛪ Agustín Barrios (Portrait)',          url: './assets/stage-bg/barrios_cathedral.jpg' },
+        { id: 'villalobos_rio',         key: 'villalobos_rio',         category: 'composer', label: '🇧🇷 Heitor Villa-Lobos (Portrait)',       url: './assets/stage-bg/villalobos_rio.jpg' },
+        { id: 'albeniz_alhambra',       key: 'albeniz_alhambra',       category: 'composer', label: '🕌 Isaac Albéniz (Portrait)',            url: './assets/stage-bg/albeniz_alhambra.jpg' },
+        { id: 'rodrigo_aranjuez',       key: 'rodrigo_aranjuez',       category: 'composer', label: '🌿 Joaquín Rodrigo (Portrait)',          url: './assets/stage-bg/rodrigo_aranjuez.jpg' },
+        { id: 'brouwer_havana',         key: 'brouwer_havana',         category: 'composer', label: '🇨🇺 Leo Brouwer (Portrait)',              url: './assets/stage-bg/brouwer_havana.jpg' },
+        { id: 'segovia_luthier',        key: 'segovia_luthier',        category: 'composer', label: '🪵 Andrés Segovia (Portrait)',           url: './assets/stage-bg/segovia_luthier.jpg' },
+        // Kategorie: Welten
+        { id: 'island',                 key: 'island',                 category: 'world',    label: '🏝️ Animierte Inselwelt',                 url: null }
       ];
       const STAGE_BG_SCENES = Object.create(null);
       STAGE_BACKGROUNDS.forEach(function (item) { STAGE_BG_SCENES[item.key] = item; });
@@ -4602,6 +4616,7 @@ Public License instead of this License.  But first, please read
       let stageBgLoadSeq = 0;
 
       function buildStageBgSelectOptionsHtml() {
+        const guitars = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'guitar'; });
         const stages = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'stage'; });
         const composers = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'composer'; });
         const worlds = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'world'; });
@@ -4613,13 +4628,19 @@ Public License instead of this License.  But first, please read
         });
         html += '</optgroup>';
 
-        html += '<optgroup label="Konzert &amp; Opernhaus">';
+        html += '<optgroup label="Konzertgitarre &amp; Salons">';
+        guitars.forEach(function (item) {
+          html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
+        });
+        html += '</optgroup>';
+
+        html += '<optgroup label="Opernhaus &amp; Konzertsaal">';
         stages.forEach(function (item) {
           html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
         html += '</optgroup>';
 
-        html += '<optgroup label="Komponisten &amp; Gitarrenmeister">';
+        html += '<optgroup label="Komponisten (Portraits)">';
         composers.forEach(function (item) {
           html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
@@ -4781,6 +4802,11 @@ Public License instead of this License.  But first, please read
         document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
           btn.classList.toggle('btn-active-pill', btn.getAttribute('data-bg') === state.stageBgMode);
         });
+        const btnGuitar = document.getElementById('btnStageBgGuitar');
+        if (btnGuitar) {
+          const isGuitarActive = !!(activeScene && activeScene.category === 'guitar' && state.stageBgMode !== 'random');
+          btnGuitar.classList.toggle('btn-active-pill', isGuitarActive);
+        }
         const btnComp = document.getElementById('btnStageBgComposers');
         if (btnComp) {
           const isCompActive = !!(activeScene && activeScene.category === 'composer' && state.stageBgMode !== 'random');
@@ -7937,6 +7963,18 @@ Public License instead of this License.  But first, please read
             case 'stage-bg-next':
               stepNextStageBg(false, true);
               return;
+
+            case 'cycle-guitar-bg': {
+              const guitarKeys = STAGE_BACKGROUNDS
+                .filter(function (it) { return it.category === 'guitar'; })
+                .map(function (it) { return it.key; });
+              if (guitarKeys.length > 0) {
+                const curIdx = (state.stageBgMode !== 'random') ? guitarKeys.indexOf(state.stageBgActiveKey) : -1;
+                const nextKey = guitarKeys[(curIdx + 1) % guitarKeys.length];
+                setStageBgMode(nextKey, true, true);
+              }
+              return;
+            }
 
             case 'cycle-composer-bg': {
               const compKeys = STAGE_BACKGROUNDS

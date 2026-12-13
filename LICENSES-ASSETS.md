@@ -19,8 +19,8 @@ Dieses Dokument führt sämtliche Bestandteile des Repositories **Guitar Slash S
 
 ## 3. Bühnen-Hintergrundbilder (`./assets/stage-bg/`)
 
-### 3a. Konzertsaal-, Opernhaus- & Orchester-Motive (`.webp`)
-- **Umfang:** `concert_guitar.webp`, `opera_house.webp`, `symphony_orchestra.webp`, `chamber_hall.webp`
+### 3a. Konzertgitarren-, Salon-, Opernhaus- & Orchester-Motive (`.webp` & `stage_*.jpg`)
+- **Umfang:** `concert_guitar.webp`, `opera_house.webp`, `symphony_orchestra.webp`, `chamber_hall.webp` sowie die 10 Konzertgitarren-/Salon-Szenen (`stage_spanish_salon.jpg`, `stage_vienna_salon.jpg`, `stage_florence_parlor.jpg`, `stage_vienna_chamber.jpg`, `stage_cathedral_hall.jpg`, `stage_rio_concert.jpg`, `stage_alhambra_night.jpg`, `stage_aranjuez_stage.jpg`, `stage_havana_modern.jpg`, `stage_luthier_workshop.jpg`).
 - **Herkunft:** Eigene bzw. KI-generierte Motive, exklusiv erstellt für **Guitar Slash Studio** (Copyright © 2026 Frank Kuempel).
 
 ### 3b. Komponisten-Portraits (`.jpg` via Wikimedia Commons)
