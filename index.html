@@ -1746,14 +1746,14 @@
         <!-- KOMPAKTER BÜHNEN-HINTERGRUND-WÄHLER -->
         <div class="stage-bg-bar" aria-label="Bühnen-Hintergrund wählen">
           <span style="font-size:0.74rem; font-weight:700; color:var(--brass-bright); margin-right:2px; white-space:nowrap;">🎭 Bühne:</span>
-          <button type="button" class="btn-active-pill" data-action="set-stage-bg" data-bg="random">🎲 Zufall (Alle)</button>
-          <button type="button" data-action="set-stage-bg" data-bg="concert_guitar">🎸 Konzertgitarre</button>
+          <select id="selectStageBg" aria-label="Bühnen- und Komponisten-Hintergrund wählen" style="padding:4px 8px; font-size:0.75rem; min-height:28px; max-width:265px;"></select>
+          <button id="btnStageBgNext" type="button" data-action="next-stage-bg" title="Nächstes verfügbares Bühnenmotiv anzeigen">⏭ Nächstes</button>
+          <button type="button" class="btn-active-pill" data-action="set-stage-bg" data-bg="random">🎲 Zufall</button>
+          <button type="button" data-action="set-stage-bg" data-bg="concert_guitar">🎸 Gitarre</button>
           <button type="button" data-action="set-stage-bg" data-bg="opera_house">🏛️ Opernhaus</button>
           <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra">🎻 Orchester</button>
-          <button type="button" data-action="set-stage-bg" data-bg="chamber_hall">🎼 Kammermusik</button>
           <button type="button" data-action="set-stage-bg" data-bg="island">🏝️ Inselwelt</button>
           <div style="display:flex; gap:5px; margin-left:auto;">
-            <button id="btnStageBgNext" type="button" data-action="stage-bg-next" title="Nächstes verfügbares Bühnenmotiv anzeigen">⏭ Nächstes Motiv</button>
             <button id="btnToggleStageBgDrawer" type="button" data-action="toggle-stage-bg-drawer" aria-expanded="false">🖼️ Bühne &amp; 3D ▾</button>
           </div>
         </div>
@@ -1767,7 +1767,7 @@
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
               <button id="btnStageAutoCycle" type="button" class="btn-active-pill" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-auto-cycle">Automatischer Bildwechsel: EIN</button>
-              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="reset-stage-bg-settings">↺ Bühnen-Standard</button>
+              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="reset-stage-bg-settings" title="Setzt nur die Parameter des aktuell angezeigten Hintergrundbildes zurück">↺ Bild-Standard</button>
               <button type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-bg-drawer">▴ Einklappen</button>
             </div>
           </div>
@@ -3007,6 +3007,20 @@ Public License instead of this License.  But first, please read
         bgMotionAmount: { type: 'number',  min: 0,    max: 1.50 }
       });
 
+      const STAGE_BG_IMAGE_PROFILE_SCHEMA = Object.assign(Object.create(null), {
+        bgOpacity:      { type: 'number', min: 0,    max: 0.90 },
+        bgBlurPx:       { type: 'number', min: 0,    max: 14 },
+        bgBrightness:   { type: 'number', min: 0.20, max: 1.00 },
+        bgMotionAmount: { type: 'number', min: 0,    max: 1.50 }
+      });
+
+      const STAGE_BG_IMAGE_DEFAULTS = {
+        bgOpacity: 0.48,
+        bgBlurPx: 2.5,
+        bgBrightness: 0.50,
+        bgMotionAmount: 1.00
+      };
+
       function toSafeNullProtoObject(obj) {
         if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
         const safe = Object.create(null);
@@ -3147,6 +3161,7 @@ Public License instead of this License.  But first, please read
           bgAutoCycle: true,
           bgMotionAmount: 1.00
         },
+        stageBgPerImageSettings: Object.create(null),
         centerSymbol: 'Em',
         inspectedSymbol: 'Em',
         inspectedRole: 'Zentrum',
@@ -4559,27 +4574,25 @@ Public License instead of this License.  But first, please read
         btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
       }
 
-      // Erweiterte Bühnen-Hintergrund-Bibliothek (Konzertsäle, Opernhaus, Komponisten-Motive & Inselwelt)
+      // Erweiterte Bühnen-Hintergrund-Bibliothek (Konzertsäle, Opernhaus, 10 Komponisten-Motive & Inselwelt)
       const STAGE_BACKGROUNDS = [
-        { key: 'concert_guitar',     label: '🎸 Konzertgitarre (Bühnenlicht)',    url: './assets/stage-bg/concert_guitar.webp' },
-        { key: 'opera_house',        label: '🏛️ Historisches Opernhaus',          url: './assets/stage-bg/opera_house.webp' },
-        { key: 'symphony_orchestra', label: '🎻 Großes Sinfonieorchester',        url: './assets/stage-bg/symphony_orchestra.webp' },
-        { key: 'chamber_hall',       label: '🎼 Intimer Kammermusiksaal',         url: './assets/stage-bg/chamber_hall.webp' },
-        { key: 'tarrega_study',      label: '🇪🇸 Tárrega — Arbeitszimmer',         url: './assets/stage-bg/tarrega_study.jpg' },
-        { key: 'sor_vienna',         label: '🇦🇹 Fernando Sor — Wien',             url: './assets/stage-bg/sor_vienna.jpg' },
-        { key: 'carcassi_florence',  label: '🇮🇹 Matteo Carcassi — Florenz',       url: './assets/stage-bg/carcassi_florence.jpg' },
-        { key: 'giuliani_chamber',   label: '🎻 Mauro Giuliani — Kammermusik',    url: './assets/stage-bg/giuliani_chamber.jpg' },
-        { key: 'barrios_cathedral',  label: '⛪ Agustín Barrios — Kathedrale',    url: './assets/stage-bg/barrios_cathedral.jpg' },
-        { key: 'villalobos_rio',     label: '🇧🇷 Heitor Villa-Lobos — Rio',        url: './assets/stage-bg/villalobos_rio.jpg' },
-        { key: 'albeniz_alhambra',   label: '🕌 Isaac Albéniz — Alhambra',        url: './assets/stage-bg/albeniz_alhambra.jpg' },
-        { key: 'rodrigo_aranjuez',   label: '🌿 Joaquín Rodrigo — Aranjuez',      url: './assets/stage-bg/rodrigo_aranjuez.jpg' },
-        { key: 'brouwer_havana',     label: '🇨🇺 Leo Brouwer — Havanna',           url: './assets/stage-bg/brouwer_havana.jpg' },
-        { key: 'segovia_luthier',    label: '🪵 Andrés Segovia — Gitarrenbauer',  url: './assets/stage-bg/segovia_luthier.jpg' },
-        { key: 'royal_hall_organ',   label: '🎹 Royal Hall & Konzertorgel',       url: './assets/stage-bg/royal_hall_organ.jpg' },
-        { key: 'strings_ensemble',   label: '🎻 Streicher-Ensemble',              url: './assets/stage-bg/strings_ensemble.jpg' },
-        { key: 'island',             label: '🏝️ Animierte Inselwelt',             url: null }
+        { id: 'concert_guitar',     key: 'concert_guitar',     category: 'stage',    label: '🎸 Konzertgitarre (Bühnenlicht)',          url: './assets/stage-bg/concert_guitar.webp' },
+        { id: 'opera_house',        key: 'opera_house',        category: 'stage',    label: '🏛️ Historisches Opernhaus',                url: './assets/stage-bg/opera_house.webp' },
+        { id: 'symphony_orchestra', key: 'symphony_orchestra', category: 'stage',    label: '🎻 Großes Sinfonieorchester',              url: './assets/stage-bg/symphony_orchestra.webp' },
+        { id: 'chamber_hall',       key: 'chamber_hall',       category: 'stage',    label: '🎼 Intimer Kammermusiksaal',               url: './assets/stage-bg/chamber_hall.webp' },
+        { id: 'tarrega_study',      key: 'tarrega_study',      category: 'composer', label: '🇪🇸 Francisco Tárrega (Spanischer Salon)',  url: './assets/stage-bg/tarrega_study.jpg' },
+        { id: 'sor_vienna',         key: 'sor_vienna',         category: 'composer', label: '🇦🇹 Fernando Sor (Klassisches Wien)',       url: './assets/stage-bg/sor_vienna.jpg' },
+        { id: 'carcassi_florence',  key: 'carcassi_florence',  category: 'composer', label: '🇮🇹 Matteo Carcassi (Florenz Abendlicht)',  url: './assets/stage-bg/carcassi_florence.jpg' },
+        { id: 'giuliani_chamber',   key: 'giuliani_chamber',   category: 'composer', label: '🎻 Mauro Giuliani (Wiener Kammermusik)',   url: './assets/stage-bg/giuliani_chamber.jpg' },
+        { id: 'barrios_cathedral',  key: 'barrios_cathedral',  category: 'composer', label: '⛪ Agustín Barrios (La Catedral)',          url: './assets/stage-bg/barrios_cathedral.jpg' },
+        { id: 'villalobos_rio',     key: 'villalobos_rio',     category: 'composer', label: '🇧🇷 Heitor Villa-Lobos (Rio Konzertnacht)', url: './assets/stage-bg/villalobos_rio.jpg' },
+        { id: 'albeniz_alhambra',   key: 'albeniz_alhambra',   category: 'composer', label: '🕌 Isaac Albéniz (Alhambra Nacht)',        url: './assets/stage-bg/albeniz_alhambra.jpg' },
+        { id: 'rodrigo_aranjuez',   key: 'rodrigo_aranjuez',   category: 'composer', label: '🌿 Joaquín Rodrigo (Aranjuez Bühne)',      url: './assets/stage-bg/rodrigo_aranjuez.jpg' },
+        { id: 'brouwer_havana',     key: 'brouwer_havana',     category: 'composer', label: '🇨🇺 Leo Brouwer (Havanna Moderne)',         url: './assets/stage-bg/brouwer_havana.jpg' },
+        { id: 'segovia_luthier',    key: 'segovia_luthier',    category: 'composer', label: '🪵 Andrés Segovia (Meisterwerkstatt)',     url: './assets/stage-bg/segovia_luthier.jpg' },
+        { id: 'island',             key: 'island',             category: 'world',    label: '🏝️ Animierte Inselwelt',                   url: null }
       ];
-      const STAGE_BG_SCENES = {};
+      const STAGE_BG_SCENES = Object.create(null);
       STAGE_BACKGROUNDS.forEach(function (item) { STAGE_BG_SCENES[item.key] = item; });
       const STAGE_BG_KEYS = STAGE_BACKGROUNDS.map(function (item) { return item.key; });
       const stageBgAvailability = { island: true };
@@ -4587,15 +4600,102 @@ Public License instead of this License.  But first, please read
       let stagePhotoFrontSlot = 'A';
       let stageBgLoadSeq = 0;
 
-      function populateStageBgMotifSelect() {
-        const sel = document.getElementById('selectStageBgMotif');
-        if (!sel) return;
-        let opts = '<option value="random">🎲 Zufall (Alle wechseln)</option>';
-        STAGE_BACKGROUNDS.forEach(function (item) {
-          opts += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
+      function buildStageBgSelectOptionsHtml() {
+        const stages = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'stage'; });
+        const composers = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'composer'; });
+        const worlds = STAGE_BACKGROUNDS.filter(function (it) { return it.category === 'world'; });
+
+        let html = '<optgroup label="Zufall &amp; Welten">';
+        html += '<option value="random">🎲 Zufall (Alle wechseln)</option>';
+        worlds.forEach(function (item) {
+          html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
         });
-        sel.innerHTML = opts;
-        sel.value = state.stageBgMode || 'random';
+        html += '</optgroup>';
+
+        html += '<optgroup label="Konzert &amp; Opernhaus">';
+        stages.forEach(function (item) {
+          html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
+        });
+        html += '</optgroup>';
+
+        html += '<optgroup label="Komponisten &amp; Gitarrenmeister">';
+        composers.forEach(function (item) {
+          html += '<option value="' + escapeHtml(item.key) + '">' + escapeHtml(item.label) + '</option>';
+        });
+        html += '</optgroup>';
+        return html;
+      }
+
+      function populateStageBgMotifSelect() {
+        const optsHtml = buildStageBgSelectOptionsHtml();
+        ['selectStageBg', 'selectStageBgMotif'].forEach(function (id) {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          sel.innerHTML = optsHtml;
+          sel.value = state.stageBgMode || 'random';
+        });
+      }
+
+      function saveStageBgProfiles() {
+        try {
+          const plain = {};
+          const keys = Object.keys(state.stageBgPerImageSettings);
+          for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (!Object.prototype.hasOwnProperty.call(STAGE_BG_SCENES, k)) continue;
+            plain[k] = state.stageBgPerImageSettings[k];
+          }
+          localStorage.setItem('gss_stage_bg_profiles_v1', JSON.stringify(plain));
+        } catch (e) {}
+      }
+
+      function saveCurrentImageProfile() {
+        const activeKey = state.stageBgActiveKey;
+        if (!activeKey || !Object.prototype.hasOwnProperty.call(STAGE_BG_SCENES, activeKey)) return;
+        const prof = Object.create(null);
+        applySanitizedSettings(prof, state.stageBgSettings, STAGE_BG_IMAGE_PROFILE_SCHEMA);
+        state.stageBgPerImageSettings[activeKey] = {
+          bgOpacity: prof.bgOpacity,
+          bgBlurPx: prof.bgBlurPx,
+          bgBrightness: prof.bgBrightness,
+          bgMotionAmount: prof.bgMotionAmount
+        };
+        saveStageBgProfiles();
+      }
+
+      function loadSavedStageBgProfiles() {
+        try {
+          const raw = localStorage.getItem('gss_stage_bg_profiles_v1');
+          if (!raw) return;
+          const parsed = safeParseJsonObject(raw, MAX_JSON_IMPORT_BYTES);
+          if (!parsed) return;
+          const keys = Object.keys(parsed);
+          for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (!Object.prototype.hasOwnProperty.call(STAGE_BG_SCENES, k)) continue;
+            const entry = {
+              bgOpacity: STAGE_BG_IMAGE_DEFAULTS.bgOpacity,
+              bgBlurPx: STAGE_BG_IMAGE_DEFAULTS.bgBlurPx,
+              bgBrightness: STAGE_BG_IMAGE_DEFAULTS.bgBrightness,
+              bgMotionAmount: STAGE_BG_IMAGE_DEFAULTS.bgMotionAmount
+            };
+            const cnt = applySanitizedSettings(entry, parsed[k], STAGE_BG_IMAGE_PROFILE_SCHEMA);
+            if (cnt > 0) {
+              state.stageBgPerImageSettings[k] = entry;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function applyProfileForImage(sceneKey) {
+        const saved = (sceneKey && Object.prototype.hasOwnProperty.call(state.stageBgPerImageSettings, sceneKey))
+          ? state.stageBgPerImageSettings[sceneKey]
+          : null;
+        const src = saved || STAGE_BG_IMAGE_DEFAULTS;
+        state.stageBgSettings.bgOpacity = src.bgOpacity;
+        state.stageBgSettings.bgBlurPx = src.bgBlurPx;
+        state.stageBgSettings.bgBrightness = src.bgBrightness;
+        state.stageBgSettings.bgMotionAmount = src.bgMotionAmount;
       }
 
       function saveStageBgSettings() {
@@ -4608,6 +4708,7 @@ Public License instead of this License.  But first, please read
       }
 
       function loadSavedStageBgSettings() {
+        loadSavedStageBgProfiles();
         try {
           const raw = localStorage.getItem('gss_stage_bg_settings_v1');
           if (!raw) return;
@@ -4658,8 +4759,10 @@ Public License instead of this License.  But first, please read
           if (lbl) lbl.textContent = row[3](row[2]);
         });
 
-        const sel = document.getElementById('selectStageBgMotif');
-        if (sel) sel.value = state.stageBgMode || 'random';
+        ['selectStageBg', 'selectStageBgMotif'].forEach(function (id) {
+          const sel = document.getElementById(id);
+          if (sel) sel.value = state.stageBgMode || 'random';
+        });
 
         const btnAuto = document.getElementById('btnStageAutoCycle');
         if (btnAuto) {
@@ -4670,7 +4773,8 @@ Public License instead of this License.  But first, please read
         const activeLbl = document.getElementById('stageBgActiveLabel');
         const activeScene = STAGE_BG_SCENES[state.stageBgActiveKey];
         if (activeLbl && activeScene) {
-          activeLbl.textContent = 'Aktiv: ' + activeScene.label;
+          const hasCustom = Object.prototype.hasOwnProperty.call(state.stageBgPerImageSettings, activeScene.key);
+          activeLbl.textContent = 'Aktiv: ' + activeScene.label + (hasCustom ? ' · eigenes Profil' : '');
         }
 
         document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
@@ -4737,6 +4841,7 @@ Public License instead of this License.  But first, please read
           if (worldEl) worldEl.style.opacity = '1';
         }
 
+        applyProfileForImage(scene.key);
         applyStageBgVisualSettings(false);
         syncStageBgSettingsUi();
       }
@@ -7450,13 +7555,16 @@ Public License instead of this License.  But first, please read
           });
         }
 
-        // Bühnen-Hintergrund & 3D-Atmosphäre Slider + Motiv-Dropdown
+        // Bühnen-Hintergrund & 3D-Atmosphäre Slider + Motiv-Dropdowns
         document.querySelectorAll('[data-stage-param]').forEach(function (slider) {
           slider.addEventListener('input', function () {
             const key = slider.getAttribute('data-stage-param');
             const val = parseFloat(slider.value);
             if (!isNaN(val)) {
               state.stageBgSettings[key] = val;
+              if (key === 'bgOpacity' || key === 'bgBlurPx' || key === 'bgBrightness' || key === 'bgMotionAmount') {
+                saveCurrentImageProfile();
+              }
               syncStageBgSettingsUi();
               applyStageBgVisualSettings(true);
               if (key === 'bgCycleSec') restartStageBgCycleTimer();
@@ -7464,12 +7572,14 @@ Public License instead of this License.  But first, please read
           });
         });
 
-        const selectStageBgMotif = document.getElementById('selectStageBgMotif');
-        if (selectStageBgMotif) {
-          selectStageBgMotif.addEventListener('change', function () {
-            setStageBgMode(selectStageBgMotif.value, true, true);
-          });
-        }
+        ['selectStageBg', 'selectStageBgMotif'].forEach(function (id) {
+          const sel = document.getElementById(id);
+          if (sel) {
+            sel.addEventListener('change', function () {
+              setStageBgMode(sel.value, true, true);
+            });
+          }
+        });
 
         // Horizontales Lagen-Karussell Scroll-Synchronisation
         const carousel = document.getElementById('voicingCarousel');
@@ -7817,6 +7927,7 @@ Public License instead of this License.  But first, please read
               toggleStageBgDrawer();
               return;
 
+            case 'next-stage-bg':
             case 'stage-bg-next':
               stepNextStageBg(false, true);
               return;
@@ -7829,21 +7940,19 @@ Public License instead of this License.  But first, please read
               showToast(state.stageBgSettings.bgAutoCycle ? 'Automatischer Bildwechsel: EIN' : 'Automatischer Bildwechsel: AUS');
               return;
 
-            case 'reset-stage-bg-settings':
-              state.stageBgMode = 'random';
-              state.stageBgSettings = {
-                bgOpacity: 0.48,
-                bgBlurPx: 2.5,
-                bgBrightness: 0.50,
-                bgCycleSec: 18,
-                bgAutoCycle: true,
-                bgMotionAmount: 1.00
-              };
+            case 'reset-stage-bg-settings': {
+              const activeKey = state.stageBgActiveKey || 'concert_guitar';
+              if (Object.prototype.hasOwnProperty.call(state.stageBgPerImageSettings, activeKey)) {
+                delete state.stageBgPerImageSettings[activeKey];
+              }
+              saveStageBgProfiles();
+              applyProfileForImage(activeKey);
               applyStageBgVisualSettings(true);
-              setStageBgMode('random', false, true);
               syncStageBgSettingsUi();
-              showToast('↺ Bühnen-Standard wiederhergestellt.');
+              const activeScene = STAGE_BG_SCENES[activeKey];
+              showToast('↺ Bild-Standard wiederhergestellt' + (activeScene ? ' (' + activeScene.label + ')' : '') + '.');
               return;
+            }
 
             case 'reset-web-stage-scale':
               applyWebStageScale(1.0);

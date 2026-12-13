@@ -1,0 +1,16 @@
+[
+  { "id": "concert_guitar",     "category": "stage",    "label": "🎸 Konzertgitarre (Bühnenlicht)",          "file": "assets/stage-bg/concert_guitar.webp" },
+  { "id": "opera_house",        "category": "stage",    "label": "🏛️ Historisches Opernhaus",                "file": "assets/stage-bg/opera_house.webp" },
+  { "id": "symphony_orchestra", "category": "stage",    "label": "🎻 Großes Sinfonieorchester",              "file": "assets/stage-bg/symphony_orchestra.webp" },
+  { "id": "chamber_hall",       "category": "stage",    "label": "🎼 Intimer Kammermusiksaal",               "file": "assets/stage-bg/chamber_hall.webp" },
+  { "id": "tarrega_study",      "category": "composer", "label": "🇪🇸 Francisco Tárrega (Spanischer Salon)",  "file": "assets/stage-bg/tarrega_study.jpg" },
+  { "id": "sor_vienna",         "category": "composer", "label": "🇦🇹 Fernando Sor (Klassisches Wien)",       "file": "assets/stage-bg/sor_vienna.jpg" },
+  { "id": "carcassi_florence",  "category": "composer", "label": "🇮🇹 Matteo Carcassi (Florenz Abendlicht)",  "file": "assets/stage-bg/carcassi_florence.jpg" },
+  { "id": "giuliani_chamber",   "category": "composer", "label": "🎻 Mauro Giuliani (Wiener Kammermusik)",   "file": "assets/stage-bg/giuliani_chamber.jpg" },
+  { "id": "barrios_cathedral",  "category": "composer", "label": "⛪ Agustín Barrios (La Catedral)",          "file": "assets/stage-bg/barrios_cathedral.jpg" },
+  { "id": "villalobos_rio",     "category": "composer", "label": "🇧🇷 Heitor Villa-Lobos (Rio Konzertnacht)", "file": "assets/stage-bg/villalobos_rio.jpg" },
+  { "id": "albeniz_alhambra",   "category": "composer", "label": "🕌 Isaac Albéniz (Alhambra Nacht)",        "file": "assets/stage-bg/albeniz_alhambra.jpg" },
+  { "id": "rodrigo_aranjuez",   "category": "composer", "label": "🌿 Joaquín Rodrigo (Aranjuez Bühne)",      "file": "assets/stage-bg/rodrigo_aranjuez.jpg" },
+  { "id": "brouwer_havana",     "category": "composer", "label": "🇨🇺 Leo Brouwer (Havanna Moderne)",         "file": "assets/stage-bg/brouwer_havana.jpg" },
+  { "id": "segovia_luthier",    "category": "composer", "label": "🪵 Andrés Segovia (Meisterwerkstatt)",     "file": "assets/stage-bg/segovia_luthier.jpg" }
+]
