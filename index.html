@@ -527,15 +527,15 @@
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      filter: blur(2.5px) saturate(0.82) brightness(0.46);
-      transition: opacity 2.2s ease;
+      filter: blur(2.5px) saturate(0.84) brightness(0.50);
+      transition: opacity 2.0s ease;
       transform-origin: center center;
       will-change: transform, opacity;
     }
 
     .web-photo-bg.active,
     .web-stage-bg-img.active {
-      opacity: 0.92;
+      opacity: var(--stage-bg-opacity, 0.48);
     }
 
     .web-bokeh-layer {
@@ -602,6 +602,27 @@
       min-height: 27px;
       font-size: 0.72rem;
       white-space: nowrap;
+    }
+
+    .stage-bg-drawer {
+      display: none;
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
+      border: 1px solid var(--brass-main);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .stage-bg-drawer.open {
+      display: block;
+    }
+
+    .stage-bg-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
     }
 
     #spiderSvgContainer {
@@ -1654,7 +1675,76 @@
           <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra">🎻 Orchester</button>
           <button type="button" data-action="set-stage-bg" data-bg="chamber_hall">🎼 Kammermusik</button>
           <button type="button" data-action="set-stage-bg" data-bg="island">🏝️ Inselwelt</button>
+          <div style="display:flex; gap:5px; margin-left:auto;">
+            <button id="btnStageBgNext" type="button" data-action="stage-bg-next" title="Nächstes verfügbares Bühnenmotiv anzeigen">⏭ Nächstes Motiv</button>
+            <button id="btnToggleStageBgDrawer" type="button" data-action="toggle-stage-bg-drawer" aria-expanded="false">🖼️ Bühne &amp; 3D ▾</button>
+          </div>
         </div>
+
+        <!-- AUFKLAPPBARES PANEL: BÜHNEN-HINTERGRUND & 3D-ATMOSPHÄRE -->
+        <section id="stageBgSettingsDrawer" class="stage-bg-drawer" aria-label="Bühnen-Hintergrund und 3D-Atmosphäre">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:7px;">
+            <div>
+              <strong style="font-size:0.86rem; color:var(--brass-bright);">🖼️ Bühnen-Hintergrund &amp; 3D-Atmosphäre</strong>
+              <span id="stageBgActiveLabel" style="margin-left:8px; font-size:0.72rem; color:var(--ivory-muted);">Aktiv: Konzertgitarre</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <button id="btnStageAutoCycle" type="button" class="btn-active-pill" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-auto-cycle">Automatischer Bildwechsel: EIN</button>
+              <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="reset-stage-bg-settings">↺ Bühnen-Standard</button>
+              <button type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-bg-drawer">▴ Einklappen</button>
+            </div>
+          </div>
+
+          <div class="stage-bg-settings-grid">
+            <div class="sound-slider-row">
+              <div class="sound-slider-head">
+                <span>Motiv-Auswahl (Komponisten &amp; Säle)</span>
+                <button type="button" style="padding:2px 7px; min-height:22px; font-size:0.69rem;" data-action="stage-bg-next">⏭ Nächstes Motiv</button>
+              </div>
+              <select id="selectStageBgMotif" style="width:100%; padding:5px 8px; font-size:0.76rem;"></select>
+            </div>
+
+            <div class="sound-slider-row">
+              <div class="sound-slider-head">
+                <span>Transparenz / Deckkraft</span>
+                <strong id="valBgOpacity">48 %</strong>
+              </div>
+              <input id="rngBgOpacity" type="range" min="0" max="0.90" step="0.02" value="0.48" data-stage-param="bgOpacity" />
+            </div>
+
+            <div class="sound-slider-row">
+              <div class="sound-slider-head">
+                <span>Weichzeichner (Depth-of-Field)</span>
+                <strong id="valBgBlur">2.5 px</strong>
+              </div>
+              <input id="rngBgBlur" type="range" min="0" max="14" step="0.5" value="2.5" data-stage-param="bgBlurPx" />
+            </div>
+
+            <div class="sound-slider-row">
+              <div class="sound-slider-head">
+                <span>Helligkeit / Kontrast-Abdunklung</span>
+                <strong id="valBgBrightness">50 %</strong>
+              </div>
+              <input id="rngBgBrightness" type="range" min="0.20" max="1.00" step="0.02" value="0.50" data-stage-param="bgBrightness" />
+            </div>
+
+            <div class="sound-slider-row">
+              <div class="sound-slider-head">
+                <span>Wechselgeschwindigkeit</span>
+                <strong id="valBgCycleSec">18 s</strong>
+              </div>
+              <input id="rngBgCycleSec" type="range" min="5" max="60" step="1" value="18" data-stage-param="bgCycleSec" />
+            </div>
+
+            <div class="sound-slider-row">
+              <div class="sound-slider-head">
+                <span>Bewegungs- &amp; Parallax-Intensität</span>
+                <strong id="valBgMotion">100 %</strong>
+              </div>
+              <input id="rngBgMotion" type="range" min="0" max="1.50" step="0.05" value="1.00" data-stage-param="bgMotionAmount" />
+            </div>
+          </div>
+        </section>
 
         <div id="spiderGrid" class="spider-grid">
           <!-- LINKS: SVG SPINNENNETZ -->
@@ -2158,8 +2248,17 @@
         webRotZ: 0,
         webRotateSpace: false,
         webStageScale: 1.0,
+        stageBgDrawerOpen: false,
         stageBgMode: 'random',
         stageBgActiveKey: 'concert_guitar',
+        stageBgSettings: {
+          bgOpacity: 0.48,
+          bgBlurPx: 2.5,
+          bgBrightness: 0.50,
+          bgCycleSec: 18,
+          bgAutoCycle: true,
+          bgMotionAmount: 1.00
+        },
         centerSymbol: 'Em',
         inspectedSymbol: 'Em',
         inspectedRole: 'Zentrum',
@@ -3572,21 +3671,163 @@
         btn.classList.toggle('btn-active-pill', !!state.webRotateSpace);
       }
 
-      // Fotorealistische Konzert-, Opernhaus-, Orchester- & Kammermusik-Hintergründe + Inselwelt
-      const STAGE_BG_SCENES = {
-        concert_guitar:     { label: 'Konzertgitarre', url: './assets/stage-bg/concert_guitar.webp' },
-        opera_house:        { label: 'Opernhaus',      url: './assets/stage-bg/opera_house.webp' },
-        symphony_orchestra: { label: 'Orchester',      url: './assets/stage-bg/symphony_orchestra.webp' },
-        chamber_hall:       { label: 'Kammermusik',    url: './assets/stage-bg/chamber_hall.webp' },
-        island:             { label: 'Inselwelt',      url: null }
-      };
-      const STAGE_BG_KEYS = ['concert_guitar', 'opera_house', 'symphony_orchestra', 'chamber_hall', 'island'];
+      // Erweiterte Bühnen-Hintergrund-Bibliothek (Konzertsäle, Opernhaus, Komponisten-Motive & Inselwelt)
+      const STAGE_BACKGROUNDS = [
+        { key: 'concert_guitar',     label: '🎸 Konzertgitarre (Bühnenlicht)',    url: './assets/stage-bg/concert_guitar.webp' },
+        { key: 'opera_house',        label: '🏛️ Historisches Opernhaus',          url: './assets/stage-bg/opera_house.webp' },
+        { key: 'symphony_orchestra', label: '🎻 Großes Sinfonieorchester',        url: './assets/stage-bg/symphony_orchestra.webp' },
+        { key: 'chamber_hall',       label: '🎼 Intimer Kammermusiksaal',         url: './assets/stage-bg/chamber_hall.webp' },
+        { key: 'tarrega_study',      label: '🇪🇸 Tárrega — Arbeitszimmer',         url: './assets/stage-bg/tarrega_study.jpg' },
+        { key: 'sor_vienna',         label: '🇦🇹 Fernando Sor — Wien',             url: './assets/stage-bg/sor_vienna.jpg' },
+        { key: 'carcassi_florence',  label: '🇮🇹 Matteo Carcassi — Florenz',       url: './assets/stage-bg/carcassi_florence.jpg' },
+        { key: 'giuliani_chamber',   label: '🎻 Mauro Giuliani — Kammermusik',    url: './assets/stage-bg/giuliani_chamber.jpg' },
+        { key: 'barrios_cathedral',  label: '⛪ Agustín Barrios — Kathedrale',    url: './assets/stage-bg/barrios_cathedral.jpg' },
+        { key: 'villalobos_rio',     label: '🇧🇷 Heitor Villa-Lobos — Rio',        url: './assets/stage-bg/villalobos_rio.jpg' },
+        { key: 'albeniz_alhambra',   label: '🕌 Isaac Albéniz — Alhambra',        url: './assets/stage-bg/albeniz_alhambra.jpg' },
+        { key: 'rodrigo_aranjuez',   label: '🌿 Joaquín Rodrigo — Aranjuez',      url: './assets/stage-bg/rodrigo_aranjuez.jpg' },
+        { key: 'brouwer_havana',     label: '🇨🇺 Leo Brouwer — Havanna',           url: './assets/stage-bg/brouwer_havana.jpg' },
+        { key: 'segovia_luthier',    label: '🪵 Andrés Segovia — Gitarrenbauer',  url: './assets/stage-bg/segovia_luthier.jpg' },
+        { key: 'royal_hall_organ',   label: '🎹 Royal Hall & Konzertorgel',       url: './assets/stage-bg/royal_hall_organ.jpg' },
+        { key: 'strings_ensemble',   label: '🎻 Streicher-Ensemble',              url: './assets/stage-bg/strings_ensemble.jpg' },
+        { key: 'island',             label: '🏝️ Animierte Inselwelt',             url: null }
+      ];
+      const STAGE_BG_SCENES = {};
+      STAGE_BACKGROUNDS.forEach(function (item) { STAGE_BG_SCENES[item.key] = item; });
+      const STAGE_BG_KEYS = STAGE_BACKGROUNDS.map(function (item) { return item.key; });
+      const stageBgAvailability = { island: true };
       let stageBgRandomTimer = null;
       let stagePhotoFrontSlot = 'A';
+      let stageBgLoadSeq = 0;
 
-      function applyStageBackdropScene(sceneKey) {
+      function populateStageBgMotifSelect() {
+        const sel = document.getElementById('selectStageBgMotif');
+        if (!sel) return;
+        let opts = '<option value="random">🎲 Zufall (Alle wechseln)</option>';
+        STAGE_BACKGROUNDS.forEach(function (item) {
+          opts += '<option value="' + item.key + '">' + item.label + '</option>';
+        });
+        sel.innerHTML = opts;
+        sel.value = state.stageBgMode || 'random';
+      }
+
+      function saveStageBgSettings() {
+        try {
+          localStorage.setItem('gss_stage_bg_settings_v1', JSON.stringify({
+            mode: state.stageBgMode,
+            settings: state.stageBgSettings
+          }));
+        } catch (e) {}
+      }
+
+      function loadSavedStageBgSettings() {
+        try {
+          const raw = localStorage.getItem('gss_stage_bg_settings_v1');
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (parsed.mode === 'random' || (parsed.mode && parsed.mode in STAGE_BG_SCENES)) {
+            state.stageBgMode = parsed.mode;
+          }
+          const src = parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : parsed;
+          Object.keys(state.stageBgSettings).forEach(function (k) {
+            if (k in src) {
+              if (typeof state.stageBgSettings[k] === 'boolean') {
+                state.stageBgSettings[k] = !!src[k];
+              } else {
+                const n = Number(src[k]);
+                if (Number.isFinite(n)) state.stageBgSettings[k] = n;
+              }
+            }
+          });
+        } catch (e) {}
+      }
+
+      function applyStageBgVisualSettings(persist) {
+        const s = state.stageBgSettings;
+        const opacity = Math.max(0, Math.min(0.90, Number(s.bgOpacity)));
+        const blurPx = Math.max(0, Math.min(14, Number(s.bgBlurPx)));
+        const brightness = Math.max(0.20, Math.min(1.00, Number(s.bgBrightness)));
+
+        const stageEl = document.getElementById('webStage');
+        if (stageEl) {
+          stageEl.style.setProperty('--stage-bg-opacity', String(opacity));
+        }
+        const filterStr = 'blur(' + blurPx.toFixed(1) + 'px) saturate(0.84) brightness(' + brightness.toFixed(2) + ')';
+        ['webStagePhotoA', 'webStagePhotoB'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.style.filter = filterStr;
+        });
+
+        if (persist) saveStageBgSettings();
+      }
+
+      function syncStageBgSettingsUi() {
+        const s = state.stageBgSettings;
+        const map = [
+          ['rngBgOpacity', 'valBgOpacity', s.bgOpacity, function (v) { return Math.round(v * 100) + ' %'; }],
+          ['rngBgBlur', 'valBgBlur', s.bgBlurPx, function (v) { return v.toFixed(1) + ' px'; }],
+          ['rngBgBrightness', 'valBgBrightness', s.bgBrightness, function (v) { return Math.round(v * 100) + ' %'; }],
+          ['rngBgCycleSec', 'valBgCycleSec', s.bgCycleSec, function (v) { return Math.round(v) + ' s'; }],
+          ['rngBgMotion', 'valBgMotion', s.bgMotionAmount, function (v) { return Math.round(v * 100) + ' %'; }]
+        ];
+        map.forEach(function (row) {
+          const inp = document.getElementById(row[0]);
+          const lbl = document.getElementById(row[1]);
+          if (inp) inp.value = String(row[2]);
+          if (lbl) lbl.textContent = row[3](row[2]);
+        });
+
+        const sel = document.getElementById('selectStageBgMotif');
+        if (sel) sel.value = state.stageBgMode || 'random';
+
+        const btnAuto = document.getElementById('btnStageAutoCycle');
+        if (btnAuto) {
+          btnAuto.textContent = s.bgAutoCycle ? 'Automatischer Bildwechsel: EIN' : 'Automatischer Bildwechsel: AUS';
+          btnAuto.classList.toggle('btn-active-pill', !!s.bgAutoCycle);
+        }
+
+        const activeLbl = document.getElementById('stageBgActiveLabel');
+        const activeScene = STAGE_BG_SCENES[state.stageBgActiveKey];
+        if (activeLbl && activeScene) {
+          activeLbl.textContent = 'Aktiv: ' + activeScene.label;
+        }
+
+        document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
+          btn.classList.toggle('btn-active-pill', btn.getAttribute('data-bg') === state.stageBgMode);
+        });
+      }
+
+      function toggleStageBgDrawer(forceOpen) {
+        state.stageBgDrawerOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.stageBgDrawerOpen;
+        const drawer = document.getElementById('stageBgSettingsDrawer');
+        const btn = document.getElementById('btnToggleStageBgDrawer');
+        if (drawer) drawer.classList.toggle('open', state.stageBgDrawerOpen);
+        if (btn) {
+          btn.classList.toggle('btn-brass', state.stageBgDrawerOpen);
+          btn.setAttribute('aria-expanded', state.stageBgDrawerOpen ? 'true' : 'false');
+          btn.textContent = state.stageBgDrawerOpen ? '🖼️ Bühne & 3D ▴' : '🖼️ Bühne & 3D ▾';
+        }
+        if (state.stageBgDrawerOpen) syncStageBgSettingsUi();
+      }
+
+      function restartStageBgCycleTimer() {
+        if (stageBgRandomTimer !== null) {
+          clearInterval(stageBgRandomTimer);
+          stageBgRandomTimer = null;
+        }
+        if (state.stageBgMode === 'random' && state.stageBgSettings.bgAutoCycle) {
+          const intervalMs = Math.max(5, Math.min(60, Math.round(state.stageBgSettings.bgCycleSec || 18))) * 1000;
+          stageBgRandomTimer = setInterval(function () {
+            if (state.activeTab === 'spider' && state.stageBgMode === 'random' && state.stageBgSettings.bgAutoCycle) {
+              stepNextStageBg(true, false);
+            }
+          }, intervalMs);
+        }
+      }
+
+      function commitStageBackdropScene(sceneKey) {
         const scene = STAGE_BG_SCENES[sceneKey] || STAGE_BG_SCENES.concert_guitar;
-        state.stageBgActiveKey = sceneKey in STAGE_BG_SCENES ? sceneKey : 'concert_guitar';
+        state.stageBgActiveKey = scene.key;
 
         const photoA = document.getElementById('webStagePhotoA');
         const photoB = document.getElementById('webStagePhotoB');
@@ -3595,7 +3836,6 @@
         const worldEl = document.getElementById('webWorldBackdropSvg');
 
         if (scene.url) {
-          // Sanftes 2,2-s-Crossfade zwischen Photo-Slot A und B ohne Ruckler
           const incoming = stagePhotoFrontSlot === 'A' ? photoB : photoA;
           const outgoing = stagePhotoFrontSlot === 'A' ? photoA : photoB;
           stagePhotoFrontSlot = stagePhotoFrontSlot === 'A' ? 'B' : 'A';
@@ -3615,6 +3855,108 @@
           if (vigEl) vigEl.classList.remove('active');
           if (worldEl) worldEl.style.opacity = '1';
         }
+
+        applyStageBgVisualSettings(false);
+        syncStageBgSettingsUi();
+      }
+
+      function applyStageBackdropScene(sceneKey, fallbackDepth) {
+        const depth = typeof fallbackDepth === 'number' ? fallbackDepth : 0;
+        const scene = STAGE_BG_SCENES[sceneKey] || STAGE_BG_SCENES.concert_guitar;
+
+        if (!scene.url) {
+          generateRandomWorld(false);
+          commitStageBackdropScene(scene.key);
+          return;
+        }
+
+        // Bereits als nicht vorhanden bekannt -> lautlos überspringen
+        if (stageBgAvailability[scene.key] === false) {
+          if (depth < STAGE_BG_KEYS.length) {
+            const idx = STAGE_BG_KEYS.indexOf(scene.key);
+            const nextKey = STAGE_BG_KEYS[(idx + 1) % STAGE_BG_KEYS.length];
+            applyStageBackdropScene(nextKey, depth + 1);
+          } else {
+            commitStageBackdropScene('island');
+          }
+          return;
+        }
+
+        if (stageBgAvailability[scene.key] === true) {
+          commitStageBackdropScene(scene.key);
+          return;
+        }
+
+        // Lautlose Vorprüfung via Image() (verhindert kaputte Bild-Icons bei noch nicht vorhandenen Dateien)
+        const seq = ++stageBgLoadSeq;
+        const probe = new Image();
+        probe.onload = function () {
+          stageBgAvailability[scene.key] = true;
+          if (seq === stageBgLoadSeq) {
+            commitStageBackdropScene(scene.key);
+          }
+        };
+        probe.onerror = function () {
+          stageBgAvailability[scene.key] = false;
+          if (seq === stageBgLoadSeq) {
+            if (depth < STAGE_BG_KEYS.length) {
+              const idx = STAGE_BG_KEYS.indexOf(scene.key);
+              const nextKey = STAGE_BG_KEYS[(idx + 1) % STAGE_BG_KEYS.length];
+              applyStageBackdropScene(nextKey, depth + 1);
+            } else {
+              commitStageBackdropScene('island');
+            }
+          }
+        };
+        probe.src = scene.url;
+      }
+
+      function stepNextStageBg(isRandom, announce) {
+        const candidates = STAGE_BG_KEYS.filter(function (k) {
+          return k !== state.stageBgActiveKey && stageBgAvailability[k] !== false;
+        });
+        if (candidates.length === 0) {
+          applyStageBackdropScene('island', 0);
+          return;
+        }
+        let chosen;
+        if (isRandom) {
+          chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        } else {
+          const curIdx = STAGE_BG_KEYS.indexOf(state.stageBgActiveKey);
+          chosen = candidates[0];
+          for (let offset = 1; offset <= STAGE_BG_KEYS.length; offset++) {
+            const k = STAGE_BG_KEYS[(curIdx + offset) % STAGE_BG_KEYS.length];
+            if (stageBgAvailability[k] !== false) { chosen = k; break; }
+          }
+        }
+        applyStageBackdropScene(chosen, 0);
+        if (announce && STAGE_BG_SCENES[chosen]) {
+          showToast('🎭 Nächstes Motiv: ' + STAGE_BG_SCENES[chosen].label);
+        }
+      }
+
+      function setStageBgMode(mode, announce, persist) {
+        state.stageBgMode = (mode === 'random' || (mode && mode in STAGE_BG_SCENES)) ? mode : 'random';
+        if (persist) saveStageBgSettings();
+
+        if (state.stageBgMode === 'random') {
+          // Beim Erststart garantiert vorhandenes Motiv laden, danach frei über alle verfügbaren Motive wechseln
+          if (!announce && !stageBgAvailability[state.stageBgActiveKey]) {
+            applyStageBackdropScene('concert_guitar', 0);
+          } else {
+            stepNextStageBg(true, false);
+          }
+          restartStageBgCycleTimer();
+          if (announce) showToast('🎭 Bühnen-Zufallswechsel aktiv (alle Motive).');
+        } else {
+          restartStageBgCycleTimer();
+          applyStageBackdropScene(state.stageBgMode, 0);
+          if (announce && STAGE_BG_SCENES[state.stageBgMode]) {
+            showToast('🎭 Bühne: ' + STAGE_BG_SCENES[state.stageBgMode].label);
+          }
+        }
+        syncStageBgSettingsUi();
       }
 
       // Trägheits-gedämpfte Pseudo-AR-Parallaxen-Physik & Harmonie-Licht-Reaktion
@@ -3650,11 +3992,14 @@
         const pulseEl = document.getElementById('webStageHarmonyPulse');
         if (!photoA && !photoB) return;
 
-        // Sanfter, kaum merklicher Kamera-Drift (±6 px Sinus-Atmung)
-        const driftX = Math.sin(t * 0.19) * 6.0;
-        const driftY = Math.cos(t * 0.14) * 5.0;
+        // Bewegungs- & Parallax-Intensität aus state.stageBgSettings.bgMotionAmount (0 % = statisch .. 150 %)
+        const motion = Math.max(0, Math.min(1.5, typeof state.stageBgSettings.bgMotionAmount === 'number' ? state.stageBgSettings.bgMotionAmount : 1.0));
 
-        // Zielwerte für ~22 % Gegenlauf-Parallax
+        // Sanfter, kaum merklicher Kamera-Drift (±6 px Sinus-Atmung, skaliert mit motion)
+        const driftX = Math.sin(t * 0.19) * 6.0 * motion;
+        const driftY = Math.cos(t * 0.14) * 5.0 * motion;
+
+        // Zielwerte für ~22 % Gegenlauf-Parallax (skaliert mit motion)
         let targetX = driftX;
         let targetY = driftY;
         let targetTiltX = 0;
@@ -3662,14 +4007,14 @@
         if (state.webDim === '3d') {
           const radY = ((state.webRotY || 0) * Math.PI) / 180;
           const radX = (((state.webRotX || 38) - 38) * Math.PI) / 180;
-          targetX += -Math.sin(radY) * 24;
-          targetY += -Math.sin(radX) * 18;
-          targetTiltY = -Math.sin(radY) * 3.6;
-          targetTiltX = Math.sin(radX) * 3.0;
+          targetX += -Math.sin(radY) * 24 * motion;
+          targetY += -Math.sin(radX) * 18 * motion;
+          targetTiltY = -Math.sin(radY) * 3.6 * motion;
+          targetTiltX = Math.sin(radX) * 3.0 * motion;
         } else {
           const rad2D = ((state.webRot2D || 0) * Math.PI) / 180;
-          targetX += -Math.sin(rad2D) * 15;
-          targetY += -Math.cos(rad2D) * 9;
+          targetX += -Math.sin(rad2D) * 15 * motion;
+          targetY += -Math.cos(rad2D) * 9 * motion;
         }
 
         // Harmonie-Puls über ~900 ms weich abklingen lassen
@@ -3680,7 +4025,7 @@
         const pulseEase = stageBgPhysics.pulseEnergy * stageBgPhysics.pulseEnergy;
 
         const stageBoost = Math.max(0, ((state.webStageScale || 1.0) - 1.0) * 0.04);
-        const targetScale = 1.16 + Math.sin(t * 0.20) * 0.02 + stageBoost + pulseEase * 0.024;
+        const targetScale = 1.16 + Math.sin(t * 0.20) * 0.02 * motion + stageBoost + pulseEase * 0.024 * Math.max(0.25, motion);
 
         // Lerp-Trägheit (factor = 0.06 bei 60 fps -> organisches Nachschwingen)
         const lerp = 1 - Math.pow(1 - 0.06, safeDt * 60);
@@ -3723,39 +4068,7 @@
         }
       }
 
-      function setStageBgMode(mode, announce) {
-        state.stageBgMode = mode || 'random';
-        if (stageBgRandomTimer !== null) {
-          clearInterval(stageBgRandomTimer);
-          stageBgRandomTimer = null;
-        }
-
-        document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
-          btn.classList.toggle('btn-active-pill', btn.getAttribute('data-bg') === state.stageBgMode);
-        });
-
-        if (state.stageBgMode === 'random') {
-          const pickNext = function () {
-            const pool = STAGE_BG_KEYS.filter(function (k) { return k !== state.stageBgActiveKey; });
-            const chosen = pool[Math.floor(Math.random() * pool.length)] || 'concert_guitar';
-            if (chosen === 'island') generateRandomWorld(false);
-            applyStageBackdropScene(chosen);
-          };
-          pickNext();
-          stageBgRandomTimer = setInterval(function () {
-            if (state.activeTab === 'spider' && state.stageBgMode === 'random') {
-              pickNext();
-            }
-          }, 18000);
-          if (announce) showToast('🎭 Bühnen-Zufallswechsel aktiv (alle Szenen).');
-        } else {
-          if (state.stageBgMode === 'island') generateRandomWorld(false);
-          applyStageBackdropScene(state.stageBgMode);
-          if (announce && STAGE_BG_SCENES[state.stageBgMode]) {
-            showToast('🎭 Bühne: ' + STAGE_BG_SCENES[state.stageBgMode].label);
-          }
-        }
-      }
+      // (setStageBgMode oben bei STAGE_BACKGROUNDS definiert)
 
       // Lebendige, zufällig animierte Ozean-, Insel-, Berg-, See-, Wolken- & Fischwelt (60 fps ohne DOM-Neuschreiben)
       const worldAnim = {
@@ -6218,6 +6531,27 @@
           });
         }
 
+        // Bühnen-Hintergrund & 3D-Atmosphäre Slider + Motiv-Dropdown
+        document.querySelectorAll('[data-stage-param]').forEach(function (slider) {
+          slider.addEventListener('input', function () {
+            const key = slider.getAttribute('data-stage-param');
+            const val = parseFloat(slider.value);
+            if (!isNaN(val)) {
+              state.stageBgSettings[key] = val;
+              syncStageBgSettingsUi();
+              applyStageBgVisualSettings(true);
+              if (key === 'bgCycleSec') restartStageBgCycleTimer();
+            }
+          });
+        });
+
+        const selectStageBgMotif = document.getElementById('selectStageBgMotif');
+        if (selectStageBgMotif) {
+          selectStageBgMotif.addEventListener('change', function () {
+            setStageBgMode(selectStageBgMotif.value, true, true);
+          });
+        }
+
         // Horizontales Lagen-Karussell Scroll-Synchronisation
         const carousel = document.getElementById('voicingCarousel');
         if (carousel) {
@@ -6544,12 +6878,44 @@
               return;
 
             case 'generate-new-world':
-              setStageBgMode('island', false);
+              setStageBgMode('island', false, true);
               generateRandomWorld(true);
               return;
 
             case 'set-stage-bg':
-              setStageBgMode(actionEl.getAttribute('data-bg'), true);
+              setStageBgMode(actionEl.getAttribute('data-bg'), true, true);
+              return;
+
+            case 'toggle-stage-bg-drawer':
+              toggleStageBgDrawer();
+              return;
+
+            case 'stage-bg-next':
+              stepNextStageBg(false, true);
+              return;
+
+            case 'toggle-stage-auto-cycle':
+              state.stageBgSettings.bgAutoCycle = !state.stageBgSettings.bgAutoCycle;
+              saveStageBgSettings();
+              restartStageBgCycleTimer();
+              syncStageBgSettingsUi();
+              showToast(state.stageBgSettings.bgAutoCycle ? 'Automatischer Bildwechsel: EIN' : 'Automatischer Bildwechsel: AUS');
+              return;
+
+            case 'reset-stage-bg-settings':
+              state.stageBgMode = 'random';
+              state.stageBgSettings = {
+                bgOpacity: 0.48,
+                bgBlurPx: 2.5,
+                bgBrightness: 0.50,
+                bgCycleSec: 18,
+                bgAutoCycle: true,
+                bgMotionAmount: 1.00
+              };
+              applyStageBgVisualSettings(true);
+              setStageBgMode('random', false, true);
+              syncStageBgSettingsUi();
+              showToast('↺ Bühnen-Standard wiederhergestellt.');
               return;
 
             case 'reset-web-stage-scale':
@@ -7050,13 +7416,17 @@
          ========================================================================= */
       function initApp() {
         loadSavedSoundSettings();
+        loadSavedStageBgSettings();
         applySkin('palisander');
         applyZoomPercent(100);
         syncSoundSettingsModalUi();
+        populateStageBgMotifSelect();
+        syncStageBgSettingsUi();
+        applyStageBgVisualSettings(false);
         initEventListeners();
         generateRandomWorld(false);
         startWorldAnimation();
-        setStageBgMode('random', false);
+        setStageBgMode(state.stageBgMode || 'random', false, false);
         setCenterChord('Em', false);
         renderPortraitFretboardEditor();
         renderSketchDock();
