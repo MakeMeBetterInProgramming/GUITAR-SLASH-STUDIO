@@ -3608,59 +3608,264 @@ Public License instead of this License.  But first, please read
 
       const I18N_MANUAL_SUMMARIES = {
         en: {
-          'sec-header': ['1. Header, Skins, Zoom, Accidentals & Gestures', ['Switch between 5 concert-guitar skins, sharp/flat accidentals (international B notation) and UI zoom (A−/A+/100%).', 'Short tap plays the active mode (Chord Strum or p-i-m-a Arpeggio); long-press (≥ 340 ms) plays the opposite mode.', 'Enter any chord or slash symbol in Center Chord; ■ Stop silences all voices click-free.']],
-          'sec-sound': ['2. Classical Guitar Audio Engine, 7 Room Presets & Sound Panel', ['Loads 111 velocity-layered multi-samples (p/mf/f, round-robin, auto onset calibration & RAM de-clicker) with synth fallback.', '7 one-click room presets (default: Chamber) plus live controls for down-strum timing, bass→treble coupling, EQ, lowpass, de-esser, stereo width & JSON save/load.']],
-          'sec-spider': ['3. Tab 1: 2D/3D Spider Web, 360° Kinematics & Voicing Inspector', ['Rotating Earth globe = Center Chord; inner teal ring = 6 harmonic neighbors; outer brass ring = 6 slash inversions.', 'Drag freely in 3D (X/Y, Shift+Drag = Z) or enable 🌀 Rotation / Space; resize stage smoothly (65%–185%) via bottom-right handle or Ctrl/Alt+Wheel.', 'Short tap opens the swipeable Voicing Carousel with p-i-m-a fingering, Sketch & Editor actions; double-click centers the chord.']],
-          'sec-stage-bg': ['4. Stage Backgrounds, Composer Portraits & 3D Atmosphere', ['4 categories: Random & Worlds (animated islands), Concert Guitar & Salons (11 scenes), Opera & Halls (3 scenes), and 10 real Wikimedia Composer Portraits.', 'Live sliders for opacity, depth-of-field blur, brightness, cycle speed & parallax motion — automatically saved per individual image in localStorage (↺ Image Default resets only the current image).']],
-          'sec-editor': ['5. Tab 2: Portrait Fretboard Chord Editor (6×14)', ['Tap frets 1–14, open (O) or muted (X) strings for instant chord & slash chord detection with classical p-i-m-a fingering.']],
-          'sec-axis': ['6. Tab 3: 3-Layer Bass Axis (a / b / c) & Fretboard Toggles', ['Swipe horizontally across chromatic bass (-11..+11 ST), cadences, and pedal bass; scroll vertically inside each tile (▲/▼) to change voicings.', 'Toggle mini-fretboards per tile (🎸▾/🎸▸), per layer (a/b/c), or globally while keeping all tiles playable.']],
-          'sec-sketch': ['7. Sketch Bar & Standard MIDI Export (.mid)', ['Store up to 12 bars with individual voicings, adjust BPM, play loops, toggle fretboards per bar, and export standard .mid files for any DAW.']],
-          'sec-diag': ['8. Audio Diagnostics, 9s Waterfall, Delta-Solo & 48 kHz WAV (🔬)', ['4096-FFT spectrum with peak-hold & live filter curve, stage bypasses, strum loop, narrow sweep/notch filter (Q 1–30), 🎧 Delta-Solo difference monitor, 9s 3D waterfall spectrogram, oscilloscope & 9s 48 kHz stereo WAV export.']],
-          'sec-credits-security': ['9. Offline Architecture, OWASP Security & Licenses (⚖️ Credits & Lic.)', ['100% offline vanilla HTML5/CSS3/JS/SVG/Web Audio with strict CSP, DOM-XSS escaping, and validated localStorage/JSON imports.', 'Source code: Frank Kuempel (GNU GPLv3). 111 Guitar Samples: Gisbert Keller (CC BY 4.0). Full official GPLv3 text available offline under ⚖️ Credits & Lic.']]
+          'sec-header': ['1. Header, Skins, Zoom, Accidentals & Gestures', [
+            ['5 Preset Skins:', 'Choose in the top bar between Rosewood & Brass, Spruce Light (Daylight), Ebony Studio, Warm Cedar, and High Contrast (Stage).'],
+            ['Tap vs. Long-Press:', 'Use Tap: Chord / Arpeggio to set your default attack (Down-Strum or classical p-i-m-a Arpeggio). Holding a chord for ≥ 340 ms automatically plays the opposite mode.'],
+            ['Accidentals (♯ / ♭) & Zoom:', 'Instantly switches all chord symbols, fretboards, and note names between sharp and flat notation (using international B notation). A− / A+ / 100% scales the entire UI.'],
+            ['Center Chord & ■ Stop:', 'Enter any chord or slash symbol (e.g. Em, C/E, D7/F#, Am9/G) directly in Center Chord and press Set or Enter. ■ Stop silences all ringing voices and loops click-free.']
+          ]],
+          'sec-sound': ['2. Classical Guitar Audio Engine, 7 Room Presets & 🎛️ Sound', [
+            ['111 Multi-Samples & De-Clicker:', 'Automatically loads real concert guitar recordings from ./samples/manifest.json (p, mf, f velocity layers + round-robin, with automatic transient onset calibration and RAM de-clicker). Falls back seamlessly to the built-in classical synth if samples are unavailable.'],
+            ['7 Room & Sound Presets:', 'Single-row quick selector for Dry Close Mic, Small Chamber, Chamber (startup default), Small Theatre, Concert Hall, Royal Albert Hall, and Cathedral — all using diffused stereo impulse responses without flutter echo.'],
+            ['Homogeneous Down-Strum & Arpeggio:', 'Tune Total Strum Time (12–120 ms), Bass→Treble Coupling (smoothly bridges wide string skips like E6→G3), Strum Curve (accelerating/linear/soft), Attack Softness, Arpeggio Spacing, and Let Ring (natural sustain) in real time.'],
+            ['Mastering Chain & JSON Setup:', 'Live sliders for High-/Low-Shelf EQ (3000 / 200 Hz), Lowpass (1.5–20 kHz), 4800 Hz De-Esser, Stereo Width (string panning + room diffuser), p/mf/f layer trims, plus 💾 Save / 📂 Load (.json) for custom sound setups.']
+          ]],
+          'sec-spider': ['3. Tab 1: 2D/3D Spider Web, 360° Kinematics & Voicing Inspector', [
+            ['Harmonic Layout & Earth Globe Center:', 'The rotating Earth globe at the center displays your Center Chord. The inner teal ring holds 6 close harmonic neighbors (relatives, subdominant, dominant, scale degrees), while the outer brass ring presents 6 expressive slash-chord inversions.'],
+            ['2D Web & 3D Perspective:', 'In 3D Perspective, chords float as rimless semi-transparent glass orbs with depth sorting. Drag directly on the web with mouse or touch for unlimited 360° X/Y rotation (hold Shift for Z-axis roll). 🌀 Rotation / Space enables gentle orbital auto-rotation (14°/s).'],
+            ['Smooth Stage Scaling:', 'Drag the bottom-right stage handle (or use Ctrl/Alt + mouse wheel) to scale the spider web smoothly between 65% and 185%; double-click or tap the 1:1 badge to reset to 100%.'],
+            ['Node Gestures & Voicing Carousel:', 'A short tap (< 10 px) opens the chord in the Voicing Inspector on the right and plays it; double-click centers it in the web. Swipe horizontally (◀ / ▶) through all playable fretboard positions with p-i-m-a fingering, + To Sketch, and Open in Chord Editor.']
+          ]],
+          'sec-stage-bg': ['4. Stage Backgrounds, Composer Portraits & 3D Atmosphere', [
+            ['4 Motif Categories (25 Motifs):', 'Use the grouped 🎭 Stage dropdown to choose directly between Random & Worlds (including the animated island/mountain/fish world with 🎲 New World), Concert Guitar & Salons (11 atmospheric guitar & salon scenes), Opera House & Concert Hall (3 scenes), and Composers (Portraits) (10 authentic historical portraits from Tárrega to Segovia).'],
+            ['Quick-Cycle Buttons:', '🎸 Guitar cycles directly through all 11 concert guitar & salon motifs, 🎼 Composers cycles through all 10 portraits, and ⏭ Next advances to the next backdrop.'],
+            ['Pseudo-AR Depth-of-Field & Harmony Reaction:', 'Open 🖼️ Stage & 3D ▾ to adjust Opacity, Blur, Brightness, Cycle Interval, and Motion/Parallax Intensity live. The backdrop follows your 3D rotation with gentle inertia and pulses subtly in response to played chords.'],
+            ['Automatic Per-Image Profiles:', 'Every change to opacity, blur, brightness, and motion is automatically saved per individual image in localStorage and restored whenever you return to that image. ↺ Image Default resets only the currently active image.']
+          ]],
+          'sec-editor': ['5. Tab 2: Fretboard Chord Editor (Portrait)', [
+            ['Interactive 6×14 Fretboard:', 'Tap any fret (1–14) on the 6 classical guitar strings (E6 A5 D4 G3 B2 e1) in portrait layout, or toggle open strings (O) and muted strings (X) at the nut.'],
+            ['Real-Time Harmony Analysis:', 'Instantly detects root note, bass note (lowest sounding string), full chord quality, and alternative slash-chord interpretations — ideal for exploring custom voicings.'],
+            ['Classical Fingering & Transfer:', 'Displays all sounding notes with classical p-i-m-a right-hand assignment. Clicking any detected match card on the right sets it as the new Center Chord in the Spider Web or adds it to the Sketch Bar.']
+          ]],
+          'sec-axis': ['6. Tab 3: 3-Layer Bass Axis (a / b / c) & Fretboard Toggles', [
+            ['3 Musical Layers:', 'Layer a moves the bass chromatically from -11 ST to +11 ST around your center; Layer b offers musical cadences & voice-leading paths; Layer c holds a fixed pedal bass beneath shifting upper harmonies.'],
+            ['Horizontal & Vertical Navigation:', 'Swipe horizontally across the chord lanes (or use the sequence play buttons). Scroll vertically inside any tile (or tap ▲ / ▼) to switch that tile’s individual fretboard voicing.'],
+            ['Flexible Mini-Fretboard Toggles:', 'Show or hide mini-fretboards per individual tile (🎸▾ / 🎸▸), per layer (Layer a / b / c), or globally (🎸 Fretboards On/Off). Compact tiles keep TAB/p-i-m-a info and remain fully playable.']
+          ]],
+          'sec-sketch': ['7. Sketch Bar & Standard MIDI Export (.mid)', [
+            ['Custom Progressions (up to 12 Bars):', 'Use + to add chords from the Spider Web, Chord Editor, or 3-Layer Bass Axis into your Sketch Bar — each bar remembers its own chosen fretboard voicing.'],
+            ['Playback, Tempo & View:', 'Set BPM directly, play the progression once or in a continuous loop, change voicings per bar, or collapse individual bar fretboards (🎸▾ / 🎸▸).'],
+            ['Standard .mid DAW Export:', 'Click ⬇ MIDI (.mid) to download a standard MIDI file containing the exact classical guitar voicings for Cubase, Logic, Ableton, Reaper, MuseScore, or Guitar Pro.']
+          ]],
+          'sec-diag': ['8. Audio Diagnostics, 9s Waterfall, Delta-Solo & 48 kHz WAV (🔬)', [
+            ['Real-Time Analysis Overlay:', 'Open 🎛️ Sound → 🔬 Click Analysis & Sweep Filter for a studio lab with 4096-FFT spectrum, peak-hold, direct preset switching, stage bypasses (Reverb, Stereo, De-Esser, EQ), and hands-free ▶ Strum Loop.'],
+            ['Sweep/Notch Filter & 🎧 Delta-Solo:', 'Pinpoint resonances or transients (40 Hz–16 kHz, Q 1–30, harmonic jumps ÷2 / ×2 / ×3 / ×4). The live filter curve tracks inside the spectrum; in 🎧 Delta-Solo mode you audition only the isolated difference signal.'],
+            ['9s 3D Waterfall & Oscilloscope:', 'Visualizes the full 9-second decay across all frequencies as a heatmap (with ⏸ Freeze & mouse crosshair for Hz / ms / dB) alongside a time-domain waveform with echo spacing readout (Δt).'],
+            ['High-Res WAV Export:', 'Click ⬇ 9s WAV (48 kHz) to capture the active preset (full-band or Delta-Solo) as an uncompressed 48 kHz stereo WAV file for DAW inspection.']
+          ]],
+          'sec-credits-security': ['9. Offline Architecture, Security & Licenses (⚖️ Credits & Lic.)', [
+            ['100% Offline & Privacy:', 'Pure HTML5, CSS3, Vanilla JavaScript, SVG, and Web Audio API — no external CDNs, no trackers, no cloud dependency. All settings stay locally in your browser (localStorage).'],
+            ['OWASP Hardening:', 'Protected by a strict offline Content-Security-Policy (CSP), no-referrer, comprehensive HTML escaping against DOM-XSS, and schema-validated localStorage/JSON imports (max 50 KB).'],
+            ['Open Licenses & Credits:', 'Source code by Frank Kuempel under GNU GPLv3; 111 classical guitar multi-samples by Gisbert Keller under CC BY 4.0; composer portraits via Wikimedia Commons. Read the full official GNU GPLv3 text offline anytime via ⚖️ Credits & Lic.']
+          ]]
         },
         es: {
-          'sec-header': ['1. Cabecera, Temas, Zoom, Alteraciones y Gestos', ['5 temas visuales, alteraciones ♯/♭ (notación internacional B) y zoom (A−/A+/100%).', 'Toque corto = modo activo (Acorde/Arpegio); pulsación larga (≥ 340 ms) = modo opuesto. ■ Parar silencia todo sin clics.']],
-          'sec-sound': ['2. Motor de Audio, 7 Presets de Sala y Panel de Sonido', ['111 muestras reales de guitarra clásica (p/mf/f, De-Clicker RAM) con sintetizador de respaldo y 7 presets de sala (estándar: Chamber).', 'Control en vivo de rasgueo homogéneo, arpegio, EQ, filtro paso bajo, De-Esser, amplitud estéreo y guardar/cargar JSON.']],
-          'sec-spider': ['3. Red Armónica 2D/3D, Rotación 360° e Inspector', ['Globo terráqueo central = Acorde Central; anillo interior = 6 vecinos; anillo exterior = 6 inversiones Slash.', 'Arrastra en 3D (X/Y, Shift = Z), activa 🌀 Rotación / Espacio o escala la escena (65%–185%) desde la esquina inferior derecha.']],
-          'sec-stage-bg': ['4. Escenarios, Retratos de Compositores y Atmósfera 3D', ['4 categorías: Aleatorio/Islas, Guitarra y Salones (11), Ópera/Salas (3) y 10 retratos reales de compositores.', 'Transparencia, desenfoque, brillo y parallax se guardan automáticamente por cada imagen en localStorage.']],
-          'sec-editor': ['5. Editor de Acordes en Diapasón (6×14)', ['Toca trastes 1–14, cuerdas al aire (O) o silenciadas (X) para detectar acordes, inversiones Slash y digitación p-i-m-a.']],
-          'sec-axis': ['6. Eje de Bajo de 3 Niveles (a / b / c)', ['Nivel a: bajo cromático (-11..+11 ST); b: cadencias; c: bajo pedal. Desliza verticalmente en cada ficha (▲/▼) y oculta/muestra diapasones individualmente o por nivel.']],
-          'sec-sketch': ['7. Barra Sketch y Exportación MIDI (.mid)', ['Hasta 12 compases con posición propia, BPM, bucle y descarga en formato MIDI estándar (.mid) para tu DAW.']],
-          'sec-diag': ['8. Diagnóstico de Audio, Cascada 9s, Delta-Solo y WAV 48 kHz', ['Espectro FFT 4096, filtro Sweep/Notch (Q 1–30), escucha diferencial 🎧 Delta-Solo, espectrograma 3D de 9s, osciloscopio y exportación WAV 48 kHz.']],
-          'sec-credits-security': ['9. Arquitectura Offline, Seguridad OWASP y Licencias', ['100% offline con CSP estricta y protección DOM-XSS. Código: Frank Kuempel (GNU GPLv3); Muestras: Gisbert Keller (CC BY 4.0).']]
+          'sec-header': ['1. Cabecera, Temas, Zoom, Alteraciones y Gestos', [
+            ['5 Temas Visuales:', 'Elige en la barra superior entre Palosanto y Latón, Abeto Claro (Día), Ébano Estudio, Cedro Cálido y Alto Contraste (Escenario).'],
+            ['Toque vs. Pulsación Larga:', 'Con Toque: Acorde / Arpegio defines el ataque predeterminado (rasgueo o arpegio clásico p-i-m-a). Mantener pulsado (≥ 340 ms) reproduce automáticamente el modo opuesto.'],
+            ['Alteraciones (♯ / ♭) y Zoom:', 'Cambia al instante todos los acordes, diapasones y notas entre sostenidos y bemoles (notación internacional B). A− / A+ / 100% escala toda la interfaz.'],
+            ['Acorde Central y ■ Parar:', 'Escribe cualquier acorde o acorde Slash (p. ej. Em, C/E, D7/F#, Am9/G) en Acorde Central y pulsa Fijar o Enter. ■ Parar detiene todas las voces y bucles sin clics.']
+          ]],
+          'sec-sound': ['2. Motor de Audio, 7 Presets de Sala y Panel 🎛️ Sonido', [
+            ['111 Muestras y De-Clicker:', 'Carga automáticamente grabaciones reales de guitarra clásica desde ./samples/manifest.json (capas p, mf, f + round-robin, calibración de transitorios y De-Clicker en RAM), con sintetizador clásico de respaldo.'],
+            ['7 Presets de Sala y Sonido:', 'Selección rápida en una fila: Dry Close Mic, Small Chamber, Chamber (estándar inicial), Small Theatre, Concert Hall, Royal Albert Hall y Cathedral, con respuesta al impulso estéreo difusa sin eco metálico.'],
+            ['Rasgueo Homogéneo y Arpegio:', 'Ajusta en vivo la duración total del rasgueo (12–120 ms), acoplamiento Bajo→Agudos, curva de linealidad, suavidad de ataque, intervalo de arpegio y Let Ring (resonancia natural).'],
+            ['Cadena de Masterización y JSON:', 'Controles en tiempo real de EQ High-/Low-Shelf (3000 / 200 Hz), filtro paso bajo (1,5–20 kHz), De-Esser de 4800 Hz, amplitud estéreo, niveles p/mf/f y 💾 Guardar / 📂 Cargar (.json).']
+          ]],
+          'sec-spider': ['3. Pestaña 1: Red Armónica 2D/3D, Rotación 360° e Inspector', [
+            ['Estructura Armónica y Globo Central:', 'El globo terráqueo giratorio del centro muestra tu Acorde Central. El anillo interior turquesa contiene 6 vecinos armónicos cercanos y el anillo exterior dorado 6 inversiones Slash expresivas.'],
+            ['Red 2D y Perspectiva 3D:', 'En Perspectiva 3D los acordes flotan como esferas translúcidas con ordenación de profundidad. Arrastra directamente con ratón o dedo para girar 360° en X e Y (mantén Shift para el eje Z). 🌀 Rotación / Espacio activa una rotación suave (14°/s).'],
+            ['Escalado Continuo del Escenario:', 'Arrastra el tirador inferior derecho (o usa Ctrl/Alt + rueda) para escalar entre 65% y 185%; doble clic o el botón 1:1 restablece al 100%.'],
+            ['Gestos y Carrusel de Posiciones:', 'Un toque corto (< 10 px) abre el acorde en el Inspector derecho y lo reproduce; doble clic lo centra en la red. Desliza horizontalmente (◀ / ▶) por todas las posiciones con digitación p-i-m-a, + Al Sketch y Abrir en el Editor.']
+          ]],
+          'sec-stage-bg': ['4. Fondos de Escenario, Retratos de Compositores y 3D', [
+            ['4 Categorías (25 Motivos):', 'En el desplegable 🎭 Escenario eliges entre Aleatorio y Mundos (con islas/montañas/peces animados y 🎲 Nuevo Mundo), Guitarra Clásica y Salones (11 escenas), Ópera y Sala de Conciertos (3 escenas) y Compositores (Retratos) (10 retratos históricos de Tárrega a Segovia).'],
+            ['Botones Directos:', '🎸 Guitarra alterna entre los 11 motivos de guitarra y salones, 🎼 Compositores entre los 10 retratos y ⏭ Siguiente avanza al próximo fondo.'],
+            ['Profundidad Pseudo-AR y Reacción Armónica:', 'En 🖼️ Escenario 3D ▾ ajustas en vivo transparencia, desenfoque, brillo, velocidad de cambio e intensidad de movimiento/parallax. El fondo sigue tu giro 3D con inercia y reacciona con un pulso luminoso a cada acorde.'],
+            ['Perfiles Automáticos por Imagen:', 'Cada ajuste de transparencia, desenfoque, brillo y movimiento se guarda automáticamente por imagen individual en localStorage y se restaura al volver a ella. ↺ Restablecer imagen solo reinicia el fondo actual.']
+          ]],
+          'sec-editor': ['5. Pestaña 2: Editor de Acordes en Diapasón (Vertical)', [
+            ['Diapasón Interactivo 6×14:', 'Toca cualquier traste (1–14) de las 6 cuerdas (E6 A5 D4 G3 B2 e1) o alterna en la cejuela entre cuerda al aire (O) y silenciada (X).'],
+            ['Análisis Armónico en Vivo:', 'Detecta al instante fundamental, nota de bajo (cuerda más grave), calidad completa e interpretaciones Slash alternativas.'],
+            ['Digitación Clásica y Transferencia:', 'Muestra todas las notas y su asignación p-i-m-a. Al hacer clic en una coincidencia derecha, el acorde pasa directamente a la Red Armónica o al Sketch.']
+          ]],
+          'sec-axis': ['6. Pestaña 3: Eje de Bajo de 3 Niveles (a / b / c)', [
+            ['3 Niveles Musicales:', 'El Nivel a mueve el bajo cromáticamente de -11 ST a +11 ST; el Nivel b ofrece cadencias y conducción de voces; el Nivel c mantiene un bajo pedal fijo bajo armonías cambiantes.'],
+            ['Navegación Horizontal y Vertical:', 'Desliza horizontalmente por las filas (o reproduce secuencias). Dentro de cada ficha puedes desplazarte verticalmente (o pulsar ▲ / ▼) para cambiar únicamente su propia posición.'],
+            ['Interruptores de Mini-Diapasones:', 'Muestra u oculta los diapasones por ficha individual (🎸▾ / 🎸▸), por nivel (Nivel a / b / c) o globalmente (🎸 Diapasones sí/no). En modo compacto siguen visibles TAB/p-i-m-a y el sonido sigue activo.']
+          ]],
+          'sec-sketch': ['7. Barra Sketch y Exportación MIDI Estándar (.mid)', [
+            ['Progresiones Propias (hasta 12 Compases):', 'Añade acordes con + desde la Red, el Editor o el Eje de Bajo; cada compás recuerda su propia posición en el diapasón.'],
+            ['Reproducción, Tempo y Vista:', 'Ajusta los BPM directamente, reproduce una vez o en bucle continuo, cambia posiciones por compás u oculta diapasones individuales (🎸▾ / 🎸▸).'],
+            ['Exportación .mid para DAW:', 'Con ⬇ MIDI (.mid) descargas un archivo MIDI estándar con los voicings exactos para Cubase, Logic, Ableton, Reaper, MuseScore o Guitar Pro.']
+          ]],
+          'sec-diag': ['8. Diagnóstico de Audio, Cascada 9s, Delta-Solo y WAV 48 kHz (🔬)', [
+            ['Laboratorio en Tiempo Real:', 'Abre 🎛️ Sonido → 🔬 Análisis de Clics y Filtro para espectro FFT 4096, Peak-Hold, cambio de presets, bypass por etapa (Reverb, Estéreo, De-Esser, EQ) y ▶ Bucle de rasgueo manos libres.'],
+            ['Filtro Sweep/Notch y 🎧 Delta-Solo:', 'Localiza resonancias o transitorios (40 Hz–16 kHz, Q 1–30, saltos armónicos ÷2 / ×2 / ×3 / ×4). La curva del filtro se dibuja en vivo; en 🎧 Delta-Solo escuchas únicamente la señal diferencial aislada.'],
+            ['Cascada 3D de 9s y Osciloscopio:', 'Muestra los 9 segundos completos de caída como mapa de calor (con ⏸ Congelar y cursor de Hz / ms / dB) junto a la forma de onda con medición de eco (Δt).'],
+            ['Exportación WAV 48 kHz:', 'Con ⬇ 9s WAV (48 kHz) grabas el preset activo (banda completa o Delta-Solo) en estéreo sin compresión para inspeccionarlo en tu DAW.']
+          ]],
+          'sec-credits-security': ['9. Arquitectura Offline, Seguridad y Licencias (⚖️ Créditos y Lic.)', [
+            ['100% Offline y Privacidad:', 'HTML5, CSS3, JavaScript puro, SVG y Web Audio API — sin CDNs externos, sin rastreadores y sin nube. Todos los ajustes permanecen en tu navegador (localStorage).'],
+            ['Endurecimiento OWASP:', 'Protegido mediante Content-Security-Policy (CSP) estricta offline, no-referrer, escape HTML integral contra DOM-XSS e importaciones JSON/localStorage validadas (máx. 50 KB).'],
+            ['Licencias Abiertas y Créditos:', 'Código fuente por Frank Kuempel bajo GNU GPLv3; 111 muestras de guitarra clásica por Gisbert Keller bajo CC BY 4.0; retratos vía Wikimedia Commons. Texto completo oficial de GNU GPLv3 disponible offline en ⚖️ Créditos y Lic.']
+          ]]
         },
         it: {
-          'sec-header': ['1. Intestazione, Temi, Zoom, Alterazioni e Gesti', ['5 temi visivi, alterazioni ♯/♭ (notazione internazionale B) e zoom (A−/A+/100%).', 'Tocco breve = modalità attiva (Accordo/Arpeggio); pressione lunga (≥ 340 ms) = modalità opposta.']],
-          'sec-sound': ['2. Motore Audio, 7 Preset di Sala e Pannello Suono', ['111 campioni reali di chitarra classica (p/mf/f, De-Clicker RAM) con synth di riserva e 7 preset di sala (predefinito: Chamber).', 'Controllo dal vivo di strum omogeneo, arpeggio, EQ, passa-basso, De-Esser, ampiezza stereo e salva/carica JSON.']],
-          'sec-spider': ['3. Rete 2D/3D, Rotazione 360° e Ispettore Posizioni', ['Globo terrestre centrale = Accordo Centrale; anello interno = 6 vicini; anello esterno = 6 rivolti Slash.', 'Trascina in 3D (X/Y, Shift = Z), attiva 🌀 Rotazione / Spazio o ridimensiona il palco (65%–185%).']],
-          'sec-stage-bg': ['4. Sfondi Palco, Ritratti Compositori e Atmosfera 3D', ['4 categorie: Casuale/Isole, Chitarra e Salotti (11), Opera/Sale (3) e 10 ritratti autentici di compositori.', 'Opacità, sfocatura, luminosità e parallasse vengono salvati automaticamente per singola immagine nel localStorage.']],
-          'sec-editor': ['5. Editor Accordi su Tastiera (6×14)', ['Tocca tasti 1–14, corde a vuoto (O) o mute (X) per riconoscimento istantaneo e diteggiatura p-i-m-a.']],
-          'sec-axis': ['6. Asse del Basso a 3 Livelli (a / b / c)', ['Livello a: basso cromatico (-11..+11 ST); b: cadenze; c: pedale. Scorri verticalmente in ogni scheda e attiva/disattiva le tastiere per scheda o livello.']],
-          'sec-sketch': ['7. Barra Sketch ed Esportazione MIDI (.mid)', ['Fino a 12 misure con posizione dedicata, BPM, loop ed esportazione MIDI standard (.mid).']],
-          'sec-diag': ['8. Diagnostica Audio, Spettrogramma 9s, Delta-Solo e WAV', ['FFT 4096, filtro Sweep/Notch (Q 1–30), ascolto differenziale 🎧 Delta-Solo, cascata 3D 9s, oscilloscopio ed export WAV 48 kHz.']],
-          'sec-credits-security': ['9. Architettura Offline, Sicurezza OWASP e Licenze', ['100% offline con CSP rigorosa e protezione DOM-XSS. Codice: Frank Kuempel (GNU GPLv3); Campioni: Gisbert Keller (CC BY 4.0).']]
+          'sec-header': ['1. Intestazione, Temi, Zoom, Alterazioni e Gesti', [
+            ['5 Temi Predefiniti:', 'Scegli nella barra in alto tra Palissandro e Ottone, Abete Chiaro (Giorno), Ebano Studio, Cedro Caldo e Alto Contrasto (Palco).'],
+            ['Tocco vs. Pressione Lunga:', 'Con Tocco: Accordo / Arpeggio imposti l’attacco predefinito (Strum o arpeggio classico p-i-m-a). Tenere premuto (≥ 340 ms) suona automaticamente la modalità opposta.'],
+            ['Alterazioni (♯ / ♭) e Zoom:', 'Commuta subito accordi, tastiere e note tra diesis e bemolli (notazione internazionale B). A− / A+ / 100% ridimensiona l’intera interfaccia.'],
+            ['Accordo Centrale e ■ Stop:', 'Inserisci qualsiasi accordo o Slash (es. Em, C/E, D7/F#, Am9/G) in Accordo Centrale e premi Imposta o Invio. ■ Stop interrompe subito tutte le voci e i loop senza clic.']
+          ]],
+          'sec-sound': ['2. Motore Audio, 7 Preset di Sala e Pannello 🎛️ Suono', [
+            ['111 Campioni e De-Clicker:', 'Carica automaticamente registrazioni reali di chitarra classica da ./samples/manifest.json (livelli p, mf, f + round-robin, calibrazione dei transienti e De-Clicker in RAM), con synth classico di riserva.'],
+            ['7 Preset Sala e Suono:', 'Selezione rapida in una riga: Dry Close Mic, Small Chamber, Chamber (predefinito all’avvio), Small Theatre, Concert Hall, Royal Albert Hall e Cathedral, con risposta all’impulso stereo diffusa senza eco metallico.'],
+            ['Strum Omogeneo e Arpeggio:', 'Regola dal vivo durata totale Strum (12–120 ms), accoppiamento Bassi→Acuti, curva di linearità, morbidezza attacco, intervallo arpeggio e Let Ring (risonanza naturale).'],
+            ['Catena Mastering e JSON:', 'Controlli live per EQ High-/Low-Shelf (3000 / 200 Hz), passa-basso (1,5–20 kHz), De-Esser 4800 Hz, ampiezza stereo, livelli p/mf/f e 💾 Salva / 📂 Carica (.json).']
+          ]],
+          'sec-spider': ['3. Scheda 1: Rete Armonica 2D/3D, Rotazione 360° e Ispettore', [
+            ['Struttura Armonica e Globo Centrale:', 'Il globo terrestre rotante al centro mostra l’Accordo Centrale. L’anello interno turchese offre 6 vicini armonici stretti e l’anello esterno dorato 6 rivolti Slash espressivi.'],
+            ['Rete 2D e Prospettiva 3D:', 'In Prospettiva 3D gli accordi fluttuano come sfere semitrasparenti con ordinamento di profondità. Trascina con mouse o dito per ruotare di 360° su X e Y (tieni Shift per l’asse Z). 🌀 Rotazione / Spazio attiva la rotazione automatica (14°/s).'],
+            ['Ridimensionamento Continuo:', 'Trascina la maniglia in basso a destra (o usa Ctrl/Alt + rotella) per scalare tra 65% e 185%; doppio clic o il badge 1:1 ripristina il 100%.'],
+            ['Gesti e Carosello Posizioni:', 'Un tocco breve (< 10 px) apre l’accordo nell’Ispettore destro e lo suona; doppio clic lo centra nella rete. Scorri orizzontalmente (◀ / ▶) tra tutte le posizioni con diteggiatura p-i-m-a, + Nello Sketch e Apri nell’Editor.']
+          ]],
+          'sec-stage-bg': ['4. Sfondi Palco, Ritratti Compositori e Atmosfera 3D', [
+            ['4 Categorie (25 Motivi):', 'Nel menu 🎭 Palco scegli tra Casuale e Mondi (con isole/montagne/pesci animati e 🎲 Nuovo Mondo), Chitarra Classica e Salotti (11 scene), Teatro d’Opera e Sala (3 scene) e Compositori (Ritratti) (10 ritratti storici da Tárrega a Segovia).'],
+            ['Pulsanti Diretti:', '🎸 Chitarra alterna tutti gli 11 motivi chitarra/salotti, 🎼 Compositori scorre i 10 ritratti e ⏭ Successivo passa allo sfondo successivo.'],
+            ['Profondità Pseudo-AR e Reazione Armonica:', 'In 🖼️ Palco & 3D ▾ regoli live trasparenza, sfocatura, luminosità, velocità cambio e intensità movimento/parallasse. Lo sfondo segue la rotazione 3D con inerzia e pulsa leggermente ad ogni accordo.'],
+            ['Profili Automatici per Immagine:', 'Ogni modifica di opacità, sfocatura, luminosità e movimento viene salvata automaticamente per singola immagine nel localStorage e ripristinata al ritorno. ↺ Standard immagine azzera solo lo sfondo attivo.']
+          ]],
+          'sec-editor': ['5. Scheda 2: Editor Accordi su Tastiera (Verticale)', [
+            ['Tastiera Interattiva 6×14:', 'Tocca qualsiasi tasto (1–14) delle 6 corde (E6 A5 D4 G3 B2 e1) o alterna al capotasto tra corda a vuoto (O) e muta (X).'],
+            ['Analisi Armonica Live:', 'Riconosce istantaneamente fondamentale, nota di basso (corda più grave), qualità completa e interpretazioni Slash alternative.'],
+            ['Diteggiatura Classica e Trasferimento:', 'Mostra tutte le note e l’assegnazione p-i-m-a. Un clic su una corrispondenza a destra imposta l’accordo nella Rete o nello Sketch.']
+          ]],
+          'sec-axis': ['6. Scheda 3: Asse del Basso a 3 Livelli (a / b / c)', [
+            ['3 Livelli Musicali:', 'Il Livello a muove il basso cromaticamente da -11 ST a +11 ST; il Livello b propone cadenze e condotta delle voci; il Livello c mantiene un pedale fisso sotto armonie variabili.'],
+            ['Navigazione Orizzontale e Verticale:', 'Scorri orizzontalmente le corsie (o riproduci le sequenze). In ogni scheda puoi scorrere verticalmente (o premere ▲ / ▼) per cambiare solo la sua posizione sulla tastiera.'],
+            ['Interruttori Mini-Tastiere:', 'Mostra o nascondi le mini-tastiere per singola scheda (🎸▾ / 🎸▸), per livello (Livello a / b / c) o globalmente (🎸 Tastiere on/off), mantenendo TAB/p-i-m-a e ascolto sempre attivi.']
+          ]],
+          'sec-sketch': ['7. Barra Sketch ed Esportazione MIDI Standard (.mid)', [
+            ['Progressioni fino a 12 Misure:', 'Aggiungi accordi con + dalla Rete, dall’Editor o dall’Asse del Basso; ogni misura ricorda la propria posizione scelta.'],
+            ['Riproduzione, Tempo e Vista:', 'Imposta i BPM direttamente, suona una volta o in loop continuo, cambia posizione per misura o comprimi singole tastiere (🎸▾ / 🎸▸).'],
+            ['Export .mid per DAW:', 'Con ⬇ MIDI (.mid) scarichi un file MIDI standard con i voicing esatti per Cubase, Logic, Ableton, Reaper, MuseScore o Guitar Pro.']
+          ]],
+          'sec-diag': ['8. Diagnostica Audio, Cascata 9s, Delta-Solo e WAV 48 kHz (🔬)', [
+            ['Laboratorio in Tempo Reale:', 'Apri 🎛️ Suono → 🔬 Analisi Click e Filtro Sweep per spettro FFT 4096, Peak-Hold, scelta preset, bypass per stadio (Riverbero, Stereo, De-Esser, EQ) e ▶ Loop Strum a mani libere.'],
+            ['Filtro Sweep/Notch e 🎧 Delta-Solo:', 'Individua risonanze o transienti (40 Hz–16 kHz, Q 1–30, salti armonici ÷2 / ×2 / ×3 / ×4). La curva del filtro appare live; in 🎧 Delta-Solo ascolti solo il segnale differenziale isolato.'],
+            ['Cascata 3D 9s e Oscilloscopio:', 'Visualizza l’intero decadimento di 9 secondi come mappa termica (con ⏸ Congela e mirino Hz / ms / dB) insieme alla forma d’onda con misura eco (Δt).'],
+            ['Export WAV 48 kHz:', 'Con ⬇ 9s WAV (48 kHz) registri il preset attivo (banda intera o Delta-Solo) in stereo non compresso per l’analisi nella tua DAW.']
+          ]],
+          'sec-credits-security': ['9. Architettura Offline, Sicurezza e Licenze (⚖️ Crediti e Lic.)', [
+            ['100% Offline e Privacy:', 'HTML5, CSS3, Vanilla JavaScript, SVG e Web Audio API — nessun CDN esterno, nessun tracker, nessun cloud. Tutte le impostazioni restano nel browser (localStorage).'],
+            ['Protezione OWASP:', 'Protetto da Content-Security-Policy (CSP) rigorosa offline, no-referrer, escaping HTML completo contro DOM-XSS e validazione degli import JSON/localStorage (max 50 KB).'],
+            ['Licenze Aperte e Crediti:', 'Codice sorgente di Frank Kuempel sotto GNU GPLv3; 111 campioni di chitarra classica di Gisbert Keller sotto CC BY 4.0; ritratti via Wikimedia Commons. Testo ufficiale completo GNU GPLv3 leggibile offline in ⚖️ Crediti e Lic.']
+          ]]
         },
         pt: {
-          'sec-header': ['1. Cabeçalho, Temas, Zoom, Acidentes e Gestos', ['5 temas visuais, acidentes ♯/♭ (notação internacional B) e zoom (A−/A+/100%).', 'Toque curto = modo ativo (Acorde/Arpejo); pressão longa (≥ 340 ms) = modo oposto.']],
-          'sec-sound': ['2. Motor de Áudio, 7 Presets de Sala e Painel de Som', ['111 amostras reais de violão clássico (p/mf/f, De-Clicker RAM) com synth reserva e 7 presets de sala (padrão: Chamber).', 'Controle ao vivo de strum homogêneo, arpejo, EQ, passa-baixa, De-Esser, largura estéreo e salvar/carregar JSON.']],
-          'sec-spider': ['3. Rede 2D/3D, Rotação 360° e Inspetor de Posições', ['Globo terrestre central = Acorde Central; anel interno = 6 vizinhos; anel externo = 6 inversões Slash.', 'Arraste em 3D (X/Y, Shift = Z), ative 🌀 Rotação / Espaço ou redimensione o palco (65%–185%).']],
-          'sec-stage-bg': ['4. Fundos de Palco, Retratos de Compositores e 3D', ['4 categorias: Aleatório/Ilhas, Violão e Salões (11), Ópera/Salas (3) e 10 retratos reais de compositores.', 'Transparência, desfoque, brilho e paralaxe são salvos automaticamente para cada imagem no localStorage.']],
-          'sec-editor': ['5. Editor de Acordes no Braço (6×14)', ['Toque casas 1–14, cordas soltas (O) ou abafadas (X) para detecção ao vivo e dedilhado p-i-m-a.']],
-          'sec-axis': ['6. Eixo de Baixo em 3 Níveis (a / b / c)', ['Nível a: baixo cromático (-11..+11 ST); b: cadências; c: pedal. Role verticalmente em cada cartão e alterne diagramas individualmente ou por nível.']],
-          'sec-sketch': ['7. Barra Sketch e Exportação MIDI (.mid)', ['Até 12 compassos com posição própria, BPM, loop e exportação MIDI padrão (.mid).']],
-          'sec-diag': ['8. Diagnóstico de Áudio, Cascata 9s, Delta-Solo e WAV', ['FFT 4096, filtro Sweep/Notch (Q 1–30), monitor 🎧 Delta-Solo, espectrograma 3D 9s, osciloscópio e exportação WAV 48 kHz.']],
-          'sec-credits-security': ['9. Arquitetura Offline, Segurança OWASP e Licenças', ['100% offline com CSP rigorosa e proteção DOM-XSS. Código: Frank Kuempel (GNU GPLv3); Amostras: Gisbert Keller (CC BY 4.0).']]
+          'sec-header': ['1. Cabeçalho, Temas, Zoom, Acidentes e Gestos', [
+            ['5 Temas Predefinidos:', 'Escolha na barra superior entre Jacarandá e Latão, Abeto Claro (Dia), Ébano Estúdio, Cedro Quente e Alto Contraste (Palco).'],
+            ['Toque vs. Pressão Longa:', 'Com Toque: Acorde / Arpejo você define o ataque padrão (Strum ou arpejo clássico p-i-m-a). Segurar por ≥ 340 ms toca automaticamente o modo oposto.'],
+            ['Acidentes (♯ / ♭) e Zoom:', 'Alterna imediatamente todos os acordes, braços e notas entre sustenidos e bemóis (notação internacional B). A− / A+ / 100% escala toda a interface.'],
+            ['Acorde Central e ■ Parar:', 'Digite qualquer acorde ou Slash (ex. Em, C/E, D7/F#, Am9/G) em Acorde Central e pressione Definir ou Enter. ■ Parar silencia todas as vozes e loops sem cliques.']
+          ]],
+          'sec-sound': ['2. Motor de Áudio, 7 Presets de Sala e Painel 🎛️ Som', [
+            ['111 Amostras e De-Clicker:', 'Carrega automaticamente gravações reais de violão clássico de ./samples/manifest.json (camadas p, mf, f + round-robin, calibração de transientes e De-Clicker na RAM), com sintetizador clássico reserva.'],
+            ['7 Presets de Sala e Som:', 'Seleção rápida em uma linha: Dry Close Mic, Small Chamber, Chamber (padrão inicial), Small Theatre, Concert Hall, Royal Albert Hall e Cathedral, com resposta ao impulso estéreo difusa sem eco metálico.'],
+            ['Strum Homogêneo e Arpejo:', 'Ajuste ao vivo o tempo total de Strum (12–120 ms), acoplamento Baixo→Agudos, curva de linearidade, suavidade do ataque, intervalo de arpejo e Let Ring (ressonância natural).'],
+            ['Cadeia de Masterização e JSON:', 'Controles em tempo real de EQ High-/Low-Shelf (3000 / 200 Hz), passa-baixa (1,5–20 kHz), De-Esser 4800 Hz, largura estéreo, níveis p/mf/f e 💾 Salvar / 📂 Carregar (.json).']
+          ]],
+          'sec-spider': ['3. Aba 1: Rede Harmônica 2D/3D, Rotação 360° e Inspetor', [
+            ['Estrutura Harmônica e Globo Central:', 'O globo terrestre giratório no centro exibe seu Acorde Central. O anel interno turquesa reúne 6 vizinhos harmônicos próximos e o anel externo dourado 6 inversões Slash expressivas.'],
+            ['Rede 2D e Perspectiva 3D:', 'Na Perspectiva 3D os acordes flutuam como esferas semitransparentes com ordenação de profundidade. Arraste com mouse ou dedo para girar 360° em X e Y (segure Shift para o eixo Z). 🌀 Rotação / Espaço ativa rotação suave (14°/s).'],
+            ['Escala Contínua do Palco:', 'Arraste a alça no canto inferior direito (ou use Ctrl/Alt + roda do mouse) para escalar entre 65% e 185%; clique duplo ou o selo 1:1 volta para 100%.'],
+            ['Gestos e Carrossel de Posições:', 'Um toque curto (< 10 px) abre o acorde no Inspetor direito e o reproduz; clique duplo centraliza na rede. Deslize horizontalmente (◀ / ▶) por todas as posições com dedilhado p-i-m-a, + No Sketch e Abrir no Editor.']
+          ]],
+          'sec-stage-bg': ['4. Fundos de Palco, Retratos de Compositores e 3D', [
+            ['4 Categorias (25 Motivos):', 'No menu 🎭 Palco você escolhe entre Aleatório e Mundos (com ilhas/montanhas/peixes animados e 🎲 Novo Mundo), Violão Clássico e Salões (11 cenas), Ópera e Sala de Concertos (3 cenas) e Compositores (Retratos) (10 retratos históricos de Tárrega a Segovia).'],
+            ['Botões Diretos:', '🎸 Violão alterna entre os 11 motivos de violão e salões, 🎼 Compositores alterna os 10 retratos e ⏭ Próximo avança para o próximo fundo.'],
+            ['Profundidade Pseudo-AR e Reação Harmônica:', 'Em 🖼️ Palco & 3D ▾ você ajusta ao vivo transparência, desfoque, brilho, velocidade de troca e intensidade de movimento/paralaxe. O fundo acompanha seu giro 3D com inércia e pulsa sutilmente a cada acorde.'],
+            ['Perfis Automáticos por Imagem:', 'Cada ajuste de transparência, desfoque, brilho e movimento é salvo automaticamente por imagem individual no localStorage e restaurado ao voltar para ela. ↺ Padrão da imagem redefine apenas a imagem ativa.']
+          ]],
+          'sec-editor': ['5. Aba 2: Editor de Acordes no Braço (Vertical)', [
+            ['Braço Interativo 6×14:', 'Toque qualquer casa (1–14) das 6 cordas (E6 A5 D4 G3 B2 e1) ou alterne na pestana entre corda solta (O) e abafada (X).'],
+            ['Análise Harmônica em Tempo Real:', 'Detecta na hora fundamental, nota do baixo (corda mais grave), qualidade completa e interpretações Slash alternativas.'],
+            ['Dedilhado Clássico e Transferência:', 'Exibe todas as notas e o dedilhado p-i-m-a. Clicar em um resultado à direita envia o acorde direto para a Rede ou para o Sketch.']
+          ]],
+          'sec-axis': ['6. Aba 3: Eixo de Baixo em 3 Níveis (a / b / c)', [
+            ['3 Níveis Musicais:', 'O Nível a move o baixo cromaticamente de -11 ST a +11 ST; o Nível b traz cadências e condução de vozes; o Nível c mantém um baixo pedal fixo sob harmonias mutáveis.'],
+            ['Navegação Horizontal e Vertical:', 'Deslize horizontalmente pelas faixas (ou reproduza sequências). Dentro de cada cartão role verticalmente (ou toque ▲ / ▼) para alternar apenas sua própria posição no braço.'],
+            ['Interruptores de Mini-Diagramas:', 'Mostre ou oculte diagramas por cartão individual (🎸▾ / 🎸▸), por nível (Nível a / b / c) ou globalmente (🎸 Diagramas sim/não), mantendo TAB/p-i-m-a e reprodução sempre ativos.']
+          ]],
+          'sec-sketch': ['7. Barra Sketch e Exportação MIDI Padrão (.mid)', [
+            ['Progressões Próprias (até 12 Compassos):', 'Adicione acordes com + a partir da Rede, do Editor ou do Eixo de Baixo; cada compasso guarda sua própria posição no braço.'],
+            ['Reprodução, Tempo e Visualização:', 'Defina o BPM diretamente, toque uma vez ou em loop contínuo, troque posições por compasso ou recolha diagramas individuais (🎸▾ / 🎸▸).'],
+            ['Exportação .mid para DAW:', 'Com ⬇ MIDI (.mid) você baixa um arquivo MIDI padrão com os voicings exatos para Cubase, Logic, Ableton, Reaper, MuseScore ou Guitar Pro.']
+          ]],
+          'sec-diag': ['8. Diagnóstico de Áudio, Cascata 9s, Delta-Solo e WAV 48 kHz (🔬)', [
+            ['Laboratório em Tempo Real:', 'Abra 🎛️ Som → 🔬 Análise de Cliques e Filtro para espectro FFT 4096, Peak-Hold, seleção de presets, bypass por estágio (Reverb, Estéreo, De-Esser, EQ) e ▶ Loop Strum mãos-livres.'],
+            ['Filtro Sweep/Notch e 🎧 Delta-Solo:', 'Isole ressonâncias ou transientes (40 Hz–16 kHz, Q 1–30, saltos harmônicos ÷2 / ×2 / ×3 / ×4). A curva do filtro aparece ao vivo; em 🎧 Delta-Solo você ouve apenas o sinal diferencial isolado.'],
+            ['Cascata 3D de 9s e Osciloscópio:', 'Mostra os 9 segundos completos de decaimento como mapa de calor (com ⏸ Congelar e mira Hz / ms / dB) junto à forma de onda com medição de eco (Δt).'],
+            ['Exportação WAV 48 kHz:', 'Com ⬇ 9s WAV (48 kHz) você grava o preset ativo (banda completa ou Delta-Solo) em estéreo sem compressão para inspecionar na sua DAW.']
+          ]],
+          'sec-credits-security': ['9. Arquitetura Offline, Segurança e Licenças (⚖️ Créditos e Lic.)', [
+            ['100% Offline e Privacidade:', 'HTML5, CSS3, Vanilla JavaScript, SVG e Web Audio API — sem CDNs externos, sem rastreadores, sem nuvem. Todas as configurações permanecem no navegador (localStorage).'],
+            ['Proteção OWASP:', 'Protegido por Content-Security-Policy (CSP) rigorosa offline, no-referrer, escape HTML contra DOM-XSS e validação de importações JSON/localStorage (máx. 50 KB).'],
+            ['Licenças Abertas e Créditos:', 'Código-fonte de Frank Kuempel sob GNU GPLv3; 111 amostras de violão clássico de Gisbert Keller sob CC BY 4.0; retratos via Wikimedia Commons. Texto completo oficial da GNU GPLv3 disponível offline em ⚖️ Créditos e Lic.']
+          ]]
         },
         fr: {
-          'sec-header': ['1. En-tête, Thèmes, Zoom, Altérations & Gestes', ['5 thèmes visuels, altérations ♯/♭ (notation internationale B) et zoom (A−/A+/100%).', 'Clic court = mode actif (Accord/Arpège) ; appui long (≥ 340 ms) = mode opposé.']],
-          'sec-sound': ['2. Moteur Audio, 7 Préréglages de Salle & Panneau Son', ['111 échantillons réels de guitare classique (p/mf/f, De-Clicker RAM) avec synthé de secours et 7 salles (défaut : Chamber).', 'Réglage en direct du strum homogène, arpège, EQ, passe-bas, De-Esser, largeur stéréo et import/export JSON.']],
-          'sec-spider': ['3. Toile 2D/3D, Rotation 360° & Inspecteur', ['Globe terrestre central = Accord Central ; anneau interne = 6 voisins ; anneau externe = 6 renversements Slash.', 'Glissez en 3D (X/Y, Shift = Z), activez 🌀 Rotation / Espace ou redimensionnez la scène (65%–185%).']],
-          'sec-stage-bg': ['4. Fonds de Scène, Portraits de Compositeurs & 3D', ['4 catégories : Aléatoire/Îles, Guitare & Salons (11), Opéra/Salles (3) et 10 portraits réels de compositeurs.', 'Opacité, flou, luminosité et parallaxe sont enregistrés automatiquement par image dans localStorage.']],
-          'sec-editor': ['5. Éditeur d’Accords sur Manche (6×14)', ['Touchez les frettes 1–14, cordes à vide (O) ou étouffées (X) pour une analyse immédiate et le doigté p-i-m-a.']],
-          'sec-axis': ['6. Axe de Basse 3 Niveaux (a / b / c)', ['Niveau a : basse chromatique (-11..+11 DT) ; b : cadences ; c : pédale. Faites défiler verticalement chaque carte et affichez/masquez les diagrammes par carte ou niveau.']],
-          'sec-sketch': ['7. Barre Sketch & Export MIDI (.mid)', ['Jusqu’à 12 mesures avec position propre, BPM, boucle et export MIDI standard (.mid).']],
-          'sec-diag': ['8. Diagnostic Audio, Cascade 9s, Delta-Solo & WAV 48 kHz', ['FFT 4096, filtre Sweep/Notch (Q 1–30), écoute différentielle 🎧 Delta-Solo, spectrogramme 3D 9s, oscilloscope et export WAV 48 kHz.']],
-          'sec-credits-security': ['9. Architecture Hors-ligne, Sécurité OWASP & Licences', ['100% hors-ligne avec CSP stricte et protection DOM-XSS. Code : Frank Kuempel (GNU GPLv3) ; Échantillons : Gisbert Keller (CC BY 4.0).']]
+          'sec-header': ['1. En-tête, Thèmes, Zoom, Altérations & Gestes', [
+            ['5 Thèmes Prédéfinis :', 'Choisissez en haut entre Palissandre & Laiton, Épicéa Clair (Jour), Ébène Studio, Cèdre Chaud et Haut Contraste (Scène).'],
+            ['Clic vs. Appui Long :', 'Avec Clic : Accord / Arpège vous définissez l’attaque par défaut (Strum ou arpège classique p-i-m-a). Un appui long (≥ 340 ms) joue automatiquement le mode opposé.'],
+            ['Altérations (♯ / ♭) & Zoom :', 'Bascule instantanément tous les accords, manches et notes entre dièses et bémols (notation internationale B). A− / A+ / 100% ajuste toute l’interface.'],
+            ['Accord Central & ■ Stop :', 'Saisissez n’importe quel accord ou accord Slash (ex. Em, C/E, D7/F#, Am9/G) dans Accord Central puis cliquez Appliquer ou Entrée. ■ Stop coupe toutes les voix et boucles sans clic.']
+          ]],
+          'sec-sound': ['2. Moteur Audio, 7 Salles & Panneau 🎛️ Son', [
+            ['111 Échantillons & De-Clicker :', 'Charge automatiquement de vrais enregistrements de guitare classique depuis ./samples/manifest.json (couches p, mf, f + round-robin, calibration des transitoires et De-Clicker RAM), avec synthé classique de secours.'],
+            ['7 Préréglages Salle & Son :', 'Sélection rapide sur une ligne : Dry Close Mic, Small Chamber, Chamber (défaut au démarrage), Small Theatre, Concert Hall, Royal Albert Hall et Cathedral, avec réponse impulsionnelle stéréo diffuse sans écho métallique.'],
+            ['Strum Homogène & Arpège :', 'Réglez en direct la durée totale du Strum (12–120 ms), le couplage Basse→Aigus, la courbe de linéarité, la douceur d’attaque, l’espacement d’arpège et Let Ring (résonance naturelle).'],
+            ['Chaîne Mastering & JSON :', 'Réglages en direct EQ High-/Low-Shelf (3000 / 200 Hz), passe-bas (1,5–20 kHz), De-Esser 4800 Hz, largeur stéréo, niveaux p/mf/f et 💾 Sauver / 📂 Charger (.json).']
+          ]],
+          'sec-spider': ['3. Onglet 1 : Toile Harmonique 2D/3D, Rotation 360° & Inspecteur', [
+            ['Architecture Harmonique & Globe Central :', 'Le globe terrestre rotatif au centre affiche votre Accord Central. L’anneau interne turquoise regroupe 6 voisins harmoniques proches et l’anneau externe doré 6 renversements Slash expressifs.'],
+            ['Toile 2D & Perspective 3D :', 'En Perspective 3D les accords flottent comme des sphères translucides triées en profondeur. Glissez à la souris ou au doigt pour tourner à 360° sur X et Y (maintenez Shift pour l’axe Z). 🌀 Rotation / Espace active une rotation douce (14°/s).'],
+            ['Zoom Continu de la Scène :', 'Glissez la poignée en bas à droite (ou utilisez Ctrl/Alt + molette) pour redimensionner de 65% à 185% ; double-clic ou le badge 1:1 revient à 100%.'],
+            ['Gestes & Carrousel de Positions :', 'Un clic court (< 10 px) ouvre l’accord dans l’Inspecteur droit et le joue ; double-clic le centre dans la toile. Balayez horizontalement (◀ / ▶) toutes les positions avec doigté p-i-m-a, + Au Sketch et Ouvrir dans l’Éditeur.']
+          ]],
+          'sec-stage-bg': ['4. Fonds de Scène, Portraits de Compositeurs & 3D', [
+            ['4 Catégories (25 Motifs) :', 'Dans le menu 🎭 Scène choisissez entre Aléatoire & Mondes (îles/montagnes/poissons animés avec 🎲 Nouveau Monde), Guitare Classique & Salons (11 scènes), Opéra & Salle de Concert (3 scènes) et Compositeurs (Portraits) (10 portraits historiques de Tárrega à Segovia).'],
+            ['Boutons Directs :', '🎸 Guitare fait défiler les 11 motifs guitare/salons, 🎼 Compositeurs les 10 portraits et ⏭ Suivant passe au décor suivant.'],
+            ['Profondeur Pseudo-AR & Réaction Harmonique :', 'Dans 🖼️ Scène & 3D ▾ réglez en direct transparence, flou, luminosité, vitesse de changement et intensité mouvement/parallaxe. Le fond suit votre rotation 3D avec inertie et pulse subtilement à chaque accord.'],
+            ['Profils Automatiques par Image :', 'Chaque réglage de transparence, flou, luminosité et mouvement est sauvegardé automatiquement par image dans localStorage et restauré au retour. ↺ Standard image réinitialise uniquement l’image active.']
+          ]],
+          'sec-editor': ['5. Onglet 2 : Éditeur d’Accords sur Manche (Vertical)', [
+            ['Manche Interactif 6×14 :', 'Touchez n’importe quelle frette (1–14) des 6 cordes (E6 A5 D4 G3 B2 e1) ou basculez au sillet entre corde à vide (O) et étouffée (X).'],
+            ['Analyse Harmonique en Direct :', 'Identifie immédiatement fondamentale, note de basse (corde la plus grave), qualité complète et interprétations Slash alternatives.'],
+            ['Doigté Classique & Transfert :', 'Affiche toutes les notes et l’attribution p-i-m-a. Un clic sur un résultat à droite envoie l’accord directement dans la Toile ou le Sketch.']
+          ]],
+          'sec-axis': ['6. Onglet 3 : Axe de Basse 3 Niveaux (a / b / c)', [
+            ['3 Niveaux Musicaux :', 'Le Niveau a déplace la basse chromatiquement de -11 DT à +11 DT ; le Niveau b propose des cadences et conduites des voix ; le Niveau c maintient une pédale fixe sous des harmonies changeantes.'],
+            ['Navigation Horizontale & Verticale :', 'Balayez horizontalement les rangées (ou lancez les séquences). Dans chaque carte, faites défiler verticalement (ou cliquez ▲ / ▼) pour changer sa propre position sur le manche.'],
+            ['Interrupteurs de Mini-Diagrammes :', 'Affichez ou masquez les diagrammes par carte individuelle (🎸▾ / 🎸▸), par niveau (Niveau a / b / c) ou globalement (🎸 Diagrammes oui/non), tout en gardant TAB/p-i-m-a et écoute actifs.']
+          ]],
+          'sec-sketch': ['7. Barre Sketch & Export MIDI Standard (.mid)', [
+            ['Progressions (jusqu’à 12 Mesures) :', 'Ajoutez des accords via + depuis la Toile, l’Éditeur ou l’Axe de Basse ; chaque mesure mémorise sa propre position sur le manche.'],
+            ['Lecture, Tempo & Vue :', 'Réglez le BPM directement, jouez une fois ou en boucle continue, changez de position par mesure ou repliez des diagrammes individuels (🎸▾ / 🎸▸).'],
+            ['Export .mid pour DAW :', 'Avec ⬇ MIDI (.mid) téléchargez un fichier MIDI standard contenant les voicings exacts pour Cubase, Logic, Ableton, Reaper, MuseScore ou Guitar Pro.']
+          ]],
+          'sec-diag': ['8. Diagnostic Audio, Cascade 9s, Delta-Solo & WAV 48 kHz (🔬)', [
+            ['Laboratoire Temps Réel :', 'Ouvrez 🎛️ Son → 🔬 Analyse Clics & Filtre Sweep pour le spectre FFT 4096, Peak-Hold, choix de presets, bypass par étage (Réverbe, Stéréo, De-Esser, EQ) et ▶ Boucle Strum mains libres.'],
+            ['Filtre Sweep/Notch & 🎧 Delta-Solo :', 'Ciblez résonances ou transitoires (40 Hz–16 kHz, Q 1–30, sauts harmoniques ÷2 / ×2 / ×3 / ×4). La courbe du filtre s’affiche en direct ; en 🎧 Delta-Solo vous écoutez uniquement le signal différentiel isolé.'],
+            ['Cascade 3D 9s & Oscilloscope :', 'Affiche les 9 secondes complètes d’extinction en carte thermique (avec ⏸ Figer et réticule Hz / ms / dB) ainsi que la forme d’onde avec mesure d’écho (Δt).'],
+            ['Export WAV 48 kHz :', 'Avec ⬇ 9s WAV (48 kHz) enregistrez le preset actif (large bande ou Delta-Solo) en stéréo non compressé pour l’inspecter dans votre DAW.']
+          ]],
+          'sec-credits-security': ['9. Architecture Hors-ligne, Sécurité & Licences (⚖️ Crédits & Lic.)', [
+            ['100% Hors-ligne & Confidentialité :', 'HTML5, CSS3, Vanilla JavaScript, SVG et Web Audio API — aucun CDN externe, aucun traceur, aucun cloud. Tous les réglages restent dans votre navigateur (localStorage).'],
+            ['Durcissement OWASP :', 'Protégé par une Content-Security-Policy (CSP) stricte hors-ligne, no-referrer, échappement HTML complet contre DOM-XSS et validation des imports JSON/localStorage (max 50 Ko).'],
+            ['Licences Libres & Crédits :', 'Code source par Frank Kuempel sous GNU GPLv3 ; 111 échantillons de guitare classique par Gisbert Keller sous CC BY 4.0 ; portraits via Wikimedia Commons. Texte officiel complet GNU GPLv3 lisible hors-ligne via ⚖️ Crédits & Lic.']
+          ]]
         }
       };
 
@@ -3730,7 +3935,12 @@ Public License instead of this License.  But first, please read
           return (
             '<article id="' + escapeHtml(id) + '" class="manual-card">' +
               '<h4>' + escapeHtml(title) + '</h4>' +
-              '<ul>' + bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') + '</ul>' +
+              '<ul>' + bullets.map(function (b) {
+                if (Array.isArray(b)) {
+                  return '<li><strong>' + escapeHtml(b[0]) + '</strong> ' + escapeHtml(b[1]) + '</li>';
+                }
+                return '<li>' + escapeHtml(b) + '</li>';
+              }).join('') + '</ul>' +
             '</article>'
           );
         }).join('');
