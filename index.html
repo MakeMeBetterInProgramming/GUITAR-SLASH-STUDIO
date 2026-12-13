@@ -1129,9 +1129,26 @@
 
     .manual-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 12px;
       margin-top: 10px;
+    }
+
+    .manual-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+    }
+
+    .manual-toc button {
+      padding: 3px 8px;
+      min-height: 26px;
+      font-size: 0.72rem;
     }
 
     .manual-card {
@@ -1496,6 +1513,7 @@
               <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-strum">🎸 Test-Strum</button>
               <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="test-sound-settings">🎶 Test-Arpeggio</button>
               <button type="button" style="padding:5px 9px; font-size:0.75rem;" data-action="open-audio-diag">🔬 Klick-Analyse &amp; Sweep-Filter</button>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-sound" title="Hilfe zu Audio, Strum &amp; Hall-Presets">? Hilfe</button>
               <button type="button" class="btn-brass" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-sound-drawer">▴ Einklappen</button>
             </div>
           </div>
@@ -1769,6 +1787,7 @@
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
               <button id="btnStageAutoCycle" type="button" class="btn-active-pill" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-auto-cycle">Automatischer Bildwechsel: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.73rem;" data-action="reset-stage-bg-settings" title="Setzt nur die Parameter des aktuell angezeigten Hintergrundbildes zurück">↺ Bild-Standard</button>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-stage-bg" title="Hilfe zu Bühnen-Hintergründen &amp; 3D-Atmosphäre">? Hilfe</button>
               <button type="button" class="btn-brass" style="padding:4px 9px; font-size:0.73rem;" data-action="toggle-stage-bg-drawer">▴ Einklappen</button>
             </div>
           </div>
@@ -2026,48 +2045,113 @@
       </section>
 
       <!-- =====================================================================
-           BEDIENUNGSANLEITUNG & KONTEXTHILFE
+           INTERAKTIVE BEDIENUNGSANLEITUNG & KONTEXTHILFE (VOLLSTÄNDIGE REFERENZ)
            ===================================================================== -->
       <section id="manualRoot" class="card manual-section">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
           <div>
-            <h3 class="section-title" style="margin:0;">📖 Bedienungsanleitung &amp; Musikmethodik</h3>
-            <p class="section-sub" style="margin:2px 0 0 0;">Tippe in jedem Bereich auf <strong>„? Hilfe“</strong>, um direkt zum passenden Abschnitt zu springen.</p>
+            <h3 class="section-title" style="margin:0;">📖 Interaktive Bedienungsanleitung &amp; Musikmethodik</h3>
+            <p class="section-sub" style="margin:2px 0 0 0;">Schritt-für-Schritt-Referenz aller Funktionen. Tippe auf ein Kapitel oder auf <strong>„? Hilfe“</strong> in jedem Bereich, um direkt dorthin zu springen.</p>
           </div>
           <button type="button" style="padding:5px 10px; font-size:0.75rem;" data-action="toggle-manual-collapse">Ein-/Ausklappen</button>
         </div>
 
+        <nav class="manual-toc" aria-label="Kapitel-Schnellnavigation der Bedienungsanleitung">
+          <button type="button" data-action="open-context-help" data-payload="sec-header">1. Kopfzeile &amp; Gesten</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-sound">2. Audio-Engine &amp; Hall</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-spider">3. 2D/3D-Spinnennetz</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-stage-bg">4. Bühnen &amp; Komponisten</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-editor">5. Chord Editor</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-axis">6. 3-Ebenen-Bass-Achse</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-sketch">7. Sketch &amp; MIDI</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-diag">8. Analyse &amp; WAV</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-credits-security">9. Sicherheit &amp; Lizenzen</button>
+        </nav>
+
         <div id="manualCardsGrid" class="manual-grid">
           <article id="sec-header" class="manual-card">
-            <h4>1. Kopfzeile, Audio-Panel, Skins &amp; Tippen vs. Halten</h4>
+            <h4>1. Kopfzeile, Skins, Zoom, Vorzeichen &amp; Spielgesten</h4>
             <ul>
-              <li><strong>Klang-Engine &amp; 🎛️ Klang:</strong> Lädt automatisch deine Konzertgitarren-Samples aus <code>./samples/manifest.json</code> (mit Klassik-Synth als Fallback). Über <strong>🎛️ Klang ▾</strong> klappst du die Live-Einstellungen für Strum-Weichheit, Arpeggio-Tempo, High-/Low-Shelf-EQ, Lowpass gegen Hiss, De-Esser, Hall und <code>p/mf/f</code>-Pegel auf.</li>
-              <li><strong>Tippen vs. Halten:</strong> Ein kurzer Tipp spielt den im Header gewählten Modus (<strong>Chord / Strum</strong> oder <strong>Arpeggio p-i-m-a</strong>); langes Gedrückthalten (≥ 340 ms) spielt automatisch den Gegen-Modus.</li>
-              <li><strong>Vorzeichen (♯ / ♭) &amp; Skins:</strong> Wechselt die gesamte App sofort zwischen Kreuz- und B-Noten (mit internationaler <code>B</code>-Schreibweise) sowie 5 Konzertgitarren-Farbthemes.</li>
+              <li><strong>5 Preset-Skins:</strong> Wähle oben links zwischen <em>Palisander &amp; Messing</em>, <em>Fichte Hell (Tageslicht)</em>, <em>Ebenholz Studio</em>, <em>Zeder Warm</em> und <em>Hoher Kontrast (Bühne)</em>.</li>
+              <li><strong>Tippen vs. Gedrückthalten:</strong> Über <strong>Tippen: Chord / Arpeggio</strong> legst du den Standard-Anschlag fest (<em>Down-Strum</em> oder klassisches <code>p-i-m-a</code>-Arpeggio). Langes Gedrückthalten (<strong>≥ 340 ms</strong>) auf einem Akkord spielt automatisch den jeweiligen Gegen-Modus.</li>
+              <li><strong>Vorzeichen (♯ / ♭) &amp; Zoom:</strong> Schaltet alle Akkordsymbole, Griffbretter und Notennamen sofort zwischen Kreuz- und B-Notation um (mit internationaler <code>B</code>-Schreibweise). <strong>A− / A+ / 100%</strong> skaliert die gesamte Oberfläche.</li>
+              <li><strong>Center Chord &amp; ■ Stopp:</strong> Im Feld <em>Center Chord</em> kannst du jedes beliebige Akkord- oder Slash-Symbol (z. B. <code>Em</code>, <code>C/E</code>, <code>D7/F#</code>, <code>Am9/G</code>) direkt eingeben und mit <em>Setzen</em> oder <em>Enter</em> übernehmen. <strong>■ Stopp</strong> beendet sofort alle klingenden Stimmen und Loops klickfrei.</li>
+            </ul>
+          </article>
+
+          <article id="sec-sound" class="manual-card">
+            <h4>2. Konzertgitarren-Audio-Engine, 7 Raum-Presets &amp; 🎛️ Klang</h4>
+            <ul>
+              <li><strong>111 Multi-Samples &amp; De-Clicker:</strong> Lädt automatisch die echten Konzertgitarren-Aufnahmen aus <code>./samples/manifest.json</code> (Dynamikstufen <code>p</code>, <code>mf</code>, <code>f</code> + Round-Robin, inkl. automatischer Transienten-Onset-Kalibrierung und RAM-De-Clicker). Falls Samples fehlen, übernimmt nahtlos der eingebaute Klassik-Synth.</li>
+              <li><strong>7 Raum- &amp; Klang-Presets:</strong> Einzeilige Schnellauswahl für <em>Dry Close Mic</em>, <em>Small Chamber</em>, <em>Chamber</em> (Start-Standard), <em>Small Theatre</em>, <em>Concert Hall</em>, <em>Royal Albert Hall</em> und <em>Cathedral</em> — alle mit diffundierter Stereo-Impulsantwort ohne Flatterecho.</li>
+              <li><strong>Homogener Down-Strum &amp; Arpeggio:</strong> Stelle <em>Gesamt-Strum-Zeit</em> (12–120 ms), <em>Bass→Diskant-Kopplung</em> (bindet große Saitensprünge wie E6→G3 nahtlos), <em>Strum-Verlauf</em> (beschleunigend/linear/weich), <em>Attack-Weichheit</em>, <em>Arpeggio-Abstand</em> und <em>Let Ring</em> (natürliches Ausklingen) live ein.</li>
+              <li><strong>Mastering-Kette &amp; JSON-Setup:</strong> Echtzeit-Regler für <em>High-/Low-Shelf-EQ</em> (3000 / 200 Hz), <em>Lowpass</em> (1,5–20 kHz), <em>4800-Hz-De-Esser</em>, <em>Stereo-Breite</em> (Saiten-Panorama + Raum-Diffusor), <em>p/mf/f</em>-Layer-Pegel sowie <strong>💾 Speichern / 📂 Laden (.json)</strong> für eigene Klangprofile.</li>
             </ul>
           </article>
 
           <article id="sec-spider" class="manual-card">
-            <h4>2. Harmonisches Spinnennetz &amp; Lagen-Inspektor</h4>
+            <h4>3. Tab 1: 2D/3D-Spinnennetz, 360°-Kinematik &amp; Lagen-Inspektor</h4>
             <ul>
-              <li><strong>Zentrum &amp; Ringe:</strong> In der Mitte steht dein <em>Center Chord</em>. Der innere Ring zeigt 6 enge harmonische Nachbarn, der äußere Ring 6 ausdrucksstarke Slash-Chord-Umkehrungen.</li>
-              <li><strong>Lagen-Karussell:</strong> Rechts im Inspektor kannst du horizontal durch alle gefundenen Griffbrett-Lagen wischen (<code>◀ / ▶</code>) und die gewählte Lage direkt in den Sketch übernehmen oder im Chord Editor öffnen.</li>
+              <li><strong>Harmonie-Aufbau &amp; Erdkugel-Zentrum:</strong> Die rotierende <strong>Erdkugel</strong> in der Mitte zeigt deinen <em>Center Chord</em>. Der innere türkise Ring enthält 6 enge harmonische Nachbarn (Parallelen, Subdominante, Dominante, Stufen), der äußere goldene Ring 6 ausdrucksstarke Slash-Chord-Umkehrungen.</li>
+              <li><strong>2D-Netz &amp; 3D-Perspektive:</strong> In <strong>3D-Perspektive</strong> schweben die Akkorde als randlose, halbtransparente Glanzkugeln mit Tiefensortierung im Raum. Ziehe direkt mit Maus oder Finger über das Netz für freie <strong>360°-Rotation um X und Y</strong> (mit gedrückter <code>Shift</code>-Taste auch um die Z-Achse). <strong>🌀 Rotation / Space</strong> aktiviert eine sanfte Eigenrotation (14°/s).</li>
+              <li><strong>Stufenlose Bühnen-Skalierung:</strong> Ziehe am Griff unten rechts in der Bühne (oder nutze <code>Ctrl/Alt + Mausrad</code>), um das Spinnennetz stufenlos zwischen <code>65 %</code> und <code>185 %</code> zu skalieren; ein Doppelklick oder das <code>1:1</code>-Badge setzt auf <code>100 %</code> zurück.</li>
+              <li><strong>Knoten-Gesten &amp; Lagen-Karussell:</strong> Kurzer Tipp (<code>&lt; 10 px</code>) öffnet den Akkord im <em>Lagen-Inspektor</em> rechts und spielt ihn an; Doppelklick zentriert ihn im Netz. Im Karussell wischst du horizontal (<code>◀ / ▶</code>) durch alle spielbaren Griff-Lagen inklusive <code>p-i-m-a</code>-Fingering, <strong>+ In Sketch</strong> und <strong>Im Chord Editor öffnen</strong>.</li>
+            </ul>
+          </article>
+
+          <article id="sec-stage-bg" class="manual-card">
+            <h4>4. Bühnen-Hintergründe, Komponisten-Portraits &amp; 3D-Atmosphäre</h4>
+            <ul>
+              <li><strong>4 Motiv-Kategorien (25 Motive):</strong> Über das gruppierte Dropdown <strong>🎭 Bühne</strong> wählst du direkt zwischen <em>Zufall &amp; Welten</em> (inkl. animierter Insel-/Berg-/Fischwelt mit <strong>🎲 Neue Welt</strong>), <em>Konzertgitarre &amp; Salons</em> (11 stimmungsvolle Gitarren-/Saalszenen), <em>Opernhaus &amp; Konzertsaal</em> (3 Motive) und <em>Komponisten (Portraits)</em> (10 echte historische Portraits von Tárrega bis Segovia).</li>
+              <li><strong>Direkt-Schalter:</strong> <strong>🎸 Gitarre</strong> schaltet direkt durch alle 11 Konzertgitarren- &amp; Salon-Motive, <strong>🎼 Komponisten</strong> durch alle 10 Portraits, <strong>⏭ Nächstes</strong> springt zum nächsten Motiv.</li>
+              <li><strong>Pseudo-AR Depth-of-Field &amp; Harmonie-Reaktion:</strong> Im Panel <strong>🖼️ Bühne &amp; 3D ▾</strong> regelst du live <em>Transparenz</em>, <em>Weichzeichner</em>, <em>Helligkeit</em>, <em>Wechselgeschwindigkeit</em> und <em>Bewegungs-/Parallax-Intensität</em>. Der Hintergrund folgt deiner 3D-Drehung träge und reagiert mit einem subtilen Licht-Puls auf angeschlagene Akkorde.</li>
+              <li><strong>Automatische Einzelbild-Profile:</strong> Jede Änderung von Transparenz, Blur, Helligkeit und Bewegung wird automatisch pro einzelnem Hintergrundbild im <code>localStorage</code> gespeichert und beim Zurückwechseln sofort wiederhergestellt. <strong>↺ Bild-Standard</strong> setzt gezielt nur das aktuell aktive Bild zurück.</li>
             </ul>
           </article>
 
           <article id="sec-editor" class="manual-card">
-            <h4>3. Griffbrett Chord Editor (Hochformat)</h4>
+            <h4>5. Tab 2: Griffbrett Chord Editor (Hochformat)</h4>
             <ul>
-              <li><strong>Freies Greifen:</strong> Tippe auf beliebige Bünde (1–14), Leersaiten (<code>O</code>) oder stummgeschaltete Saiten (<code>X</code>).</li>
-              <li><strong>Live-Analyse:</strong> Die App erkennt automatisch Grundton, Basston (tiefste klingende Saite), Akkordqualität sowie passende Slash-Chord-Deutungen und berechnet rechts das klassische <code>p-i-m-a</code>-Fingering.</li>
+              <li><strong>Interaktives 6×14-Griffbrett:</strong> Tippe im Hochformat auf beliebige Bünde (1–14) der 6 Konzertgitarrensaiten (<code>E6 A5 D4 G3 B2 e1</code>) oder schalte am Sattel zwischen Leersaite (<code>O</code>) und stummgeschalteter Saite (<code>X</code>).</li>
+              <li><strong>Echtzeit-Harmonieanalyse:</strong> Erkennt beim Greifen sofort Grundton, Basston (tiefste klingende Saite), vollständige Akkordqualität und alternative Slash-Chord-Deutungen — ideal zum Erforschen eigener Voicings.</li>
+              <li><strong>Klassisches Fingering &amp; Übergabe:</strong> Zeigt alle klingenden Einzeltöne inklusive <code>p-i-m-a</code>-Zuordnung. Ein Klick auf eine Treffer-Karte rechts übernimmt den gefundenen Akkord direkt als neues Zentrum ins Spinnennetz oder in die Sketch-Leiste.</li>
             </ul>
           </article>
 
           <article id="sec-axis" class="manual-card">
-            <h4>4. 3-Ebenen-Bass-Achse &amp; Sketch-Leiste</h4>
+            <h4>6. Tab 3: 3-Ebenen-Bass-Achse (a / b / c) &amp; Griffbrett-Schalter</h4>
             <ul>
-              <li><strong>Horizontal &amp; Vertikal kombiniert:</strong> Wische horizontal über Ebene <code>a</code> (-11 HT bis +11 HT), <code>b</code> (Kadenzen) oder <code>c</code> (Pedalbass). Innerhalb jeder einzelnen Akkordkachel kannst du vertikal scrollen (oder <code>▲ / ▼</code> tippen), um ausschließlich deren eigenes Griffschema zu wechseln.</li>
-              <li><strong>Sketch-Leiste &amp; MIDI:</strong> Speichere deine Akkordfolge inklusive individueller Lagenwahl und exportiere sie als Standard-MIDI-Datei (<code>.mid</code>).</li>
+              <li><strong>3 musikalische Ebenen:</strong> <strong>Ebene a</strong> führt den Basston chromatisch von <code>-11 HT</code> bis <code>+11 HT</code> rund um dein Zentrum; <strong>Ebene b</strong> liefert typische Kadenzen &amp; Stimmführungen; <strong>Ebene c</strong> hält einen gemeinsamen Pedalbass unter wechselnden Oberstimmen.</li>
+              <li><strong>Horizontales &amp; vertikales Navigieren:</strong> Wische horizontal durch die Akkord-Lanes (oder nutze die Sequenz-Abspielbuttons). Innerhalb jeder Kachel kannst du vertikal scrollen (oder <code>▲ / ▼</code> tippen), um ausschließlich deren eigene Griffbrett-Lage zu wechseln.</li>
+              <li><strong>Flexible Mini-Griffbrett-Schalter:</strong> Blende die Mini-Griffbretter gezielt <strong>einzeln pro Kachel</strong> (<code>🎸▾ / 🎸▸</code>), <strong>pro Ebene</strong> (<em>Ebene a / b / c</em>) oder <strong>global</strong> (<em>🎸 Griffbretter ein/aus</em>) ein und aus. Auch im kompakten Modus bleiben TAB-/<code>p-i-m-a</code>-Info, Antippen und Abspielen vollständig aktiv.</li>
+            </ul>
+          </article>
+
+          <article id="sec-sketch" class="manual-card">
+            <h4>7. Sketch-Leiste &amp; Standard-MIDI-Export (.mid)</h4>
+            <ul>
+              <li><strong>Eigene Akkordfolgen (bis 12 Takte):</strong> Übernimm über <strong>+</strong> Akkorde aus dem Spinnennetz, dem Chord Editor oder der 3-Ebenen-Bass-Achse in deine Sketch-Leiste — jeder Takt merkt sich dabei seine individuell gewählte Griff-Lage.</li>
+              <li><strong>Wiedergabe, Tempo &amp; Ansicht:</strong> Stelle die <strong>BPM</strong> direkt ein, spiele die Sequenz einmalig oder als Endlos-Loop ab, wechsle Lagen pro Takt oder klappe einzelne Takt-Griffbretter kompakt ein (<code>🎸▾ / 🎸▸</code>).</li>
+              <li><strong>DAW-Export als <code>.mid</code>:</strong> Mit einem Klick auf <strong>⬇ .mid Export</strong> erzeugst du eine standardkonforme MIDI-Datei inklusive exakter Gitarren-Voicings für Cubase, Logic, Ableton, Reaper, MuseScore oder Guitar Pro.</li>
+            </ul>
+          </article>
+
+          <article id="sec-diag" class="manual-card">
+            <h4>8. Audio-Diagnose, 9s-Wasserfall, Delta-Solo &amp; 48-kHz-WAV (🔬)</h4>
+            <ul>
+              <li><strong>Echtzeit-Analysefenster:</strong> Öffne über <strong>🎛️ Klang → 🔬 Klick-Analyse &amp; Sweep-Filter</strong> das Studio-Messlabor mit 4096-FFT-Spektrum, Peak-Hold, direkter Preset-Wahl, Stufen-Bypass (Reverb, Stereo, De-Esser, EQ) und freihändigem <strong>▶ Strum-Loop</strong>.</li>
+              <li><strong>Sweep-/Notch-Filter &amp; 🎧 Delta-Solo:</strong> Kreise gezielt Resonanzen oder Transienten (40 Hz–16 kHz, <code>Q 1–30</code>, Harmonischen-Sprünge <code>÷2 / ×2 / ×3 / ×4</code>) ein. Die Live-Filterkurve läuft im Spektrum mit; im Modus <strong>🎧 Delta-Solo</strong> hörst du isoliert nur das ausgefilterte Differenzsignal.</li>
+              <li><strong>9s-3D-Wasserfall &amp; Oszilloskop:</strong> Visualisiert den vollen 9-Sekunden-Ausklingverlauf über alle Frequenzen als Heatmap (inkl. <strong>⏸ Einfrieren</strong> &amp; Maus-Fadenkreuz für Hz / ms / dB) sowie Wellenform mit Echo-Abstandsmessung (<code>Δt</code>).</li>
+              <li><strong>High-Res WAV-Export:</strong> Über <strong>⬇ 9s WAV (48 kHz)</strong> nimmst du das aktuelle Preset (Vollband oder Delta-Solo) unkomprimiert in 48 kHz Stereo für die Inspektion in deiner DAW auf.</li>
+            </ul>
+          </article>
+
+          <article id="sec-credits-security" class="manual-card">
+            <h4>9. Offline-Architektur, Sicherheit &amp; Lizenzen (⚖️ Credits &amp; Lic.)</h4>
+            <ul>
+              <li><strong>100 % Offline &amp; Datenschutz:</strong> Reines HTML5, CSS3, Vanilla JavaScript, SVG und Web Audio API — ohne externe CDNs, ohne Tracker, ohne Cloud-Zwang. Alle Einstellungen bleiben lokal in deinem Browser (<code>localStorage</code>).</li>
+              <li><strong>OWASP-Härtung:</strong> Geschützt durch strikte offline-fähige Content-Security-Policy (CSP), <code>no-referrer</code>, durchgängiges HTML-Escaping gegen DOM-XSS sowie typ-/bereichsvalidierte <code>localStorage</code>- und JSON-Imports (max. 50 KB).</li>
+              <li><strong>Offene Lizenzen &amp; Credits:</strong> Quellcode von <strong>Frank Kuempel</strong> unter <strong>GNU GPLv3</strong>; 111 Konzertgitarren-Multi-Samples von <strong>Gisbert Keller</strong> unter <strong>CC BY 4.0</strong>; Komponisten-Portraits via Wikimedia Commons. Den vollständigen offiziellen GNU-GPLv3-Lizenztext öffnest du jederzeit offline über <strong>⚖️ Credits &amp; Lic.</strong> in Kopf- oder Fußzeile.</li>
             </ul>
           </article>
         </div>
