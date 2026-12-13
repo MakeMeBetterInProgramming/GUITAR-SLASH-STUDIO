@@ -4,8 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Slash Studio" />
+  <meta name="theme-color" content="#261a12" />
   <title>Guitar Slash Studio v1.0 – Klassische Konzertgitarre &amp; Slash Chords</title>
   <style>
     /* =========================================================================
@@ -1431,7 +1438,7 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">Guitar Slash Studio <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v1.0</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
+            <h1 class="brand-title">Guitar Slash Studio <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v1.0</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
             <p class="brand-sub" data-i18n="brandSub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse</p>
           </div>
         </div>
@@ -3077,7 +3084,7 @@ Public License instead of this License.  But first, please read
 
       const I18N_STRINGS = {
         de: {
-          byAuthor: 'von Frank Kuempel', offlinePill: '100% Offline',
+          byAuthor: 'von Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Offline-Cache bereit', toastOfflineReady: '📲 Offline-Cache bereit ({count} Dateien gespeichert).',
           brandSub: 'Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor & 3-Ebenen-Bass-Achse',
           skinLabel: 'Skin', skin_palisander: 'Palisander & Messing', skin_fichte: 'Fichte Hell (Tageslicht)', skin_ebenholz: 'Ebenholz Studio', skin_zeder: 'Zeder Warm', skin_kontrast: 'Hoher Kontrast (Bühne)',
           btnSoundOpen: '🎛️ Klang ▴', btnSoundClosed: '🎛️ Klang ▾',
@@ -3165,7 +3172,7 @@ Public License instead of this License.  But first, please read
           toastLangChanged: '🌐 Sprache: Deutsch'
         },
         en: {
-          byAuthor: 'by Frank Kuempel', offlinePill: '100% Offline',
+          byAuthor: 'by Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Offline Cache Ready', toastOfflineReady: '📲 Offline cache ready ({count} files saved).',
           brandSub: 'Classical Concert Guitar (p · i · m · a) • 2D/3D Spider Web, Chord Editor & 3-Layer Bass Axis',
           skinLabel: 'Skin', skin_palisander: 'Rosewood & Brass', skin_fichte: 'Spruce Light (Daylight)', skin_ebenholz: 'Ebony Studio', skin_zeder: 'Warm Cedar', skin_kontrast: 'High Contrast (Stage)',
           btnSoundOpen: '🎛️ Sound ▴', btnSoundClosed: '🎛️ Sound ▾',
@@ -3253,7 +3260,7 @@ Public License instead of this License.  But first, please read
           toastLangChanged: '🌐 Language: English (US)'
         },
         es: {
-          byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline',
+          byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Caché Offline lista', toastOfflineReady: '📲 Caché offline lista ({count} archivos guardados).',
           brandSub: 'Guitarra Clásica de Concierto (p · i · m · a) • Red 2D/3D, Editor de Acordes y Eje de Bajo de 3 Niveles',
           skinLabel: 'Tema', skin_palisander: 'Palosanto y Latón', skin_fichte: 'Abeto Claro (Día)', skin_ebenholz: 'Ébano Estudio', skin_zeder: 'Cedro Cálido', skin_kontrast: 'Alto Contraste (Escenario)',
           btnSoundOpen: '🎛️ Sonido ▴', btnSoundClosed: '🎛️ Sonido ▾',
@@ -3341,7 +3348,7 @@ Public License instead of this License.  But first, please read
           toastLangChanged: '🌐 Idioma: Español'
         },
         it: {
-          byAuthor: 'di Frank Kuempel', offlinePill: '100% Offline',
+          byAuthor: 'di Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Cache Offline pronta', toastOfflineReady: '📲 Cache offline pronta ({count} file salvati).',
           brandSub: 'Chitarra Classica da Concerto (p · i · m · a) • Rete 2D/3D, Editor Accordi e Asse del Basso a 3 Livelli',
           skinLabel: 'Tema', skin_palisander: 'Palissandro e Ottone', skin_fichte: 'Abete Chiaro (Giorno)', skin_ebenholz: 'Ebano Studio', skin_zeder: 'Cedro Caldo', skin_kontrast: 'Alto Contrasto (Palco)',
           btnSoundOpen: '🎛️ Suono ▴', btnSoundClosed: '🎛️ Suono ▾',
@@ -3429,7 +3436,7 @@ Public License instead of this License.  But first, please read
           toastLangChanged: '🌐 Lingua: Italiano'
         },
         pt: {
-          byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline',
+          byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Cache Offline pronto', toastOfflineReady: '📲 Cache offline pronto ({count} arquivos salvos).',
           brandSub: 'Violão Clássico de Concerto (p · i · m · a) • Rede 2D/3D, Editor de Acordes e Eixo de Baixo em 3 Níveis',
           skinLabel: 'Tema', skin_palisander: 'Jacarandá e Latão', skin_fichte: 'Abeto Claro (Dia)', skin_ebenholz: 'Ébano Estúdio', skin_zeder: 'Cedro Quente', skin_kontrast: 'Alto Contraste (Palco)',
           btnSoundOpen: '🎛️ Som ▴', btnSoundClosed: '🎛️ Som ▾',
@@ -3517,7 +3524,7 @@ Public License instead of this License.  But first, please read
           toastLangChanged: '🌐 Idioma: Português'
         },
         fr: {
-          byAuthor: 'par Frank Kuempel', offlinePill: '100% Hors-ligne',
+          byAuthor: 'par Frank Kuempel', offlinePill: '100% Hors-ligne', offlineCacheReady: '✓ Cache Hors-ligne prêt', toastOfflineReady: '📲 Cache hors-ligne prêt ({count} fichiers enregistrés).',
           brandSub: 'Guitare Classique de Concert (p · i · m · a) • Toile 2D/3D, Éditeur d’Accords & Axe de Basse 3 Niveaux',
           skinLabel: 'Thème', skin_palisander: 'Palissandre & Laiton', skin_fichte: 'Épicéa Clair (Jour)', skin_ebenholz: 'Ébène Studio', skin_zeder: 'Cèdre Chaud', skin_kontrast: 'Haut Contraste (Scène)',
           btnSoundOpen: '🎛️ Son ▴', btnSoundClosed: '🎛️ Son ▾',
@@ -3870,6 +3877,7 @@ Public License instead of this License.  But first, please read
       };
 
       let initialGermanManualHtml = null;
+      let pwaOfflineReady = false;
 
       function t(key, vars) {
         const lang = (state && SUPPORTED_LANGS.indexOf(state.lang) !== -1) ? state.lang : 'de';
@@ -3971,6 +3979,10 @@ Public License instead of this License.  But first, please read
         if (stgBtn) stgBtn.textContent = state.stageBgDrawerOpen ? t('btnStageDrawerOpen') : t('btnStageDrawerClosed');
         const footerCred = document.getElementById('btnFooterCredits');
         if (footerCred) footerCred.textContent = '⚖️ ' + t('btnCredits');
+        if (pwaOfflineReady) {
+          const pill = document.getElementById('offlineStatusPill');
+          if (pill) pill.textContent = t('offlineCacheReady');
+        }
 
         const diagTitleEl = document.querySelector('#audioDiagOverlay h2');
         if (diagTitleEl) diagTitleEl.textContent = t('diagTitle');
@@ -9528,6 +9540,52 @@ Public License instead of this License.  But first, please read
       /* =========================================================================
          13. START DER ANWENDUNG
          ========================================================================= */
+      function registerPwaServiceWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        if (!window.location || (window.location.protocol !== 'http:' && window.location.protocol !== 'https:')) return;
+
+        function markOfflineReady(cachedCount, showBanner) {
+          pwaOfflineReady = true;
+          const pill = document.getElementById('offlineStatusPill');
+          if (pill) pill.textContent = t('offlineCacheReady');
+          if (showBanner && typeof cachedCount === 'number' && cachedCount > 0) {
+            showToast(t('toastOfflineReady', { count: cachedCount }));
+          }
+        }
+
+        navigator.serviceWorker.addEventListener('message', function (event) {
+          const msg = event && event.data;
+          if (msg && msg.type === 'GSS_OFFLINE_READY') {
+            markOfflineReady(msg.cachedCount || 0, true);
+          }
+        });
+
+        const doRegister = function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then(function (reg) {
+              if (reg.active) {
+                markOfflineReady(0, false);
+              }
+              reg.addEventListener('updatefound', function () {
+                const nw = reg.installing;
+                if (!nw) return;
+                nw.addEventListener('statechange', function () {
+                  if (nw.state === 'activated') {
+                    markOfflineReady(0, false);
+                  }
+                });
+              });
+            })
+            .catch(function () {});
+        };
+
+        if (document.readyState === 'complete') {
+          doRegister();
+        } else {
+          window.addEventListener('load', doRegister);
+        }
+      }
+
       function initApp() {
         loadSavedLanguage();
         loadSavedSoundSettings();
@@ -9547,6 +9605,7 @@ Public License instead of this License.  But first, please read
         renderSketchDock();
         applyLanguage(state.lang, false, false);
         initMultiSampleBank();
+        registerPwaServiceWorker();
       }
 
       if (document.readyState === 'loading') {
