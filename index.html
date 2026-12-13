@@ -1753,6 +1753,7 @@
           <button type="button" data-action="set-stage-bg" data-bg="opera_house">🏛️ Opernhaus</button>
           <button type="button" data-action="set-stage-bg" data-bg="symphony_orchestra">🎻 Orchester</button>
           <button type="button" data-action="set-stage-bg" data-bg="island">🏝️ Inselwelt</button>
+          <button id="btnStageBgComposers" type="button" data-action="cycle-composer-bg" title="Zwischen den 10 Komponisten-Motiven wechseln">🎼 Komponisten</button>
           <div style="display:flex; gap:5px; margin-left:auto;">
             <button id="btnToggleStageBgDrawer" type="button" data-action="toggle-stage-bg-drawer" aria-expanded="false">🖼️ Bühne &amp; 3D ▾</button>
           </div>
@@ -4780,6 +4781,11 @@ Public License instead of this License.  But first, please read
         document.querySelectorAll('[data-action="set-stage-bg"]').forEach(function (btn) {
           btn.classList.toggle('btn-active-pill', btn.getAttribute('data-bg') === state.stageBgMode);
         });
+        const btnComp = document.getElementById('btnStageBgComposers');
+        if (btnComp) {
+          const isCompActive = !!(activeScene && activeScene.category === 'composer' && state.stageBgMode !== 'random');
+          btnComp.classList.toggle('btn-active-pill', isCompActive);
+        }
       }
 
       function toggleStageBgDrawer(forceOpen) {
@@ -7931,6 +7937,18 @@ Public License instead of this License.  But first, please read
             case 'stage-bg-next':
               stepNextStageBg(false, true);
               return;
+
+            case 'cycle-composer-bg': {
+              const compKeys = STAGE_BACKGROUNDS
+                .filter(function (it) { return it.category === 'composer'; })
+                .map(function (it) { return it.key; });
+              if (compKeys.length > 0) {
+                const curIdx = compKeys.indexOf(state.stageBgActiveKey);
+                const nextKey = compKeys[(curIdx + 1) % compKeys.length];
+                setStageBgMode(nextKey, true, true);
+              }
+              return;
+            }
 
             case 'toggle-stage-auto-cycle':
               state.stageBgSettings.bgAutoCycle = !state.stageBgSettings.bgAutoCycle;
