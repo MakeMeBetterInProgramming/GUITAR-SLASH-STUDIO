@@ -4373,6 +4373,7 @@ Public License instead of this License.  But first, please read
           layerFDb: 0.0,
           letRing: true
         },
+        sketchBpm: 76,
         sketch: [
           { symbol: 'Em', posIdx: 0 },
           { symbol: 'Em/D', posIdx: 0 },
@@ -5325,6 +5326,7 @@ Public License instead of this License.  But first, please read
       function stopAllAudio() {
         if (loopTimer !== null) {
           clearInterval(loopTimer);
+          clearTimeout(loopTimer);
           loopTimer = null;
         }
         activeLoopKey = null;
@@ -7373,36 +7375,84 @@ Public License instead of this License.  But first, please read
         showToast(disp + ' zur Sketch-Leiste hinzugefügt.');
       }
 
+      let sketchLoopStep = 0;
+      let sketchLoopLastTickMs = 0;
+      let sketchLoopTickFn = null;
+
+      function getClampedSketchBpm() {
+        const inp = document.getElementById('sketchBpmInput');
+        const raw = inp ? parseInt(inp.value, 10) : state.sketchBpm;
+        const clamped = Number.isFinite(raw) ? Math.max(40, Math.min(180, raw)) : (state.sketchBpm || 76);
+        state.sketchBpm = clamped;
+        return clamped;
+      }
+
+      function scheduleNextSketchTick(delayMs) {
+        if (activeLoopKey !== 'sketch' || typeof sketchLoopTickFn !== 'function') return;
+        if (loopTimer !== null) {
+          clearInterval(loopTimer);
+          clearTimeout(loopTimer);
+          loopTimer = null;
+        }
+        const bpm = state.sketchBpm || 76;
+        const beatMs = Math.round((60 / bpm) * 1000 * 2);
+        const waitMs = typeof delayMs === 'number' ? Math.max(20, Math.round(delayMs)) : beatMs;
+        loopTimer = setTimeout(sketchLoopTickFn, waitMs);
+      }
+
+      function applyLiveSketchBpmChange(normalizeInput) {
+        const inp = document.getElementById('sketchBpmInput');
+        if (!inp) return;
+        const raw = parseInt(inp.value, 10);
+        if (!Number.isFinite(raw)) {
+          if (normalizeInput) inp.value = String(state.sketchBpm || 76);
+          return;
+        }
+        const clamped = Math.max(40, Math.min(180, raw));
+        state.sketchBpm = clamped;
+        if (normalizeInput && String(clamped) !== inp.value) {
+          inp.value = String(clamped);
+        }
+        // Falls die Sketch-Loop aktiv läuft: neues Intervall sofort ab aktuellem Takt übernehmen
+        if (activeLoopKey === 'sketch' && typeof sketchLoopTickFn === 'function') {
+          const newBeatMs = Math.round((60 / state.sketchBpm) * 1000 * 2);
+          const elapsed = Math.max(0, performance.now() - sketchLoopLastTickMs);
+          const remaining = Math.max(20, newBeatMs - elapsed);
+          scheduleNextSketchTick(remaining);
+        }
+      }
+
       function toggleSketchLoop() {
         if (activeLoopKey === 'sketch') {
           stopAllAudio();
           return;
         }
         if (state.sketch.length === 0) {
-          showToast('Bitte zuerst Akkorde zur Sketch-Leiste hinzufügen.');
+          showToast(t('toastSketchNoBars'));
           return;
         }
         stopAllAudio();
         activeLoopKey = 'sketch';
         const btnLoop = document.getElementById('btnPlaySketchLoop');
-        if (btnLoop) btnLoop.textContent = '■ Läuft…';
+        if (btnLoop) btnLoop.textContent = t('btnSketchRunning');
 
-        const bpm = Math.max(40, Math.min(180, parseInt(document.getElementById('sketchBpmInput').value, 10) || 76));
-        const beatMs = Math.round((60 / bpm) * 1000 * 2);
-        let step = 0;
+        getClampedSketchBpm();
+        sketchLoopStep = 0;
 
-        const tick = function () {
+        sketchLoopTickFn = function () {
           if (activeLoopKey !== 'sketch' || state.sketch.length === 0) return;
+          if (sketchLoopStep >= state.sketch.length) sketchLoopStep = 0;
           document.querySelectorAll('.sketch-tile.playing').forEach(function (el) { el.classList.remove('playing'); });
-          const tile = document.getElementById('sketch-tile-' + step);
+          const tile = document.getElementById('sketch-tile-' + sketchLoopStep);
           if (tile) tile.classList.add('playing');
-          const item = state.sketch[step];
+          const item = state.sketch[sketchLoopStep];
           playChordBySymbol(item.symbol, state.tapMode, item.posIdx);
-          step = (step + 1) % state.sketch.length;
+          sketchLoopLastTickMs = performance.now();
+          sketchLoopStep = (sketchLoopStep + 1) % state.sketch.length;
+          scheduleNextSketchTick();
         };
 
-        tick();
-        loopTimer = setInterval(tick, beatMs);
+        sketchLoopTickFn();
       }
 
       function exportSketchToMidi() {
@@ -9318,6 +9368,16 @@ Public License instead of this License.  But first, please read
          12. EVENT-LISTENER & TIPPEN-VS.-HALTEN GESTENLOGIK
          ========================================================================= */
       function initEventListeners() {
+        const sketchBpmInp = document.getElementById('sketchBpmInput');
+        if (sketchBpmInp) {
+          sketchBpmInp.addEventListener('input', function () {
+            applyLiveSketchBpmChange(false);
+          });
+          sketchBpmInp.addEventListener('change', function () {
+            applyLiveSketchBpmChange(true);
+          });
+        }
+
         const sketchImportInp = document.getElementById('sketchImportFileInput');
         if (sketchImportInp) {
           sketchImportInp.addEventListener('change', function () {
