@@ -1,4 +1,4 @@
-<!-- File: index.html | Version: v1.1 (v1.1.0) | Date: 2026-12-15 | Author: Frank Kuempel | License: GNU GPLv3 | Classical Guitar Studio with Multi-Sample Engine -->
+<!-- File: index.html | Version: v2.0 (v2.0.0) | Date: 2026-12-15 | Author: Frank Kuempel | License: GNU GPLv3 | Classical Guitar Studio with Multi-Sample Engine & G8 Notation -->
 <!DOCTYPE html>
 <html lang="de" data-skin="palisander">
 <head>
@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Slash Studio" />
   <meta name="theme-color" content="#261a12" />
-  <title>Guitar Slash Studio v1.1 – Klassische Konzertgitarre &amp; Slash Chords</title>
+  <title>Guitar Slash Studio v2.0 – Klassische Konzertgitarre, G8-Notenschrift &amp; Slash Chords</title>
   <style>
     /* =========================================================================
        1. DESIGN-TOKENS & PRESET-SKINS
@@ -1035,6 +1035,76 @@
       gap: 5px;
     }
 
+    /* KLASSISCHE GITARRENNOTATION (G8) & TAB 4 NOTEN-ANALYZER */
+    .notation-card-box {
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .notation-card-box.hidden,
+    .sketch-notation-mini.hidden {
+      display: none !important;
+    }
+
+    .notation-box-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.69rem;
+      color: var(--ivory-muted);
+    }
+
+    .sketch-notation-mini {
+      width: 100%;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 8px;
+      padding: 2px 4px;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .notation-editor-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.05fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .notation-editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .interactive-staff-card {
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .staff-step-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+
+    .staff-step-hit:hover {
+      fill: rgba(217, 155, 56, 0.14);
+    }
+
     .sketch-strip {
       display: flex;
       gap: 10px;
@@ -1458,7 +1528,7 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">Guitar Slash Studio <span id="appVersionBadge" style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v1.1</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
+            <h1 class="brand-title">Guitar Slash Studio <span id="appVersionBadge" style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v2.0</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
             <p class="brand-sub" data-i18n="brandSub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse</p>
           </div>
         </div>
@@ -1509,6 +1579,11 @@
           <!-- 4. Vorzeichen-Umschalter (# / b) -->
           <button id="btnAccidentalMode" type="button" data-action="toggle-accidentals" title="Vorzeichen zwischen Kreuzen (♯) und Bs (♭) wechseln">
             <span id="accidentalLabel">Vorzeichen: ♯</span>
+          </button>
+
+          <!-- 4b. Globaler Notenschrift-Umschalter (G8) -->
+          <button id="btnToggleNotation" type="button" class="btn-active-pill" data-action="toggle-notation" title="Klassische Gitarren-Notenschrift (G8) global ein- oder ausblenden">
+            <span id="notationToggleLabel">🎼 Noten: EIN</span>
           </button>
 
           <!-- 5. Zoom-Steuerung -->
@@ -1767,6 +1842,10 @@
             <span>🎼</span>
             <span data-i18n="tabAxis">3. 3-Ebenen-Bass-Achse</span>
           </button>
+          <button id="tabBtnNotation" type="button" class="tab-btn" data-action="switch-tab" data-payload="notation">
+            <span>𝄞</span>
+            <span data-i18n="tabNotation">4. Noten → Akkord</span>
+          </button>
         </div>
 
         <div class="center-chord-banner">
@@ -1925,6 +2004,9 @@
             </div>
             <div id="lageDots" class="lage-dots"></div>
 
+            <!-- Klassische Gitarren-Notenschrift (G8) der gewählten Lage -->
+            <div id="inspectedNotationBox" class="notation-card-box" aria-label="Gitarren-Notenschrift G8"></div>
+
             <!-- TAB & p-i-m-a Details der gewählten Lage -->
             <div id="inspectedVoicingDetails" style="font-family:var(--font-mono); font-size:0.73rem; background:var(--bg-wood-card); border:1px solid var(--border-wood); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:3px;"></div>
 
@@ -1973,6 +2055,9 @@
           <!-- RECHTS: ERKANNTES ERGEBNIS & ALTERNATIVE SLASH-TREFFER -->
           <div style="display:flex; flex-direction:column; gap:10px;">
             <div id="editorPrimaryAnalysis" style="background:var(--bg-panel-sub); border:1px solid var(--border-wood); border-radius:14px; padding:12px;"></div>
+
+            <!-- Live-Notenbild (G8) des gegriffenen Akkords -->
+            <div id="editorNotationBox" class="notation-card-box" aria-label="Live-Notenbild G8"></div>
 
             <div style="background:var(--bg-panel-sub); border:1px solid var(--border-wood); border-radius:14px; padding:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -2054,6 +2139,65 @@
       </section>
 
       <!-- =====================================================================
+           TAB 4: INTERAKTIVER NOTEN-EDITOR & NOTEN → AKKORD-ANALYZER (G8)
+           ===================================================================== -->
+      <section id="viewNotation" class="card hidden">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div>
+            <h2 class="section-title">
+              <span data-i18n="notationTabTitle">🎼 Interaktiver Noten-Editor &amp; Noten → Akkord-Analyzer (G8)</span>
+              <button type="button" class="help-link-btn" data-action="open-context-help" data-payload="sec-notation" data-i18n="helpPill" title="Hilfe zur Notenschrift &amp; Noten-Analyzer">? Hilfe</button>
+            </h2>
+            <p class="section-sub" data-i18n="notationTabSub">Tippe auf Linien oder Zwischenräume im oktavierenden Gitarren-Violinschlüssel (G8, klingend E2–G#5), um Töne zu setzen und Akkorde samt Gitarren-Griffbildern live zu erkennen.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button id="btnNotAccNat" type="button" class="btn-active-pill" data-action="set-notation-acc" data-payload="natural" data-i18n="btnAccNat">♮ Auflösen</button>
+            <button id="btnNotAccSharp" type="button" data-action="set-notation-acc" data-payload="sharp" data-i18n="btnAccSharp">♯ Kreuz</button>
+            <button id="btnNotAccFlat" type="button" data-action="set-notation-acc" data-payload="flat" data-i18n="btnAccFlat">♭ B</button>
+            <button type="button" data-action="notation-clear" data-i18n="btnNotationClear">Noten leeren</button>
+            <button type="button" class="btn-brass" data-action="notation-play-chord" data-i18n="btnChordStrum">🎸 Chord (Strum)</button>
+            <button type="button" class="btn-teal" data-action="notation-play-arp" data-i18n="btnArpPima">🎶 Arpeggio (p-i-m-a)</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; padding:6px 10px; border-radius:10px; background:var(--bg-panel-sub); border:1px solid var(--border-wood);">
+          <span style="font-size:0.74rem; font-weight:700; color:var(--brass-bright);" data-i18n="notationExamplesLabel">Schnell-Beispiele:</span>
+          <button type="button" style="padding:3px 9px; font-size:0.74rem;" data-action="notation-load-example" data-payload="E/G">E/G</button>
+          <button type="button" style="padding:3px 9px; font-size:0.74rem;" data-action="notation-load-example" data-payload="E/G#">E/G#</button>
+          <button type="button" style="padding:3px 9px; font-size:0.74rem;" data-action="notation-load-example" data-payload="Am/G">Am/G</button>
+          <button type="button" style="padding:3px 9px; font-size:0.74rem;" data-action="notation-load-example" data-payload="Fmaj7/C">Fmaj7/C</button>
+          <button type="button" style="padding:3px 9px; font-size:0.74rem;" data-action="notation-load-example" data-payload="D7/F#">D7/F#</button>
+          <span id="notationHoverInfo" style="margin-left:auto; font-family:var(--font-mono); font-size:0.73rem; color:var(--teal-accent);"></span>
+        </div>
+
+        <div class="notation-editor-grid">
+          <!-- LINKS: INTERAKTIVES G8-NOTENSYSTEM -->
+          <div class="interactive-staff-card">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.73rem; color:var(--ivory-muted);">
+              <span data-i18n="notationStaffHint">Klick auf Linie / Zwischenraum = Note setzen oder entfernen</span>
+              <span style="font-family:var(--font-mono); color:var(--brass-bright);">G8 · E2 – G#5</span>
+            </div>
+            <div id="interactiveStaffContainer" style="width:100%; display:flex; justify-content:center;"></div>
+          </div>
+
+          <!-- RECHTS: ECHTZEIT-ANALYSE, TREFFER & GITARREN-VOICING -->
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div id="notationPrimaryAnalysis" style="background:var(--bg-panel-sub); border:1px solid var(--border-wood); border-radius:14px; padding:12px;"></div>
+
+            <div id="notationGuitarVoicingBox" style="background:var(--bg-panel-sub); border:1px solid var(--border-wood); border-radius:14px; padding:12px;"></div>
+
+            <div style="background:var(--bg-panel-sub); border:1px solid var(--border-wood); border-radius:14px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-size:0.86rem; color:var(--brass-bright);" data-i18n="editorMatchesTitle">Erkannte Akkorde &amp; Slash-Interpretationen</strong>
+                <span style="font-size:0.72rem; color:var(--ivory-muted);" data-i18n="editorMatchesHint">Klick = Übernehmen &amp; Anhören</span>
+              </div>
+              <div id="notationMatchesList" class="editor-hit-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
            SKETCH-LEISTE (PROGRESSION DOCK) & MIDI EXPORT
            ===================================================================== -->
       <section class="card sketch-dock">
@@ -2120,9 +2264,10 @@
           <button type="button" data-action="open-context-help" data-payload="sec-stage-bg" data-i18n="toc4">4. Bühnen &amp; Komponisten</button>
           <button type="button" data-action="open-context-help" data-payload="sec-editor" data-i18n="toc5">5. Chord Editor</button>
           <button type="button" data-action="open-context-help" data-payload="sec-axis" data-i18n="toc6">6. 3-Ebenen-Bass-Achse</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-sketch" data-i18n="toc7">7. Sketch &amp; MIDI</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-diag" data-i18n="toc8">8. Analyse &amp; WAV</button>
-          <button type="button" data-action="open-context-help" data-payload="sec-credits-security" data-i18n="toc9">9. Sicherheit &amp; Lizenzen</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-notation" data-i18n="tocNotation">7. Notenschrift (G8)</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-sketch" data-i18n="toc7">8. Sketch &amp; MIDI</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-diag" data-i18n="toc8">9. Analyse &amp; WAV</button>
+          <button type="button" data-action="open-context-help" data-payload="sec-credits-security" data-i18n="toc9">10. Sicherheit &amp; Lizenzen</button>
         </nav>
 
         <div id="manualCardsGrid" class="manual-grid">
@@ -2184,6 +2329,15 @@
             </ul>
           </article>
 
+          <article id="sec-notation" class="manual-card">
+            <h4>Klassische Gitarren-Notenschrift (G8) &amp; Tab 4 Noten → Akkord</h4>
+            <ul>
+              <li><strong>Globaler Schalter „🎼 Noten: EIN / AUS“:</strong> Direkt in der Kopfzeile blendest du die klassische Gitarren-Notenschrift (oktavierender Violinschlüssel <code>G8</code>, 1 Oktave höher notiert als klingend) im Lagen-Inspektor (Tab 1), im Griffbrett Chord Editor (Tab 2) und in der Sketch-Leiste ein oder aus (persistiert in <code>localStorage</code>).</li>
+              <li><strong>Präziser G8-Notensatz:</strong> Automatische obere und untere Hilfslinien (bis zur tiefen E6-Saite), Basston-Hervorhebung in Messing-Gold, Sekunden-Cluster-Versatz und kollisionsfreie Vorzeichen (<code>♯ / ♭</code>) mit schnellem RAM-Cache.</li>
+              <li><strong>Tab 4 – Interaktiver Noten-Editor (G8):</strong> Tippe auf Linien oder Zwischenräume (klingend <code>E2–G#5</code>) mit wählbarem Vorzeichen (<code>♮ / ♯ / ♭</code>) oder lade Schnell-Beispiele (<code>E/G</code>, <code>E/G#</code>, <code>Am/G</code>, <code>Fmaj7/C</code>, <code>D7/F#</code>). Die Engine erkennt sofort Akkordsymbol, Slash-Bass und spielbare Gitarren-Voicings inkl. <code>p-i-m-a</code>-Fingering.</li>
+            </ul>
+          </article>
+
           <article id="sec-sketch" class="manual-card">
             <h4>7. Sketch-Leiste, Lokaler Speicher &amp; MIDI-/MusicXML-/JSON-Import/Export</h4>
             <ul>
@@ -2217,10 +2371,10 @@
 
     <footer class="app-footer">
       <div class="container footer-inner">
-        <span>Guitar Slash Studio v1.1 von Frank Kuempel (GNU GPLv3) • Samples: Gisbert Keller (CC BY 4.0) • Klassische Konzertgitarre (Bass E6/A5/D4 = p · Diskant G3 = i, B2 = m, e1 = a)</span>
+        <span>Guitar Slash Studio v2.0 von Frank Kuempel (GNU GPLv3) • Samples: Gisbert Keller (CC BY 4.0) • Klassische Konzertgitarre (Bass E6/A5/D4 = p · Diskant G3 = i, B2 = m, e1 = a)</span>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="btnFooterCredits" type="button" style="padding:3px 9px; min-height:26px; font-size:0.74rem;" data-action="open-credits-modal" title="Credits, Sample-Nachweise &amp; offizieller GNU-GPLv3-Lizenztext">⚖️ Credits &amp; Lic.</button>
-          <span style="font-family:var(--font-mono);">v1.1 · 2026-12-15</span>
+          <span style="font-family:var(--font-mono);">v2.0 · 2026-12-15</span>
         </div>
       </div>
     </footer>
@@ -2390,7 +2544,7 @@
     <div class="credits-modal">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:10px;">
         <div>
-          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio v1.1</h2>
+          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio v2.0</h2>
           <p style="margin:3px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);" data-i18n="creditsSub">Urheber, Audio-Sample-Nachweise, Web-Standards &amp; offizieller GNU-GPLv3-Lizenztext</p>
         </div>
         <button id="btnCloseCreditsModal" type="button" class="btn-brass" style="padding:5px 11px; font-size:0.76rem;" data-action="close-credits-modal" data-i18n="btnClose" aria-label="Credits-Dialog schließen">✕ Schließen</button>
@@ -3128,7 +3282,16 @@ Public License instead of this License.  But first, please read
           tapChord: 'Tippen: Chord', tapArp: 'Tippen: Arpeggio',
           accSharp: 'Vorzeichen: ♯', accFlat: 'Vorzeichen: ♭',
           btnStop: 'Stopp', btnStopIcon: '■ Stopp', btnHelp: 'Hilfe', btnCredits: 'Credits & Lic.', helpPill: '? Hilfe',
-          tabSpider: '1. Spinnennetz & Lagen', tabEditor: '2. Griffbrett Chord Editor', tabAxis: '3. 3-Ebenen-Bass-Achse',
+          tabSpider: '1. Spinnennetz & Lagen', tabEditor: '2. Griffbrett Chord Editor', tabAxis: '3. 3-Ebenen-Bass-Achse', tabNotation: '4. Noten → Akkord',
+          notationOn: '🎼 Noten: EIN', notationOff: '🎼 Noten: AUS', notationLabelG8: 'Gitarren-Notenschrift (G8)',
+          notationTabTitle: '🎼 Interaktiver Noten-Editor & Noten → Akkord-Analyzer (G8)',
+          notationTabSub: 'Tippe auf Linien oder Zwischenräume im oktavierenden Gitarren-Violinschlüssel (G8, klingend E2–G#5), um Töne zu setzen und Akkorde samt Gitarren-Griffbildern live zu erkennen.',
+          btnAccNat: '♮ Auflösen', btnAccSharp: '♯ Kreuz', btnAccFlat: '♭ B', btnNotationClear: 'Noten leeren',
+          notationExamplesLabel: 'Schnell-Beispiele:', notationStaffHint: 'Klick auf Linie / Zwischenraum = Note setzen oder entfernen',
+          notationEmpty: 'Noch keine Noten gesetzt. Tippe links auf das Notensystem oder wähle ein Schnell-Beispiel.',
+          notationDetectedTitle: 'Aus Noten erkannter Akkord', btnOpenInEditorShort: '🎸 Chord Editor',
+          notationVoicingHint: 'Setze mindestens 2–3 Töne, um ein spielbares Gitarren-Griffbild zu berechnen.',
+          notationPlayableVoicing: 'Spielbares Gitarren-Voicing', tocNotation: 'Notenschrift (G8)',
           centerChordLabel: 'Center Chord:', btnSet: 'Setzen', btnListen: '▶ Anhören',
           spiderTitle: 'Harmonisches Akkord-Spinnennetz',
           spiderSub: 'Kurzer Tipp auf einen Knoten = gewählter Modus (Chord/Arpeggio) & Lagen-Inspektor • Gedrückthalten = Gegen-Modus.',
@@ -3206,7 +3369,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Ein-/Ausklappen',
           toc1: '1. Kopfzeile & Gesten', toc2: '2. Audio-Engine & Hall', toc3: '3. 2D/3D-Spinnennetz', toc4: '4. Bühnen & Komponisten',
           toc5: '5. Chord Editor', toc6: '6. 3-Ebenen-Bass-Achse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sicherheit & Lizenzen',
-          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v1.1',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v2.0',
           creditsSub: 'Urheber, Audio-Sample-Nachweise, Web-Standards & offizieller GNU-GPLv3-Lizenztext',
           btnClose: '✕ Schließen',
           credAppTitle: '🎼 App-Konzept, Musiktheorie-Engine & Entwicklung',
@@ -3234,7 +3397,16 @@ Public License instead of this License.  But first, please read
           tapChord: 'Tap: Chord', tapArp: 'Tap: Arpeggio',
           accSharp: 'Accidentals: ♯', accFlat: 'Accidentals: ♭',
           btnStop: 'Stop', btnStopIcon: '■ Stop', btnHelp: 'Help', btnCredits: 'Credits & Lic.', helpPill: '? Help',
-          tabSpider: '1. Spider Web & Voicings', tabEditor: '2. Fretboard Chord Editor', tabAxis: '3. 3-Layer Bass Axis',
+          tabSpider: '1. Spider Web & Voicings', tabEditor: '2. Fretboard Chord Editor', tabAxis: '3. 3-Layer Bass Axis', tabNotation: '4. Notes → Chord',
+          notationOn: '🎼 Notation: ON', notationOff: '🎼 Notation: OFF', notationLabelG8: 'Classical Guitar Notation (G8)',
+          notationTabTitle: '🎼 Interactive Staff Editor & Notes → Chord Analyzer (G8)',
+          notationTabSub: 'Tap lines or spaces on the octaving classical guitar treble staff (G8, sounding E2–G#5) to enter notes and detect chords with playable guitar voicings live.',
+          btnAccNat: '♮ Natural', btnAccSharp: '♯ Sharp', btnAccFlat: '♭ Flat', btnNotationClear: 'Clear Notes',
+          notationExamplesLabel: 'Quick Examples:', notationStaffHint: 'Click a line or space to add or remove a note',
+          notationEmpty: 'No notes placed yet. Tap the staff on the left or choose a quick example.',
+          notationDetectedTitle: 'Chord Detected from Notes', btnOpenInEditorShort: '🎸 Chord Editor',
+          notationVoicingHint: 'Place at least 2–3 notes to calculate a playable guitar fretboard voicing.',
+          notationPlayableVoicing: 'Playable Guitar Voicing', tocNotation: 'Notation (G8)',
           centerChordLabel: 'Center Chord:', btnSet: 'Set', btnListen: '▶ Listen',
           spiderTitle: 'Harmonic Chord Spider Web',
           spiderSub: 'Short tap on a node = selected mode (Chord/Arpeggio) & Voicing Inspector • Long-press = opposite mode.',
@@ -3312,7 +3484,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Expand / Collapse',
           toc1: '1. Header & Gestures', toc2: '2. Audio Engine & Reverb', toc3: '3. 2D/3D Spider Web', toc4: '4. Stages & Composers',
           toc5: '5. Chord Editor', toc6: '6. 3-Layer Bass Axis', toc7: '7. Sketch & MIDI', toc8: '8. Analysis & WAV', toc9: '9. Security & Licenses',
-          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v1.1',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v2.0',
           creditsSub: 'Authors, Audio Sample Attributions, Web Standards & Official GNU GPLv3 License Text',
           btnClose: '✕ Close',
           credAppTitle: '🎼 App Concept, Music Theory Engine & Development',
@@ -3340,7 +3512,16 @@ Public License instead of this License.  But first, please read
           tapChord: 'Toque: Acorde', tapArp: 'Toque: Arpegio',
           accSharp: 'Alteraciones: ♯', accFlat: 'Alteraciones: ♭',
           btnStop: 'Parar', btnStopIcon: '■ Parar', btnHelp: 'Ayuda', btnCredits: 'Créditos y Lic.', helpPill: '? Ayuda',
-          tabSpider: '1. Red Armónica y Posiciones', tabEditor: '2. Editor de Diapasón', tabAxis: '3. Eje de Bajo (3 Niveles)',
+          tabSpider: '1. Red Armónica y Posiciones', tabEditor: '2. Editor de Diapasón', tabAxis: '3. Eje de Bajo (3 Niveles)', tabNotation: '4. Notas → Acorde',
+          notationOn: '🎼 Notas: SÍ', notationOff: '🎼 Notas: NO', notationLabelG8: 'Notación de Guitarra (G8)',
+          notationTabTitle: '🎼 Editor Interactivo de Pentagrama y Analizador (G8)',
+          notationTabSub: 'Toca líneas o espacios en la clave de sol octavada (G8, E2–G#5) para introducir notas y detectar acordes y posturas en vivo.',
+          btnAccNat: '♮ Becuadro', btnAccSharp: '♯ Sostenido', btnAccFlat: '♭ Bemol', btnNotationClear: 'Limpiar notas',
+          notationExamplesLabel: 'Ejemplos rápidos:', notationStaffHint: 'Clic en línea / espacio = añadir o quitar nota',
+          notationEmpty: 'Aún no hay notas. Toca el pentagrama a la izquierda o elige un ejemplo.',
+          notationDetectedTitle: 'Acorde detectado', btnOpenInEditorShort: '🎸 Editor',
+          notationVoicingHint: 'Coloca al menos 2–3 notas para calcular una postura tocable en la guitarra.',
+          notationPlayableVoicing: 'Postura en Guitarra', tocNotation: 'Notación (G8)',
           centerChordLabel: 'Acorde Central:', btnSet: 'Fijar', btnListen: '▶ Escuchar',
           spiderTitle: 'Red Armónica de Acordes',
           spiderSub: 'Toque corto = modo activo (Acorde/Arpegio) e Inspector • Pulsación larga = modo opuesto.',
@@ -3418,7 +3599,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Mostrar / Ocultar',
           toc1: '1. Cabecera y Gestos', toc2: '2. Motor de Audio', toc3: '3. Red 2D/3D', toc4: '4. Escenarios y Compositores',
           toc5: '5. Editor de Acordes', toc6: '6. Eje de Bajo', toc7: '7. Sketch y MIDI', toc8: '8. Análisis y WAV', toc9: '9. Seguridad y Licencias',
-          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio v1.1',
+          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio v2.0',
           creditsSub: 'Autores, muestras de audio, estándares web y texto oficial de GNU GPLv3',
           btnClose: '✕ Cerrar',
           credAppTitle: '🎼 Concepto, Motor Armónico y Desarrollo',
@@ -3446,7 +3627,16 @@ Public License instead of this License.  But first, please read
           tapChord: 'Tocco: Accordo', tapArp: 'Tocco: Arpeggio',
           accSharp: 'Alterazioni: ♯', accFlat: 'Alterazioni: ♭',
           btnStop: 'Stop', btnStopIcon: '■ Stop', btnHelp: 'Guida', btnCredits: 'Crediti e Lic.', helpPill: '? Guida',
-          tabSpider: '1. Rete Armonica e Posizioni', tabEditor: '2. Editor Tastiera', tabAxis: '3. Asse del Basso (3 Livelli)',
+          tabSpider: '1. Rete Armonica e Posizioni', tabEditor: '2. Editor Tastiera', tabAxis: '3. Asse del Basso (3 Livelli)', tabNotation: '4. Note → Accordo',
+          notationOn: '🎼 Note: ON', notationOff: '🎼 Note: OFF', notationLabelG8: 'Notazione Chitarra (G8)',
+          notationTabTitle: '🎼 Editor Pentagramma Interattivo & Analizzatore (G8)',
+          notationTabSub: 'Tocca righe o spazi nella chiave di violino ottavata (G8, E2–G#5) per inserire note e rilevare accordi e diteggiature dal vivo.',
+          btnAccNat: '♮ Bequadro', btnAccSharp: '♯ Diesis', btnAccFlat: '♭ Bemolle', btnNotationClear: 'Cancella note',
+          notationExamplesLabel: 'Esempi rapidi:', notationStaffHint: 'Clic su riga / spazio = inserisci o rimuovi nota',
+          notationEmpty: 'Nessuna nota inserita. Tocca il pentagramma a sinistra o scegli un esempio.',
+          notationDetectedTitle: 'Accordo rilevato dalle note', btnOpenInEditorShort: '🎸 Editor',
+          notationVoicingHint: 'Inserisci almeno 2–3 note per calcolare una posizione suonabile sulla chitarra.',
+          notationPlayableVoicing: 'Posizione sulla Chitarra', tocNotation: 'Notazione (G8)',
           centerChordLabel: 'Accordo Centrale:', btnSet: 'Imposta', btnListen: '▶ Ascolta',
           spiderTitle: 'Rete Armonica degli Accordi',
           spiderSub: 'Tocco breve = modalità attiva (Accordo/Arpeggio) e Ispettore • Pressione lunga = modalità opposta.',
@@ -3524,7 +3714,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Espandi / Riduci',
           toc1: '1. Intestazione e Gesti', toc2: '2. Motore Audio', toc3: '3. Rete 2D/3D', toc4: '4. Palchi e Compositori',
           toc5: '5. Editor Accordi', toc6: '6. Asse del Basso', toc7: '7. Sketch e MIDI', toc8: '8. Analisi e WAV', toc9: '9. Sicurezza e Licenze',
-          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio v1.1',
+          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio v2.0',
           creditsSub: 'Autori, campioni audio, standard web e testo ufficiale GNU GPLv3',
           btnClose: '✕ Chiudi',
           credAppTitle: '🎼 Concept, Motore Armonico e Sviluppo',
@@ -3552,7 +3742,16 @@ Public License instead of this License.  But first, please read
           tapChord: 'Toque: Acorde', tapArp: 'Toque: Arpejo',
           accSharp: 'Acidentes: ♯', accFlat: 'Acidentes: ♭',
           btnStop: 'Parar', btnStopIcon: '■ Parar', btnHelp: 'Ajuda', btnCredits: 'Créditos e Lic.', helpPill: '? Ajuda',
-          tabSpider: '1. Rede Harmônica e Posições', tabEditor: '2. Editor de Braço', tabAxis: '3. Eixo de Baixo (3 Níveis)',
+          tabSpider: '1. Rede Harmônica e Posições', tabEditor: '2. Editor de Braço', tabAxis: '3. Eixo de Baixo (3 Níveis)', tabNotation: '4. Notas → Acorde',
+          notationOn: '🎼 Notas: SIM', notationOff: '🎼 Notas: NÃO', notationLabelG8: 'Notação de Violão (G8)',
+          notationTabTitle: '🎼 Editor Interativo de Partitura e Analisador (G8)',
+          notationTabSub: 'Toque linhas ou espaços na clave de sol oitavada (G8, E2–G#5) para inserir notas e detectar acordes e posições ao vivo.',
+          btnAccNat: '♮ Bequadro', btnAccSharp: '♯ Sustenido', btnAccFlat: '♭ Bemol', btnNotationClear: 'Limpar notas',
+          notationExamplesLabel: 'Exemplos rápidos:', notationStaffHint: 'Clique na linha / espaço = adicionar ou remover nota',
+          notationEmpty: 'Nenhuma nota inserida ainda. Toque na pauta à esquerda ou escolha um exemplo.',
+          notationDetectedTitle: 'Acorde detectado das notas', btnOpenInEditorShort: '🎸 Editor',
+          notationVoicingHint: 'Insira pelo menos 2–3 notas para calcular uma posição tocável no violão.',
+          notationPlayableVoicing: 'Posição no Violão', tocNotation: 'Notação (G8)',
           centerChordLabel: 'Acorde Central:', btnSet: 'Definir', btnListen: '▶ Ouvir',
           spiderTitle: 'Rede Harmônica de Acordes',
           spiderSub: 'Toque curto = modo ativo (Acorde/Arpejo) e Inspetor • Pressão longa = modo oposto.',
@@ -3630,7 +3829,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Expandir / Recolher',
           toc1: '1. Cabeçalho e Gestos', toc2: '2. Motor de Áudio', toc3: '3. Rede 2D/3D', toc4: '4. Palcos e Compositores',
           toc5: '5. Editor de Acordes', toc6: '6. Eixo de Baixo', toc7: '7. Sketch e MIDI', toc8: '8. Análise e WAV', toc9: '9. Segurança e Licenças',
-          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio v1.1',
+          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio v2.0',
           creditsSub: 'Autores, amostras de áudio, padrões web e texto oficial da GNU GPLv3',
           btnClose: '✕ Fechar',
           credAppTitle: '🎼 Conceito, Motor Harmônico e Desenvolvimento',
@@ -3658,7 +3857,16 @@ Public License instead of this License.  But first, please read
           tapChord: 'Clic : Accord', tapArp: 'Clic : Arpège',
           accSharp: 'Altérations : ♯', accFlat: 'Altérations : ♭',
           btnStop: 'Stop', btnStopIcon: '■ Stop', btnHelp: 'Aide', btnCredits: 'Crédits & Lic.', helpPill: '? Aide',
-          tabSpider: '1. Toile Harmonique & Positions', tabEditor: '2. Éditeur de Manche', tabAxis: '3. Axe de Basse (3 Niveaux)',
+          tabSpider: '1. Toile Harmonique & Positions', tabEditor: '2. Éditeur de Manche', tabAxis: '3. Axe de Basse (3 Niveaux)', tabNotation: '4. Notes → Accord',
+          notationOn: '🎼 Notes : OUI', notationOff: '🎼 Notes : NON', notationLabelG8: 'Notation Guitare (G8)',
+          notationTabTitle: '🎼 Éditeur de Portée Interactif & Analyseur (G8)',
+          notationTabSub: 'Touchez les lignes ou interlignes de la clé de sol octaviée (G8, E2–G#5) pour placer des notes et détecter accords et positions en direct.',
+          btnAccNat: '♮ Bécarre', btnAccSharp: '♯ Dièse', btnAccFlat: '♭ Bémol', btnNotationClear: 'Effacer notes',
+          notationExamplesLabel: 'Exemples rapides :', notationStaffHint: 'Clic sur ligne / interligne = ajouter ou retirer une note',
+          notationEmpty: 'Aucune note placée. Touchez la portée à gauche ou choisissez un exemple.',
+          notationDetectedTitle: 'Accord détecté des notes', btnOpenInEditorShort: '🎸 Éditeur',
+          notationVoicingHint: 'Placez au moins 2–3 notes pour calculer une position jouable à la guitare.',
+          notationPlayableVoicing: 'Position à la Guitare', tocNotation: 'Notation (G8)',
           centerChordLabel: 'Accord Central :', btnSet: 'Appliquer', btnListen: '▶ Écouter',
           spiderTitle: 'Toile Harmonique d’Accords',
           spiderSub: 'Clic court = mode actif (Accord/Arpège) & Inspecteur • Appui long = mode opposé.',
@@ -3736,7 +3944,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Déplier / Replier',
           toc1: '1. En-tête & Gestes', toc2: '2. Moteur Audio', toc3: '3. Toile 2D/3D', toc4: '4. Scènes & Compositeurs',
           toc5: '5. Éditeur d’Accords', toc6: '6. Axe de Basse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sécurité & Licences',
-          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio v1.1',
+          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio v2.0',
           creditsSub: 'Auteurs, échantillons audio, standards web & texte officiel GNU GPLv3',
           btnClose: '✕ Fermer',
           credAppTitle: '🎼 Concept, Moteur Harmonique & Développement',
@@ -3794,6 +4002,11 @@ Public License instead of this License.  But first, please read
             ['Horizontal & Vertical Navigation:', 'Swipe horizontally across the chord lanes (or use the sequence play buttons). Scroll vertically inside any tile (or tap ▲ / ▼) to switch that tile’s individual fretboard voicing.'],
             ['Flexible Mini-Fretboard Toggles:', 'Show or hide mini-fretboards per individual tile (🎸▾ / 🎸▸), per layer (Layer a / b / c), or globally (🎸 Fretboards On/Off). Compact tiles keep TAB/p-i-m-a info and remain fully playable.']
           ]],
+          'sec-notation': ['Classical Guitar Notation (G8) & Tab 4 Notes → Chord Analyzer', [
+            ['Global “🎼 Notation: ON / OFF” Toggle:', 'Show or hide classical octaving treble clef notation (G8, written one octave above sounding pitch) across Tab 1 Voicing Inspector, Tab 2 Chord Editor, and Sketch Bar (persisted in localStorage).'],
+            ['Music Engraving Precision:', 'Automatic upper & lower ledger lines down to low E6, brass bass-note highlight, second-interval cluster offsets, collision-free accidentals (♯/♭), and fast session RAM cache.'],
+            ['Tab 4 Interactive Staff Editor:', 'Click staff lines or spaces (sounding E2–G#5) with natural/sharp/flat tools or load quick examples (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) to detect chords and playable guitar voicings with p-i-m-a fingering live.']
+          ]],
           'sec-sketch': ['7. Sketch Bar, Local Storage & MIDI / MusicXML / JSON I/O', [
             ['Custom Progressions (up to 12 Bars):', 'Use + to add chords from the Spider Web, Chord Editor, or 3-Layer Bass Axis into your Sketch Bar — each bar remembers its own chosen fretboard voicing.'],
             ['Local Sketch Storage & Live BPM:', 'Save up to 30 sketches locally in your browser (💾 Save, including name, BPM & individual voicings), reload them anytime via 📂 Load, or delete via 🗑️. Tempo (40–180 BPM) adjusts live while the Sketch Loop is running without stopping playback.'],
@@ -3845,6 +4058,11 @@ Public License instead of this License.  But first, please read
             ['3 Niveles Musicales:', 'El Nivel a mueve el bajo cromáticamente de -11 ST a +11 ST; el Nivel b ofrece cadencias y conducción de voces; el Nivel c mantiene un bajo pedal fijo bajo armonías cambiantes.'],
             ['Navegación Horizontal y Vertical:', 'Desliza horizontalmente por las filas (o reproduce secuencias). Dentro de cada ficha puedes desplazarte verticalmente (o pulsar ▲ / ▼) para cambiar únicamente su propia posición.'],
             ['Interruptores de Mini-Diapasones:', 'Muestra u oculta los diapasones por ficha individual (🎸▾ / 🎸▸), por nivel (Nivel a / b / c) o globalmente (🎸 Diapasones sí/no). En modo compacto siguen visibles TAB/p-i-m-a y el sonido sigue activo.']
+          ]],
+          'sec-notation': ['Notación Clásica de Guitarra (G8) y Pestaña 4 Notas → Acorde', [
+            ['Interruptor global «🎼 Notas: SÍ / NO»:', 'Muestra u oculta la notación en clave de sol octavada (G8) en el Inspector (Pestaña 1), Editor de Diapasón (Pestaña 2) y barra Sketch (guardado en localStorage).'],
+            ['Grabado Musical Preciso:', 'Líneas adicionales automáticas hasta la 6ª cuerda, bajo destacado en dorado, desplazamiento de segundas y alteraciones sin colisión con caché RAM.'],
+            ['Pestaña 4 – Editor de Pentagrama:', 'Toca líneas o espacios (E2–G#5) con ♮/♯/♭ o ejemplos rápidos (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) para detectar acordes y posturas en guitarra con p-i-m-a.']
           ]],
           'sec-sketch': ['7. Barra Sketch, Almacenamiento Local e Import/Export MIDI, MusicXML y JSON', [
             ['Progresiones Propias (hasta 12 Compases):', 'Añade acordes con + desde la Red, el Editor o el Eje de Bajo; cada compás recuerda su propia posición en el diapasón.'],
@@ -3898,6 +4116,11 @@ Public License instead of this License.  But first, please read
             ['Navigazione Orizzontale e Verticale:', 'Scorri orizzontalmente le corsie (o riproduci le sequenze). In ogni scheda puoi scorrere verticalmente (o premere ▲ / ▼) per cambiare solo la sua posizione sulla tastiera.'],
             ['Interruttori Mini-Tastiere:', 'Mostra o nascondi le mini-tastiere per singola scheda (🎸▾ / 🎸▸), per livello (Livello a / b / c) o globalmente (🎸 Tastiere on/off), mantenendo TAB/p-i-m-a e ascolto sempre attivi.']
           ]],
+          'sec-notation': ['Notazione Chitarra Classica (G8) & Scheda 4 Note → Accordo', [
+            ['Interruttore globale «🎼 Note: ON / OFF»:', 'Mostra o nasconde la notazione in chiave di violino ottavata (G8) nell’Ispettore (Scheda 1), Editor Tastiera (Scheda 2) e barra Sketch (salvato in localStorage).'],
+            ['Precisione Tipografica:', 'Tagli addizionali automatici fino al Mi basso, basso evidenziato in ottone, offset per seconde e alterazioni senza sovrapposizioni con cache RAM.'],
+            ['Scheda 4 – Editor Pentagramma:', 'Tocca righe o spazi (E2–G#5) con ♮/♯/♭ o esempi rapidi (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) per rilevare accordi e posizioni su chitarra con p-i-m-a.']
+          ]],
           'sec-sketch': ['7. Barra Sketch, Archivio Locale ed Export/Import MIDI, MusicXML e JSON', [
             ['Progressioni fino a 12 Misure:', 'Aggiungi accordi con + dalla Rete, dall’Editor o dall’Asse del Basso; ogni misura ricorda la propria posizione scelta.'],
             ['Archivio Locale e BPM dal Vivo:', 'Salva fino a 30 sketch nel browser (💾 Salva, con nome, BPM e posizioni), ricaricali con 📂 Carica o eliminali con 🗑️. Il tempo (40–180 BPM) si aggiorna dal vivo durante il loop senza interrompere la riproduzione.'],
@@ -3950,6 +4173,11 @@ Public License instead of this License.  But first, please read
             ['Navegação Horizontal e Vertical:', 'Deslize horizontalmente pelas faixas (ou reproduza sequências). Dentro de cada cartão role verticalmente (ou toque ▲ / ▼) para alternar apenas sua própria posição no braço.'],
             ['Interruptores de Mini-Diagramas:', 'Mostre ou oculte diagramas por cartão individual (🎸▾ / 🎸▸), por nível (Nível a / b / c) ou globalmente (🎸 Diagramas sim/não), mantendo TAB/p-i-m-a e reprodução sempre ativos.']
           ]],
+          'sec-notation': ['Notação Clássica de Violão (G8) e Aba 4 Notas → Acorde', [
+            ['Interruptor global «🎼 Notas: SIM / NÃO»:', 'Mostra ou oculta a notação em clave de sol oitavada (G8) no Inspetor (Aba 1), Editor de Braço (Aba 2) e barra Sketch (salvo no localStorage).'],
+            ['Precisão de Partitura:', 'Linhas suplementares automáticas até o Mi grave, baixo destacado em dourado, deslocamento de segundas e acidentes sem sobreposição com cache RAM.'],
+            ['Aba 4 – Editor de Partitura:', 'Toque linhas ou espaços (E2–G#5) com ♮/♯/♭ ou exemplos rápidos (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) para detectar acordes e posições no violão com p-i-m-a.']
+          ]],
           'sec-sketch': ['7. Barra Sketch, Armazenamento Local e Export/Import MIDI, MusicXML e JSON', [
             ['Progressões Próprias (até 12 Compassos):', 'Adicione acordes com + a partir da Rede, do Editor ou do Eixo de Baixo; cada compasso guarda sua própria posição no braço.'],
             ['Armazenamento Local e BPM ao Vivo:', 'Salve até 30 sketches localmente (💾 Salvar, com nome, BPM e posições), recarregue com 📂 Carregar ou exclua com 🗑️. O andamento (40–180 BPM) muda ao vivo durante o loop sem interromper a reprodução.'],
@@ -4001,6 +4229,11 @@ Public License instead of this License.  But first, please read
             ['3 Niveaux Musicaux :', 'Le Niveau a déplace la basse chromatiquement de -11 DT à +11 DT ; le Niveau b propose des cadences et conduites des voix ; le Niveau c maintient une pédale fixe sous des harmonies changeantes.'],
             ['Navigation Horizontale & Verticale :', 'Balayez horizontalement les rangées (ou lancez les séquences). Dans chaque carte, faites défiler verticalement (ou cliquez ▲ / ▼) pour changer sa propre position sur le manche.'],
             ['Interrupteurs de Mini-Diagrammes :', 'Affichez ou masquez les diagrammes par carte individuelle (🎸▾ / 🎸▸), par niveau (Niveau a / b / c) ou globalement (🎸 Diagrammes oui/non), tout en gardant TAB/p-i-m-a et écoute actifs.']
+          ]],
+          'sec-notation': ['Notation Guitare Classique (G8) & Onglet 4 Notes → Accord', [
+            ['Interrupteur global « 🎼 Notes : OUI / NON » :', 'Affiche ou masque la notation en clé de sol octaviée (G8) dans l’Inspecteur (Onglet 1), l’Éditeur de Manche (Onglet 2) et la barre Sketch (localStorage).'],
+            ['Gravure Musicale Précise :', 'Lignes supplémentaires automatiques jusqu’au Mi grave, basse surlignée en laiton, décalage des secondes et altérations sans collision avec cache RAM.'],
+            ['Onglet 4 – Éditeur de Portée :', 'Cliquez sur les lignes ou interlignes (E2–G#5) avec ♮/♯/♭ ou des exemples rapides (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) pour détecter accords et positions guitare avec p-i-m-a.']
           ]],
           'sec-sketch': ['7. Barre Sketch, Stockage Local & Import/Export MIDI, MusicXML et JSON', [
             ['Progressions (jusqu’à 12 Mesures) :', 'Ajoutez des accords via + depuis la Toile, l’Éditeur ou l’Axe de Basse ; chaque mesure mémorise sa propre position sur le manche.'],
@@ -4080,7 +4313,7 @@ Public License instead of this License.  But first, please read
           return;
         }
         const chapters = I18N_MANUAL_SUMMARIES[state.lang] || I18N_MANUAL_SUMMARIES.en;
-        const order = ['sec-header', 'sec-sound', 'sec-spider', 'sec-stage-bg', 'sec-editor', 'sec-axis', 'sec-sketch', 'sec-diag', 'sec-credits-security'];
+        const order = ['sec-header', 'sec-sound', 'sec-spider', 'sec-stage-bg', 'sec-editor', 'sec-axis', 'sec-notation', 'sec-sketch', 'sec-diag', 'sec-credits-security'];
         grid.innerHTML = order.map(function (id) {
           const entry = chapters[id] || I18N_MANUAL_SUMMARIES.en[id];
           const title = entry ? entry[0] : id;
@@ -4143,6 +4376,8 @@ Public License instead of this License.  But first, please read
         renderPortraitFretboardEditor();
         renderAllAxisLanes();
         renderSketchDock();
+        if (typeof syncNotationToggleUi === 'function') syncNotationToggleUi();
+        if (typeof renderNotationTab === 'function') renderNotationTab();
         if (typeof renderSavedSketchesSelect === 'function') renderSavedSketchesSelect();
         const nameInp = document.getElementById('sketchNameInput');
         if (nameInp) nameInp.placeholder = t('sketchNamePh');
@@ -4348,6 +4583,9 @@ Public License instead of this License.  But first, please read
         showMiniFretboards: true,
         laneShowFretboards: { a: true, b: true, c: true },
         hiddenFretboards: {},
+        showNotation: true,
+        notationAccTool: 'natural',
+        notationNotes: [],
         sketchBpm: 76,
         tapMode: 'chord',
         soundDrawerOpen: false,
@@ -4373,6 +4611,9 @@ Public License instead of this License.  But first, please read
           layerFDb: 0.0,
           letRing: true
         },
+        showNotation: true,
+        notationAccTool: 'natural',
+        notationNotes: [],
         sketchBpm: 76,
         sketch: [
           { symbol: 'Em', posIdx: 0 },
@@ -6570,6 +6811,474 @@ Public License instead of this License.  But first, please read
         return pts.join(' ');
       }
 
+      /* =========================================================================
+         6b. KLASSISCHE GITARRENNOTATION (G8) + RAM-CACHE & TAB 4 NOTEN-ANALYZER
+         ========================================================================= */
+      const NOTATION_PREF_KEY = 'gss_show_notation_v1';
+      const notationSvgCache = Object.create(null);
+      const LETTER_TO_PC = [0, 2, 4, 5, 7, 9, 11];
+      const LETTER_NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+      const PC_SPELL_SHARP = [
+        [0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [3, 0],
+        [3, 1], [4, 0], [4, 1], [5, 0], [5, 1], [6, 0]
+      ];
+      const PC_SPELL_FLAT = [
+        [0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0],
+        [4, -1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]
+      ];
+
+      function loadSavedNotationPref() {
+        try {
+          const raw = localStorage.getItem(NOTATION_PREF_KEY);
+          if (raw === 'true') state.showNotation = true;
+          else if (raw === 'false') state.showNotation = false;
+        } catch (e) {}
+      }
+
+      function saveNotationPref() {
+        try {
+          localStorage.setItem(NOTATION_PREF_KEY, state.showNotation ? 'true' : 'false');
+        } catch (e) {}
+      }
+
+      function syncNotationToggleUi() {
+        const btn = document.getElementById('btnToggleNotation');
+        const lbl = document.getElementById('notationToggleLabel');
+        if (btn) btn.classList.toggle('btn-active-pill', !!state.showNotation);
+        if (lbl) lbl.textContent = state.showNotation ? t('notationOn') : t('notationOff');
+        const inspBox = document.getElementById('inspectedNotationBox');
+        if (inspBox) inspBox.classList.toggle('hidden', !state.showNotation);
+        const edBox = document.getElementById('editorNotationBox');
+        if (edBox) edBox.classList.toggle('hidden', !state.showNotation);
+        document.querySelectorAll('.sketch-notation-mini').forEach(function (el) {
+          el.classList.toggle('hidden', !state.showNotation);
+        });
+      }
+
+      function midiToStaffNote(soundingMidi, useFlats) {
+        const writtenMidi = Math.round(soundingMidi) + 12;
+        const oct = Math.floor(writtenMidi / 12) - 1;
+        const pc = mod12(writtenMidi);
+        const pair = (useFlats ? PC_SPELL_FLAT : PC_SPELL_SHARP)[pc];
+        const letterIdx = pair[0];
+        const alter = pair[1];
+        const stepIdx = (oct * 7 + letterIdx) - 30; // E4 (untere Notenlinie) = 0
+        return {
+          midi: Math.round(soundingMidi),
+          stepIdx: stepIdx,
+          alter: alter,
+          letterIdx: letterIdx,
+          writtenOct: oct
+        };
+      }
+
+      function staffStepToSoundingMidi(stepIdx, alter) {
+        const absStep = stepIdx + 30;
+        const oct = Math.floor(absStep / 7);
+        const letterIdx = ((absStep % 7) + 7) % 7;
+        const writtenMidi = (oct + 1) * 12 + LETTER_TO_PC[letterIdx] + (alter || 0);
+        return writtenMidi - 12;
+      }
+
+      function staffStepToLabel(stepIdx, alter) {
+        const absStep = stepIdx + 30;
+        const oct = Math.floor(absStep / 7);
+        const letterIdx = ((absStep % 7) + 7) % 7;
+        const acc = alter > 0 ? '♯' : (alter < 0 ? '♭' : '');
+        const soundingOct = oct - 1;
+        return LETTER_NAMES[letterIdx] + acc + soundingOct;
+      }
+
+      function buildChordNotationSvg(voicing, parsedChord, options) {
+        const opts = options || {};
+        const compact = !!opts.compact;
+        const rawNotes = (voicing && Array.isArray(voicing.midiNotes)) ? voicing.midiNotes : (Array.isArray(opts.midiNotes) ? opts.midiNotes : []);
+        const sortedMidi = rawNotes.filter(function (n) { return Number.isFinite(n); }).slice().sort(function (a, b) { return a - b; });
+        const bassMidi = sortedMidi.length > 0 ? sortedMidi[0] : -1;
+        const useFlats = state.accidentalMode === 'flat';
+        const cacheKey = sortedMidi.join(',') + '|' + bassMidi + '|' + (useFlats ? 'b' : '#') + '|' + (compact ? 'c' : 'f');
+        if (Object.prototype.hasOwnProperty.call(notationSvgCache, cacheKey)) {
+          return notationSvgCache[cacheKey];
+        }
+
+        const w = compact ? 148 : 236;
+        const h = compact ? 92 : 126;
+        const lineGap = compact ? 7.2 : 9.4;
+        const halfGap = lineGap / 2;
+        const bottomLineY = compact ? 52 : 69;
+        const staffLeft = compact ? 8 : 12;
+        const staffRight = w - (compact ? 8 : 12);
+        const noteCenterX = compact ? 92 : 142;
+        const rx = compact ? 4.3 : 5.4;
+        const ry = compact ? 3.1 : 3.9;
+        const stepToY = function (st) { return bottomLineY - st * halfGap; };
+
+        let svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:' + w + 'px; height:auto; display:block;" role="img" aria-label="G8 Guitar Notation">';
+
+        for (let ln = 0; ln <= 8; ln += 2) {
+          const ly = stepToY(ln);
+          svg += '<line x1="' + staffLeft + '" y1="' + ly.toFixed(1) + '" x2="' + staffRight + '" y2="' + ly.toFixed(1) + '" stroke="var(--ivory-muted)" stroke-opacity="0.62" stroke-width="0.95"/>';
+        }
+
+        const clefX = compact ? 15 : 22;
+        const clefSize = compact ? 38 : 49;
+        const clefY = bottomLineY + lineGap * 0.45;
+        const oct8Y = bottomLineY + lineGap * 2.15;
+        svg += '<text x="' + clefX + '" y="' + clefY.toFixed(1) + '" fill="var(--ivory-main)" font-size="' + clefSize + '" font-family="serif" style="user-select:none;">𝄞</text>';
+        svg += '<text x="' + (clefX + (compact ? 11 : 14)) + '" y="' + oct8Y.toFixed(1) + '" fill="var(--brass-bright)" font-size="' + (compact ? 9.5 : 11.5) + '" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" style="user-select:none;">8</text>';
+
+        if (sortedMidi.length > 0) {
+          const notes = sortedMidi.map(function (m) {
+            return midiToStaffNote(m, useFlats);
+          }).sort(function (a, b) {
+            return a.stepIdx - b.stepIdx || a.alter - b.alter;
+          });
+
+          let prevShifted = false;
+          for (let i = 0; i < notes.length; i++) {
+            if (i > 0 && notes[i].stepIdx - notes[i - 1].stepIdx <= 1 && !prevShifted) {
+              notes[i].dx = rx * 1.85;
+              prevShifted = true;
+            } else {
+              notes[i].dx = 0;
+              prevShifted = false;
+            }
+          }
+
+          const minStep = notes[0].stepIdx;
+          const maxStep = notes[notes.length - 1].stepIdx;
+          const anyShifted = notes.some(function (n) { return n.dx > 0; });
+          const ledL = noteCenterX - rx * 1.75;
+          const ledR = noteCenterX + (anyShifted ? rx * 3.55 : rx * 1.75);
+
+          for (let ls = -2; ls >= minStep; ls -= 2) {
+            const ly = stepToY(ls);
+            svg += '<line x1="' + ledL.toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + ledR.toFixed(1) + '" y2="' + ly.toFixed(1) + '" stroke="var(--ivory-muted)" stroke-opacity="0.78" stroke-width="1.0"/>';
+          }
+          for (let ls = 10; ls <= maxStep; ls += 2) {
+            const ly = stepToY(ls);
+            svg += '<line x1="' + ledL.toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + ledR.toFixed(1) + '" y2="' + ly.toFixed(1) + '" stroke="var(--ivory-muted)" stroke-opacity="0.78" stroke-width="1.0"/>';
+          }
+
+          const accCols = [];
+          const accStep = compact ? 9.5 : 11.5;
+          for (let i = notes.length - 1; i >= 0; i--) {
+            const n = notes[i];
+            if (!n.alter) continue;
+            let col = 0;
+            while (accCols[col] && accCols[col].some(function (st) { return Math.abs(st - n.stepIdx) <= 3; })) {
+              col++;
+            }
+            if (!accCols[col]) accCols[col] = [];
+            accCols[col].push(n.stepIdx);
+            const ax = noteCenterX - rx * 2.15 - col * accStep;
+            const ay = stepToY(n.stepIdx) + (compact ? 3.5 : 4.2);
+            const isBass = n.midi === bassMidi;
+            const sym = n.alter > 0 ? '♯' : '♭';
+            svg += '<text x="' + ax.toFixed(1) + '" y="' + ay.toFixed(1) + '" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--teal-accent)') + '" font-size="' + (compact ? 11.5 : 14) + '" font-weight="700" text-anchor="middle" style="user-select:none;">' + sym + '</text>';
+          }
+
+          notes.forEach(function (n) {
+            const nx = noteCenterX + n.dx;
+            const ny = stepToY(n.stepIdx);
+            const isBass = n.midi === bassMidi;
+            if (isBass) {
+              svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + (rx + 2.2).toFixed(1) + '" ry="' + (ry + 1.8).toFixed(1) + '" fill="var(--brass-soft)" stroke="var(--brass-main)" stroke-width="0.9"/>';
+            }
+            svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" transform="rotate(-18 ' + nx.toFixed(1) + ' ' + ny.toFixed(1) + ')" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--ivory-main)') + '" stroke="rgba(12,8,5,0.72)" stroke-width="0.7"/>';
+          });
+        }
+
+        svg += '</svg>';
+        if (Object.keys(notationSvgCache).length > 400) {
+          Object.keys(notationSvgCache).forEach(function (k) { delete notationSvgCache[k]; });
+        }
+        notationSvgCache[cacheKey] = svg;
+        return svg;
+      }
+
+      function analyzeMidiNotesForChords(midiNotes) {
+        const clean = (Array.isArray(midiNotes) ? midiNotes : [])
+          .filter(function (n) { return Number.isFinite(n) && n >= 36 && n <= 96; })
+          .map(function (n) { return Math.round(n); });
+        if (clean.length === 0) return { sounding: [], bassMidi: null, bassPc: null, matches: [] };
+        const uniqMidi = Array.from(new Set(clean)).sort(function (a, b) { return a - b; });
+        const bassMidi = uniqMidi[0];
+        const bassPc = mod12(bassMidi);
+        const uniquePcs = Array.from(new Set(uniqMidi.map(function (m) { return mod12(m); })));
+
+        const matches = [];
+        for (let rootPc = 0; rootPc < 12; rootPc++) {
+          CHORD_QUALITIES.forEach(function (q) {
+            const reqPcs = q.intervals.map(function (iv) { return mod12(rootPc + iv); });
+            const missing = reqPcs.filter(function (p) { return uniquePcs.indexOf(p) === -1; });
+            const extra = uniquePcs.filter(function (p) { return reqPcs.indexOf(p) === -1; });
+            if (missing.length <= 1 && extra.length <= 1) {
+              const isSlash = bassPc !== rootPc;
+              const sym = pcToNoteName(rootPc) + q.suffix + (isSlash ? '/' + pcToNoteName(bassPc) : '');
+              let score = 100 - missing.length * 28 - extra.length * 24;
+              if (rootPc === bassPc) score += 14;
+              if (q.key === 'maj' || q.key === 'm') score += 8;
+              matches.push({
+                symbol: sym,
+                rootPc: rootPc,
+                bassPc: bassPc,
+                isSlash: isSlash,
+                qualityKey: q.key,
+                qualityLabel: q.label,
+                score: score
+              });
+            }
+          });
+        }
+        matches.sort(function (a, b) { return b.score - a.score; });
+        const dedup = [];
+        const seen = {};
+        matches.forEach(function (m) {
+          if (!seen[m.symbol]) {
+            seen[m.symbol] = true;
+            dedup.push(m);
+          }
+        });
+        return { sounding: uniqMidi, bassMidi: bassMidi, bassPc: bassPc, matches: dedup.slice(0, 8) };
+      }
+
+      function findBestStringForMidi(midi) {
+        let bestStr = 0;
+        let bestDist = 999;
+        for (let s = 0; s < 6; s++) {
+          const fret = midi - STRING_MIDI_OPEN[s];
+          if (fret >= 0 && fret <= 16) {
+            const dist = Math.abs(fret - 4);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestStr = s;
+            }
+          }
+        }
+        return bestStr;
+      }
+
+      function playSingleMidiNote(midi) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const s = findBestStringForMidi(midi);
+        pluckGuitarString(midi, ctx.currentTime + 0.01, 2.2, 0.86, s, 'mf', 0.01);
+      }
+
+      function playNotationNotes(mode) {
+        const notes = state.notationNotes.map(function (n) { return n.midi; }).sort(function (a, b) { return a - b; });
+        if (notes.length === 0) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        stopAllAudio();
+        const s = state.soundSettings;
+        const startBase = ctx.currentTime + 0.02;
+        const isArp = mode === 'arp';
+        const stepSec = isArp ? ((s.arpStepMs || 155) / 1000) : ((s.strumTotalMs || 42) / 1000 / Math.max(1, notes.length - 1));
+        notes.forEach(function (m, idx) {
+          const strIdx = findBestStringForMidi(m);
+          pluckGuitarString(m, startBase + idx * stepSec, s.letRing ? 3.2 : 1.0, idx === 0 ? 0.90 : 0.78, strIdx, idx === 0 ? 'mf' : 'p', (s.strumAttackMs || 12) / 1000);
+        });
+      }
+
+      function loadNotationExample(symbol, playSound) {
+        const parsed = parseChord(symbol);
+        if (!parsed) return;
+        const list = getVoicingsForSymbol(parsed.symbol);
+        const v = list[0];
+        if (!v) return;
+        const useFlats = symbol.indexOf('b') !== -1 || state.accidentalMode === 'flat';
+        state.notationNotes = v.midiNotes.map(function (m) {
+          const sn = midiToStaffNote(m, useFlats);
+          return { stepIdx: sn.stepIdx, alter: sn.alter, midi: sn.midi };
+        });
+        renderNotationTab();
+        if (playSound) playNotationNotes(state.tapMode);
+      }
+
+      function syncNotationAccButtons() {
+        const map = { natural: 'btnNotAccNat', sharp: 'btnNotAccSharp', flat: 'btnNotAccFlat' };
+        Object.keys(map).forEach(function (k) {
+          const el = document.getElementById(map[k]);
+          if (el) el.classList.toggle('btn-active-pill', state.notationAccTool === k);
+        });
+      }
+
+      function renderNotationTab() {
+        syncNotationAccButtons();
+        const container = document.getElementById('interactiveStaffContainer');
+        if (!container) return;
+
+        const w = 440;
+        const h = 320;
+        const lineGap = 16;
+        const halfGap = lineGap / 2;
+        const bottomLineY = 200;
+        const staffLeft = 24;
+        const staffRight = w - 24;
+        const noteCenterX = 250;
+        const rx = 8.4;
+        const ry = 6.0;
+        const stepToY = function (st) { return bottomLineY - st * halfGap; };
+
+        const sortedNotes = state.notationNotes.slice().sort(function (a, b) {
+          return a.stepIdx - b.stepIdx || a.alter - b.alter;
+        });
+        const bassMidi = sortedNotes.length > 0 ? Math.min.apply(null, sortedNotes.map(function (n) { return n.midi; })) : -1;
+
+        let svg = '<svg id="interactiveStaffSvg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:460px; height:auto; display:block; touch-action:manipulation;" role="application" aria-label="Interaktives G8-Notensystem">';
+
+        for (let ln = 0; ln <= 8; ln += 2) {
+          const ly = stepToY(ln);
+          svg += '<line x1="' + staffLeft + '" y1="' + ly + '" x2="' + staffRight + '" y2="' + ly + '" stroke="var(--ivory-muted)" stroke-opacity="0.72" stroke-width="1.25"/>';
+        }
+
+        [-6, -4, -2, 10, 12, 14].forEach(function (ls) {
+          const ly = stepToY(ls);
+          svg += '<line x1="' + (noteCenterX - 38) + '" y1="' + ly + '" x2="' + (noteCenterX + 46) + '" y2="' + ly + '" stroke="var(--ivory-dim)" stroke-opacity="0.24" stroke-dasharray="3 3" stroke-width="1"/>';
+        });
+
+        svg += '<text x="38" y="' + (bottomLineY + 7) + '" fill="var(--ivory-main)" font-size="84" font-family="serif" style="user-select:none; pointer-events:none;">𝄞</text>';
+        svg += '<text x="62" y="' + (bottomLineY + 38) + '" fill="var(--brass-bright)" font-size="16" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" style="user-select:none; pointer-events:none;">8</text>';
+
+        for (let st = -7; st <= 16; st++) {
+          const cy = stepToY(st);
+          const alter = state.notationAccTool === 'sharp' ? 1 : (state.notationAccTool === 'flat' ? -1 : 0);
+          const lbl = staffStepToLabel(st, alter);
+          svg += '<rect class="staff-step-hit" x="' + (staffLeft + 62) + '" y="' + (cy - halfGap * 0.5).toFixed(1) + '" width="' + (staffRight - staffLeft - 62) + '" height="' + halfGap.toFixed(1) + '" data-staff-step="' + st + '" data-staff-label="' + escapeHtml(lbl) + '"/>';
+        }
+
+        if (sortedNotes.length > 0) {
+          let prevShifted = false;
+          for (let i = 0; i < sortedNotes.length; i++) {
+            if (i > 0 && sortedNotes[i].stepIdx - sortedNotes[i - 1].stepIdx <= 1 && !prevShifted) {
+              sortedNotes[i]._dx = rx * 1.9;
+              prevShifted = true;
+            } else {
+              sortedNotes[i]._dx = 0;
+              prevShifted = false;
+            }
+          }
+
+          const minStep = sortedNotes[0].stepIdx;
+          const maxStep = sortedNotes[sortedNotes.length - 1].stepIdx;
+          const anyShifted = sortedNotes.some(function (n) { return n._dx > 0; });
+          const ledL = noteCenterX - rx * 1.9;
+          const ledR = noteCenterX + (anyShifted ? rx * 3.7 : rx * 1.9);
+          for (let ls = -2; ls >= minStep; ls -= 2) {
+            const ly = stepToY(ls);
+            svg += '<line x1="' + ledL.toFixed(1) + '" y1="' + ly + '" x2="' + ledR.toFixed(1) + '" y2="' + ly + '" stroke="var(--ivory-main)" stroke-opacity="0.85" stroke-width="1.4" style="pointer-events:none;"/>';
+          }
+          for (let ls = 10; ls <= maxStep; ls += 2) {
+            const ly = stepToY(ls);
+            svg += '<line x1="' + ledL.toFixed(1) + '" y1="' + ly + '" x2="' + ledR.toFixed(1) + '" y2="' + ly + '" stroke="var(--ivory-main)" stroke-opacity="0.85" stroke-width="1.4" style="pointer-events:none;"/>';
+          }
+
+          const accCols = [];
+          for (let i = sortedNotes.length - 1; i >= 0; i--) {
+            const n = sortedNotes[i];
+            if (!n.alter) continue;
+            let col = 0;
+            while (accCols[col] && accCols[col].some(function (st) { return Math.abs(st - n.stepIdx) <= 3; })) {
+              col++;
+            }
+            if (!accCols[col]) accCols[col] = [];
+            accCols[col].push(n.stepIdx);
+            const ax = noteCenterX - rx * 2.2 - col * 18;
+            const ay = stepToY(n.stepIdx) + 6;
+            const isBass = n.midi === bassMidi;
+            svg += '<text x="' + ax.toFixed(1) + '" y="' + ay.toFixed(1) + '" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--teal-accent)') + '" font-size="20" font-weight="700" text-anchor="middle" style="pointer-events:none; user-select:none;">' + (n.alter > 0 ? '♯' : '♭') + '</text>';
+          }
+
+          sortedNotes.forEach(function (n) {
+            const nx = noteCenterX + n._dx;
+            const ny = stepToY(n.stepIdx);
+            const isBass = n.midi === bassMidi;
+            if (isBass) {
+              svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + (rx + 3.2).toFixed(1) + '" ry="' + (ry + 2.6).toFixed(1) + '" fill="var(--brass-soft)" stroke="var(--brass-main)" stroke-width="1.2" style="pointer-events:none;"/>';
+            }
+            svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-18 ' + nx.toFixed(1) + ' ' + ny.toFixed(1) + ')" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--ivory-main)') + '" stroke="rgba(12,8,5,0.75)" stroke-width="1" style="pointer-events:none;"/>';
+            svg += '<text x="' + (noteCenterX + 54) + '" y="' + (ny + 3.5).toFixed(1) + '" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--ivory-muted)') + '" font-size="10.5" font-family="monospace" font-weight="700" style="pointer-events:none;">' + escapeHtml(staffStepToLabel(n.stepIdx, n.alter)) + '</text>';
+          });
+        }
+
+        svg += '<ellipse id="staffGhostHead" cx="' + noteCenterX + '" cy="-40" rx="' + rx + '" ry="' + ry + '" fill="rgba(78,205,196,0.45)" stroke="var(--teal-accent)" stroke-width="1.1" style="pointer-events:none; display:none;"/>';
+        svg += '</svg>';
+        container.innerHTML = svg;
+
+        const analysis = analyzeMidiNotesForChords(sortedNotes.map(function (n) { return n.midi; }));
+        const topMatch = analysis.matches[0] || null;
+
+        const primBox = document.getElementById('notationPrimaryAnalysis');
+        if (primBox) {
+          if (analysis.sounding.length === 0) {
+            primBox.innerHTML = '<span style="color:var(--ivory-muted); font-size:0.84rem;">' + escapeHtml(t('notationEmpty')) + '</span>';
+          } else {
+            const notesLine = analysis.sounding.map(function (m) { return midiToNoteLabel(m); }).join(' · ');
+            const mainName = topMatch ? topMatch.symbol : t('editorFreeVoicing');
+            const mainDesc = topMatch
+              ? (trQuality(topMatch.qualityKey, topMatch.qualityLabel) + ' • ' + t('bassLabel') + ': ' + pcToNoteName(analysis.bassPc))
+              : (t('bassLabel') + ': ' + pcToNoteName(analysis.bassPc));
+            primBox.innerHTML =
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<div>' +
+                  '<span style="font-size:0.7rem; text-transform:uppercase; color:var(--teal-accent); font-weight:800;">' + escapeHtml(t('notationDetectedTitle')) + '</span>' +
+                  '<div style="font-family:var(--font-mono); font-size:1.55rem; font-weight:800; color:var(--brass-bright);">' + escapeHtml(mainName) + '</div>' +
+                  '<div style="font-size:0.78rem; color:var(--ivory-muted);">' + escapeHtml(mainDesc) + '</div>' +
+                '</div>' +
+                '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                  (topMatch ? '<button type="button" class="btn-brass" data-action="center-chord" data-payload="' + escapeHtml(topMatch.symbol) + '">' + escapeHtml(t('editorToWeb')) + '</button>' : '') +
+                  (topMatch ? '<button type="button" data-action="notation-open-in-editor" data-payload="' + escapeHtml(topMatch.symbol) + '">' + escapeHtml(t('btnOpenInEditorShort')) + '</button>' : '') +
+                  (topMatch ? '<button type="button" data-action="add-sketch" data-payload="' + escapeHtml(topMatch.symbol) + '">' + escapeHtml(t('btnInSketch')) + '</button>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div style="margin-top:8px; font-family:var(--font-mono); font-size:0.74rem; color:var(--ivory-main); background:var(--bg-wood-card); padding:7px 9px; border-radius:9px; border:1px solid var(--border-wood);">' + escapeHtml(t('tonesLabel')) + ': ' + escapeHtml(notesLine) + '</div>';
+          }
+        }
+
+        const voicBox = document.getElementById('notationGuitarVoicingBox');
+        if (voicBox) {
+          if (!topMatch) {
+            voicBox.innerHTML = '<div style="font-size:0.78rem; color:var(--ivory-dim);">' + escapeHtml(t('notationVoicingHint')) + '</div>';
+          } else {
+            const parsedTop = parseChord(topMatch.symbol);
+            const list = parsedTop ? getVoicingsForSymbol(parsedTop.symbol) : [];
+            const bestIdx = findClosestVoicingIdx(topMatch.symbol, analysis.sounding);
+            const v = list[bestIdx] || list[0];
+            if (v && parsedTop) {
+              voicBox.innerHTML =
+                '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+                  '<strong style="font-size:0.84rem; color:var(--brass-bright);">🎸 ' + escapeHtml(t('notationPlayableVoicing')) + ' (' + escapeHtml(v.label) + ')</strong>' +
+                  '<span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--teal-accent);">RH: ' + escapeHtml(v.pima.join('-')) + '</span>' +
+                '</div>' +
+                '<div style="max-width:240px; margin:0 auto; cursor:pointer;" data-action="notation-play-chord">' +
+                  buildCompactFretboardSvg(v, parsedTop, false) +
+                '</div>';
+            }
+          }
+        }
+
+        const listBox = document.getElementById('notationMatchesList');
+        if (listBox) {
+          if (analysis.matches.length === 0) {
+            listBox.innerHTML = '<div style="font-size:0.78rem; color:var(--ivory-dim);">' + escapeHtml(t('editorNoMatch')) + '</div>';
+          } else {
+            listBox.innerHTML = analysis.matches.map(function (m) {
+              return (
+                '<div class="hit-card" data-action="center-chord" data-payload="' + escapeHtml(m.symbol) + '">' +
+                  '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                    '<strong style="font-family:var(--font-mono); font-size:1.05rem; color:var(--brass-bright);">' + escapeHtml(m.symbol) + '</strong>' +
+                    '<span style="font-size:0.68rem; padding:2px 6px; border-radius:6px; background:var(--teal-soft); color:var(--teal-accent);">' + escapeHtml(m.isSlash ? t('editorSlash') : t('editorRootPos')) + '</span>' +
+                  '</div>' +
+                  '<span style="font-size:0.74rem; color:var(--ivory-muted);">' + escapeHtml(trQuality(m.qualityKey, m.qualityLabel)) + ' • ' + escapeHtml(t('bassShort')) + ' ' + escapeHtml(pcToNoteName(m.bassPc)) + '</span>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+      }
+
       function renderSpiderView() {
         const parsedCenter = parseChord(state.centerSymbol) || parseChord('Em');
         const neighbors = buildWebNeighbors(parsedCenter);
@@ -6923,6 +7632,16 @@ Public License instead of this License.  But first, please read
           '<div>TAB: <strong style="color:var(--ivory-main);">' + escapeHtml(tabStr) + '</strong></div>' +
           '<div>' + escapeHtml(t('tonesLabel')) + ': <span style="color:var(--teal-accent);">' + escapeHtml(notesStr) + '</span></div>' +
           '<div>' + escapeHtml(t('rightHandLabel')) + ': <strong style="color:var(--brass-bright);">' + escapeHtml(rhStr) + '</strong></div>';
+
+        const inspNotBox = document.getElementById('inspectedNotationBox');
+        if (inspNotBox) {
+          inspNotBox.classList.toggle('hidden', !state.showNotation);
+          if (state.showNotation) {
+            inspNotBox.innerHTML =
+              '<div class="notation-box-head"><span>𝄞 ' + escapeHtml(t('notationLabelG8')) + '</span><span style="font-family:var(--font-mono); color:var(--brass-bright);">' + escapeHtml(parsed.symbol) + '</span></div>' +
+              buildChordNotationSvg(v, parsed, { compact: false });
+          }
+        }
       }
 
       /* =========================================================================
@@ -7071,6 +7790,17 @@ Public License instead of this License.  But first, please read
               '</div>' +
             '</div>' +
             '<div style="margin-top:8px; font-family:var(--font-mono); font-size:0.74rem; color:var(--ivory-main); background:var(--bg-wood-card); padding:7px 9px; border-radius:9px; border:1px solid var(--border-wood);">' + escapeHtml(notesLine) + '</div>';
+        }
+
+        const edNotBox = document.getElementById('editorNotationBox');
+        if (edNotBox) {
+          edNotBox.classList.toggle('hidden', !state.showNotation);
+          if (state.showNotation) {
+            const edMidi = analysis.sounding.map(function (n) { return n.midi; });
+            edNotBox.innerHTML =
+              '<div class="notation-box-head"><span>𝄞 ' + escapeHtml(t('notationLabelG8')) + '</span><span style="font-family:var(--font-mono); color:var(--brass-bright);">' + escapeHtml(topMatch ? topMatch.symbol : '—') + '</span></div>' +
+              buildChordNotationSvg({ midiNotes: edMidi }, topMatch, { compact: false });
+          }
         }
 
         const listBox = document.getElementById('editorMatchesList');
@@ -7355,6 +8085,9 @@ Public License instead of this License.  But first, please read
                 '<span class="sketch-rh-line" style="font-family:var(--font-mono); font-size:0.68rem; color:var(--ivory-muted);">RH: ' + escapeHtml(v.pima.join('-')) + '</span>' +
               '</div>' +
               renderMiniVScrollWidget(dispSym, safePos, 'sketch', idx) +
+              '<div class="sketch-notation-mini ' + (state.showNotation ? '' : 'hidden') + '">' +
+                buildChordNotationSvg(v, parseChord(dispSym), { compact: true }) +
+              '</div>' +
               '<div class="sketch-tab-line" style="font-family:var(--font-mono); font-size:0.65rem; color:var(--ivory-muted); text-align:center;">TAB: ' + escapeHtml(tabLine) + '</div>' +
             '</div>'
           );
@@ -7723,7 +8456,7 @@ Public License instead of this License.  But first, please read
         xml += '  <work><work-title>' + escapeHtml(workTitle) + '</work-title></work>\n';
         xml += '  <identification>\n';
         xml += '    <creator type="composer">Frank Kuempel</creator>\n';
-        xml += '    <encoding><software>Guitar Slash Studio v1.1</software></encoding>\n';
+        xml += '    <encoding><software>Guitar Slash Studio v2.0</software></encoding>\n';
         xml += '  </identification>\n';
         xml += '  <part-list>\n';
         xml += '    <score-part id="P1"><part-name>Classical Guitar</part-name></score-part>\n';
@@ -7796,7 +8529,7 @@ Public License instead of this License.  But first, please read
         const nameInp = document.getElementById('sketchNameInput');
         const payload = {
           app: 'Guitar Slash Studio',
-          version: '1.1.0',
+          version: '2.0.0',
           type: 'sketch',
           name: (nameInp && nameInp.value.trim()) ? nameInp.value.trim().slice(0, 48) : (state.centerSymbol + ' Sketch'),
           bpm: bpm,
@@ -8248,6 +8981,8 @@ Public License instead of this License.  But first, please read
         renderSpiderView();
         renderAllAxisLanes();
         renderSketchDock();
+        if (typeof syncNotationToggleUi === 'function') syncNotationToggleUi();
+        if (typeof renderNotationTab === 'function') renderNotationTab();
         if (typeof renderSavedSketchesSelect === 'function') renderSavedSketchesSelect();
         const nameInp = document.getElementById('sketchNameInput');
         if (nameInp) nameInp.placeholder = t('sketchNamePh');
@@ -8260,15 +8995,21 @@ Public License instead of this License.  But first, please read
       function switchTab(tabId) {
         state.activeTab = tabId;
         const tabs = {
-          spider: { btn: 'tabBtnSpider', view: 'viewSpider' },
-          editor: { btn: 'tabBtnEditor', view: 'viewEditor' },
-          axis:   { btn: 'tabBtnAxis',   view: 'viewAxis' }
+          spider:   { btn: 'tabBtnSpider',   view: 'viewSpider' },
+          editor:   { btn: 'tabBtnEditor',   view: 'viewEditor' },
+          axis:     { btn: 'tabBtnAxis',     view: 'viewAxis' },
+          notation: { btn: 'tabBtnNotation', view: 'viewNotation' }
         };
         Object.keys(tabs).forEach(function (k) {
           const isAct = k === tabId;
-          document.getElementById(tabs[k].btn).classList.toggle('active', isAct);
-          document.getElementById(tabs[k].view).classList.toggle('hidden', !isAct);
+          const b = document.getElementById(tabs[k].btn);
+          const v = document.getElementById(tabs[k].view);
+          if (b) b.classList.toggle('active', isAct);
+          if (v) v.classList.toggle('hidden', !isAct);
         });
+        if (tabId === 'notation') {
+          renderNotationTab();
+        }
         if (tabId === 'axis') {
           requestAnimationFrame(function () {
             syncMiniVScrollPositions();
@@ -9368,6 +10109,57 @@ Public License instead of this License.  But first, please read
          12. EVENT-LISTENER & TIPPEN-VS.-HALTEN GESTENLOGIK
          ========================================================================= */
       function initEventListeners() {
+        const staffWrap = document.getElementById('interactiveStaffContainer');
+        if (staffWrap) {
+          staffWrap.addEventListener('pointermove', function (e) {
+            const hit = e.target.closest('[data-staff-step]');
+            const ghost = document.getElementById('staffGhostHead');
+            const hoverLbl = document.getElementById('notationHoverInfo');
+            if (!hit) {
+              if (ghost) ghost.style.display = 'none';
+              if (hoverLbl) hoverLbl.textContent = '';
+              return;
+            }
+            const st = parseInt(hit.getAttribute('data-staff-step'), 10);
+            const lbl = hit.getAttribute('data-staff-label') || '';
+            if (ghost && Number.isFinite(st)) {
+              ghost.setAttribute('cy', String(200 - st * 8));
+              ghost.style.display = '';
+            }
+            if (hoverLbl) hoverLbl.textContent = lbl;
+          });
+          staffWrap.addEventListener('pointerleave', function () {
+            const ghost = document.getElementById('staffGhostHead');
+            const hoverLbl = document.getElementById('notationHoverInfo');
+            if (ghost) ghost.style.display = 'none';
+            if (hoverLbl) hoverLbl.textContent = '';
+          });
+          staffWrap.addEventListener('click', function (e) {
+            const hit = e.target.closest('[data-staff-step]');
+            if (!hit) return;
+            const st = parseInt(hit.getAttribute('data-staff-step'), 10);
+            if (!Number.isFinite(st)) return;
+            const alter = state.notationAccTool === 'sharp' ? 1 : (state.notationAccTool === 'flat' ? -1 : 0);
+            const midi = staffStepToSoundingMidi(st, alter);
+            if (midi < 40 || midi > 80) return;
+
+            const existingIdx = state.notationNotes.findIndex(function (n) { return n.stepIdx === st; });
+            if (existingIdx !== -1 && state.notationNotes[existingIdx].alter === alter) {
+              state.notationNotes.splice(existingIdx, 1);
+            } else if (existingIdx !== -1) {
+              state.notationNotes[existingIdx] = { stepIdx: st, alter: alter, midi: midi };
+              playSingleMidiNote(midi);
+            } else {
+              if (state.notationNotes.length >= 6) {
+                state.notationNotes.shift();
+              }
+              state.notationNotes.push({ stepIdx: st, alter: alter, midi: midi });
+              playSingleMidiNote(midi);
+            }
+            renderNotationTab();
+          });
+        }
+
         const sketchBpmInp = document.getElementById('sketchBpmInput');
         if (sketchBpmInp) {
           sketchBpmInp.addEventListener('input', function () {
@@ -9644,6 +10436,58 @@ Public License instead of this License.  But first, please read
               renderPortraitFretboardEditor();
               renderAllAxisLanes();
               renderSketchDock();
+              renderNotationTab();
+              return;
+            }
+
+            case 'toggle-notation': {
+              state.showNotation = !state.showNotation;
+              saveNotationPref();
+              syncNotationToggleUi();
+              if (state.showNotation) {
+                renderInspectedVoicingCarousel();
+                renderPortraitFretboardEditor();
+                renderSketchDock();
+              }
+              showToast(state.showNotation ? t('notationOn') : t('notationOff'));
+              return;
+            }
+
+            case 'set-notation-acc':
+              state.notationAccTool = (payload === 'sharp' || payload === 'flat') ? payload : 'natural';
+              renderNotationTab();
+              return;
+
+            case 'notation-clear':
+              state.notationNotes = [];
+              renderNotationTab();
+              return;
+
+            case 'notation-play-chord':
+              playNotationNotes('chord');
+              return;
+
+            case 'notation-play-arp':
+              playNotationNotes('arp');
+              return;
+
+            case 'notation-load-example':
+              loadNotationExample(payload, true);
+              return;
+
+            case 'notation-open-in-editor': {
+              const p = parseChord(payload);
+              if (p) {
+                const list = getVoicingsForSymbol(p.symbol);
+                const idx = findClosestVoicingIdx(p.symbol, state.notationNotes.map(function (n) { return n.midi; }));
+                const v = list[idx] || list[0];
+                if (v) {
+                  state.editorFrets = v.frets.slice();
+                  switchTab('editor');
+                  renderPortraitFretboardEditor();
+                  playFrets(state.editorFrets, state.tapMode);
+                }
+              }
               return;
             }
 
@@ -10517,6 +11361,7 @@ Public License instead of this License.  But first, please read
 
       function initApp() {
         loadSavedLanguage();
+        loadSavedNotationPref();
         loadSavedSoundSettings();
         loadSavedStageBgSettings();
         loadSavedSketchesFromStorage();
@@ -10533,6 +11378,8 @@ Public License instead of this License.  But first, please read
         setCenterChord('Em', false);
         renderPortraitFretboardEditor();
         renderSketchDock();
+        loadNotationExample('Em', false);
+        syncNotationToggleUi();
         applyLanguage(state.lang, false, false);
         initMultiSampleBank();
         registerPwaServiceWorker();

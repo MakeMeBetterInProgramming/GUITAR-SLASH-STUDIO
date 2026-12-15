@@ -1,4 +1,4 @@
-# Lizenzen & Asset-Nachweise — Guitar Slash Studio v1.1
+# Lizenzen & Asset-Nachweise — Guitar Slash Studio v2.0
 
 Dieses Dokument führt sämtliche Bestandteile des Repositories **Guitar Slash Studio** sowie deren jeweilige Urheber und Lizenzbedingungen auf.
 
