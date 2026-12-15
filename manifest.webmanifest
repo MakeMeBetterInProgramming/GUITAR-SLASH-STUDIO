@@ -1,7 +1,8 @@
 {
   "name": "Guitar Slash Studio",
   "short_name": "Slash Studio",
-  "description": "Offline-fähiges Konzertgitarren- & Slash-Chord-Studio (2D/3D-Spinnennetz, Chord Editor, 3-Ebenen-Bass-Achse, 111 Multi-Samples).",
+  "version": "1.1.0",
+  "description": "Offline-fähiges Konzertgitarren- & Slash-Chord-Studio v1.1 (2D/3D-Spinnennetz, Chord Editor, 3-Ebenen-Bass-Achse, Sketch-Speicher, MIDI/MusicXML/JSON, 111 Multi-Samples).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

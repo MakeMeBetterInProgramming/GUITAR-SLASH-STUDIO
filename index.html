@@ -1,4 +1,4 @@
-<!-- File: index.html | Version: v1.0 | Date: 2026-12-13 | Author: Frank Kuempel | License: GNU GPLv3 | Classical Guitar Studio with Multi-Sample Engine -->
+<!-- File: index.html | Version: v1.1 (v1.1.0) | Date: 2026-12-15 | Author: Frank Kuempel | License: GNU GPLv3 | Classical Guitar Studio with Multi-Sample Engine -->
 <!DOCTYPE html>
 <html lang="de" data-skin="palisander">
 <head>
@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Slash Studio" />
   <meta name="theme-color" content="#261a12" />
-  <title>Guitar Slash Studio v1.0 – Klassische Konzertgitarre &amp; Slash Chords</title>
+  <title>Guitar Slash Studio v1.1 – Klassische Konzertgitarre &amp; Slash Chords</title>
   <style>
     /* =========================================================================
        1. DESIGN-TOKENS & PRESET-SKINS
@@ -1458,7 +1458,7 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">Guitar Slash Studio <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v1.0</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
+            <h1 class="brand-title">Guitar Slash Studio <span id="appVersionBadge" style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v1.1</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
             <p class="brand-sub" data-i18n="brandSub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse</p>
           </div>
         </div>
@@ -2185,11 +2185,11 @@
           </article>
 
           <article id="sec-sketch" class="manual-card">
-            <h4>7. Sketch-Leiste &amp; Standard-MIDI-Export (.mid)</h4>
+            <h4>7. Sketch-Leiste, Lokaler Speicher &amp; MIDI-/MusicXML-/JSON-Import/Export</h4>
             <ul>
               <li><strong>Eigene Akkordfolgen (bis 12 Takte):</strong> Übernimm über <strong>+</strong> Akkorde aus dem Spinnennetz, dem Chord Editor oder der 3-Ebenen-Bass-Achse in deine Sketch-Leiste — jeder Takt merkt sich dabei seine individuell gewählte Griff-Lage.</li>
-              <li><strong>Wiedergabe, Tempo &amp; Ansicht:</strong> Stelle die <strong>BPM</strong> direkt ein, spiele die Sequenz einmalig oder als Endlos-Loop ab, wechsle Lagen pro Takt oder klappe einzelne Takt-Griffbretter kompakt ein (<code>🎸▾ / 🎸▸</code>).</li>
-              <li><strong>DAW-Export als <code>.mid</code>:</strong> Mit einem Klick auf <strong>⬇ .mid Export</strong> erzeugst du eine standardkonforme MIDI-Datei inklusive exakter Gitarren-Voicings für Cubase, Logic, Ableton, Reaper, MuseScore oder Guitar Pro.</li>
+              <li><strong>Lokaler Sketch-Speicher:</strong> Speichere bis zu 30 eigene Sketches (inkl. Name, BPM und individueller Griff-Lagen) lokal im Browser (<strong>💾 Speichern</strong>), lade sie jederzeit wieder über das Auswahl-Dropdown (<strong>📂 Laden</strong>) oder lösche sie gezielt (<strong>🗑️</strong>).</li>
+              <li><strong>Export &amp; Import (MIDI, MusicXML, JSON):</strong> Exportiere deinen Sketch als <strong>⬇ MIDI (<code>.mid</code>)</strong>, als <strong>⬇ MusicXML 3.1 (<code>.musicxml</code>)</strong> mit Gitarren-Oktavschlüssel &amp; Akkordsymbolen oder als verlustfreies <strong>⬇ Sketch (<code>.json</code>)</strong>-Backup. Über <strong>⬆ Import (MIDI / MusicXML / JSON)</strong> lädst du externe Dateien inkl. Sicherheits- &amp; Formatprüfung direkt zurück in die Sketch-Leiste.</li>
             </ul>
           </article>
 
@@ -2217,10 +2217,10 @@
 
     <footer class="app-footer">
       <div class="container footer-inner">
-        <span>Guitar Slash Studio v1.0 von Frank Kuempel (GNU GPLv3) • Samples: Gisbert Keller (CC BY 4.0) • Klassische Konzertgitarre (Bass E6/A5/D4 = p · Diskant G3 = i, B2 = m, e1 = a)</span>
+        <span>Guitar Slash Studio v1.1 von Frank Kuempel (GNU GPLv3) • Samples: Gisbert Keller (CC BY 4.0) • Klassische Konzertgitarre (Bass E6/A5/D4 = p · Diskant G3 = i, B2 = m, e1 = a)</span>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="btnFooterCredits" type="button" style="padding:3px 9px; min-height:26px; font-size:0.74rem;" data-action="open-credits-modal" title="Credits, Sample-Nachweise &amp; offizieller GNU-GPLv3-Lizenztext">⚖️ Credits &amp; Lic.</button>
-          <span style="font-family:var(--font-mono);">v1.0 · 2026-12-13</span>
+          <span style="font-family:var(--font-mono);">v1.1 · 2026-12-15</span>
         </div>
       </div>
     </footer>
@@ -2390,7 +2390,7 @@
     <div class="credits-modal">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:10px;">
         <div>
-          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio v1.0</h2>
+          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio v1.1</h2>
           <p style="margin:3px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);" data-i18n="creditsSub">Urheber, Audio-Sample-Nachweise, Web-Standards &amp; offizieller GNU-GPLv3-Lizenztext</p>
         </div>
         <button id="btnCloseCreditsModal" type="button" class="btn-brass" style="padding:5px 11px; font-size:0.76rem;" data-action="close-credits-modal" data-i18n="btnClose" aria-label="Credits-Dialog schließen">✕ Schließen</button>
@@ -3206,7 +3206,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Ein-/Ausklappen',
           toc1: '1. Kopfzeile & Gesten', toc2: '2. Audio-Engine & Hall', toc3: '3. 2D/3D-Spinnennetz', toc4: '4. Bühnen & Komponisten',
           toc5: '5. Chord Editor', toc6: '6. 3-Ebenen-Bass-Achse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sicherheit & Lizenzen',
-          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v1.0',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v1.1',
           creditsSub: 'Urheber, Audio-Sample-Nachweise, Web-Standards & offizieller GNU-GPLv3-Lizenztext',
           btnClose: '✕ Schließen',
           credAppTitle: '🎼 App-Konzept, Musiktheorie-Engine & Entwicklung',
@@ -3312,7 +3312,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Expand / Collapse',
           toc1: '1. Header & Gestures', toc2: '2. Audio Engine & Reverb', toc3: '3. 2D/3D Spider Web', toc4: '4. Stages & Composers',
           toc5: '5. Chord Editor', toc6: '6. 3-Layer Bass Axis', toc7: '7. Sketch & MIDI', toc8: '8. Analysis & WAV', toc9: '9. Security & Licenses',
-          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v1.0',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v1.1',
           creditsSub: 'Authors, Audio Sample Attributions, Web Standards & Official GNU GPLv3 License Text',
           btnClose: '✕ Close',
           credAppTitle: '🎼 App Concept, Music Theory Engine & Development',
@@ -3418,7 +3418,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Mostrar / Ocultar',
           toc1: '1. Cabecera y Gestos', toc2: '2. Motor de Audio', toc3: '3. Red 2D/3D', toc4: '4. Escenarios y Compositores',
           toc5: '5. Editor de Acordes', toc6: '6. Eje de Bajo', toc7: '7. Sketch y MIDI', toc8: '8. Análisis y WAV', toc9: '9. Seguridad y Licencias',
-          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio v1.0',
+          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio v1.1',
           creditsSub: 'Autores, muestras de audio, estándares web y texto oficial de GNU GPLv3',
           btnClose: '✕ Cerrar',
           credAppTitle: '🎼 Concepto, Motor Armónico y Desarrollo',
@@ -3524,7 +3524,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Espandi / Riduci',
           toc1: '1. Intestazione e Gesti', toc2: '2. Motore Audio', toc3: '3. Rete 2D/3D', toc4: '4. Palchi e Compositori',
           toc5: '5. Editor Accordi', toc6: '6. Asse del Basso', toc7: '7. Sketch e MIDI', toc8: '8. Analisi e WAV', toc9: '9. Sicurezza e Licenze',
-          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio v1.0',
+          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio v1.1',
           creditsSub: 'Autori, campioni audio, standard web e testo ufficiale GNU GPLv3',
           btnClose: '✕ Chiudi',
           credAppTitle: '🎼 Concept, Motore Armonico e Sviluppo',
@@ -3630,7 +3630,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Expandir / Recolher',
           toc1: '1. Cabeçalho e Gestos', toc2: '2. Motor de Áudio', toc3: '3. Rede 2D/3D', toc4: '4. Palcos e Compositores',
           toc5: '5. Editor de Acordes', toc6: '6. Eixo de Baixo', toc7: '7. Sketch e MIDI', toc8: '8. Análise e WAV', toc9: '9. Segurança e Licenças',
-          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio v1.0',
+          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio v1.1',
           creditsSub: 'Autores, amostras de áudio, padrões web e texto oficial da GNU GPLv3',
           btnClose: '✕ Fechar',
           credAppTitle: '🎼 Conceito, Motor Harmônico e Desenvolvimento',
@@ -3736,7 +3736,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Déplier / Replier',
           toc1: '1. En-tête & Gestes', toc2: '2. Moteur Audio', toc3: '3. Toile 2D/3D', toc4: '4. Scènes & Compositeurs',
           toc5: '5. Éditeur d’Accords', toc6: '6. Axe de Basse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sécurité & Licences',
-          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio v1.0',
+          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio v1.1',
           creditsSub: 'Auteurs, échantillons audio, standards web & texte officiel GNU GPLv3',
           btnClose: '✕ Fermer',
           credAppTitle: '🎼 Concept, Moteur Harmonique & Développement',
@@ -3794,10 +3794,10 @@ Public License instead of this License.  But first, please read
             ['Horizontal & Vertical Navigation:', 'Swipe horizontally across the chord lanes (or use the sequence play buttons). Scroll vertically inside any tile (or tap ▲ / ▼) to switch that tile’s individual fretboard voicing.'],
             ['Flexible Mini-Fretboard Toggles:', 'Show or hide mini-fretboards per individual tile (🎸▾ / 🎸▸), per layer (Layer a / b / c), or globally (🎸 Fretboards On/Off). Compact tiles keep TAB/p-i-m-a info and remain fully playable.']
           ]],
-          'sec-sketch': ['7. Sketch Bar & Standard MIDI Export (.mid)', [
+          'sec-sketch': ['7. Sketch Bar, Local Storage & MIDI / MusicXML / JSON I/O', [
             ['Custom Progressions (up to 12 Bars):', 'Use + to add chords from the Spider Web, Chord Editor, or 3-Layer Bass Axis into your Sketch Bar — each bar remembers its own chosen fretboard voicing.'],
-            ['Playback, Tempo & View:', 'Set BPM directly, play the progression once or in a continuous loop, change voicings per bar, or collapse individual bar fretboards (🎸▾ / 🎸▸).'],
-            ['Standard .mid DAW Export:', 'Click ⬇ MIDI (.mid) to download a standard MIDI file containing the exact classical guitar voicings for Cubase, Logic, Ableton, Reaper, MuseScore, or Guitar Pro.']
+            ['Local Sketch Storage:', 'Save up to 30 sketches locally in your browser (💾 Save, including name, BPM & individual voicings), reload them anytime via 📂 Load, or remove them via 🗑️.'],
+            ['MIDI, MusicXML & JSON Export/Import:', 'Export as ⬇ MIDI (.mid), ⬇ MusicXML 3.1 (.musicxml) with octaving guitar clef & chord tags, or lossless ⬇ Sketch (.json). Use ⬆ Import (MIDI / MusicXML / JSON) with strict format & security validation to load external files.']
           ]],
           'sec-diag': ['8. Audio Diagnostics, 9s Waterfall, Delta-Solo & 48 kHz WAV (🔬)', [
             ['Real-Time Analysis Overlay:', 'Open 🎛️ Sound → 🔬 Click Analysis & Sweep Filter for a studio lab with 4096-FFT spectrum, peak-hold, direct preset switching, stage bypasses (Reverb, Stereo, De-Esser, EQ), and hands-free ▶ Strum Loop.'],
@@ -3846,10 +3846,10 @@ Public License instead of this License.  But first, please read
             ['Navegación Horizontal y Vertical:', 'Desliza horizontalmente por las filas (o reproduce secuencias). Dentro de cada ficha puedes desplazarte verticalmente (o pulsar ▲ / ▼) para cambiar únicamente su propia posición.'],
             ['Interruptores de Mini-Diapasones:', 'Muestra u oculta los diapasones por ficha individual (🎸▾ / 🎸▸), por nivel (Nivel a / b / c) o globalmente (🎸 Diapasones sí/no). En modo compacto siguen visibles TAB/p-i-m-a y el sonido sigue activo.']
           ]],
-          'sec-sketch': ['7. Barra Sketch y Exportación MIDI Estándar (.mid)', [
+          'sec-sketch': ['7. Barra Sketch, Almacenamiento Local e Import/Export MIDI, MusicXML y JSON', [
             ['Progresiones Propias (hasta 12 Compases):', 'Añade acordes con + desde la Red, el Editor o el Eje de Bajo; cada compás recuerda su propia posición en el diapasón.'],
-            ['Reproducción, Tempo y Vista:', 'Ajusta los BPM directamente, reproduce una vez o en bucle continuo, cambia posiciones por compás u oculta diapasones individuales (🎸▾ / 🎸▸).'],
-            ['Exportación .mid para DAW:', 'Con ⬇ MIDI (.mid) descargas un archivo MIDI estándar con los voicings exactos para Cubase, Logic, Ableton, Reaper, MuseScore o Guitar Pro.']
+            ['Almacenamiento Local de Sketches:', 'Guarda hasta 30 sketches localmente (💾 Guardar, con nombre, BPM y posiciones), cárgalos en cualquier momento con 📂 Cargar o elimínalos con 🗑️.'],
+            ['Exportación e Importación (MIDI, MusicXML, JSON):', 'Exporta en ⬇ MIDI (.mid), ⬇ MusicXML 3.1 (.musicxml) o copia ⬇ Sketch (.json), e importa archivos externos de forma segura con ⬆ Importar (MIDI / MusicXML / JSON).']
           ]],
           'sec-diag': ['8. Diagnóstico de Audio, Cascada 9s, Delta-Solo y WAV 48 kHz (🔬)', [
             ['Laboratorio en Tiempo Real:', 'Abre 🎛️ Sonido → 🔬 Análisis de Clics y Filtro para espectro FFT 4096, Peak-Hold, cambio de presets, bypass por etapa (Reverb, Estéreo, De-Esser, EQ) y ▶ Bucle de rasgueo manos libres.'],
@@ -3898,10 +3898,10 @@ Public License instead of this License.  But first, please read
             ['Navigazione Orizzontale e Verticale:', 'Scorri orizzontalmente le corsie (o riproduci le sequenze). In ogni scheda puoi scorrere verticalmente (o premere ▲ / ▼) per cambiare solo la sua posizione sulla tastiera.'],
             ['Interruttori Mini-Tastiere:', 'Mostra o nascondi le mini-tastiere per singola scheda (🎸▾ / 🎸▸), per livello (Livello a / b / c) o globalmente (🎸 Tastiere on/off), mantenendo TAB/p-i-m-a e ascolto sempre attivi.']
           ]],
-          'sec-sketch': ['7. Barra Sketch ed Esportazione MIDI Standard (.mid)', [
+          'sec-sketch': ['7. Barra Sketch, Archivio Locale ed Export/Import MIDI, MusicXML e JSON', [
             ['Progressioni fino a 12 Misure:', 'Aggiungi accordi con + dalla Rete, dall’Editor o dall’Asse del Basso; ogni misura ricorda la propria posizione scelta.'],
-            ['Riproduzione, Tempo e Vista:', 'Imposta i BPM direttamente, suona una volta o in loop continuo, cambia posizione per misura o comprimi singole tastiere (🎸▾ / 🎸▸).'],
-            ['Export .mid per DAW:', 'Con ⬇ MIDI (.mid) scarichi un file MIDI standard con i voicing esatti per Cubase, Logic, Ableton, Reaper, MuseScore o Guitar Pro.']
+            ['Archivio Locale Sketch:', 'Salva fino a 30 sketch nel browser (💾 Salva, con nome, BPM e posizioni), ricaricali con 📂 Carica o eliminali con 🗑️.'],
+            ['Export & Import (MIDI, MusicXML, JSON):', 'Esporta in ⬇ MIDI (.mid), ⬇ MusicXML 3.1 (.musicxml) o backup ⬇ Sketch (.json), e importa file esterni con controllo di sicurezza tramite ⬆ Importa (MIDI / MusicXML / JSON).']
           ]],
           'sec-diag': ['8. Diagnostica Audio, Cascata 9s, Delta-Solo e WAV 48 kHz (🔬)', [
             ['Laboratorio in Tempo Reale:', 'Apri 🎛️ Suono → 🔬 Analisi Click e Filtro Sweep per spettro FFT 4096, Peak-Hold, scelta preset, bypass per stadio (Riverbero, Stereo, De-Esser, EQ) e ▶ Loop Strum a mani libere.'],
@@ -3950,10 +3950,10 @@ Public License instead of this License.  But first, please read
             ['Navegação Horizontal e Vertical:', 'Deslize horizontalmente pelas faixas (ou reproduza sequências). Dentro de cada cartão role verticalmente (ou toque ▲ / ▼) para alternar apenas sua própria posição no braço.'],
             ['Interruptores de Mini-Diagramas:', 'Mostre ou oculte diagramas por cartão individual (🎸▾ / 🎸▸), por nível (Nível a / b / c) ou globalmente (🎸 Diagramas sim/não), mantendo TAB/p-i-m-a e reprodução sempre ativos.']
           ]],
-          'sec-sketch': ['7. Barra Sketch e Exportação MIDI Padrão (.mid)', [
+          'sec-sketch': ['7. Barra Sketch, Armazenamento Local e Export/Import MIDI, MusicXML e JSON', [
             ['Progressões Próprias (até 12 Compassos):', 'Adicione acordes com + a partir da Rede, do Editor ou do Eixo de Baixo; cada compasso guarda sua própria posição no braço.'],
-            ['Reprodução, Tempo e Visualização:', 'Defina o BPM diretamente, toque uma vez ou em loop contínuo, troque posições por compasso ou recolha diagramas individuais (🎸▾ / 🎸▸).'],
-            ['Exportação .mid para DAW:', 'Com ⬇ MIDI (.mid) você baixa um arquivo MIDI padrão com os voicings exatos para Cubase, Logic, Ableton, Reaper, MuseScore ou Guitar Pro.']
+            ['Armazenamento Local de Sketches:', 'Salve até 30 sketches localmente no navegador (💾 Salvar, com nome, BPM e posições), recarregue com 📂 Carregar ou exclua com 🗑️.'],
+            ['Exportação e Importação (MIDI, MusicXML, JSON):', 'Exporte em ⬇ MIDI (.mid), ⬇ MusicXML 3.1 (.musicxml) ou backup ⬇ Sketch (.json), e importe arquivos externos com validação de segurança via ⬆ Importar (MIDI / MusicXML / JSON).']
           ]],
           'sec-diag': ['8. Diagnóstico de Áudio, Cascata 9s, Delta-Solo e WAV 48 kHz (🔬)', [
             ['Laboratório em Tempo Real:', 'Abra 🎛️ Som → 🔬 Análise de Cliques e Filtro para espectro FFT 4096, Peak-Hold, seleção de presets, bypass por estágio (Reverb, Estéreo, De-Esser, EQ) e ▶ Loop Strum mãos-livres.'],
@@ -4002,10 +4002,10 @@ Public License instead of this License.  But first, please read
             ['Navigation Horizontale & Verticale :', 'Balayez horizontalement les rangées (ou lancez les séquences). Dans chaque carte, faites défiler verticalement (ou cliquez ▲ / ▼) pour changer sa propre position sur le manche.'],
             ['Interrupteurs de Mini-Diagrammes :', 'Affichez ou masquez les diagrammes par carte individuelle (🎸▾ / 🎸▸), par niveau (Niveau a / b / c) ou globalement (🎸 Diagrammes oui/non), tout en gardant TAB/p-i-m-a et écoute actifs.']
           ]],
-          'sec-sketch': ['7. Barre Sketch & Export MIDI Standard (.mid)', [
+          'sec-sketch': ['7. Barre Sketch, Stockage Local & Import/Export MIDI, MusicXML et JSON', [
             ['Progressions (jusqu’à 12 Mesures) :', 'Ajoutez des accords via + depuis la Toile, l’Éditeur ou l’Axe de Basse ; chaque mesure mémorise sa propre position sur le manche.'],
-            ['Lecture, Tempo & Vue :', 'Réglez le BPM directement, jouez une fois ou en boucle continue, changez de position par mesure ou repliez des diagrammes individuels (🎸▾ / 🎸▸).'],
-            ['Export .mid pour DAW :', 'Avec ⬇ MIDI (.mid) téléchargez un fichier MIDI standard contenant les voicings exacts pour Cubase, Logic, Ableton, Reaper, MuseScore ou Guitar Pro.']
+            ['Stockage Local des Sketches :', 'Enregistrez jusqu’à 30 sketches dans votre navigateur (💾 Sauver, avec nom, BPM et positions), rechargez-les avec 📂 Charger ou supprimez-les via 🗑️.'],
+            ['Export & Import (MIDI, MusicXML, JSON) :', 'Exportez en ⬇ MIDI (.mid), ⬇ MusicXML 3.1 (.musicxml) ou sauvegarde ⬇ Sketch (.json), et importez vos fichiers externes avec vérification de sécurité via ⬆ Importer (MIDI / MusicXML / JSON).']
           ]],
           'sec-diag': ['8. Diagnostic Audio, Cascade 9s, Delta-Solo & WAV 48 kHz (🔬)', [
             ['Laboratoire Temps Réel :', 'Ouvrez 🎛️ Son → 🔬 Analyse Clics & Filtre Sweep pour le spectre FFT 4096, Peak-Hold, choix de presets, bypass par étage (Réverbe, Stéréo, De-Esser, EQ) et ▶ Boucle Strum mains libres.'],
@@ -7673,7 +7673,7 @@ Public License instead of this License.  But first, please read
         xml += '  <work><work-title>' + escapeHtml(workTitle) + '</work-title></work>\n';
         xml += '  <identification>\n';
         xml += '    <creator type="composer">Frank Kuempel</creator>\n';
-        xml += '    <encoding><software>Guitar Slash Studio v1.0</software></encoding>\n';
+        xml += '    <encoding><software>Guitar Slash Studio v1.1</software></encoding>\n';
         xml += '  </identification>\n';
         xml += '  <part-list>\n';
         xml += '    <score-part id="P1"><part-name>Classical Guitar</part-name></score-part>\n';
@@ -7746,7 +7746,7 @@ Public License instead of this License.  But first, please read
         const nameInp = document.getElementById('sketchNameInput');
         const payload = {
           app: 'Guitar Slash Studio',
-          version: '1.0',
+          version: '1.1.0',
           type: 'sketch',
           name: (nameInp && nameInp.value.trim()) ? nameInp.value.trim().slice(0, 48) : (state.centerSymbol + ' Sketch'),
           bpm: bpm,
