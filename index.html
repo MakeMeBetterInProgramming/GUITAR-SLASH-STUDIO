@@ -2223,6 +2223,7 @@
             <button id="btnPlaySketchLoop" type="button" class="btn-brass" data-action="toggle-sketch-loop" data-i18n="btnSketchLoop">▶ Sketch Loop</button>
             <button type="button" class="btn-danger" data-action="stop-all" data-i18n="btnStopIcon">■ Stopp</button>
             <button type="button" data-action="toggle-all-tile-fretboards" data-i18n="btnToggleAllFrets">🎸 Griffbretter ein/aus</button>
+            <button id="btnSketchNotation" type="button" data-action="toggle-sketch-notations">🎼 Noten: EIN</button>
             <button type="button" data-action="clear-sketch" data-i18n="btnClear">Leeren</button>
           </div>
         </div>
@@ -2335,7 +2336,7 @@
           <article id="sec-notation" class="manual-card">
             <h4>Klassische Gitarren-Notenschrift (G8) &amp; Tab 4 Noten → Akkord</h4>
             <ul>
-              <li><strong>Globaler Schalter „🎼 Noten: EIN / AUS“, Ebenen- &amp; Einzel-Schalter:</strong> Direkt in der Kopfzeile blendest du die klassische Gitarren-Notenschrift (oktavierender Violinschlüssel <code>G8</code>, 1 Oktave höher notiert als klingend) im Lagen-Inspektor (Tab 1), im Griffbrett Chord Editor (Tab 2), in der 3-Ebenen-Bass-Achse und in der Sketch-Leiste ein oder aus (persistiert in <code>localStorage</code>). In Tab 3 besitzt zudem jede Ebene (<strong>Ebene a / b / c</strong>) einen eigenen Schalter <strong>„🎼 Noten: EIN / AUS“</strong> neben dem Griffbrett-Schalter, und jede einzelne Mini-Griffbrett-Kachel hat einen Direkt-Schalter <strong><code>𝄞▾ / 𝄞▸</code></strong> neben <code>🎸▾</code>.</li>
+              <li><strong>Globaler Schalter „🎼 Noten: EIN / AUS“, Bereichs- &amp; Einzel-Schalter:</strong> Direkt in der Kopfzeile blendest du die klassische Gitarren-Notenschrift (oktavierender Violinschlüssel <code>G8</code>, 1 Oktave höher notiert als klingend) im Lagen-Inspektor (Tab 1), im Griffbrett Chord Editor (Tab 2), in der 3-Ebenen-Bass-Achse und in der Sketch-Leiste ein oder aus (persistiert in <code>localStorage</code>). Zudem besitzt jede Ebene in Tab 3 (<strong>Ebene a / b / c</strong>) sowie die <strong>Sketch-Leiste</strong> einen eigenen Schalter <strong>„🎼 Noten: EIN / AUS“</strong> neben dem Griffbrett-Schalter, und jede einzelne Mini-Griffbrett-Kachel hat einen Direkt-Schalter <strong><code>𝄞▾ / 𝄞▸</code></strong> neben <code>🎸▾</code>.</li>
               <li><strong>Präziser G8-Notensatz:</strong> Automatische obere und untere Hilfslinien (bis zur tiefen E6-Saite), Basston-Hervorhebung in Messing-Gold, Sekunden-Cluster-Versatz und kollisionsfreie Vorzeichen (<code>♯ / ♭</code>) mit schnellem RAM-Cache.</li>
               <li><strong>Tab 4 – Interaktiver Noten-Editor (G8):</strong> Tippe auf Linien oder Zwischenräume (klingend <code>E2–G#5</code>) mit wählbarem Vorzeichen (<code>♮ / ♯ / ♭</code>) oder lade Schnell-Beispiele (<code>E/G</code>, <code>E/G#</code>, <code>Am/G</code>, <code>Fmaj7/C</code>, <code>D7/F#</code>). Die Engine erkennt sofort Akkordsymbol, Slash-Bass und spielbare Gitarren-Voicings inkl. <code>p-i-m-a</code>-Fingering.</li>
             </ul>
@@ -4012,7 +4013,7 @@ Public License instead of this License.  But first, please read
             ['Flexible Mini-Fretboard Toggles:', 'Show or hide mini-fretboards per individual tile (🎸▾ / 🎸▸), per layer (Layer a / b / c), or globally (🎸 Fretboards On/Off). Compact tiles keep TAB/p-i-m-a info and remain fully playable.']
           ]],
           'sec-notation': ['Classical Guitar Notation (G8) & Tab 4 Notes → Chord Analyzer', [
-            ['Global, Per-Lane & Per-Tile Notation Toggles:', 'Show or hide classical octaving treble clef notation (G8, written one octave above sounding pitch) globally in the header (persisted in localStorage), individually per lane (Layer a / b / c: “🎼 Notation: ON / OFF”), or per mini-fretboard tile via 𝄞▾/𝄞▸.'],
+            ['Global, Per-Section & Per-Tile Notation Toggles:', 'Show or hide classical octaving treble clef notation (G8, written one octave above sounding pitch) globally in the header (persisted in localStorage), individually per section (Layer a / b / c & Sketch Bar: “🎼 Notation: ON / OFF”), or per mini-fretboard tile via 𝄞▾/𝄞▸.'],
             ['Music Engraving Precision:', 'Automatic upper & lower ledger lines down to low E6, brass bass-note highlight, second-interval cluster offsets, collision-free accidentals (♯/♭), and fast session RAM cache.'],
             ['Tab 4 Interactive Staff Editor:', 'Click staff lines or spaces (sounding E2–G#5) with natural/sharp/flat tools or load quick examples (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) to detect chords and playable guitar voicings with p-i-m-a fingering live.']
           ]],
@@ -4069,7 +4070,7 @@ Public License instead of this License.  But first, please read
             ['Interruptores de Mini-Diapasones:', 'Muestra u oculta los diapasones por ficha individual (🎸▾ / 🎸▸), por nivel (Nivel a / b / c) o globalmente (🎸 Diapasones sí/no). En modo compacto siguen visibles TAB/p-i-m-a y el sonido sigue activo.']
           ]],
           'sec-notation': ['Notación Clásica de Guitarra (G8) y Pestaña 4 Notas → Acorde', [
-            ['Interruptor global, por nivel (a/b/c) y por ficha:', 'Muestra u oculta la notación G8 globalmente en la cabecera (localStorage), de forma independiente por nivel (Nivel a / b / c: «🎼 Notas: SÍ / NO») o en cada minidiapasón mediante 𝄞▾/𝄞▸.'],
+            ['Interruptor global, por sección (a/b/c y Sketch) y por ficha:', 'Muestra u oculta la notación G8 globalmente en la cabecera (localStorage), de forma independiente por sección (Nivel a / b / c y Barra Sketch: «🎼 Notas: SÍ / NO») o en cada minidiapasón mediante 𝄞▾/𝄞▸.'],
             ['Grabado Musical Preciso:', 'Líneas adicionales automáticas hasta la 6ª cuerda, bajo destacado en dorado, desplazamiento de segundas y alteraciones sin colisión con caché RAM.'],
             ['Pestaña 4 – Editor de Pentagrama:', 'Toca líneas o espacios (E2–G#5) con ♮/♯/♭ o ejemplos rápidos (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) para detectar acordes y posturas en guitarra con p-i-m-a.']
           ]],
@@ -4126,7 +4127,7 @@ Public License instead of this License.  But first, please read
             ['Interruttori Mini-Tastiere:', 'Mostra o nascondi le mini-tastiere per singola scheda (🎸▾ / 🎸▸), per livello (Livello a / b / c) o globalmente (🎸 Tastiere on/off), mantenendo TAB/p-i-m-a e ascolto sempre attivi.']
           ]],
           'sec-notation': ['Notazione Chitarra Classica (G8) & Scheda 4 Note → Accordo', [
-            ['Interruttore globale, per livello (a/b/c) e per scheda:', 'Mostra o nasconde la notazione G8 globalmente nell’intestazione (localStorage), per singolo livello (Livello a / b / c: «🎼 Note: ON / OFF») o su ogni mini-tastiera tramite 𝄞▾/𝄞▸.'],
+            ['Interruttore globale, per sezione (a/b/c e Sketch) e per scheda:', 'Mostra o nasconde la notazione G8 globalmente nell’intestazione (localStorage), per singola sezione (Livello a / b / c e Barra Sketch: «🎼 Note: ON / OFF») o su ogni mini-tastiera tramite 𝄞▾/𝄞▸.'],
             ['Precisione Tipografica:', 'Tagli addizionali automatici fino al Mi basso, basso evidenziato in ottone, offset per seconde e alterazioni senza sovrapposizioni con cache RAM.'],
             ['Scheda 4 – Editor Pentagramma:', 'Tocca righe o spazi (E2–G#5) con ♮/♯/♭ o esempi rapidi (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) per rilevare accordi e posizioni su chitarra con p-i-m-a.']
           ]],
@@ -4183,7 +4184,7 @@ Public License instead of this License.  But first, please read
             ['Interruptores de Mini-Diagramas:', 'Mostre ou oculte diagramas por cartão individual (🎸▾ / 🎸▸), por nível (Nível a / b / c) ou globalmente (🎸 Diagramas sim/não), mantendo TAB/p-i-m-a e reprodução sempre ativos.']
           ]],
           'sec-notation': ['Notação Clássica de Violão (G8) e Aba 4 Notas → Acorde', [
-            ['Interruptor global, por nível (a/b/c) e por cartão:', 'Mostra ou oculta a notação G8 globalmente no cabeçalho (localStorage), por nível individual (Nível a / b / c: «🎼 Notas: SIM / NÃO») ou em cada mini-diagrama via 𝄞▾/𝄞▸.'],
+            ['Interruptor global, por seção (a/b/c e Sketch) e por cartão:', 'Mostra ou oculta a notação G8 globalmente no cabeçalho (localStorage), por seção individual (Nível a / b / c e Barra Sketch: «🎼 Notas: SIM / NÃO») ou em cada mini-diagrama via 𝄞▾/𝄞▸.'],
             ['Precisão de Partitura:', 'Linhas suplementares automáticas até o Mi grave, baixo destacado em dourado, deslocamento de segundas e acidentes sem sobreposição com cache RAM.'],
             ['Aba 4 – Editor de Partitura:', 'Toque linhas ou espaços (E2–G#5) com ♮/♯/♭ ou exemplos rápidos (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) para detectar acordes e posições no violão com p-i-m-a.']
           ]],
@@ -4240,7 +4241,7 @@ Public License instead of this License.  But first, please read
             ['Interrupteurs de Mini-Diagrammes :', 'Affichez ou masquez les diagrammes par carte individuelle (🎸▾ / 🎸▸), par niveau (Niveau a / b / c) ou globalement (🎸 Diagrammes oui/non), tout en gardant TAB/p-i-m-a et écoute actifs.']
           ]],
           'sec-notation': ['Notation Guitare Classique (G8) & Onglet 4 Notes → Accord', [
-            ['Interrupteurs global, par niveau (a/b/c) & par carte :', 'Affiche ou masque la notation G8 globalement dans l’en-tête (localStorage), par niveau (Niveau a / b / c : « 🎼 Notes : OUI / NON ») ou sur chaque mini-diagramme via 𝄞▾/𝄞▸.'],
+            ['Interrupteurs global, par section (a/b/c & Sketch) & par carte :', 'Affiche ou masque la notation G8 globalement dans l’en-tête (localStorage), par section (Niveau a / b / c & Barre Sketch : « 🎼 Notes : OUI / NON ») ou sur chaque mini-diagramme via 𝄞▾/𝄞▸.'],
             ['Gravure Musicale Précise :', 'Lignes supplémentaires automatiques jusqu’au Mi grave, basse surlignée en laiton, décalage des secondes et altérations sans collision avec cache RAM.'],
             ['Onglet 4 – Éditeur de Portée :', 'Cliquez sur les lignes ou interlignes (E2–G#5) avec ♮/♯/♭ ou des exemples rapides (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) pour détecter accords et positions guitare avec p-i-m-a.']
           ]],
@@ -4594,6 +4595,7 @@ Public License instead of this License.  But first, please read
         hiddenFretboards: {},
         showNotation: true,
         laneShowNotations: { a: true, b: true, c: true },
+        sketchShowNotations: true,
         hiddenNotations: {},
         notationAccTool: 'natural',
         notationNotes: [],
@@ -4624,6 +4626,7 @@ Public License instead of this License.  But first, please read
         },
         showNotation: true,
         laneShowNotations: { a: true, b: true, c: true },
+        sketchShowNotations: true,
         hiddenNotations: {},
         notationAccTool: 'natural',
         notationNotes: [],
@@ -6862,6 +6865,12 @@ Public License instead of this License.  But first, please read
           btn.textContent = isShown ? t('laneNotOn') : t('laneNotOff');
           btn.classList.toggle('btn-active-pill', !isShown);
         });
+        const skBtn = document.getElementById('btnSketchNotation');
+        if (skBtn) {
+          const isSkShown = !!state.showNotation && !!state.sketchShowNotations;
+          skBtn.textContent = isSkShown ? t('laneNotOn') : t('laneNotOff');
+          skBtn.classList.toggle('btn-active-pill', !isSkShown);
+        }
       }
 
       function syncNotationToggleUi() {
@@ -6895,6 +6904,9 @@ Public License instead of this License.  But first, please read
         if (tileKey && (tileKey.startsWith('a-') || tileKey.startsWith('b-') || tileKey.startsWith('c-'))) {
           const lane = tileKey.charAt(0);
           return !state.laneShowNotations[lane];
+        }
+        if (tileKey && tileKey.startsWith('sketch-')) {
+          return !state.sketchShowNotations;
         }
         return false;
       }
@@ -10498,6 +10510,7 @@ Public License instead of this License.  But first, please read
                 b: state.showNotation,
                 c: state.showNotation
               };
+              state.sketchShowNotations = state.showNotation;
               state.hiddenNotations = {};
               saveNotationPref();
               syncNotationToggleUi();
@@ -10518,6 +10531,7 @@ Public License instead of this License.  But first, please read
               if (!state.showNotation) {
                 state.showNotation = true;
                 state.laneShowNotations = { a: false, b: false, c: false };
+                state.sketchShowNotations = false;
                 state.laneShowNotations[lane] = true;
                 nextShown = true;
                 saveNotationPref();
@@ -10530,6 +10544,26 @@ Public License instead of this License.  But first, please read
               });
               syncNotationToggleUi();
               showToast('Ebene ' + lane + ': ' + (nextShown ? t('laneNotOn') : t('laneNotOff')));
+              return;
+            }
+
+            case 'toggle-sketch-notations': {
+              let nextShown;
+              if (!state.showNotation) {
+                state.showNotation = true;
+                state.laneShowNotations = { a: false, b: false, c: false };
+                state.sketchShowNotations = true;
+                nextShown = true;
+                saveNotationPref();
+              } else {
+                nextShown = !state.sketchShowNotations;
+                state.sketchShowNotations = nextShown;
+              }
+              Object.keys(state.hiddenNotations).forEach(function (k) {
+                if (k.startsWith('sketch-')) delete state.hiddenNotations[k];
+              });
+              syncNotationToggleUi();
+              showToast('Sketch: ' + (nextShown ? t('laneNotOn') : t('laneNotOff')));
               return;
             }
 
