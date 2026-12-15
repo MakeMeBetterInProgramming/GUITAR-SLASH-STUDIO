@@ -2098,6 +2098,7 @@
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnLaneFretA" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="a">🎸 Griffbretter: EIN</button>
+              <button id="btnLaneNotA" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-notations" data-payload="a">🎼 Noten: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-desc" data-i18n="btnDesc">◀ Absteigend</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="a-asc" data-i18n="btnAsc">Aufsteigend ▶</button>
             </div>
@@ -2114,6 +2115,7 @@
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnLaneFretB" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="b">🎸 Griffbretter: EIN</button>
+              <button id="btnLaneNotB" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-notations" data-payload="b">🎼 Noten: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="b-all" data-i18n="btnPlayCadence">▶ Kadenz abspielen</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="b" data-i18n="btnInSketch">+ In Sketch</button>
             </div>
@@ -2130,6 +2132,7 @@
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnLaneFretC" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-fretboards" data-payload="c">🎸 Griffbretter: EIN</button>
+              <button id="btnLaneNotC" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="toggle-lane-notations" data-payload="c">🎼 Noten: EIN</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="play-lane-seq" data-payload="c-all" data-i18n="btnPlayPedal">▶ Pedalbass spielen</button>
               <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-lane-sketch" data-payload="c" data-i18n="btnCoreInSketch">+ Kern in Sketch</button>
             </div>
@@ -2332,7 +2335,7 @@
           <article id="sec-notation" class="manual-card">
             <h4>Klassische Gitarren-Notenschrift (G8) &amp; Tab 4 Noten → Akkord</h4>
             <ul>
-              <li><strong>Globaler Schalter „🎼 Noten: EIN / AUS“ &amp; Einzel-Schalter:</strong> Direkt in der Kopfzeile blendest du die klassische Gitarren-Notenschrift (oktavierender Violinschlüssel <code>G8</code>, 1 Oktave höher notiert als klingend) im Lagen-Inspektor (Tab 1), im Griffbrett Chord Editor (Tab 2), in der 3-Ebenen-Bass-Achse und in der Sketch-Leiste ein oder aus (persistiert in <code>localStorage</code>). Zusätzlich besitzt jede Mini-Griffbrett-Kachel einen eigenen Schalter <strong><code>𝄞▾ / 𝄞▸</code></strong> direkt neben <code>🎸▾</code>.</li>
+              <li><strong>Globaler Schalter „🎼 Noten: EIN / AUS“, Ebenen- &amp; Einzel-Schalter:</strong> Direkt in der Kopfzeile blendest du die klassische Gitarren-Notenschrift (oktavierender Violinschlüssel <code>G8</code>, 1 Oktave höher notiert als klingend) im Lagen-Inspektor (Tab 1), im Griffbrett Chord Editor (Tab 2), in der 3-Ebenen-Bass-Achse und in der Sketch-Leiste ein oder aus (persistiert in <code>localStorage</code>). In Tab 3 besitzt zudem jede Ebene (<strong>Ebene a / b / c</strong>) einen eigenen Schalter <strong>„🎼 Noten: EIN / AUS“</strong> neben dem Griffbrett-Schalter, und jede einzelne Mini-Griffbrett-Kachel hat einen Direkt-Schalter <strong><code>𝄞▾ / 𝄞▸</code></strong> neben <code>🎸▾</code>.</li>
               <li><strong>Präziser G8-Notensatz:</strong> Automatische obere und untere Hilfslinien (bis zur tiefen E6-Saite), Basston-Hervorhebung in Messing-Gold, Sekunden-Cluster-Versatz und kollisionsfreie Vorzeichen (<code>♯ / ♭</code>) mit schnellem RAM-Cache.</li>
               <li><strong>Tab 4 – Interaktiver Noten-Editor (G8):</strong> Tippe auf Linien oder Zwischenräume (klingend <code>E2–G#5</code>) mit wählbarem Vorzeichen (<code>♮ / ♯ / ♭</code>) oder lade Schnell-Beispiele (<code>E/G</code>, <code>E/G#</code>, <code>Am/G</code>, <code>Fmaj7/C</code>, <code>D7/F#</code>). Die Engine erkennt sofort Akkordsymbol, Slash-Bass und spielbare Gitarren-Voicings inkl. <code>p-i-m-a</code>-Fingering.</li>
             </ul>
@@ -3329,6 +3332,7 @@ Public License instead of this License.  But first, please read
           laneBBadge: 'Ebene b', laneBTitle: 'Harmonische Slash-Kadenzen & Stimmführungs-Wege',
           laneCBadge: 'Ebene c', laneCTitle: 'Orgelpunkt / Pedalbass (0 HT bis +11 HT über fixem Basston)',
           laneFretOn: '🎸 Griffbretter: EIN', laneFretOff: '🎸 Griffbretter: AUS',
+          laneNotOn: '🎼 Noten: EIN', laneNotOff: '🎼 Noten: AUS',
           btnDesc: '◀ Absteigend', btnAsc: 'Aufsteigend ▶', btnPlayCadence: '▶ Kadenz abspielen', btnPlayPedal: '▶ Pedalbass spielen',
           btnInSketch: '+ In Sketch', btnCoreInSketch: '+ Kern in Sketch',
           sketchTitle: '🎼 Sketch-Leiste (Progression Dock)', sketchSub: 'Jede Kachel merkt sich ihre eigene Griffbrett-Lage (vertikal scrollen / ▲▼).',
@@ -3444,6 +3448,7 @@ Public License instead of this License.  But first, please read
           laneBBadge: 'Layer b', laneBTitle: 'Harmonic Slash Cadences & Voice-Leading Paths',
           laneCBadge: 'Layer c', laneCTitle: 'Pedal Bass / Organ Point (0 ST to +11 ST over fixed bass)',
           laneFretOn: '🎸 Fretboards: ON', laneFretOff: '🎸 Fretboards: OFF',
+          laneNotOn: '🎼 Notation: ON', laneNotOff: '🎼 Notation: OFF',
           btnDesc: '◀ Descending', btnAsc: 'Ascending ▶', btnPlayCadence: '▶ Play Cadence', btnPlayPedal: '▶ Play Pedal Bass',
           btnInSketch: '+ To Sketch', btnCoreInSketch: '+ Core to Sketch',
           sketchTitle: '🎼 Sketch Bar (Progression Dock)', sketchSub: 'Each bar remembers its own fretboard voicing (scroll vertically / ▲▼).',
@@ -3559,6 +3564,7 @@ Public License instead of this License.  But first, please read
           laneBBadge: 'Nivel b', laneBTitle: 'Cadencias Slash Armónicas y Conducción de Voces',
           laneCBadge: 'Nivel c', laneCTitle: 'Bajo Pedal (0 ST a +11 ST sobre bajo fijo)',
           laneFretOn: '🎸 Diapasones: SÍ', laneFretOff: '🎸 Diapasones: NO',
+          laneNotOn: '🎼 Notas: SÍ', laneNotOff: '🎼 Notas: NO',
           btnDesc: '◀ Descendente', btnAsc: 'Ascendente ▶', btnPlayCadence: '▶ Tocar cadencia', btnPlayPedal: '▶ Tocar pedal',
           btnInSketch: '+ Al Sketch', btnCoreInSketch: '+ Núcleo al Sketch',
           sketchTitle: '🎼 Barra Sketch (Progresión)', sketchSub: 'Cada compás guarda su propia posición en el diapasón (vertical / ▲▼).',
@@ -3674,6 +3680,7 @@ Public License instead of this License.  But first, please read
           laneBBadge: 'Livello b', laneBTitle: 'Cadenze Slash Armoniche e Condotta delle Voci',
           laneCBadge: 'Livello c', laneCTitle: 'Pedale di Basso (0 ST a +11 ST su basso fisso)',
           laneFretOn: '🎸 Tastiere: ON', laneFretOff: '🎸 Tastiere: OFF',
+          laneNotOn: '🎼 Note: ON', laneNotOff: '🎼 Note: OFF',
           btnDesc: '◀ Discendente', btnAsc: 'Ascendente ▶', btnPlayCadence: '▶ Suona cadenza', btnPlayPedal: '▶ Suona pedale',
           btnInSketch: '+ Nello Sketch', btnCoreInSketch: '+ Nucleo nello Sketch',
           sketchTitle: '🎼 Barra Sketch (Progressione)', sketchSub: 'Ogni misura ricorda la propria posizione sulla tastiera (verticale / ▲▼).',
@@ -3789,6 +3796,7 @@ Public License instead of this License.  But first, please read
           laneBBadge: 'Nível b', laneBTitle: 'Cadências Slash Harmônicas e Condução de Vozes',
           laneCBadge: 'Nível c', laneCTitle: 'Baixo Pedal (0 ST a +11 ST sobre baixo fixo)',
           laneFretOn: '🎸 Diagramas: SIM', laneFretOff: '🎸 Diagramas: NÃO',
+          laneNotOn: '🎼 Notas: SIM', laneNotOff: '🎼 Notas: NÃO',
           btnDesc: '◀ Descendente', btnAsc: 'Ascendente ▶', btnPlayCadence: '▶ Tocar cadência', btnPlayPedal: '▶ Tocar pedal',
           btnInSketch: '+ No Sketch', btnCoreInSketch: '+ Núcleo no Sketch',
           sketchTitle: '🎼 Barra Sketch (Progressão)', sketchSub: 'Cada compasso guarda sua própria posição no braço (vertical / ▲▼).',
@@ -3904,6 +3912,7 @@ Public License instead of this License.  But first, please read
           laneBBadge: 'Niveau b', laneBTitle: 'Cadences Slash Harmoniques & Conduite des Voix',
           laneCBadge: 'Niveau c', laneCTitle: 'Pédale de Basse (0 DT à +11 DT sur basse fixe)',
           laneFretOn: '🎸 Diagrammes : OUI', laneFretOff: '🎸 Diagrammes : NON',
+          laneNotOn: '🎼 Notes : OUI', laneNotOff: '🎼 Notes : NON',
           btnDesc: '◀ Descendant', btnAsc: 'Ascendant ▶', btnPlayCadence: '▶ Jouer cadence', btnPlayPedal: '▶ Jouer pédale',
           btnInSketch: '+ Au Sketch', btnCoreInSketch: '+ Noyau au Sketch',
           sketchTitle: '🎼 Barre Sketch (Progression)', sketchSub: 'Chaque mesure mémorise sa propre position (vertical / ▲▼).',
@@ -4003,7 +4012,7 @@ Public License instead of this License.  But first, please read
             ['Flexible Mini-Fretboard Toggles:', 'Show or hide mini-fretboards per individual tile (🎸▾ / 🎸▸), per layer (Layer a / b / c), or globally (🎸 Fretboards On/Off). Compact tiles keep TAB/p-i-m-a info and remain fully playable.']
           ]],
           'sec-notation': ['Classical Guitar Notation (G8) & Tab 4 Notes → Chord Analyzer', [
-            ['Global “🎼 Notation: ON / OFF” & Per-Tile Toggle:', 'Show or hide classical octaving treble clef notation (G8, written one octave above sounding pitch) across Tab 1 Voicing Inspector, Tab 2 Chord Editor, Tab 3 Bass Axis, and Sketch Bar (persisted in localStorage), plus an individual 𝄞▾/𝄞▸ toggle on every mini-fretboard tile.'],
+            ['Global, Per-Lane & Per-Tile Notation Toggles:', 'Show or hide classical octaving treble clef notation (G8, written one octave above sounding pitch) globally in the header (persisted in localStorage), individually per lane (Layer a / b / c: “🎼 Notation: ON / OFF”), or per mini-fretboard tile via 𝄞▾/𝄞▸.'],
             ['Music Engraving Precision:', 'Automatic upper & lower ledger lines down to low E6, brass bass-note highlight, second-interval cluster offsets, collision-free accidentals (♯/♭), and fast session RAM cache.'],
             ['Tab 4 Interactive Staff Editor:', 'Click staff lines or spaces (sounding E2–G#5) with natural/sharp/flat tools or load quick examples (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) to detect chords and playable guitar voicings with p-i-m-a fingering live.']
           ]],
@@ -4060,7 +4069,7 @@ Public License instead of this License.  But first, please read
             ['Interruptores de Mini-Diapasones:', 'Muestra u oculta los diapasones por ficha individual (🎸▾ / 🎸▸), por nivel (Nivel a / b / c) o globalmente (🎸 Diapasones sí/no). En modo compacto siguen visibles TAB/p-i-m-a y el sonido sigue activo.']
           ]],
           'sec-notation': ['Notación Clásica de Guitarra (G8) y Pestaña 4 Notas → Acorde', [
-            ['Interruptor global «🎼 Notas: SÍ / NO» y por ficha:', 'Muestra u oculta la notación G8 en el Inspector, Editor, Eje de Bajo y Sketch (localStorage), además de un botón individual 𝄞▾/𝄞▸ en cada minidiapasón.'],
+            ['Interruptor global, por nivel (a/b/c) y por ficha:', 'Muestra u oculta la notación G8 globalmente en la cabecera (localStorage), de forma independiente por nivel (Nivel a / b / c: «🎼 Notas: SÍ / NO») o en cada minidiapasón mediante 𝄞▾/𝄞▸.'],
             ['Grabado Musical Preciso:', 'Líneas adicionales automáticas hasta la 6ª cuerda, bajo destacado en dorado, desplazamiento de segundas y alteraciones sin colisión con caché RAM.'],
             ['Pestaña 4 – Editor de Pentagrama:', 'Toca líneas o espacios (E2–G#5) con ♮/♯/♭ o ejemplos rápidos (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) para detectar acordes y posturas en guitarra con p-i-m-a.']
           ]],
@@ -4117,7 +4126,7 @@ Public License instead of this License.  But first, please read
             ['Interruttori Mini-Tastiere:', 'Mostra o nascondi le mini-tastiere per singola scheda (🎸▾ / 🎸▸), per livello (Livello a / b / c) o globalmente (🎸 Tastiere on/off), mantenendo TAB/p-i-m-a e ascolto sempre attivi.']
           ]],
           'sec-notation': ['Notazione Chitarra Classica (G8) & Scheda 4 Note → Accordo', [
-            ['Interruttore globale «🎼 Note: ON / OFF» e per scheda:', 'Mostra o nasconde la notazione G8 nell’Ispettore, Editor, Asse del Basso e Sketch (localStorage), più un pulsante individuale 𝄞▾/𝄞▸ su ogni mini-tastiera.'],
+            ['Interruttore globale, per livello (a/b/c) e per scheda:', 'Mostra o nasconde la notazione G8 globalmente nell’intestazione (localStorage), per singolo livello (Livello a / b / c: «🎼 Note: ON / OFF») o su ogni mini-tastiera tramite 𝄞▾/𝄞▸.'],
             ['Precisione Tipografica:', 'Tagli addizionali automatici fino al Mi basso, basso evidenziato in ottone, offset per seconde e alterazioni senza sovrapposizioni con cache RAM.'],
             ['Scheda 4 – Editor Pentagramma:', 'Tocca righe o spazi (E2–G#5) con ♮/♯/♭ o esempi rapidi (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) per rilevare accordi e posizioni su chitarra con p-i-m-a.']
           ]],
@@ -4174,7 +4183,7 @@ Public License instead of this License.  But first, please read
             ['Interruptores de Mini-Diagramas:', 'Mostre ou oculte diagramas por cartão individual (🎸▾ / 🎸▸), por nível (Nível a / b / c) ou globalmente (🎸 Diagramas sim/não), mantendo TAB/p-i-m-a e reprodução sempre ativos.']
           ]],
           'sec-notation': ['Notação Clássica de Violão (G8) e Aba 4 Notas → Acorde', [
-            ['Interruptor global «🎼 Notas: SIM / NÃO» e por cartão:', 'Mostra ou oculta a notação G8 no Inspetor, Editor, Eixo de Baixo e Sketch (localStorage), além de um botão individual 𝄞▾/𝄞▸ em cada mini-diagrama.'],
+            ['Interruptor global, por nível (a/b/c) e por cartão:', 'Mostra ou oculta a notação G8 globalmente no cabeçalho (localStorage), por nível individual (Nível a / b / c: «🎼 Notas: SIM / NÃO») ou em cada mini-diagrama via 𝄞▾/𝄞▸.'],
             ['Precisão de Partitura:', 'Linhas suplementares automáticas até o Mi grave, baixo destacado em dourado, deslocamento de segundas e acidentes sem sobreposição com cache RAM.'],
             ['Aba 4 – Editor de Partitura:', 'Toque linhas ou espaços (E2–G#5) com ♮/♯/♭ ou exemplos rápidos (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) para detectar acordes e posições no violão com p-i-m-a.']
           ]],
@@ -4231,7 +4240,7 @@ Public License instead of this License.  But first, please read
             ['Interrupteurs de Mini-Diagrammes :', 'Affichez ou masquez les diagrammes par carte individuelle (🎸▾ / 🎸▸), par niveau (Niveau a / b / c) ou globalement (🎸 Diagrammes oui/non), tout en gardant TAB/p-i-m-a et écoute actifs.']
           ]],
           'sec-notation': ['Notation Guitare Classique (G8) & Onglet 4 Notes → Accord', [
-            ['Interrupteur global « 🎼 Notes : OUI / NON » & par carte :', 'Affiche ou masque la notation G8 dans l’Inspecteur, l’Éditeur, l’Axe de Basse et le Sketch (localStorage), plus un bouton individuel 𝄞▾/𝄞▸ sur chaque mini-diagramme.'],
+            ['Interrupteurs global, par niveau (a/b/c) & par carte :', 'Affiche ou masque la notation G8 globalement dans l’en-tête (localStorage), par niveau (Niveau a / b / c : « 🎼 Notes : OUI / NON ») ou sur chaque mini-diagramme via 𝄞▾/𝄞▸.'],
             ['Gravure Musicale Précise :', 'Lignes supplémentaires automatiques jusqu’au Mi grave, basse surlignée en laiton, décalage des secondes et altérations sans collision avec cache RAM.'],
             ['Onglet 4 – Éditeur de Portée :', 'Cliquez sur les lignes ou interlignes (E2–G#5) avec ♮/♯/♭ ou des exemples rapides (E/G, E/G#, Am/G, Fmaj7/C, D7/F#) pour détecter accords et positions guitare avec p-i-m-a.']
           ]],
@@ -4584,6 +4593,7 @@ Public License instead of this License.  But first, please read
         laneShowFretboards: { a: true, b: true, c: true },
         hiddenFretboards: {},
         showNotation: true,
+        laneShowNotations: { a: true, b: true, c: true },
         hiddenNotations: {},
         notationAccTool: 'natural',
         notationNotes: [],
@@ -4613,6 +4623,7 @@ Public License instead of this License.  But first, please read
           letRing: true
         },
         showNotation: true,
+        laneShowNotations: { a: true, b: true, c: true },
         hiddenNotations: {},
         notationAccTool: 'natural',
         notationNotes: [],
@@ -6843,6 +6854,16 @@ Public License instead of this License.  But first, please read
         } catch (e) {}
       }
 
+      function syncLaneNotationButtons() {
+        ['a', 'b', 'c'].forEach(function (lane) {
+          const btn = document.getElementById('btnLaneNot' + lane.toUpperCase());
+          if (!btn) return;
+          const isShown = !!state.showNotation && !!state.laneShowNotations[lane];
+          btn.textContent = isShown ? t('laneNotOn') : t('laneNotOff');
+          btn.classList.toggle('btn-active-pill', !isShown);
+        });
+      }
+
       function syncNotationToggleUi() {
         const btn = document.getElementById('btnToggleNotation');
         const lbl = document.getElementById('notationToggleLabel');
@@ -6857,11 +6878,25 @@ Public License instead of this License.  But first, please read
           const hideTile = tk ? isTileNotationHidden(tk) : !state.showNotation;
           el.classList.toggle('hidden', hideTile);
         });
+        document.querySelectorAll('[data-action="toggle-tile-notation"]').forEach(function (tBtn) {
+          const tk = tBtn.getAttribute('data-tile-key');
+          const hideTile = tk ? isTileNotationHidden(tk) : !state.showNotation;
+          tBtn.textContent = hideTile ? '𝄞▸' : '𝄞▾';
+          tBtn.title = hideTile ? 'Notenbild einblenden' : 'Notenbild ausblenden';
+        });
+        syncLaneNotationButtons();
       }
 
       function isTileNotationHidden(tileKey) {
         if (!state.showNotation) return true;
-        return !!state.hiddenNotations[tileKey];
+        if (tileKey && Object.prototype.hasOwnProperty.call(state.hiddenNotations, tileKey)) {
+          return !!state.hiddenNotations[tileKey];
+        }
+        if (tileKey && (tileKey.startsWith('a-') || tileKey.startsWith('b-') || tileKey.startsWith('c-'))) {
+          const lane = tileKey.charAt(0);
+          return !state.laneShowNotations[lane];
+        }
+        return false;
       }
 
       function midiToStaffNote(soundingMidi, useFlats) {
@@ -10458,7 +10493,12 @@ Public License instead of this License.  But first, please read
 
             case 'toggle-notation': {
               state.showNotation = !state.showNotation;
-              if (state.showNotation) state.hiddenNotations = {};
+              state.laneShowNotations = {
+                a: state.showNotation,
+                b: state.showNotation,
+                c: state.showNotation
+              };
+              state.hiddenNotations = {};
               saveNotationPref();
               syncNotationToggleUi();
               if (state.showNotation) {
@@ -10471,15 +10511,40 @@ Public License instead of this License.  But first, please read
               return;
             }
 
+            case 'toggle-lane-notations': {
+              const lane = payload;
+              if (lane !== 'a' && lane !== 'b' && lane !== 'c') return;
+              let nextShown;
+              if (!state.showNotation) {
+                state.showNotation = true;
+                state.laneShowNotations = { a: false, b: false, c: false };
+                state.laneShowNotations[lane] = true;
+                nextShown = true;
+                saveNotationPref();
+              } else {
+                nextShown = !state.laneShowNotations[lane];
+                state.laneShowNotations[lane] = nextShown;
+              }
+              Object.keys(state.hiddenNotations).forEach(function (k) {
+                if (k.startsWith(lane + '-')) delete state.hiddenNotations[k];
+              });
+              syncNotationToggleUi();
+              showToast('Ebene ' + lane + ': ' + (nextShown ? t('laneNotOn') : t('laneNotOff')));
+              return;
+            }
+
             case 'toggle-tile-notation': {
               const tk = actionEl.getAttribute('data-tile-key');
               if (!tk) return;
               if (!state.showNotation) {
                 state.showNotation = true;
                 saveNotationPref();
+                state.hiddenNotations[tk] = false;
                 syncNotationToggleUi();
+              } else {
+                const wasHidden = isTileNotationHidden(tk);
+                state.hiddenNotations[tk] = !wasHidden;
               }
-              state.hiddenNotations[tk] = !state.hiddenNotations[tk];
               const isNowHidden = isTileNotationHidden(tk);
               actionEl.textContent = isNowHidden ? '𝄞▸' : '𝄞▾';
               actionEl.title = isNowHidden ? 'Notenbild einblenden' : 'Notenbild ausblenden';
