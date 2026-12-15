@@ -1015,6 +1015,26 @@
       margin-top: 14px;
     }
 
+    .sketch-io-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: var(--bg-panel-sub);
+      border: 1px solid var(--border-wood);
+    }
+
+    .sketch-io-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
     .sketch-strip {
       display: flex;
       gap: 10px;
@@ -2057,7 +2077,24 @@
             <button type="button" class="btn-danger" data-action="stop-all" data-i18n="btnStopIcon">■ Stopp</button>
             <button type="button" data-action="toggle-all-tile-fretboards" data-i18n="btnToggleAllFrets">🎸 Griffbretter ein/aus</button>
             <button type="button" data-action="clear-sketch" data-i18n="btnClear">Leeren</button>
-            <button type="button" class="btn-teal" data-action="export-sketch-midi" data-i18n="btnExportMidi">⬇ MIDI (.mid)</button>
+          </div>
+        </div>
+
+        <!-- LOKALE SKETCH-SPEICHERVERWALTUNG & EXPORT / IMPORT (MIDI, MusicXML, JSON) -->
+        <div class="sketch-io-bar" aria-label="Sketch speichern, laden, exportieren und importieren">
+          <div class="sketch-io-group">
+            <input id="sketchNameInput" type="text" maxlength="48" placeholder="Sketch-Name…" style="width:142px; padding:4px 8px; font-size:0.74rem;" aria-label="Name für gespeicherten Sketch" />
+            <button id="btnSaveSketchLocal" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="save-sketch-local" data-i18n="btnSketchSave">💾 Speichern</button>
+            <select id="selectSavedSketch" style="min-width:155px; max-width:220px; padding:4px 8px; font-size:0.74rem;" aria-label="Lokal gespeicherte Sketches"></select>
+            <button id="btnLoadSketchLocal" type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="load-sketch-local" data-i18n="btnSketchLoad">📂 Laden</button>
+            <button id="btnDeleteSketchLocal" type="button" style="padding:4px 8px; font-size:0.74rem;" data-action="delete-sketch-local" title="Ausgewählten Sketch löschen" aria-label="Ausgewählten Sketch löschen">🗑️</button>
+          </div>
+          <div class="sketch-io-group">
+            <button type="button" class="btn-teal" style="padding:4px 9px; font-size:0.74rem;" data-action="export-sketch-midi" data-i18n="btnExportMidi">⬇ MIDI (.mid)</button>
+            <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="export-sketch-musicxml" data-i18n="btnExportMusicXml">⬇ MusicXML (.musicxml)</button>
+            <button type="button" style="padding:4px 9px; font-size:0.74rem;" data-action="export-sketch-json" data-i18n="btnExportSketchJson">⬇ Sketch (.json)</button>
+            <button id="btnImportSketchFile" type="button" class="btn-brass" style="padding:4px 9px; font-size:0.74rem;" data-action="import-sketch-file" data-i18n="btnImportSketch">⬆ Import (MIDI / MusicXML / JSON)</button>
+            <input id="sketchImportFileInput" type="file" accept=".mid,.midi,.musicxml,.xml,.json,application/json,audio/midi,application/xml,text/xml" style="display:none;" />
           </div>
         </div>
 
@@ -3134,6 +3171,24 @@ Public License instead of this License.  But first, please read
           sketchTitle: '🎼 Sketch-Leiste (Progression Dock)', sketchSub: 'Jede Kachel merkt sich ihre eigene Griffbrett-Lage (vertikal scrollen / ▲▼).',
           tempoLabel: 'Tempo:', btnSketchLoop: '▶ Sketch Loop', btnSketchRunning: '■ Läuft…', btnClear: 'Leeren', btnExportMidi: '⬇ MIDI (.mid)',
           barLabel: 'Takt', sketchEmpty: 'Noch keine Akkorde in der Sketch-Leiste. Tippe bei einem Akkord auf „+“.',
+          sketchNamePh: 'Sketch-Name…', btnSketchSave: '💾 Speichern', btnSketchLoad: '📂 Laden',
+          btnExportMusicXml: '⬇ MusicXML (.musicxml)', btnExportSketchJson: '⬇ Sketch (.json)', btnImportSketch: '⬆ Import (MIDI / MusicXML / JSON)',
+          savedSketchesEmpty: '— Keine gespeicherten Sketches —',
+          toastSketchSaved: '💾 Sketch „{name}“ lokal gespeichert ({count} Takte).',
+          toastSketchLoaded: '📂 Sketch „{name}“ geladen ({count} Takte · {bpm} BPM).',
+          toastSketchDeleted: '🗑️ Sketch „{name}“ gelöscht.',
+          toastSketchSelectFirst: 'Bitte zuerst einen gespeicherten Sketch auswählen.',
+          toastSketchMaxSaved: 'Maximal 30 lokale Sketches erreichbar – bitte zuerst einen alten löschen.',
+          toastSketchNoBars: 'Keine Takte in der Sketch-Leiste vorhanden.',
+          toastMusicXmlExported: 'MusicXML-Datei (.musicxml) heruntergeladen.',
+          toastSketchJsonExported: 'Sketch-Backup (.json) heruntergeladen.',
+          toastImportSuccess: '⬆ {fmt}-Import erfolgreich: {count} Takte geladen.',
+          toastImportTruncated: '⬆ {fmt}-Import: {count} Takte geladen (auf maximal 12 Takte gekürzt).',
+          toastImportErrEmpty: 'Import abgelehnt: Datei ist leer.',
+          toastImportErrTooLarge: 'Import abgelehnt: Datei zu groß (maximal 512 KB).',
+          toastImportErrFormat: 'Import abgelehnt: Ungültiges oder beschädigtes Dateiformat ({fmt}).',
+          toastImportErrXxe: 'Import abgelehnt: Unsichere XML-Direktive (DOCTYPE/ENTITY) blockiert.',
+          toastImportErrNoChords: 'Import abgelehnt: Keine gültigen Akkorde oder Noten gefunden.',
           soundDrawerTitle: '🎛️ Audio-, Strum- & Klangeinstellungen (Auf-/Zuklappbar)',
           soundDrawerSub: 'Live-Abstimmung für weichen Konzertgitarren-Strum, Arpeggio-Tempo, EQ, Hiss-Filter, De-Esser & Hall',
           btnTestStrum: '🎸 Test-Strum', btnTestArp: '🎶 Test-Arpeggio', btnOpenDiag: '🔬 Klick-Analyse & Sweep-Filter',
@@ -3222,6 +3277,24 @@ Public License instead of this License.  But first, please read
           sketchTitle: '🎼 Sketch Bar (Progression Dock)', sketchSub: 'Each bar remembers its own fretboard voicing (scroll vertically / ▲▼).',
           tempoLabel: 'Tempo:', btnSketchLoop: '▶ Sketch Loop', btnSketchRunning: '■ Running…', btnClear: 'Clear', btnExportMidi: '⬇ MIDI (.mid)',
           barLabel: 'Bar', sketchEmpty: 'No chords in the Sketch Bar yet. Tap “+” on any chord.',
+          sketchNamePh: 'Sketch name…', btnSketchSave: '💾 Save', btnSketchLoad: '📂 Load',
+          btnExportMusicXml: '⬇ MusicXML (.musicxml)', btnExportSketchJson: '⬇ Sketch (.json)', btnImportSketch: '⬆ Import (MIDI / MusicXML / JSON)',
+          savedSketchesEmpty: '— No saved sketches —',
+          toastSketchSaved: '💾 Saved sketch “{name}” locally ({count} bars).',
+          toastSketchLoaded: '📂 Loaded sketch “{name}” ({count} bars · {bpm} BPM).',
+          toastSketchDeleted: '🗑️ Deleted sketch “{name}”.',
+          toastSketchSelectFirst: 'Please select a saved sketch first.',
+          toastSketchMaxSaved: 'Maximum of 30 saved sketches reached – please delete one first.',
+          toastSketchNoBars: 'No bars in the Sketch Bar.',
+          toastMusicXmlExported: 'MusicXML file (.musicxml) downloaded.',
+          toastSketchJsonExported: 'Sketch backup (.json) downloaded.',
+          toastImportSuccess: '⬆ {fmt} import successful: {count} bars loaded.',
+          toastImportTruncated: '⬆ {fmt} import: {count} bars loaded (trimmed to max 12 bars).',
+          toastImportErrEmpty: 'Import rejected: File is empty.',
+          toastImportErrTooLarge: 'Import rejected: File too large (max 512 KB).',
+          toastImportErrFormat: 'Import rejected: Invalid or corrupted file format ({fmt}).',
+          toastImportErrXxe: 'Import rejected: Unsafe XML directive (DOCTYPE/ENTITY) blocked.',
+          toastImportErrNoChords: 'Import rejected: No valid chords or notes found.',
           soundDrawerTitle: '🎛️ Audio, Strum & Sound Settings (Collapsible)',
           soundDrawerSub: 'Live tuning for smooth classical guitar strum, arpeggio timing, EQ, hiss filter, de-esser & reverb',
           btnTestStrum: '🎸 Test Strum', btnTestArp: '🎶 Test Arpeggio', btnOpenDiag: '🔬 Click Analysis & Sweep Filter',
@@ -3310,6 +3383,24 @@ Public License instead of this License.  But first, please read
           sketchTitle: '🎼 Barra Sketch (Progresión)', sketchSub: 'Cada compás guarda su propia posición en el diapasón (vertical / ▲▼).',
           tempoLabel: 'Tempo:', btnSketchLoop: '▶ Bucle Sketch', btnSketchRunning: '■ Reproduciendo…', btnClear: 'Vaciar', btnExportMidi: '⬇ MIDI (.mid)',
           barLabel: 'Compás', sketchEmpty: 'Aún no hay acordes en el Sketch. Toca “+” en cualquier acorde.',
+          sketchNamePh: 'Nombre del Sketch…', btnSketchSave: '💾 Guardar', btnSketchLoad: '📂 Cargar',
+          btnExportMusicXml: '⬇ MusicXML (.musicxml)', btnExportSketchJson: '⬇ Sketch (.json)', btnImportSketch: '⬆ Importar (MIDI / MusicXML / JSON)',
+          savedSketchesEmpty: '— Sin sketches guardados —',
+          toastSketchSaved: '💾 Sketch “{name}” guardado localmente ({count} compases).',
+          toastSketchLoaded: '📂 Sketch “{name}” cargado ({count} compases · {bpm} BPM).',
+          toastSketchDeleted: '🗑️ Sketch “{name}” eliminado.',
+          toastSketchSelectFirst: 'Selecciona primero un sketch guardado.',
+          toastSketchMaxSaved: 'Máximo de 30 sketches alcanzado – elimina uno primero.',
+          toastSketchNoBars: 'No hay compases en la barra Sketch.',
+          toastMusicXmlExported: 'Archivo MusicXML (.musicxml) descargado.',
+          toastSketchJsonExported: 'Copia Sketch (.json) descargada.',
+          toastImportSuccess: '⬆ Importación {fmt} exitosa: {count} compases cargados.',
+          toastImportTruncated: '⬆ Importación {fmt}: {count} compases cargados (recortado a 12).',
+          toastImportErrEmpty: 'Importación rechazada: El archivo está vacío.',
+          toastImportErrTooLarge: 'Importación rechazada: Archivo demasiado grande (máx. 512 KB).',
+          toastImportErrFormat: 'Importación rechazada: Formato inválido o dañado ({fmt}).',
+          toastImportErrXxe: 'Importación rechazada: Directiva XML insegura (DOCTYPE/ENTITY) bloqueada.',
+          toastImportErrNoChords: 'Importación rechazada: No se encontraron acordes o notas válidas.',
           soundDrawerTitle: '🎛️ Ajustes de Audio, Rasgueo y Sonido',
           soundDrawerSub: 'Ajuste en vivo de rasgueo clásico, arpegio, EQ, filtro anti-ruido, De-Esser y reverberación',
           btnTestStrum: '🎸 Probar rasgueo', btnTestArp: '🎶 Probar arpegio', btnOpenDiag: '🔬 Análisis de Clics y Filtro',
@@ -3398,6 +3489,24 @@ Public License instead of this License.  But first, please read
           sketchTitle: '🎼 Barra Sketch (Progressione)', sketchSub: 'Ogni misura ricorda la propria posizione sulla tastiera (verticale / ▲▼).',
           tempoLabel: 'Tempo:', btnSketchLoop: '▶ Loop Sketch', btnSketchRunning: '■ In corso…', btnClear: 'Svuota', btnExportMidi: '⬇ MIDI (.mid)',
           barLabel: 'Misura', sketchEmpty: 'Nessun accordo nella barra Sketch. Tocca “+” su un accordo.',
+          sketchNamePh: 'Nome Sketch…', btnSketchSave: '💾 Salva', btnSketchLoad: '📂 Carica',
+          btnExportMusicXml: '⬇ MusicXML (.musicxml)', btnExportSketchJson: '⬇ Sketch (.json)', btnImportSketch: '⬆ Importa (MIDI / MusicXML / JSON)',
+          savedSketchesEmpty: '— Nessuno sketch salvato —',
+          toastSketchSaved: '💾 Sketch “{name}” salvato localmente ({count} misure).',
+          toastSketchLoaded: '📂 Sketch “{name}” caricato ({count} misure · {bpm} BPM).',
+          toastSketchDeleted: '🗑️ Sketch “{name}” eliminato.',
+          toastSketchSelectFirst: 'Seleziona prima uno sketch salvato.',
+          toastSketchMaxSaved: 'Limite di 30 sketch raggiunto – eliminane prima uno.',
+          toastSketchNoBars: 'Nessuna misura nella barra Sketch.',
+          toastMusicXmlExported: 'File MusicXML (.musicxml) scaricato.',
+          toastSketchJsonExported: 'Backup Sketch (.json) scaricato.',
+          toastImportSuccess: '⬆ Importazione {fmt} riuscita: {count} misure caricate.',
+          toastImportTruncated: '⬆ Importazione {fmt}: {count} misure caricate (tagliato a 12).',
+          toastImportErrEmpty: 'Importazione rifiutata: Il file è vuoto.',
+          toastImportErrTooLarge: 'Importazione rifiutata: File troppo grande (max 512 KB).',
+          toastImportErrFormat: 'Importazione rifiutata: Formato non valido o danneggiato ({fmt}).',
+          toastImportErrXxe: 'Importazione rifiutata: Direttiva XML non sicura (DOCTYPE/ENTITY) bloccata.',
+          toastImportErrNoChords: 'Importazione rifiutata: Nessun accordo o nota valida trovata.',
           soundDrawerTitle: '🎛️ Impostazioni Audio, Strum e Suono',
           soundDrawerSub: 'Regolazione dal vivo di strum classico, arpeggio, EQ, filtro anti-fruscio, De-Esser e riverbero',
           btnTestStrum: '🎸 Test Strum', btnTestArp: '🎶 Test Arpeggio', btnOpenDiag: '🔬 Analisi Click e Filtro Sweep',
@@ -3486,6 +3595,24 @@ Public License instead of this License.  But first, please read
           sketchTitle: '🎼 Barra Sketch (Progressão)', sketchSub: 'Cada compasso guarda sua própria posição no braço (vertical / ▲▼).',
           tempoLabel: 'Tempo:', btnSketchLoop: '▶ Loop Sketch', btnSketchRunning: '■ Tocando…', btnClear: 'Limpar', btnExportMidi: '⬇ MIDI (.mid)',
           barLabel: 'Compasso', sketchEmpty: 'Nenhum acorde no Sketch ainda. Toque em “+” em qualquer acorde.',
+          sketchNamePh: 'Nome do Sketch…', btnSketchSave: '💾 Salvar', btnSketchLoad: '📂 Carregar',
+          btnExportMusicXml: '⬇ MusicXML (.musicxml)', btnExportSketchJson: '⬇ Sketch (.json)', btnImportSketch: '⬆ Importar (MIDI / MusicXML / JSON)',
+          savedSketchesEmpty: '— Nenhum sketch salvo —',
+          toastSketchSaved: '💾 Sketch “{name}” salvo localmente ({count} compassos).',
+          toastSketchLoaded: '📂 Sketch “{name}” carregado ({count} compassos · {bpm} BPM).',
+          toastSketchDeleted: '🗑️ Sketch “{name}” excluído.',
+          toastSketchSelectFirst: 'Selecione primeiro um sketch salvo.',
+          toastSketchMaxSaved: 'Limite de 30 sketches atingido – exclua um primeiro.',
+          toastSketchNoBars: 'Nenhum compasso na barra Sketch.',
+          toastMusicXmlExported: 'Arquivo MusicXML (.musicxml) baixado.',
+          toastSketchJsonExported: 'Backup Sketch (.json) baixado.',
+          toastImportSuccess: '⬆ Importação {fmt} concluída: {count} compassos carregados.',
+          toastImportTruncated: '⬆ Importação {fmt}: {count} compassos carregados (limitado a 12).',
+          toastImportErrEmpty: 'Importação rejeitada: Arquivo vazio.',
+          toastImportErrTooLarge: 'Importação rejeitada: Arquivo muito grande (máx. 512 KB).',
+          toastImportErrFormat: 'Importação rejeitada: Formato inválido ou corrompido ({fmt}).',
+          toastImportErrXxe: 'Importação rejeitada: Diretiva XML insegura (DOCTYPE/ENTITY) bloqueada.',
+          toastImportErrNoChords: 'Importação rejeitada: Nenhum acorde ou nota válida encontrada.',
           soundDrawerTitle: '🎛️ Ajustes de Áudio, Strum e Som',
           soundDrawerSub: 'Ajuste ao vivo de strum clássico, arpejo, EQ, filtro anti-chiado, De-Esser e reverb',
           btnTestStrum: '🎸 Testar Strum', btnTestArp: '🎶 Testar Arpejo', btnOpenDiag: '🔬 Análise de Cliques e Filtro',
@@ -3574,6 +3701,24 @@ Public License instead of this License.  But first, please read
           sketchTitle: '🎼 Barre Sketch (Progression)', sketchSub: 'Chaque mesure mémorise sa propre position (vertical / ▲▼).',
           tempoLabel: 'Tempo :', btnSketchLoop: '▶ Boucle Sketch', btnSketchRunning: '■ Lecture…', btnClear: 'Vider', btnExportMidi: '⬇ MIDI (.mid)',
           barLabel: 'Mesure', sketchEmpty: 'Aucun accord dans le Sketch. Cliquez sur « + » sur un accord.',
+          sketchNamePh: 'Nom du Sketch…', btnSketchSave: '💾 Sauver', btnSketchLoad: '📂 Charger',
+          btnExportMusicXml: '⬇ MusicXML (.musicxml)', btnExportSketchJson: '⬇ Sketch (.json)', btnImportSketch: '⬆ Importer (MIDI / MusicXML / JSON)',
+          savedSketchesEmpty: '— Aucun sketch enregistré —',
+          toastSketchSaved: '💾 Sketch « {name} » enregistré ({count} mesures).',
+          toastSketchLoaded: '📂 Sketch « {name} » chargé ({count} mesures · {bpm} BPM).',
+          toastSketchDeleted: '🗑️ Sketch « {name} » supprimé.',
+          toastSketchSelectFirst: 'Veuillez d’abord sélectionner un sketch.',
+          toastSketchMaxSaved: 'Maximum de 30 sketches atteint – supprimez-en un d’abord.',
+          toastSketchNoBars: 'Aucune mesure dans la barre Sketch.',
+          toastMusicXmlExported: 'Fichier MusicXML (.musicxml) téléchargé.',
+          toastSketchJsonExported: 'Sauvegarde Sketch (.json) téléchargée.',
+          toastImportSuccess: '⬆ Import {fmt} réussi : {count} mesures chargées.',
+          toastImportTruncated: '⬆ Import {fmt} : {count} mesures chargées (limité à 12).',
+          toastImportErrEmpty: 'Import refusé : Le fichier est vide.',
+          toastImportErrTooLarge: 'Import refusé : Fichier trop volumineux (max 512 Ko).',
+          toastImportErrFormat: 'Import refusé : Format invalide ou corrompu ({fmt}).',
+          toastImportErrXxe: 'Import refusé : Directive XML dangereuse (DOCTYPE/ENTITY) bloquée.',
+          toastImportErrNoChords: 'Import refusé : Aucun accord ou note valide trouvé.',
           soundDrawerTitle: '🎛️ Réglages Audio, Strum & Son',
           soundDrawerSub: 'Réglage en direct du strum classique, arpège, EQ, filtre anti-souffle, De-Esser & réverbe',
           btnTestStrum: '🎸 Test Strum', btnTestArp: '🎶 Test Arpège', btnOpenDiag: '🔬 Analyse Clics & Filtre Sweep',
@@ -3998,6 +4143,9 @@ Public License instead of this License.  But first, please read
         renderPortraitFretboardEditor();
         renderAllAxisLanes();
         renderSketchDock();
+        if (typeof renderSavedSketchesSelect === 'function') renderSavedSketchesSelect();
+        const nameInp = document.getElementById('sketchNameInput');
+        if (nameInp) nameInp.placeholder = t('sketchNamePh');
 
         if (announce) showToast(t('toastLangChanged'));
       }
@@ -7321,6 +7469,689 @@ Public License instead of this License.  But first, please read
       }
 
       /* =========================================================================
+         10b. LOKALE SKETCH-SPEICHERVERWALTUNG (localStorage) & EXPORT / IMPORT
+              (MIDI .mid · MusicXML 3.1 .musicxml · Studio-JSON .json)
+         ========================================================================= */
+      const SKETCH_STORAGE_KEY = 'gss_saved_sketches_v1';
+      const MAX_SAVED_SKETCHES = 30;
+      const MAX_SKETCH_IMPORT_BYTES = 524288; // 512 KB Sicherheitslimit
+
+      let savedSketchesCache = [];
+
+      function sanitizeSketchEntries(rawArr) {
+        if (!Array.isArray(rawArr)) return { items: [], truncated: false };
+        const valid = [];
+        let truncated = false;
+        for (let i = 0; i < rawArr.length; i++) {
+          const entry = rawArr[i];
+          if (!entry || typeof entry !== 'object') continue;
+          const rawSym = typeof entry.symbol === 'string' ? entry.symbol.trim().slice(0, 24) : '';
+          const parsed = rawSym ? parseChord(rawSym) : null;
+          if (!parsed) continue;
+          if (valid.length >= 12) {
+            truncated = true;
+            break;
+          }
+          const voicings = getVoicingsForSymbol(parsed.symbol);
+          const rawPos = Number(entry.posIdx);
+          const safePos = Number.isFinite(rawPos) ? Math.max(0, Math.min(voicings.length - 1, Math.floor(rawPos))) : 0;
+          valid.push({ symbol: parsed.symbol, posIdx: safePos });
+        }
+        return { items: valid, truncated: truncated };
+      }
+
+      function loadSavedSketchesFromStorage() {
+        savedSketchesCache = [];
+        try {
+          const raw = localStorage.getItem(SKETCH_STORAGE_KEY);
+          if (!raw || raw.length > MAX_SKETCH_IMPORT_BYTES) return;
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return;
+          for (let i = 0; i < parsed.length && savedSketchesCache.length < MAX_SAVED_SKETCHES; i++) {
+            const safe = toSafeNullProtoObject(parsed[i]);
+            if (!safe) continue;
+            const name = typeof safe.name === 'string' ? safe.name.trim().slice(0, 48) : '';
+            if (!name) continue;
+            const sanitized = sanitizeSketchEntries(safe.sketch);
+            if (sanitized.items.length === 0) continue;
+            const rawBpm = Number(safe.bpm);
+            const bpm = Number.isFinite(rawBpm) ? Math.max(40, Math.min(180, Math.round(rawBpm))) : 76;
+            const cParsed = typeof safe.centerSymbol === 'string' ? parseChord(safe.centerSymbol) : null;
+            savedSketchesCache.push({
+              id: typeof safe.id === 'string' ? safe.id.slice(0, 40) : ('sk-' + i + '-' + Date.now()),
+              name: name,
+              bpm: bpm,
+              centerSymbol: cParsed ? cParsed.symbol : sanitized.items[0].symbol,
+              sketch: sanitized.items
+            });
+          }
+        } catch (e) {
+          savedSketchesCache = [];
+        }
+      }
+
+      function persistSavedSketches() {
+        try {
+          localStorage.setItem(SKETCH_STORAGE_KEY, JSON.stringify(savedSketchesCache));
+        } catch (e) {}
+      }
+
+      function renderSavedSketchesSelect() {
+        const sel = document.getElementById('selectSavedSketch');
+        if (!sel) return;
+        const prevVal = sel.value;
+        if (savedSketchesCache.length === 0) {
+          sel.innerHTML = '<option value="">' + escapeHtml(t('savedSketchesEmpty')) + '</option>';
+          return;
+        }
+        sel.innerHTML = savedSketchesCache.map(function (sk) {
+          const label = sk.name + ' (' + sk.sketch.length + ' · ' + sk.bpm + ' BPM)';
+          return '<option value="' + escapeHtml(sk.id) + '">' + escapeHtml(label) + '</option>';
+        }).join('');
+        if (prevVal && savedSketchesCache.some(function (s) { return s.id === prevVal; })) {
+          sel.value = prevVal;
+        }
+      }
+
+      function saveCurrentSketchLocally() {
+        if (state.sketch.length === 0) {
+          showToast(t('toastSketchNoBars'));
+          return;
+        }
+        const nameInp = document.getElementById('sketchNameInput');
+        const bpmInp = document.getElementById('sketchBpmInput');
+        const bpm = Math.max(40, Math.min(180, parseInt(bpmInp ? bpmInp.value : '76', 10) || 76));
+        let name = nameInp ? nameInp.value.trim().slice(0, 48) : '';
+        if (!name) {
+          name = state.centerSymbol + ' Sketch ' + (savedSketchesCache.length + 1);
+        }
+
+        const existingIdx = savedSketchesCache.findIndex(function (s) {
+          return s.name.toLowerCase() === name.toLowerCase();
+        });
+        if (existingIdx === -1 && savedSketchesCache.length >= MAX_SAVED_SKETCHES) {
+          showToast(t('toastSketchMaxSaved'));
+          return;
+        }
+
+        const record = {
+          id: existingIdx !== -1 ? savedSketchesCache[existingIdx].id : ('sk-' + Date.now()),
+          name: name,
+          bpm: bpm,
+          centerSymbol: state.centerSymbol,
+          sketch: state.sketch.map(function (it) { return { symbol: it.symbol, posIdx: it.posIdx || 0 }; })
+        };
+
+        if (existingIdx !== -1) {
+          savedSketchesCache[existingIdx] = record;
+        } else {
+          savedSketchesCache.unshift(record);
+        }
+        persistSavedSketches();
+        renderSavedSketchesSelect();
+        const sel = document.getElementById('selectSavedSketch');
+        if (sel) sel.value = record.id;
+        if (nameInp) nameInp.value = record.name;
+        showToast(t('toastSketchSaved', { name: record.name, count: record.sketch.length }));
+      }
+
+      function loadSelectedSketchLocally() {
+        const sel = document.getElementById('selectSavedSketch');
+        const id = sel ? sel.value : '';
+        const found = savedSketchesCache.find(function (s) { return s.id === id; });
+        if (!found) {
+          showToast(t('toastSketchSelectFirst'));
+          return;
+        }
+        stopAllAudio();
+        state.sketch = found.sketch.map(function (it) { return { symbol: it.symbol, posIdx: it.posIdx || 0 }; });
+        const bpmInp = document.getElementById('sketchBpmInput');
+        if (bpmInp) bpmInp.value = String(found.bpm);
+        const nameInp = document.getElementById('sketchNameInput');
+        if (nameInp) nameInp.value = found.name;
+        if (found.centerSymbol && parseChord(found.centerSymbol)) {
+          setCenterChord(found.centerSymbol, false);
+        }
+        renderSketchDock();
+        showToast(t('toastSketchLoaded', { name: found.name, count: found.sketch.length, bpm: found.bpm }));
+      }
+
+      function deleteSelectedSketchLocally() {
+        const sel = document.getElementById('selectSavedSketch');
+        const id = sel ? sel.value : '';
+        const idx = savedSketchesCache.findIndex(function (s) { return s.id === id; });
+        if (idx === -1) {
+          showToast(t('toastSketchSelectFirst'));
+          return;
+        }
+        const removed = savedSketchesCache.splice(idx, 1)[0];
+        persistSavedSketches();
+        renderSavedSketchesSelect();
+        showToast(t('toastSketchDeleted', { name: removed.name }));
+      }
+
+      function pcToXmlStepAlter(pc) {
+        const useFlats = state.accidentalMode === 'flat';
+        const sharpMap = [
+          ['C', 0], ['C', 1], ['D', 0], ['D', 1], ['E', 0], ['F', 0],
+          ['F', 1], ['G', 0], ['G', 1], ['A', 0], ['A', 1], ['B', 0]
+        ];
+        const flatMap = [
+          ['C', 0], ['D', -1], ['D', 0], ['E', -1], ['E', 0], ['F', 0],
+          ['G', -1], ['G', 0], ['A', -1], ['A', 0], ['B', -1], ['B', 0]
+        ];
+        const pair = (useFlats ? flatMap : sharpMap)[mod12(pc)];
+        return { step: pair[0], alter: pair[1] };
+      }
+
+      const QUALITY_TO_XML_KIND = {
+        maj: 'major', m: 'minor', '7': 'dominant', maj7: 'major-seventh',
+        m7: 'minor-seventh', m7b5: 'half-diminished', dim7: 'diminished-seventh',
+        dim: 'diminished', sus4: 'suspended-fourth', sus2: 'suspended-second',
+        '6': 'major-sixth', m6: 'minor-sixth', add9: 'major'
+      };
+
+      const XML_KIND_TO_SUFFIX = {
+        major: '', minor: 'm', dominant: '7', 'major-seventh': 'maj7',
+        'minor-seventh': 'm7', 'half-diminished': 'm7b5', 'diminished-seventh': 'dim7',
+        diminished: 'dim', 'suspended-fourth': 'sus4', 'suspended-second': 'sus2',
+        'major-sixth': '6', 'minor-sixth': 'm6', 'major-ninth': 'maj7', 'dominant-ninth': '7',
+        'minor-ninth': 'm7', power: ''
+      };
+
+      function exportSketchToMusicXml() {
+        if (state.sketch.length === 0) {
+          showToast(t('toastSketchNoBars'));
+          return;
+        }
+        const bpm = Math.max(40, Math.min(180, parseInt(document.getElementById('sketchBpmInput').value, 10) || 76));
+        const nameInp = document.getElementById('sketchNameInput');
+        const workTitle = (nameInp && nameInp.value.trim()) ? nameInp.value.trim().slice(0, 48) : ('Guitar Slash Studio - ' + state.centerSymbol);
+
+        let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+        xml += '<score-partwise version="3.1">\n';
+        xml += '  <work><work-title>' + escapeHtml(workTitle) + '</work-title></work>\n';
+        xml += '  <identification>\n';
+        xml += '    <creator type="composer">Frank Kuempel</creator>\n';
+        xml += '    <encoding><software>Guitar Slash Studio v1.0</software></encoding>\n';
+        xml += '  </identification>\n';
+        xml += '  <part-list>\n';
+        xml += '    <score-part id="P1"><part-name>Classical Guitar</part-name></score-part>\n';
+        xml += '  </part-list>\n';
+        xml += '  <part id="P1">\n';
+
+        state.sketch.forEach(function (item, idx) {
+          const parsed = parseChord(item.symbol) || parseChord('Em');
+          const list = getVoicingsForSymbol(parsed.symbol);
+          const v = list[Math.max(0, Math.min(list.length - 1, item.posIdx || 0))];
+          const rootSA = pcToXmlStepAlter(parsed.rootPc);
+          const bassSA = pcToXmlStepAlter(parsed.bassPc);
+          const kind = QUALITY_TO_XML_KIND[parsed.qualityKey] || 'major';
+
+          xml += '    <measure number="' + (idx + 1) + '">\n';
+          if (idx === 0) {
+            xml += '      <attributes>\n';
+            xml += '        <divisions>1</divisions>\n';
+            xml += '        <key><fifths>0</fifths></key>\n';
+            xml += '        <time><beats>4</beats><beat-type>4</beat-type></time>\n';
+            xml += '        <clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef>\n';
+            xml += '      </attributes>\n';
+            xml += '      <direction placement="above"><sound tempo="' + bpm + '"/></direction>\n';
+          }
+          xml += '      <harmony>\n';
+          xml += '        <root><root-step>' + rootSA.step + '</root-step>' + (rootSA.alter ? '<root-alter>' + rootSA.alter + '</root-alter>' : '') + '</root>\n';
+          xml += '        <kind>' + kind + '</kind>\n';
+          if (parsed.qualityKey === 'add9') {
+            xml += '        <degree><degree-value>9</degree-value><degree-alter>0</degree-alter><degree-type>add</degree-type></degree>\n';
+          }
+          if (parsed.bassPc !== parsed.rootPc) {
+            xml += '        <bass><bass-step>' + bassSA.step + '</bass-step>' + (bassSA.alter ? '<bass-alter>' + bassSA.alter + '</bass-alter>' : '') + '</bass>\n';
+          }
+          xml += '      </harmony>\n';
+
+          v.midiNotes.forEach(function (midi, nIdx) {
+            // Klassische Gitarre notiert eine Oktave höher als klingend (passend zu clef-octave-change = -1)
+            const writtenMidi = midi + 12;
+            const sa = pcToXmlStepAlter(writtenMidi % 12);
+            const oct = Math.floor(writtenMidi / 12) - 1;
+            xml += '      <note>\n';
+            if (nIdx > 0) xml += '        <chord/>\n';
+            xml += '        <pitch><step>' + sa.step + '</step>' + (sa.alter ? '<alter>' + sa.alter + '</alter>' : '') + '<octave>' + oct + '</octave></pitch>\n';
+            xml += '        <duration>4</duration><type>whole</type>\n';
+            xml += '      </note>\n';
+          });
+          xml += '    </measure>\n';
+        });
+
+        xml += '  </part>\n</score-partwise>\n';
+
+        const blob = new Blob([xml], { type: 'application/vnd.recordare.musicxml+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'GuitarSlash_' + state.centerSymbol.replace(/[^a-zA-Z0-9]/g, '_') + '.musicxml';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast(t('toastMusicXmlExported'));
+      }
+
+      function exportSketchToJson() {
+        if (state.sketch.length === 0) {
+          showToast(t('toastSketchNoBars'));
+          return;
+        }
+        const bpm = Math.max(40, Math.min(180, parseInt(document.getElementById('sketchBpmInput').value, 10) || 76));
+        const nameInp = document.getElementById('sketchNameInput');
+        const payload = {
+          app: 'Guitar Slash Studio',
+          version: '1.0',
+          type: 'sketch',
+          name: (nameInp && nameInp.value.trim()) ? nameInp.value.trim().slice(0, 48) : (state.centerSymbol + ' Sketch'),
+          bpm: bpm,
+          centerSymbol: state.centerSymbol,
+          sketch: state.sketch.map(function (it) { return { symbol: it.symbol, posIdx: it.posIdx || 0 }; })
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'GuitarSlash_Sketch_' + state.centerSymbol.replace(/[^a-zA-Z0-9]/g, '_') + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast(t('toastSketchJsonExported'));
+      }
+
+      function detectChordFromMidiNotes(midiNotes) {
+        if (!Array.isArray(midiNotes) || midiNotes.length === 0) return null;
+        const sorted = midiNotes.filter(function (n) { return Number.isFinite(n) && n >= 24 && n <= 108; }).sort(function (a, b) { return a - b; });
+        if (sorted.length === 0) return null;
+        const bassPc = mod12(sorted[0]);
+        const uniquePcs = Array.from(new Set(sorted.map(function (n) { return mod12(n); })));
+        if (uniquePcs.length === 1) {
+          return pcToNoteName(bassPc);
+        }
+
+        let bestSym = null;
+        let bestScore = -999;
+        for (let rootPc = 0; rootPc < 12; rootPc++) {
+          CHORD_QUALITIES.forEach(function (q) {
+            const reqPcs = q.intervals.map(function (iv) { return mod12(rootPc + iv); });
+            const missing = reqPcs.filter(function (p) { return uniquePcs.indexOf(p) === -1; });
+            const extra = uniquePcs.filter(function (p) { return reqPcs.indexOf(p) === -1; });
+            if (missing.length <= 1 && extra.length <= 1) {
+              const isSlash = bassPc !== rootPc;
+              const sym = pcToNoteName(rootPc) + q.suffix + (isSlash ? '/' + pcToNoteName(bassPc) : '');
+              let score = 100 - missing.length * 28 - extra.length * 24;
+              if (rootPc === bassPc) score += 14;
+              if (q.key === 'maj' || q.key === 'm') score += 8;
+              if (score > bestScore) {
+                bestScore = score;
+                bestSym = sym;
+              }
+            }
+          });
+        }
+        return bestSym || pcToNoteName(bassPc);
+      }
+
+      function findClosestVoicingIdx(symbol, targetMidiNotes) {
+        const list = getVoicingsForSymbol(symbol);
+        if (!list || list.length === 0 || !Array.isArray(targetMidiNotes) || targetMidiNotes.length === 0) return 0;
+        const targetSet = {};
+        let targetSum = 0;
+        targetMidiNotes.forEach(function (m) { targetSet[m] = true; targetSum += m; });
+        const targetAvg = targetSum / targetMidiNotes.length;
+
+        let bestIdx = 0;
+        let bestScore = -9999;
+        for (let i = 0; i < list.length; i++) {
+          const notes = list[i].midiNotes || [];
+          let overlap = 0;
+          let sum = 0;
+          notes.forEach(function (m) {
+            if (targetSet[m]) overlap++;
+            sum += m;
+          });
+          const avg = notes.length > 0 ? (sum / notes.length) : targetAvg;
+          const sc = overlap * 25 - Math.abs(avg - targetAvg);
+          if (sc > bestScore) {
+            bestScore = sc;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
+
+      function parseMidiSketch(bytes) {
+        if (!(bytes instanceof Uint8Array) || bytes.length < 14) {
+          return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+        }
+        // Magic Bytes: MThd (0x4D 0x54 0x68 0x64)
+        if (bytes[0] !== 0x4D || bytes[1] !== 0x54 || bytes[2] !== 0x68 || bytes[3] !== 0x64) {
+          return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+        }
+        const hdrLen = (bytes[4] << 24) | (bytes[5] << 16) | (bytes[6] << 8) | bytes[7];
+        if (hdrLen < 6 || 8 + hdrLen > bytes.length) {
+          return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+        }
+        const format = (bytes[8] << 8) | bytes[9];
+        const numTracks = (bytes[10] << 8) | bytes[11];
+        const division = (bytes[12] << 8) | bytes[13];
+        if ((format !== 0 && format !== 1) || numTracks < 1 || numTracks > 64 || division === 0 || (division & 0x8000)) {
+          return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+        }
+
+        let offset = 8 + hdrLen;
+        let usPerBeat = 500000;
+        let detectedBpm = null;
+        const noteEvents = [];
+
+        function readVarLen(endPos) {
+          let val = 0;
+          for (let i = 0; i < 4; i++) {
+            if (offset >= endPos) return null;
+            const b = bytes[offset++];
+            val = (val << 7) | (b & 0x7F);
+            if (!(b & 0x80)) return val;
+          }
+          return null;
+        }
+
+        for (let trk = 0; trk < numTracks; trk++) {
+          if (offset + 8 > bytes.length) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+          if (bytes[offset] !== 0x4D || bytes[offset + 1] !== 0x54 || bytes[offset + 2] !== 0x72 || bytes[offset + 3] !== 0x6B) {
+            return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+          }
+          const trkLen = ((bytes[offset + 4] << 24) >>> 0) + (bytes[offset + 5] << 16) + (bytes[offset + 6] << 8) + bytes[offset + 7];
+          offset += 8;
+          const trkEnd = offset + trkLen;
+          if (trkEnd > bytes.length) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+
+          let tick = 0;
+          let runningStatus = 0;
+          while (offset < trkEnd) {
+            const delta = readVarLen(trkEnd);
+            if (delta === null) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+            tick += delta;
+            if (offset >= trkEnd) break;
+
+            let status = bytes[offset];
+            if (status & 0x80) {
+              offset++;
+              if (status < 0xF0) runningStatus = status;
+            } else if (runningStatus) {
+              status = runningStatus;
+            } else {
+              return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+            }
+
+            if (status === 0xFF) {
+              if (offset >= trkEnd) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+              const metaType = bytes[offset++];
+              const mLen = readVarLen(trkEnd);
+              if (mLen === null || offset + mLen > trkEnd) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+              if (metaType === 0x51 && mLen === 3) {
+                usPerBeat = (bytes[offset] << 16) | (bytes[offset + 1] << 8) | bytes[offset + 2];
+                if (usPerBeat > 0 && detectedBpm === null) {
+                  detectedBpm = Math.max(40, Math.min(180, Math.round(60000000 / usPerBeat)));
+                }
+              }
+              offset += mLen;
+            } else if (status === 0xF0 || status === 0xF7) {
+              const sLen = readVarLen(trkEnd);
+              if (sLen === null || offset + sLen > trkEnd) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+              offset += sLen;
+            } else {
+              const hi = status & 0xF0;
+              const dataBytes = (hi === 0xC0 || hi === 0xD0) ? 1 : 2;
+              if (offset + dataBytes > trkEnd) return { errorKey: 'toastImportErrFormat', fmt: 'MIDI' };
+              const d1 = bytes[offset];
+              const d2 = dataBytes === 2 ? bytes[offset + 1] : 0;
+              offset += dataBytes;
+              if (hi === 0x90 && d2 > 0) {
+                const timeMs = (tick * (usPerBeat / division)) / 1000;
+                noteEvents.push({ timeMs: timeMs, midi: d1 });
+              }
+            }
+          }
+          offset = trkEnd;
+        }
+
+        if (noteEvents.length === 0) return { errorKey: 'toastImportErrNoChords', fmt: 'MIDI' };
+        noteEvents.sort(function (a, b) { return a.timeMs - b.timeMs; });
+
+        // Gruppiere Note-On-Events innerhalb <= 60 ms zu einem Akkord-Schlag
+        const clusters = [];
+        let cur = { startMs: noteEvents[0].timeMs, lastMs: noteEvents[0].timeMs, notes: [noteEvents[0].midi] };
+        for (let i = 1; i < noteEvents.length; i++) {
+          const ev = noteEvents[i];
+          if (ev.timeMs - cur.lastMs <= 60 && ev.timeMs - cur.startMs <= 160) {
+            cur.lastMs = ev.timeMs;
+            cur.notes.push(ev.midi);
+          } else {
+            clusters.push(cur.notes);
+            cur = { startMs: ev.timeMs, lastMs: ev.timeMs, notes: [ev.midi] };
+          }
+        }
+        clusters.push(cur.notes);
+
+        const rawItems = [];
+        clusters.forEach(function (midiArr) {
+          const sym = detectChordFromMidiNotes(midiArr);
+          if (sym && parseChord(sym)) {
+            rawItems.push({ symbol: sym, posIdx: findClosestVoicingIdx(sym, midiArr) });
+          }
+        });
+
+        const sanitized = sanitizeSketchEntries(rawItems);
+        if (sanitized.items.length === 0) return { errorKey: 'toastImportErrNoChords', fmt: 'MIDI' };
+        return { fmt: 'MIDI', items: sanitized.items, truncated: sanitized.truncated, bpm: detectedBpm };
+      }
+
+      function xmlStepAlterToPc(stepText, alterText) {
+        const s = String(stepText || '').trim().toUpperCase();
+        const base = NOTE_TO_PC[s];
+        if (typeof base !== 'number') return null;
+        const alt = parseInt(String(alterText || '0').trim(), 10) || 0;
+        return mod12(base + alt);
+      }
+
+      function parseMusicXmlSketch(xmlText) {
+        if (typeof xmlText !== 'string' || xmlText.trim().length === 0) {
+          return { errorKey: 'toastImportErrEmpty', fmt: 'MusicXML' };
+        }
+        // XXE-Schutz (OWASP A03/A05): DOCTYPE & ENTITY strikt blockieren
+        if (/<!\s*(DOCTYPE|ENTITY)/i.test(xmlText)) {
+          return { errorKey: 'toastImportErrXxe', fmt: 'MusicXML' };
+        }
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, 'application/xml');
+        if (doc.getElementsByTagName('parsererror').length > 0) {
+          return { errorKey: 'toastImportErrFormat', fmt: 'MusicXML' };
+        }
+        const rootTag = doc.documentElement ? doc.documentElement.tagName.toLowerCase() : '';
+        if (rootTag !== 'score-partwise' && rootTag !== 'score-timewise') {
+          return { errorKey: 'toastImportErrFormat', fmt: 'MusicXML' };
+        }
+
+        let detectedBpm = null;
+        const soundEls = doc.getElementsByTagName('sound');
+        for (let i = 0; i < soundEls.length; i++) {
+          const tmp = parseFloat(soundEls[i].getAttribute('tempo') || '');
+          if (Number.isFinite(tmp) && tmp >= 40 && tmp <= 180) {
+            detectedBpm = Math.round(tmp);
+            break;
+          }
+        }
+
+        let octaveShift = 0;
+        const octChangeEl = doc.getElementsByTagName('clef-octave-change')[0];
+        if (octChangeEl) {
+          const oc = parseInt(octChangeEl.textContent || '0', 10);
+          if (Number.isFinite(oc)) octaveShift = oc * 12;
+        }
+
+        const measures = doc.getElementsByTagName('measure');
+        const rawItems = [];
+
+        for (let m = 0; m < measures.length; m++) {
+          const meas = measures[m];
+          const harmonies = meas.getElementsByTagName('harmony');
+          const measureNotes = [];
+          const noteEls = meas.getElementsByTagName('note');
+          for (let n = 0; n < noteEls.length; n++) {
+            const pitchEl = noteEls[n].getElementsByTagName('pitch')[0];
+            if (!pitchEl) continue;
+            const st = pitchEl.getElementsByTagName('step')[0];
+            const al = pitchEl.getElementsByTagName('alter')[0];
+            const oc = pitchEl.getElementsByTagName('octave')[0];
+            if (!st || !oc) continue;
+            const pc = xmlStepAlterToPc(st.textContent, al ? al.textContent : '0');
+            const octVal = parseInt(oc.textContent || '4', 10);
+            if (pc !== null && Number.isFinite(octVal)) {
+              measureNotes.push((octVal + 1) * 12 + pc + octaveShift);
+            }
+          }
+
+          if (harmonies.length > 0) {
+            for (let h = 0; h < harmonies.length; h++) {
+              const harm = harmonies[h];
+              const rStep = harm.getElementsByTagName('root-step')[0];
+              if (!rStep) continue;
+              const rAlter = harm.getElementsByTagName('root-alter')[0];
+              const kindEl = harm.getElementsByTagName('kind')[0];
+              const bStep = harm.getElementsByTagName('bass-step')[0];
+              const bAlter = harm.getElementsByTagName('bass-alter')[0];
+
+              const rootPc = xmlStepAlterToPc(rStep.textContent, rAlter ? rAlter.textContent : '0');
+              if (rootPc === null) continue;
+              const kindStr = kindEl ? String(kindEl.textContent || '').trim().toLowerCase() : 'major';
+              let suffix = Object.prototype.hasOwnProperty.call(XML_KIND_TO_SUFFIX, kindStr) ? XML_KIND_TO_SUFFIX[kindStr] : '';
+              const degEl = harm.getElementsByTagName('degree-value')[0];
+              if (kindStr === 'major' && degEl && String(degEl.textContent || '').trim() === '9') {
+                suffix = 'add9';
+              }
+              let sym = pcToNoteName(rootPc) + suffix;
+              if (bStep) {
+                const bassPc = xmlStepAlterToPc(bStep.textContent, bAlter ? bAlter.textContent : '0');
+                if (bassPc !== null && bassPc !== rootPc) {
+                  sym += '/' + pcToNoteName(bassPc);
+                }
+              }
+              if (parseChord(sym)) {
+                rawItems.push({ symbol: sym, posIdx: findClosestVoicingIdx(sym, measureNotes) });
+              }
+            }
+          } else if (measureNotes.length > 0) {
+            const sym = detectChordFromMidiNotes(measureNotes);
+            if (sym && parseChord(sym)) {
+              rawItems.push({ symbol: sym, posIdx: findClosestVoicingIdx(sym, measureNotes) });
+            }
+          }
+        }
+
+        const sanitized = sanitizeSketchEntries(rawItems);
+        if (sanitized.items.length === 0) return { errorKey: 'toastImportErrNoChords', fmt: 'MusicXML' };
+        return { fmt: 'MusicXML', items: sanitized.items, truncated: sanitized.truncated, bpm: detectedBpm };
+      }
+
+      function parseJsonSketch(jsonText) {
+        const parsed = safeParseJsonObject(jsonText, MAX_SKETCH_IMPORT_BYTES);
+        if (!parsed) return { errorKey: 'toastImportErrFormat', fmt: 'JSON' };
+        const rawArr = Array.isArray(parsed.sketch) ? parsed.sketch : (Array.isArray(parsed.chords) ? parsed.chords : null);
+        if (!rawArr) return { errorKey: 'toastImportErrNoChords', fmt: 'JSON' };
+
+        const sanitized = sanitizeSketchEntries(rawArr);
+        if (sanitized.items.length === 0) return { errorKey: 'toastImportErrNoChords', fmt: 'JSON' };
+        const rawBpm = Number(parsed.bpm);
+        const bpm = Number.isFinite(rawBpm) ? Math.max(40, Math.min(180, Math.round(rawBpm))) : null;
+        const cParsed = typeof parsed.centerSymbol === 'string' ? parseChord(parsed.centerSymbol) : null;
+        const name = typeof parsed.name === 'string' ? parsed.name.trim().slice(0, 48) : '';
+        return {
+          fmt: 'JSON',
+          items: sanitized.items,
+          truncated: sanitized.truncated,
+          bpm: bpm,
+          centerSymbol: cParsed ? cParsed.symbol : null,
+          name: name
+        };
+      }
+
+      function importSketchFromFile(file) {
+        if (!file) return;
+        if (file.size === 0) {
+          showToast(t('toastImportErrEmpty'));
+          return;
+        }
+        if (file.size > MAX_SKETCH_IMPORT_BYTES) {
+          showToast(t('toastImportErrTooLarge'));
+          return;
+        }
+        const fileName = String(file.name || '').toLowerCase();
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const buf = reader.result;
+            const bytes = new Uint8Array(buf);
+            const isMidiMagic = bytes.length >= 4 && bytes[0] === 0x4D && bytes[1] === 0x54 && bytes[2] === 0x68 && bytes[3] === 0x64;
+            let result = null;
+
+            if (isMidiMagic || fileName.endsWith('.mid') || fileName.endsWith('.midi')) {
+              result = parseMidiSketch(bytes);
+            } else {
+              const text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+              const trimmed = text.trim();
+              if (!trimmed) {
+                showToast(t('toastImportErrEmpty'));
+                return;
+              }
+              if (fileName.endsWith('.json') || trimmed.charAt(0) === '{') {
+                result = parseJsonSketch(trimmed);
+              } else if (fileName.endsWith('.musicxml') || fileName.endsWith('.xml') || trimmed.charAt(0) === '<') {
+                result = parseMusicXmlSketch(trimmed);
+              } else {
+                result = { errorKey: 'toastImportErrFormat', fmt: 'File' };
+              }
+            }
+
+            if (!result || result.errorKey) {
+              showToast(t(result ? result.errorKey : 'toastImportErrFormat', { fmt: result && result.fmt ? result.fmt : 'File' }));
+              return;
+            }
+
+            stopAllAudio();
+            state.sketch = result.items;
+            if (result.bpm) {
+              const bpmInp = document.getElementById('sketchBpmInput');
+              if (bpmInp) bpmInp.value = String(result.bpm);
+            }
+            if (result.name) {
+              const nameInp = document.getElementById('sketchNameInput');
+              if (nameInp) nameInp.value = result.name;
+            }
+            if (result.centerSymbol) {
+              setCenterChord(result.centerSymbol, false);
+            }
+            renderSketchDock();
+            showToast(t(result.truncated ? 'toastImportTruncated' : 'toastImportSuccess', {
+              fmt: result.fmt,
+              count: result.items.length
+            }));
+          } catch (err) {
+            showToast(t('toastImportErrFormat', { fmt: 'File' }));
+          }
+        };
+        reader.onerror = function () {
+          showToast(t('toastImportErrFormat', { fmt: 'File' }));
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      /* =========================================================================
          11. GLOBALE STEUERUNG, SKINS, VORZEICHEN, ZOOM & KONTEXTHILFE
          ========================================================================= */
       let toastTimeout = null;
@@ -7367,6 +8198,9 @@ Public License instead of this License.  But first, please read
         renderSpiderView();
         renderAllAxisLanes();
         renderSketchDock();
+        if (typeof renderSavedSketchesSelect === 'function') renderSavedSketchesSelect();
+        const nameInp = document.getElementById('sketchNameInput');
+        if (nameInp) nameInp.placeholder = t('sketchNamePh');
 
         if (autoPlay) {
           playChordBySymbol(parsed.symbol, state.tapMode, 0);
@@ -8484,6 +9318,15 @@ Public License instead of this License.  But first, please read
          12. EVENT-LISTENER & TIPPEN-VS.-HALTEN GESTENLOGIK
          ========================================================================= */
       function initEventListeners() {
+        const sketchImportInp = document.getElementById('sketchImportFileInput');
+        if (sketchImportInp) {
+          sketchImportInp.addEventListener('change', function () {
+            const f = sketchImportInp.files && sketchImportInp.files[0];
+            if (f) importSketchFromFile(f);
+            sketchImportInp.value = '';
+          });
+        }
+
         const selLang = document.getElementById('selectLanguage');
         if (selLang) {
           selLang.addEventListener('change', function () {
@@ -9277,6 +10120,32 @@ Public License instead of this License.  But first, please read
             case 'export-sketch-midi':
               exportSketchToMidi();
               return;
+
+            case 'export-sketch-musicxml':
+              exportSketchToMusicXml();
+              return;
+
+            case 'export-sketch-json':
+              exportSketchToJson();
+              return;
+
+            case 'save-sketch-local':
+              saveCurrentSketchLocally();
+              return;
+
+            case 'load-sketch-local':
+              loadSelectedSketchLocally();
+              return;
+
+            case 'delete-sketch-local':
+              deleteSelectedSketchLocally();
+              return;
+
+            case 'import-sketch-file': {
+              const inp = document.getElementById('sketchImportFileInput');
+              if (inp) inp.click();
+              return;
+            }
           }
         });
 
@@ -9590,6 +10459,7 @@ Public License instead of this License.  But first, please read
         loadSavedLanguage();
         loadSavedSoundSettings();
         loadSavedStageBgSettings();
+        loadSavedSketchesFromStorage();
         applySkin('palisander');
         applyZoomPercent(100);
         syncSoundSettingsModalUi();

@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const CACHE_NAME = 'gss-offline-v1.1.0';
+const CACHE_NAME = 'gss-offline-v1.2.0';
 
 const APP_SHELL_URLS = [
   './',
@@ -160,12 +160,24 @@ self.addEventListener('fetch', function (event) {
   event.respondWith((async function () {
     const cache = await caches.open(CACHE_NAME);
     const rangeHeader = req.headers.get('range');
+    const isHtmlNav = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html');
 
-    // Cache-First Lookup (bei Navigationsanfragen auch ./index.html matchen)
-    let cached = await cache.match(req, { ignoreSearch: false });
-    if (!cached && req.mode === 'navigate') {
-      cached = await cache.match('./index.html');
+    // HTML-Navigationen: Network-First mit Offline-Cache-Fallback (so werden Updates sofort aktiv!)
+    if (isHtmlNav) {
+      try {
+        const netResp = await fetch(req, { cache: 'no-cache' });
+        if (netResp && netResp.ok && netResp.status === 200) {
+          cache.put('./index.html', netResp.clone()).catch(function () {});
+          return netResp;
+        }
+      } catch (e) {}
+      const cachedHtml = (await cache.match('./index.html')) || (await cache.match('./'));
+      if (cachedHtml) return cachedHtml;
+      return new Response('Offline', { status: 503, statusText: 'Offline' });
     }
+
+    // Statische Assets (Samples, Bilder, Icons, Manifest): Cache-First mit Range-Support
+    let cached = await cache.match(req, { ignoreSearch: false });
     if (!cached && url.search) {
       cached = await cache.match(url.origin + url.pathname);
     }
@@ -185,10 +197,6 @@ self.addEventListener('fetch', function (event) {
       }
       return netResp;
     } catch (err) {
-      if (req.mode === 'navigate') {
-        const fallback = await cache.match('./index.html');
-        if (fallback) return fallback;
-      }
       return new Response('Offline', { status: 503, statusText: 'Offline' });
     }
   })());
