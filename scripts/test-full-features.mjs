@@ -103,12 +103,13 @@ async function run() {
     renderSpiderSrc.includes('.sort('),
     'Requires semi-transparent 3D glass orbs, 3D projected rings, and Painter\'s Algorithm Z-sorting');
 
-  check('2. Tab 1: Spider 2D/3D', 'Node gestures: short tap (<10px), long-press (>=340ms), double-click/tap centering',
+  check('2. Tab 1: Spider 2D/3D', 'Node gestures: short tap (<18px), long-press (>=360ms), double-click/tap centering',
     html.includes('triggerTileOrNodeAction') &&
-    /340\)/.test(html) &&
+    /360\)/.test(html) &&
+    html.includes('TAP_MOVE_TOLERANCE = 18') &&
     html.includes('lastWebTapSym') &&
     html.includes('dblclick'),
-    'Requires tap, 340 ms long-press, and double-click/tap centering');
+    'Requires tap (<18px), 360 ms long-press, and double-click/tap centering');
 
   check('2. Tab 1: Spider 2D/3D', 'Voicing carousel (◀/▶, dots, p-i-m-a, Sketch & Editor actions)',
     html.includes('id="voicingCarousel"') &&

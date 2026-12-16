@@ -1,11 +1,11 @@
-/* Guitar Slash Studio v2.0.0 — Offline-First Service Worker (PWA)
+/* Guitar Slash Studio v2.0.1 — Offline-First Service Worker (PWA)
  * License: GNU GPLv3 | Author: Frank Kuempel
  * Caches App Shell, all classical guitar samples (./samples/manifest.json),
  * and all stage backgrounds (./assets/stage-bg/manifest.json) for 100% offline playback.
  */
 'use strict';
 
-const CACHE_NAME = 'gss-offline-v2.0.0';
+const CACHE_NAME = 'gss-offline-v2.0.1';
 
 const APP_SHELL_URLS = [
   './',

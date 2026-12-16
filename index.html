@@ -1,4 +1,4 @@
-<!-- File: index.html | Version: v2.0 (v2.0.0) | Date: 2026-12-15 | Author: Frank Kuempel | License: GNU GPLv3 | Classical Guitar Studio with Multi-Sample Engine & G8 Notation -->
+<!-- File: index.html | Version: v2.0.1 | Date: 2026-12-16 | Author: Frank Kuempel | License: GNU GPLv3 | Classical Guitar Studio with Multi-Sample Engine & G8 Notation -->
 <!DOCTYPE html>
 <html lang="de" data-skin="palisander">
 <head>
@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Slash Studio" />
   <meta name="theme-color" content="#261a12" />
-  <title>Guitar Slash Studio v2.0 – Klassische Konzertgitarre, G8-Notenschrift &amp; Slash Chords</title>
+  <title>Guitar Slash Studio v2.0.1 – Klassische Konzertgitarre, G8-Notenschrift &amp; Slash Chords</title>
   <style>
     /* =========================================================================
        1. DESIGN-TOKENS & PRESET-SKINS
@@ -34,6 +34,7 @@
       --border-wood-light: #6e4a33;
       --brass-main: #d99b38;
       --brass-bright: #f3c168;
+      --on-brass: #1c120a;
       --brass-soft: rgba(217, 155, 56, 0.16);
       --amber-glow: rgba(243, 193, 104, 0.25);
       --teal-accent: #4ecdc4;
@@ -73,6 +74,7 @@
       --border-wood-light: #b69e7e;
       --brass-main: #b46916;
       --brass-bright: #8c4d08;
+      --on-brass: #fffdf9;
       --brass-soft: rgba(180, 105, 22, 0.14);
       --amber-glow: rgba(180, 105, 22, 0.2);
       --teal-accent: #0f766e;
@@ -110,6 +112,7 @@
       --border-wood-light: #44526e;
       --brass-main: #e2a742;
       --brass-bright: #ffd07b;
+      --on-brass: #0c0e13;
       --brass-soft: rgba(226, 167, 66, 0.16);
       --amber-glow: rgba(255, 208, 123, 0.22);
       --teal-accent: #38bdf8;
@@ -147,6 +150,7 @@
       --border-wood-light: #8f5440;
       --brass-main: #e69d45;
       --brass-bright: #ffcb80;
+      --on-brass: #21120e;
       --brass-soft: rgba(230, 157, 69, 0.18);
       --amber-glow: rgba(255, 203, 128, 0.24);
       --teal-accent: #5eead4;
@@ -180,10 +184,11 @@
       --bg-pill: #0d0d0d;
       --bg-input: #000000;
       --bg-hover: #222222;
-      --border-wood: #444444;
-      --border-wood-light: #777777;
+      --border-wood: #595959;
+      --border-wood-light: #999999;
       --brass-main: #ffb703;
       --brass-bright: #ffd166;
+      --on-brass: #000000;
       --brass-soft: rgba(255, 183, 3, 0.22);
       --amber-glow: rgba(255, 209, 102, 0.3);
       --teal-accent: #00f5d4;
@@ -276,7 +281,7 @@
       height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--brass-bright) 0%, var(--brass-main) 100%);
-      color: #1c120a;
+      color: var(--on-brass);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -368,7 +373,7 @@
 
     .btn-brass {
       background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass-main) 100%);
-      color: #1c120a;
+      color: var(--on-brass);
       border-color: var(--brass-bright);
     }
 
@@ -385,13 +390,13 @@
 
     .btn-danger {
       background: rgba(224, 82, 82, 0.16);
-      color: #ff9c9c;
-      border-color: rgba(224, 82, 82, 0.5);
+      color: var(--danger);
+      border-color: var(--danger);
     }
 
     .btn-active-pill {
       background: var(--brass-main);
-      color: #1c120a;
+      color: var(--on-brass);
       border-color: var(--brass-bright);
     }
 
@@ -437,7 +442,7 @@
 
     .tab-btn.active {
       background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass-main) 100%);
-      color: #1c120a;
+      color: var(--on-brass);
       border-color: var(--brass-bright);
       box-shadow: 0 3px 12px var(--amber-glow);
     }
@@ -669,8 +674,8 @@
       justify-content: center;
       border-radius: 6px;
       border: 1px solid rgba(212, 165, 90, 0.35);
-      background: rgba(24, 16, 10, 0.65);
-      color: var(--brass-bright);
+      background: rgba(24, 16, 10, 0.72);
+      color: #f3c168;
       font-size: 0.72rem;
       line-height: 1;
       cursor: nwse-resize;
@@ -696,9 +701,9 @@
       font-family: var(--font-mono);
       font-size: 0.70rem;
       font-weight: 700;
-      background: rgba(24, 16, 10, 0.78);
-      border: 1px solid var(--brass-main);
-      color: var(--brass-bright);
+      background: rgba(24, 16, 10, 0.82);
+      border: 1px solid #d99b38;
+      color: #f3c168;
       z-index: 6;
       display: none;
     }
@@ -1470,8 +1475,8 @@
 
     .diag-bypass-btn.is-bypassed {
       background: rgba(224, 82, 82, 0.18);
-      border-color: rgba(224, 82, 82, 0.55);
-      color: #f6b0b0;
+      border-color: var(--danger);
+      color: var(--danger);
     }
 
     .diag-delta-banner {
@@ -1481,9 +1486,9 @@
       gap: 8px;
       padding: 6px 10px;
       border-radius: 9px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      color: #bae6fd;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-accent);
+      color: var(--teal-accent);
       font-size: 0.74rem;
       font-weight: 700;
     }
@@ -1528,7 +1533,7 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">Guitar Slash Studio <span id="appVersionBadge" style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v2.0</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
+            <h1 class="brand-title">Guitar Slash Studio <span id="appVersionBadge" style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brass-soft); border:1px solid var(--brass-main); color:var(--brass-bright); vertical-align:middle;">v2.0.1</span> <span data-i18n="byAuthor" style="font-weight:500; font-size:0.78rem; color:var(--ivory-muted);">von Frank Kuempel</span> <span id="offlineStatusPill" class="offline-pill" data-i18n="offlinePill">100% Offline</span></h1>
             <p class="brand-sub" data-i18n="brandSub">Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor &amp; 3-Ebenen-Bass-Achse</p>
           </div>
         </div>
@@ -1975,8 +1980,8 @@
             <div id="spiderSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
             <div class="web-stage-legend" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:6px; font-size:0.72rem; color:rgba(226, 232, 240, 0.78);">
               <span data-i18n="legCenter">● Mitte: Center Chord</span>
-              <span style="color:#5eead4;" data-i18n="legInner">● Innerer Ring: 6 harmonische Nachbarn</span>
-              <span style="color:#fde68a;" data-i18n="legOuter">● Äußerer Ring: 6 Slash-Chord-Umkehrungen</span>
+              <span style="color:var(--teal-accent);" data-i18n="legInner">● Innerer Ring: 6 harmonische Nachbarn</span>
+              <span style="color:var(--brass-bright);" data-i18n="legOuter">● Äußerer Ring: 6 Slash-Chord-Umkehrungen</span>
               <span data-i18n="legGestures">• Ziehen: Drehen · Doppelklick: Zentrieren · Ecke/Ctrl+Rad: Skalieren</span>
             </div>
             <button id="webStageResizeHandle" type="button" class="web-resize-handle web-stage-resize-handle" title="Ziehen zum stufenlosen Skalieren · Doppelklick = 100 % (1:1)" aria-label="Spinnennetz-Bühne skalieren">◢</button>
@@ -2375,10 +2380,10 @@
 
     <footer class="app-footer">
       <div class="container footer-inner">
-        <span>Guitar Slash Studio v2.0 von Frank Kuempel (GNU GPLv3) • Samples: Gisbert Keller (CC BY 4.0) • Klassische Konzertgitarre (Bass E6/A5/D4 = p · Diskant G3 = i, B2 = m, e1 = a)</span>
+        <span>Guitar Slash Studio v2.0.1 von Frank Kuempel (GNU GPLv3) • Samples: Gisbert Keller (CC BY 4.0) • Klassische Konzertgitarre (Bass E6/A5/D4 = p · Diskant G3 = i, B2 = m, e1 = a)</span>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="btnFooterCredits" type="button" style="padding:3px 9px; min-height:26px; font-size:0.74rem;" data-action="open-credits-modal" title="Credits, Sample-Nachweise &amp; offizieller GNU-GPLv3-Lizenztext">⚖️ Credits &amp; Lic.</button>
-          <span style="font-family:var(--font-mono);">v2.0 · 2026-12-15</span>
+          <span style="font-family:var(--font-mono);">v2.0.1 · 2026-12-16</span>
         </div>
       </div>
     </footer>
@@ -2548,7 +2553,7 @@
     <div class="credits-modal">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-wood); padding-bottom:10px;">
         <div>
-          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio v2.0</h2>
+          <h2 id="creditsModalTitle" style="margin:0; font-size:1.05rem; color:var(--brass-bright);" data-i18n="creditsTitle">⚖️ Credits &amp; Lic. — Guitar Slash Studio v2.0.1</h2>
           <p style="margin:3px 0 0 0; font-size:0.75rem; color:var(--ivory-muted);" data-i18n="creditsSub">Urheber, Audio-Sample-Nachweise, Web-Standards &amp; offizieller GNU-GPLv3-Lizenztext</p>
         </div>
         <button id="btnCloseCreditsModal" type="button" class="btn-brass" style="padding:5px 11px; font-size:0.76rem;" data-action="close-credits-modal" data-i18n="btnClose" aria-label="Credits-Dialog schließen">✕ Schließen</button>
@@ -3374,7 +3379,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Ein-/Ausklappen',
           toc1: '1. Kopfzeile & Gesten', toc2: '2. Audio-Engine & Hall', toc3: '3. 2D/3D-Spinnennetz', toc4: '4. Bühnen & Komponisten',
           toc5: '5. Chord Editor', toc6: '6. 3-Ebenen-Bass-Achse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sicherheit & Lizenzen',
-          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v2.0',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v2.0.1',
           creditsSub: 'Urheber, Audio-Sample-Nachweise, Web-Standards & offizieller GNU-GPLv3-Lizenztext',
           btnClose: '✕ Schließen',
           credAppTitle: '🎼 App-Konzept, Musiktheorie-Engine & Entwicklung',
@@ -3490,7 +3495,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Expand / Collapse',
           toc1: '1. Header & Gestures', toc2: '2. Audio Engine & Reverb', toc3: '3. 2D/3D Spider Web', toc4: '4. Stages & Composers',
           toc5: '5. Chord Editor', toc6: '6. 3-Layer Bass Axis', toc7: '7. Sketch & MIDI', toc8: '8. Analysis & WAV', toc9: '9. Security & Licenses',
-          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v2.0',
+          creditsTitle: '⚖️ Credits & Lic. — Guitar Slash Studio v2.0.1',
           creditsSub: 'Authors, Audio Sample Attributions, Web Standards & Official GNU GPLv3 License Text',
           btnClose: '✕ Close',
           credAppTitle: '🎼 App Concept, Music Theory Engine & Development',
@@ -3606,7 +3611,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Mostrar / Ocultar',
           toc1: '1. Cabecera y Gestos', toc2: '2. Motor de Audio', toc3: '3. Red 2D/3D', toc4: '4. Escenarios y Compositores',
           toc5: '5. Editor de Acordes', toc6: '6. Eje de Bajo', toc7: '7. Sketch y MIDI', toc8: '8. Análisis y WAV', toc9: '9. Seguridad y Licencias',
-          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio v2.0',
+          creditsTitle: '⚖️ Créditos y Licencias — Guitar Slash Studio v2.0.1',
           creditsSub: 'Autores, muestras de audio, estándares web y texto oficial de GNU GPLv3',
           btnClose: '✕ Cerrar',
           credAppTitle: '🎼 Concepto, Motor Armónico y Desarrollo',
@@ -3722,7 +3727,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Espandi / Riduci',
           toc1: '1. Intestazione e Gesti', toc2: '2. Motore Audio', toc3: '3. Rete 2D/3D', toc4: '4. Palchi e Compositori',
           toc5: '5. Editor Accordi', toc6: '6. Asse del Basso', toc7: '7. Sketch e MIDI', toc8: '8. Analisi e WAV', toc9: '9. Sicurezza e Licenze',
-          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio v2.0',
+          creditsTitle: '⚖️ Crediti e Licenze — Guitar Slash Studio v2.0.1',
           creditsSub: 'Autori, campioni audio, standard web e testo ufficiale GNU GPLv3',
           btnClose: '✕ Chiudi',
           credAppTitle: '🎼 Concept, Motore Armonico e Sviluppo',
@@ -3838,7 +3843,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Expandir / Recolher',
           toc1: '1. Cabeçalho e Gestos', toc2: '2. Motor de Áudio', toc3: '3. Rede 2D/3D', toc4: '4. Palcos e Compositores',
           toc5: '5. Editor de Acordes', toc6: '6. Eixo de Baixo', toc7: '7. Sketch e MIDI', toc8: '8. Análise e WAV', toc9: '9. Segurança e Licenças',
-          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio v2.0',
+          creditsTitle: '⚖️ Créditos e Licenças — Guitar Slash Studio v2.0.1',
           creditsSub: 'Autores, amostras de áudio, padrões web e texto oficial da GNU GPLv3',
           btnClose: '✕ Fechar',
           credAppTitle: '🎼 Conceito, Motor Harmônico e Desenvolvimento',
@@ -3954,7 +3959,7 @@ Public License instead of this License.  But first, please read
           btnToggleManual: 'Déplier / Replier',
           toc1: '1. En-tête & Gestes', toc2: '2. Moteur Audio', toc3: '3. Toile 2D/3D', toc4: '4. Scènes & Compositeurs',
           toc5: '5. Éditeur d’Accords', toc6: '6. Axe de Basse', toc7: '7. Sketch & MIDI', toc8: '8. Analyse & WAV', toc9: '9. Sécurité & Licences',
-          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio v2.0',
+          creditsTitle: '⚖️ Crédits & Licences — Guitar Slash Studio v2.0.1',
           creditsSub: 'Auteurs, échantillons audio, standards web & texte officiel GNU GPLv3',
           btnClose: '✕ Fermer',
           credAppTitle: '🎼 Concept, Moteur Harmonique & Développement',
@@ -5776,8 +5781,7 @@ Public License instead of this License.  But first, please read
         });
       }
 
-      function playFrets(frets, mode) {
-        const ctx = ensureAudioContext();
+      function scheduleFretsOnCtx(ctx, frets, mode) {
         if (!ctx) return;
 
         // Vorherige Stimmen weich ausblenden, damit Akkordwechsel nie übersteuern oder stolpern
@@ -5850,6 +5854,21 @@ Public License instead of this License.  But first, please read
             pluckGuitarString(item.midi, now + offsetSec, 2.7, vel, item.stringIdx, dyn, attackSec);
           });
         }
+      }
+
+      function playFrets(frets, mode) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const fretsCopy = Array.isArray(frets) ? frets.slice() : [];
+        if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+          ctx.resume().then(function () {
+            scheduleFretsOnCtx(ctx, fretsCopy, mode);
+          }).catch(function () {
+            scheduleFretsOnCtx(ctx, fretsCopy, mode);
+          });
+          return;
+        }
+        scheduleFretsOnCtx(ctx, fretsCopy, mode);
       }
 
       function playChordBySymbol(symbol, mode, posIdx) {
@@ -6952,7 +6971,7 @@ Public License instead of this License.  But first, please read
         const sortedMidi = rawNotes.filter(function (n) { return Number.isFinite(n); }).slice().sort(function (a, b) { return a - b; });
         const bassMidi = sortedMidi.length > 0 ? sortedMidi[0] : -1;
         const useFlats = state.accidentalMode === 'flat';
-        const cacheKey = sortedMidi.join(',') + '|' + bassMidi + '|' + (useFlats ? 'b' : '#') + '|' + (compact ? 'c' : 'f');
+        const cacheKey = sortedMidi.join(',') + '|' + bassMidi + '|' + (useFlats ? 'b' : '#') + '|' + (compact ? 'c' : 'f') + '|' + (state.skin || 'palisander');
         if (Object.prototype.hasOwnProperty.call(notationSvgCache, cacheKey)) {
           return notationSvgCache[cacheKey];
         }
@@ -6976,12 +6995,12 @@ Public License instead of this License.  But first, please read
           svg += '<line x1="' + staffLeft + '" y1="' + ly.toFixed(1) + '" x2="' + staffRight + '" y2="' + ly.toFixed(1) + '" stroke="var(--ivory-muted)" stroke-opacity="0.62" stroke-width="0.95"/>';
         }
 
-        const clefX = compact ? 15 : 22;
+        const clefCenterX = compact ? 25 : 35;
         const clefSize = compact ? 38 : 49;
         const clefY = bottomLineY + lineGap * 0.45;
-        const oct8Y = bottomLineY + lineGap * (compact ? 2.85 : 2.90);
-        svg += '<text x="' + clefX + '" y="' + clefY.toFixed(1) + '" fill="var(--ivory-main)" font-size="' + clefSize + '" font-family="serif" style="user-select:none;">𝄞</text>';
-        svg += '<text x="' + (clefX + (compact ? 11 : 14)) + '" y="' + oct8Y.toFixed(1) + '" fill="var(--brass-bright)" font-size="' + (compact ? 9.5 : 11.5) + '" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" style="user-select:none;">8</text>';
+        const oct8Y = bottomLineY + lineGap * (compact ? 2.95 : 3.00);
+        svg += '<text x="' + clefCenterX + '" y="' + clefY.toFixed(1) + '" fill="var(--ivory-main)" font-size="' + clefSize + '" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none;">𝄞</text>';
+        svg += '<text x="' + clefCenterX + '" y="' + oct8Y.toFixed(1) + '" fill="var(--brass-bright)" font-size="' + (compact ? 9.5 : 11.5) + '" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none;">8</text>';
 
         if (sortedMidi.length > 0) {
           const notes = sortedMidi.map(function (m) {
@@ -7041,7 +7060,7 @@ Public License instead of this License.  But first, please read
             if (isBass) {
               svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + (rx + 2.2).toFixed(1) + '" ry="' + (ry + 1.8).toFixed(1) + '" fill="var(--brass-soft)" stroke="var(--brass-main)" stroke-width="0.9"/>';
             }
-            svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" transform="rotate(-18 ' + nx.toFixed(1) + ' ' + ny.toFixed(1) + ')" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--ivory-main)') + '" stroke="rgba(12,8,5,0.72)" stroke-width="0.7"/>';
+            svg += '<ellipse cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" transform="rotate(-18 ' + nx.toFixed(1) + ' ' + ny.toFixed(1) + ')" fill="' + (isBass ? 'var(--brass-bright)' : 'var(--ivory-main)') + '" stroke="var(--bg-app)" stroke-width="0.7"/>';
           });
         }
 
@@ -7195,8 +7214,9 @@ Public License instead of this License.  But first, please read
           svg += '<line x1="' + (noteCenterX - 38) + '" y1="' + ly + '" x2="' + (noteCenterX + 46) + '" y2="' + ly + '" stroke="var(--ivory-dim)" stroke-opacity="0.24" stroke-dasharray="3 3" stroke-width="1"/>';
         });
 
-        svg += '<text x="38" y="' + (bottomLineY + 7) + '" fill="var(--ivory-main)" font-size="84" font-family="serif" style="user-select:none; pointer-events:none;">𝄞</text>';
-        svg += '<text x="62" y="' + (bottomLineY + 50) + '" fill="var(--brass-bright)" font-size="16" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" style="user-select:none; pointer-events:none;">8</text>';
+        const clefCenterX = 56;
+        svg += '<text x="' + clefCenterX + '" y="' + (bottomLineY + 7) + '" fill="var(--ivory-main)" font-size="84" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none; pointer-events:none;">𝄞</text>';
+        svg += '<text x="' + clefCenterX + '" y="' + (bottomLineY + 52) + '" fill="var(--brass-bright)" font-size="16" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none; pointer-events:none;">8</text>';
 
         for (let st = -7; st <= 16; st++) {
           const cy = stepToY(st);
@@ -8519,7 +8539,7 @@ Public License instead of this License.  But first, please read
         xml += '  <work><work-title>' + escapeHtml(workTitle) + '</work-title></work>\n';
         xml += '  <identification>\n';
         xml += '    <creator type="composer">Frank Kuempel</creator>\n';
-        xml += '    <encoding><software>Guitar Slash Studio v2.0</software></encoding>\n';
+        xml += '    <encoding><software>Guitar Slash Studio v2.0.1</software></encoding>\n';
         xml += '  </identification>\n';
         xml += '  <part-list>\n';
         xml += '    <score-part id="P1"><part-name>Classical Guitar</part-name></score-part>\n';
@@ -9012,11 +9032,43 @@ Public License instead of this License.  But first, please read
         }, 2400);
       }
 
-      function applySkin(skinId) {
-        state.skin = skinId;
-        document.documentElement.setAttribute('data-skin', skinId);
+      const SKIN_STORAGE_KEY = 'gss_skin_v1';
+      const VALID_SKINS = ['palisander', 'fichte-hell', 'ebenholz-studio', 'zeder-warm', 'kontrast-stage'];
+
+      function clearNotationSvgCache() {
+        Object.keys(notationSvgCache).forEach(function (k) { delete notationSvgCache[k]; });
+      }
+
+      function loadSavedSkin() {
+        try {
+          const raw = localStorage.getItem(SKIN_STORAGE_KEY);
+          if (raw && VALID_SKINS.indexOf(raw) !== -1) {
+            state.skin = raw;
+            return raw;
+          }
+        } catch (e) {}
+        state.skin = 'palisander';
+        return 'palisander';
+      }
+
+      function applySkin(skinId, persist) {
+        const safeSkin = VALID_SKINS.indexOf(skinId) !== -1 ? skinId : 'palisander';
+        state.skin = safeSkin;
+        document.documentElement.setAttribute('data-skin', safeSkin);
         const sel = document.getElementById('selectSkin');
-        if (sel) sel.value = skinId;
+        if (sel) sel.value = safeSkin;
+        if (persist !== false) {
+          try { localStorage.setItem(SKIN_STORAGE_KEY, safeSkin); } catch (e) {}
+        }
+        clearNotationSvgCache();
+        if (state.centerSymbol) {
+          renderInspectedVoicingCarousel();
+          renderPortraitFretboardEditor();
+          renderAllAxisLanes();
+          renderSketchDock();
+          renderNotationTab();
+          syncNotationToggleUi();
+        }
       }
 
       function applyZoomPercent(pct) {
@@ -10171,6 +10223,15 @@ Public License instead of this License.  But first, please read
       /* =========================================================================
          12. EVENT-LISTENER & TIPPEN-VS.-HALTEN GESTENLOGIK
          ========================================================================= */
+      let resetTransientInteractionState = function () {};
+
+      function clearActiveLoopAndInteractions() {
+        resetTransientInteractionState();
+        if (activeLoopKey !== null || loopTimer !== null) {
+          stopAllAudio();
+        }
+      }
+
       function initEventListeners() {
         const staffWrap = document.getElementById('interactiveStaffContainer');
         if (staffWrap) {
@@ -10245,15 +10306,18 @@ Public License instead of this License.  But first, please read
         const selLang = document.getElementById('selectLanguage');
         if (selLang) {
           selLang.addEventListener('change', function () {
+            clearActiveLoopAndInteractions();
             applyLanguage(selLang.value, true, true);
           });
         }
 
         document.getElementById('selectSkin').addEventListener('change', function (e) {
-          applySkin(e.target.value);
+          clearActiveLoopAndInteractions();
+          applySkin(e.target.value, true);
         });
 
         document.getElementById('selectSoundEngine').addEventListener('change', function (e) {
+          clearActiveLoopAndInteractions();
           state.soundEngine = e.target.value;
           if (state.soundEngine === 'samples' && !sampleBank.loaded) {
             initMultiSampleBank();
@@ -10478,6 +10542,7 @@ Public License instead of this License.  But first, please read
 
           switch (action) {
             case 'toggle-tap-mode': {
+              clearActiveLoopAndInteractions();
               state.tapMode = state.tapMode === 'chord' ? 'arp' : 'chord';
               const isArp = state.tapMode === 'arp';
               document.getElementById('tapModeIcon').textContent = isArp ? '🎶' : '🎸';
@@ -10490,6 +10555,7 @@ Public License instead of this License.  But first, please read
             }
 
             case 'toggle-accidentals': {
+              clearActiveLoopAndInteractions();
               state.accidentalMode = state.accidentalMode === 'sharp' ? 'flat' : 'sharp';
               document.getElementById('accidentalLabel').textContent = state.accidentalMode === 'sharp' ? t('accSharp') : t('accFlat');
               state.centerSymbol = normalizeSymbolForDisplay(state.centerSymbol);
@@ -10504,6 +10570,7 @@ Public License instead of this License.  But first, please read
             }
 
             case 'toggle-notation': {
+              clearActiveLoopAndInteractions();
               state.showNotation = !state.showNotation;
               state.laneShowNotations = {
                 a: state.showNotation,
@@ -11187,13 +11254,15 @@ Public License instead of this License.  But first, please read
           }
         });
 
-        // Tippen vs. Halten (Tap vs. Long-Press >= 340 ms) + Interaktive 2D/3D-Drag-Rotation auf dem Spinnennetz-SVG
+        // Tippen vs. Halten (Tap vs. Long-Press >= 360 ms) + Interaktive 2D/3D-Drag-Rotation auf dem Spinnennetz-SVG
+        const TAP_MOVE_TOLERANCE = 18;
         let pressTimer = null;
         let pressTarget = null;
         let longPressTriggered = false;
+        let activePressPointerId = null;
         let startX = 0;
         let startY = 0;
-        let webDrag = { active: false, dragged: false, startX: 0, startY: 0, startRot2D: 0, startRotX: 38, startRotY: 0, startRotZ: 0 };
+        let webDrag = { active: false, dragged: false, pointerId: null, startX: 0, startY: 0, startRot2D: 0, startRotX: 38, startRotY: 0, startRotZ: 0 };
         let webPinchTwist = { active: false, startAngle: 0, startRotZ: 0, startDist: 0, startScale: 1.0 };
         let webResizeDrag = { active: false, startX: 0, startY: 0, startScale: 1.0 };
 
@@ -11236,7 +11305,16 @@ Public License instead of this License.  But first, please read
           }
           pressTarget = null;
           longPressTriggered = false;
+          activePressPointerId = null;
         }
+
+        resetTransientInteractionState = function () {
+          clearPressState();
+          webDrag.active = false;
+          webDrag.dragged = false;
+          webDrag.pointerId = null;
+          webResizeDrag.active = false;
+        };
 
         let lastWebTapSym = null;
         let lastWebTapMs = 0;
@@ -11288,6 +11366,7 @@ Public License instead of this License.  But first, please read
             webDrag = {
               active: true,
               dragged: false,
+              pointerId: e.pointerId,
               startX: e.clientX,
               startY: e.clientY,
               startRot2D: state.webRot2D || 0,
@@ -11303,6 +11382,7 @@ Public License instead of this License.  But first, please read
           ensureAudioContext();
           clearPressState();
           pressTarget = target;
+          activePressPointerId = e.pointerId;
           startX = e.clientX;
           startY = e.clientY;
 
@@ -11313,7 +11393,7 @@ Public License instead of this License.  But first, please read
             const oppositeMode = state.tapMode === 'chord' ? 'arp' : 'chord';
             triggerTileOrNodeAction(pressTarget, oppositeMode);
             showToast(oppositeMode === 'arp' ? 'Halten → Arpeggio (p-i-m-a)' : 'Halten → Chord (Strum)');
-          }, 340);
+          }, 360);
         });
 
         document.addEventListener('pointermove', function (e) {
@@ -11326,10 +11406,10 @@ Public License instead of this License.  But first, please read
             return;
           }
 
-          if (webDrag.active) {
+          if (webDrag.active && (webDrag.pointerId === null || e.pointerId === webDrag.pointerId)) {
             const dx = e.clientX - webDrag.startX;
             const dy = e.clientY - webDrag.startY;
-            if (webDrag.dragged || Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+            if (webDrag.dragged || Math.abs(dx) > TAP_MOVE_TOLERANCE || Math.abs(dy) > TAP_MOVE_TOLERANCE) {
               if (!webDrag.dragged) {
                 webDrag.dragged = true;
                 clearPressState();
@@ -11357,7 +11437,8 @@ Public License instead of this License.  But first, please read
           }
 
           if (!pressTarget) return;
-          if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) {
+          if (activePressPointerId !== null && e.pointerId !== activePressPointerId) return;
+          if (Math.abs(e.clientX - startX) > TAP_MOVE_TOLERANCE || Math.abs(e.clientY - startY) > TAP_MOVE_TOLERANCE) {
             clearPressState();
           }
         });
@@ -11365,11 +11446,12 @@ Public License instead of this License.  But first, please read
         function finishWebDrag() {
           if (!webDrag.active) return;
           webDrag.active = false;
+          webDrag.pointerId = null;
           const svgEl = document.querySelector('#spiderSvgContainer .web-svg');
           if (svgEl) svgEl.classList.remove('is-dragging');
         }
 
-        document.addEventListener('pointerup', function () {
+        document.addEventListener('pointerup', function (e) {
           if (webResizeDrag.active) {
             webResizeDrag.active = false;
             return;
@@ -11381,6 +11463,7 @@ Public License instead of this License.  But first, please read
             return;
           }
           if (!pressTarget) return;
+          if (activePressPointerId !== null && e.pointerId !== activePressPointerId) return;
           const target = pressTarget;
           const wasLong = longPressTriggered;
           clearPressState();
@@ -11389,7 +11472,8 @@ Public License instead of this License.  But first, please read
           }
         });
 
-        document.addEventListener('pointercancel', function () {
+        document.addEventListener('pointercancel', function (e) {
+          if (activePressPointerId !== null && e.pointerId !== activePressPointerId) return;
           finishWebDrag();
           clearPressState();
         });
@@ -11499,7 +11583,7 @@ Public License instead of this License.  But first, please read
         loadSavedSoundSettings();
         loadSavedStageBgSettings();
         loadSavedSketchesFromStorage();
-        applySkin('palisander');
+        applySkin(loadSavedSkin(), false);
         applyZoomPercent(100);
         syncSoundSettingsModalUi();
         populateStageBgMotifSelect();
