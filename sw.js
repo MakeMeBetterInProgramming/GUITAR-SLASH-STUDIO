@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const CACHE_NAME = 'gss-offline-v2.0.2';
+const CACHE_NAME = 'gss-offline-v2.0.3';
 
 const APP_SHELL_URLS = [
   './',

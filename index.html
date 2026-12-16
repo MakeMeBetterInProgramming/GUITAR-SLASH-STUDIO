@@ -579,7 +579,7 @@
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      filter: blur(2.5px) saturate(0.84) brightness(0.50);
+      filter: blur(1.0px) saturate(0.96) brightness(0.84);
       transition: opacity 2.0s ease;
       transform-origin: center center;
       will-change: transform, opacity;
@@ -587,7 +587,7 @@
 
     .web-photo-bg.active,
     .web-stage-bg-img.active {
-      opacity: var(--stage-bg-opacity, 0.48);
+      opacity: var(--stage-bg-opacity, 0.78);
     }
 
     .web-bokeh-layer {
@@ -628,7 +628,7 @@
       pointer-events: none;
       z-index: 1;
       border-radius: 13px;
-      background: radial-gradient(circle, rgba(6, 10, 18, 0.45) 0%, rgba(4, 6, 12, 0.88) 100%);
+      background: radial-gradient(circle, rgba(6, 10, 18, 0.14) 0%, rgba(4, 6, 12, 0.56) 100%);
       opacity: 0;
       transition: opacity 1.6s ease;
     }
@@ -1967,25 +1967,25 @@
             <div class="sound-slider-row">
               <div class="sound-slider-head">
                 <span data-i18n="lblBgOpacity">Transparenz / Deckkraft</span>
-                <strong id="valBgOpacity">48 %</strong>
+                <strong id="valBgOpacity">78 %</strong>
               </div>
-              <input id="rngBgOpacity" type="range" min="0" max="0.90" step="0.02" value="0.48" data-stage-param="bgOpacity" />
+              <input id="rngBgOpacity" type="range" min="0" max="1.00" step="0.02" value="0.78" data-stage-param="bgOpacity" />
             </div>
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
                 <span data-i18n="lblBgBlur">Weichzeichner (Depth-of-Field)</span>
-                <strong id="valBgBlur">2.5 px</strong>
+                <strong id="valBgBlur">1.0 px</strong>
               </div>
-              <input id="rngBgBlur" type="range" min="0" max="14" step="0.5" value="2.5" data-stage-param="bgBlurPx" />
+              <input id="rngBgBlur" type="range" min="0" max="14" step="0.5" value="1.0" data-stage-param="bgBlurPx" />
             </div>
 
             <div class="sound-slider-row">
               <div class="sound-slider-head">
                 <span data-i18n="lblBgBrightness">Helligkeit / Kontrast-Abdunklung</span>
-                <strong id="valBgBrightness">50 %</strong>
+                <strong id="valBgBrightness">84 %</strong>
               </div>
-              <input id="rngBgBrightness" type="range" min="0.20" max="1.00" step="0.02" value="0.50" data-stage-param="bgBrightness" />
+              <input id="rngBgBrightness" type="range" min="0.20" max="1.20" step="0.02" value="0.84" data-stage-param="bgBrightness" />
             </div>
 
             <div class="sound-slider-row">
@@ -4463,25 +4463,25 @@ Public License instead of this License.  But first, please read
       });
 
       const STAGE_BG_SETTINGS_SCHEMA = Object.assign(Object.create(null), {
-        bgOpacity:      { type: 'number',  min: 0,    max: 0.90 },
+        bgOpacity:      { type: 'number',  min: 0,    max: 1.00 },
         bgBlurPx:       { type: 'number',  min: 0,    max: 14 },
-        bgBrightness:   { type: 'number',  min: 0.20, max: 1.00 },
+        bgBrightness:   { type: 'number',  min: 0.20, max: 1.20 },
         bgCycleSec:     { type: 'number',  min: 5,    max: 60 },
         bgAutoCycle:    { type: 'boolean' },
         bgMotionAmount: { type: 'number',  min: 0,    max: 1.50 }
       });
 
       const STAGE_BG_IMAGE_PROFILE_SCHEMA = Object.assign(Object.create(null), {
-        bgOpacity:      { type: 'number', min: 0,    max: 0.90 },
+        bgOpacity:      { type: 'number', min: 0,    max: 1.00 },
         bgBlurPx:       { type: 'number', min: 0,    max: 14 },
-        bgBrightness:   { type: 'number', min: 0.20, max: 1.00 },
+        bgBrightness:   { type: 'number', min: 0.20, max: 1.20 },
         bgMotionAmount: { type: 'number', min: 0,    max: 1.50 }
       });
 
       const STAGE_BG_IMAGE_DEFAULTS = {
-        bgOpacity: 0.48,
-        bgBlurPx: 2.5,
-        bgBrightness: 0.50,
+        bgOpacity: 0.78,
+        bgBlurPx: 1.0,
+        bgBrightness: 0.84,
         bgMotionAmount: 1.00
       };
 
@@ -4619,9 +4619,9 @@ Public License instead of this License.  But first, please read
         stageBgMode: 'random',
         stageBgActiveKey: 'concert_guitar',
         stageBgSettings: {
-          bgOpacity: 0.48,
-          bgBlurPx: 2.5,
-          bgBrightness: 0.50,
+          bgOpacity: 0.78,
+          bgBlurPx: 1.0,
+          bgBrightness: 0.84,
           bgCycleSec: 18,
           bgAutoCycle: true,
           bgMotionAmount: 1.00
@@ -6235,20 +6235,28 @@ Public License instead of this License.  But first, please read
             ? parsed.settings
             : parsed;
           applySanitizedSettings(state.stageBgSettings, src, STAGE_BG_SETTINGS_SCHEMA);
+          // Alte sehr dunkle Standardwerte einmalig auf die neuen gut erkennbaren Grundeinstellungen anheben
+          if (Math.abs(state.stageBgSettings.bgOpacity - 0.48) < 0.01 &&
+              Math.abs(state.stageBgSettings.bgBrightness - 0.50) < 0.01 &&
+              Math.abs(state.stageBgSettings.bgBlurPx - 2.5) < 0.1) {
+            state.stageBgSettings.bgOpacity = STAGE_BG_IMAGE_DEFAULTS.bgOpacity;
+            state.stageBgSettings.bgBlurPx = STAGE_BG_IMAGE_DEFAULTS.bgBlurPx;
+            state.stageBgSettings.bgBrightness = STAGE_BG_IMAGE_DEFAULTS.bgBrightness;
+          }
         } catch (e) {}
       }
 
       function applyStageBgVisualSettings(persist) {
         const s = state.stageBgSettings;
-        const opacity = Math.max(0, Math.min(0.90, Number(s.bgOpacity)));
+        const opacity = Math.max(0, Math.min(1.00, Number(s.bgOpacity)));
         const blurPx = Math.max(0, Math.min(14, Number(s.bgBlurPx)));
-        const brightness = Math.max(0.20, Math.min(1.00, Number(s.bgBrightness)));
+        const brightness = Math.max(0.20, Math.min(1.20, Number(s.bgBrightness)));
 
         const stageEl = document.getElementById('webStage');
         if (stageEl) {
           stageEl.style.setProperty('--stage-bg-opacity', String(opacity));
         }
-        const filterStr = 'blur(' + blurPx.toFixed(1) + 'px) saturate(0.84) brightness(' + brightness.toFixed(2) + ')';
+        const filterStr = 'blur(' + blurPx.toFixed(1) + 'px) saturate(0.96) brightness(' + brightness.toFixed(2) + ')';
         ['webStagePhotoA', 'webStagePhotoB'].forEach(function (id) {
           const el = document.getElementById(id);
           if (el) el.style.filter = filterStr;
