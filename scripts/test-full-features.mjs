@@ -59,10 +59,10 @@ async function run() {
   const renderSpiderSrc = extractFunctionBody(html, 'renderSpiderView');
 
   // 1. Header & Globale Controls
-  const skins = ['palisander', 'fichte-hell', 'ebenholz-studio', 'zeder-warm', 'kontrast-stage'];
-  check('1. Header & Globals', 'All 5 skins available & applySkin() present',
+  const skins = ['palisander', 'fichte-hell', 'ebenholz-studio', 'zeder-warm', 'kontrast-stage', 'eisblau-metall'];
+  check('1. Header & Globals', 'All 6 skins available & applySkin() present',
     skins.every((s) => html.includes(s)) && html.includes('function applySkin'),
-    'Requires palisander, fichte-hell, ebenholz-studio, zeder-warm, kontrast-stage');
+    'Requires palisander, fichte-hell, ebenholz-studio, zeder-warm, kontrast-stage, eisblau-metall');
 
   check('1. Header & Globals', 'Accidentals (#/b), Zoom (A-/A+/100%), Tap-Mode, Stop, Context Help',
     html.includes('data-action="toggle-accidentals"') &&

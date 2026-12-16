@@ -211,6 +211,44 @@
       --svg-center-fill: #121212;
     }
 
+    [data-skin="eisblau-metall"] {
+      --bg-app: #0b131e;
+      --bg-header-top: #132030;
+      --bg-header-bot: #0c1522;
+      --bg-card-top: #142234;
+      --bg-card-bot: #0f1a28;
+      --bg-wood-card: #18283d;
+      --bg-panel-sub: #0d1724;
+      --bg-pill: #111d2d;
+      --bg-input: #091019;
+      --bg-hover: #213652;
+      --border-wood: #2d4663;
+      --border-wood-light: #496e96;
+      --brass-main: #7dd3fc;
+      --brass-bright: #bae6fd;
+      --on-brass: #08121e;
+      --brass-soft: rgba(125, 211, 252, 0.16);
+      --amber-glow: rgba(186, 230, 253, 0.24);
+      --teal-accent: #38bdf8;
+      --teal-soft: rgba(56, 189, 248, 0.18);
+      --ivory-main: #f0f7ff;
+      --ivory-muted: #b6cbe0;
+      --ivory-dim: #7f9bb8;
+      --danger: #f87171;
+      --success: #34d399;
+      --fretboard-wood-1: #1c2938;
+      --fretboard-wood-2: #111923;
+      --fret-wire: #cbd5e1;
+      --nut-ivory: #f8fafc;
+      --string-bass: #93c5fd;
+      --string-treble: #e2e8f0;
+      --svg-web-ring: #2d4663;
+      --svg-web-spoke: #1e324a;
+      --svg-node-inner-fill: #17273b;
+      --svg-node-outer-fill: #0d1724;
+      --svg-center-fill: #132234;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -1561,6 +1599,7 @@
               <option value="ebenholz-studio" data-i18n="skin_ebenholz">Ebenholz Studio</option>
               <option value="zeder-warm" data-i18n="skin_zeder">Zeder Warm</option>
               <option value="kontrast-stage" data-i18n="skin_kontrast">Hoher Kontrast (Bühne)</option>
+              <option value="eisblau-metall" data-i18n="skin_eisblau">Eisblau &amp; Metall</option>
             </select>
           </div>
 
@@ -2283,7 +2322,7 @@
           <article id="sec-header" class="manual-card">
             <h4>1. Kopfzeile, Skins, Zoom, Vorzeichen &amp; Spielgesten</h4>
             <ul>
-              <li><strong>5 Preset-Skins:</strong> Wähle oben links zwischen <em>Palisander &amp; Messing</em>, <em>Fichte Hell (Tageslicht)</em>, <em>Ebenholz Studio</em>, <em>Zeder Warm</em> und <em>Hoher Kontrast (Bühne)</em>.</li>
+              <li><strong>6 Preset-Skins:</strong> Wähle oben links zwischen <em>Palisander &amp; Messing</em>, <em>Fichte Hell (Tageslicht)</em>, <em>Ebenholz Studio</em>, <em>Zeder Warm</em>, <em>Hoher Kontrast (Bühne)</em> und <em>Eisblau &amp; Metall</em> (persistiert in <code>localStorage</code>).</li>
               <li><strong>Tippen vs. Gedrückthalten:</strong> Über <strong>Tippen: Chord / Arpeggio</strong> legst du den Standard-Anschlag fest (<em>Down-Strum</em> oder klassisches <code>p-i-m-a</code>-Arpeggio). Langes Gedrückthalten (<strong>≥ 340 ms</strong>) auf einem Akkord spielt automatisch den jeweiligen Gegen-Modus.</li>
               <li><strong>Vorzeichen (♯ / ♭) &amp; Zoom:</strong> Schaltet alle Akkordsymbole, Griffbretter und Notennamen sofort zwischen Kreuz- und B-Notation um (mit internationaler <code>B</code>-Schreibweise). <strong>A− / A+ / 100%</strong> skaliert die gesamte Oberfläche.</li>
               <li><strong>Center Chord &amp; ■ Stopp:</strong> Im Feld <em>Center Chord</em> kannst du jedes beliebige Akkord- oder Slash-Symbol (z. B. <code>Em</code>, <code>C/E</code>, <code>D7/F#</code>, <code>Am9/G</code>) direkt eingeben und mit <em>Setzen</em> oder <em>Enter</em> übernehmen. <strong>■ Stopp</strong> beendet sofort alle klingenden Stimmen und Loops klickfrei.</li>
@@ -3286,7 +3325,7 @@ Public License instead of this License.  But first, please read
         de: {
           byAuthor: 'von Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Offline-Cache bereit', toastOfflineReady: '📲 Offline-Cache bereit ({count} Dateien gespeichert).',
           brandSub: 'Klassische Konzertgitarre (p · i · m · a) • 2D/3D-Spinnennetz, Chord Editor & 3-Ebenen-Bass-Achse',
-          skinLabel: 'Skin', skin_palisander: 'Palisander & Messing', skin_fichte: 'Fichte Hell (Tageslicht)', skin_ebenholz: 'Ebenholz Studio', skin_zeder: 'Zeder Warm', skin_kontrast: 'Hoher Kontrast (Bühne)',
+          skinLabel: 'Skin', skin_palisander: 'Palisander & Messing', skin_fichte: 'Fichte Hell (Tageslicht)', skin_ebenholz: 'Ebenholz Studio', skin_zeder: 'Zeder Warm', skin_kontrast: 'Hoher Kontrast (Bühne)', skin_eisblau: 'Eisblau & Metall',
           btnSoundOpen: '🎛️ Klang ▴', btnSoundClosed: '🎛️ Klang ▾',
           tapChord: 'Tippen: Chord', tapArp: 'Tippen: Arpeggio',
           accSharp: 'Vorzeichen: ♯', accFlat: 'Vorzeichen: ♭',
@@ -3402,7 +3441,7 @@ Public License instead of this License.  But first, please read
         en: {
           byAuthor: 'by Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Offline Cache Ready', toastOfflineReady: '📲 Offline cache ready ({count} files saved).',
           brandSub: 'Classical Concert Guitar (p · i · m · a) • 2D/3D Spider Web, Chord Editor & 3-Layer Bass Axis',
-          skinLabel: 'Skin', skin_palisander: 'Rosewood & Brass', skin_fichte: 'Spruce Light (Daylight)', skin_ebenholz: 'Ebony Studio', skin_zeder: 'Warm Cedar', skin_kontrast: 'High Contrast (Stage)',
+          skinLabel: 'Skin', skin_palisander: 'Rosewood & Brass', skin_fichte: 'Spruce Light (Daylight)', skin_ebenholz: 'Ebony Studio', skin_zeder: 'Warm Cedar', skin_kontrast: 'High Contrast (Stage)', skin_eisblau: 'Ice Blue & Metal',
           btnSoundOpen: '🎛️ Sound ▴', btnSoundClosed: '🎛️ Sound ▾',
           tapChord: 'Tap: Chord', tapArp: 'Tap: Arpeggio',
           accSharp: 'Accidentals: ♯', accFlat: 'Accidentals: ♭',
@@ -3518,7 +3557,7 @@ Public License instead of this License.  But first, please read
         es: {
           byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Caché Offline lista', toastOfflineReady: '📲 Caché offline lista ({count} archivos guardados).',
           brandSub: 'Guitarra Clásica de Concierto (p · i · m · a) • Red 2D/3D, Editor de Acordes y Eje de Bajo de 3 Niveles',
-          skinLabel: 'Tema', skin_palisander: 'Palosanto y Latón', skin_fichte: 'Abeto Claro (Día)', skin_ebenholz: 'Ébano Estudio', skin_zeder: 'Cedro Cálido', skin_kontrast: 'Alto Contraste (Escenario)',
+          skinLabel: 'Tema', skin_palisander: 'Palosanto y Latón', skin_fichte: 'Abeto Claro (Día)', skin_ebenholz: 'Ébano Estudio', skin_zeder: 'Cedro Cálido', skin_kontrast: 'Alto Contraste (Escenario)', skin_eisblau: 'Azul Hielo y Metal',
           btnSoundOpen: '🎛️ Sonido ▴', btnSoundClosed: '🎛️ Sonido ▾',
           tapChord: 'Toque: Acorde', tapArp: 'Toque: Arpegio',
           accSharp: 'Alteraciones: ♯', accFlat: 'Alteraciones: ♭',
@@ -3634,7 +3673,7 @@ Public License instead of this License.  But first, please read
         it: {
           byAuthor: 'di Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Cache Offline pronta', toastOfflineReady: '📲 Cache offline pronta ({count} file salvati).',
           brandSub: 'Chitarra Classica da Concerto (p · i · m · a) • Rete 2D/3D, Editor Accordi e Asse del Basso a 3 Livelli',
-          skinLabel: 'Tema', skin_palisander: 'Palissandro e Ottone', skin_fichte: 'Abete Chiaro (Giorno)', skin_ebenholz: 'Ebano Studio', skin_zeder: 'Cedro Caldo', skin_kontrast: 'Alto Contrasto (Palco)',
+          skinLabel: 'Tema', skin_palisander: 'Palissandro e Ottone', skin_fichte: 'Abete Chiaro (Giorno)', skin_ebenholz: 'Ebano Studio', skin_zeder: 'Cedro Caldo', skin_kontrast: 'Alto Contrasto (Palco)', skin_eisblau: 'Blu Ghiaccio e Metallo',
           btnSoundOpen: '🎛️ Suono ▴', btnSoundClosed: '🎛️ Suono ▾',
           tapChord: 'Tocco: Accordo', tapArp: 'Tocco: Arpeggio',
           accSharp: 'Alterazioni: ♯', accFlat: 'Alterazioni: ♭',
@@ -3750,7 +3789,7 @@ Public License instead of this License.  But first, please read
         pt: {
           byAuthor: 'por Frank Kuempel', offlinePill: '100% Offline', offlineCacheReady: '✓ Cache Offline pronto', toastOfflineReady: '📲 Cache offline pronto ({count} arquivos salvos).',
           brandSub: 'Violão Clássico de Concerto (p · i · m · a) • Rede 2D/3D, Editor de Acordes e Eixo de Baixo em 3 Níveis',
-          skinLabel: 'Tema', skin_palisander: 'Jacarandá e Latão', skin_fichte: 'Abeto Claro (Dia)', skin_ebenholz: 'Ébano Estúdio', skin_zeder: 'Cedro Quente', skin_kontrast: 'Alto Contraste (Palco)',
+          skinLabel: 'Tema', skin_palisander: 'Jacarandá e Latão', skin_fichte: 'Abeto Claro (Dia)', skin_ebenholz: 'Ébano Estúdio', skin_zeder: 'Cedro Quente', skin_kontrast: 'Alto Contraste (Palco)', skin_eisblau: 'Azul Gelo e Metal',
           btnSoundOpen: '🎛️ Som ▴', btnSoundClosed: '🎛️ Som ▾',
           tapChord: 'Toque: Acorde', tapArp: 'Toque: Arpejo',
           accSharp: 'Acidentes: ♯', accFlat: 'Acidentes: ♭',
@@ -3866,7 +3905,7 @@ Public License instead of this License.  But first, please read
         fr: {
           byAuthor: 'par Frank Kuempel', offlinePill: '100% Hors-ligne', offlineCacheReady: '✓ Cache Hors-ligne prêt', toastOfflineReady: '📲 Cache hors-ligne prêt ({count} fichiers enregistrés).',
           brandSub: 'Guitare Classique de Concert (p · i · m · a) • Toile 2D/3D, Éditeur d’Accords & Axe de Basse 3 Niveaux',
-          skinLabel: 'Thème', skin_palisander: 'Palissandre & Laiton', skin_fichte: 'Épicéa Clair (Jour)', skin_ebenholz: 'Ébène Studio', skin_zeder: 'Cèdre Chaud', skin_kontrast: 'Haut Contraste (Scène)',
+          skinLabel: 'Thème', skin_palisander: 'Palissandre & Laiton', skin_fichte: 'Épicéa Clair (Jour)', skin_ebenholz: 'Ébène Studio', skin_zeder: 'Cèdre Chaud', skin_kontrast: 'Haut Contraste (Scène)', skin_eisblau: 'Bleu Glace & Métal',
           btnSoundOpen: '🎛️ Son ▴', btnSoundClosed: '🎛️ Son ▾',
           tapChord: 'Clic : Accord', tapArp: 'Clic : Arpège',
           accSharp: 'Altérations : ♯', accFlat: 'Altérations : ♭',
@@ -3984,7 +4023,7 @@ Public License instead of this License.  But first, please read
       const I18N_MANUAL_SUMMARIES = {
         en: {
           'sec-header': ['1. Header, Skins, Zoom, Accidentals & Gestures', [
-            ['5 Preset Skins:', 'Choose in the top bar between Rosewood & Brass, Spruce Light (Daylight), Ebony Studio, Warm Cedar, and High Contrast (Stage).'],
+            ['6 Preset Skins:', 'Choose in the top bar between Rosewood & Brass, Spruce Light (Daylight), Ebony Studio, Warm Cedar, High Contrast (Stage), and Ice Blue & Metal (persisted in localStorage).'],
             ['Tap vs. Long-Press:', 'Use Tap: Chord / Arpeggio to set your default attack (Down-Strum or classical p-i-m-a Arpeggio). Holding a chord for ≥ 340 ms automatically plays the opposite mode.'],
             ['Accidentals (♯ / ♭) & Zoom:', 'Instantly switches all chord symbols, fretboards, and note names between sharp and flat notation (using international B notation). A− / A+ / 100% scales the entire UI.'],
             ['Center Chord & ■ Stop:', 'Enter any chord or slash symbol (e.g. Em, C/E, D7/F#, Am9/G) directly in Center Chord and press Set or Enter. ■ Stop silences all ringing voices and loops click-free.']
@@ -4041,7 +4080,7 @@ Public License instead of this License.  But first, please read
         },
         es: {
           'sec-header': ['1. Cabecera, Temas, Zoom, Alteraciones y Gestos', [
-            ['5 Temas Visuales:', 'Elige en la barra superior entre Palosanto y Latón, Abeto Claro (Día), Ébano Estudio, Cedro Cálido y Alto Contraste (Escenario).'],
+            ['6 Temas Visuales:', 'Elige en la barra superior entre Palosanto y Latón, Abeto Claro (Día), Ébano Estudio, Cedro Cálido, Alto Contraste (Escenario) y Azul Hielo y Metal (guardado en localStorage).'],
             ['Toque vs. Pulsación Larga:', 'Con Toque: Acorde / Arpegio defines el ataque predeterminado (rasgueo o arpegio clásico p-i-m-a). Mantener pulsado (≥ 340 ms) reproduce automáticamente el modo opuesto.'],
             ['Alteraciones (♯ / ♭) y Zoom:', 'Cambia al instante todos los acordes, diapasones y notas entre sostenidos y bemoles (notación internacional B). A− / A+ / 100% escala toda la interfaz.'],
             ['Acorde Central y ■ Parar:', 'Escribe cualquier acorde o acorde Slash (p. ej. Em, C/E, D7/F#, Am9/G) en Acorde Central y pulsa Fijar o Enter. ■ Parar detiene todas las voces y bucles sin clics.']
@@ -4098,7 +4137,7 @@ Public License instead of this License.  But first, please read
         },
         it: {
           'sec-header': ['1. Intestazione, Temi, Zoom, Alterazioni e Gesti', [
-            ['5 Temi Predefiniti:', 'Scegli nella barra in alto tra Palissandro e Ottone, Abete Chiaro (Giorno), Ebano Studio, Cedro Caldo e Alto Contrasto (Palco).'],
+            ['6 Temi Predefiniti:', 'Scegli nella barra in alto tra Palissandro e Ottone, Abete Chiaro (Giorno), Ebano Studio, Cedro Caldo, Alto Contrasto (Palco) e Blu Ghiaccio e Metallo (salvato in localStorage).'],
             ['Tocco vs. Pressione Lunga:', 'Con Tocco: Accordo / Arpeggio imposti l’attacco predefinito (Strum o arpeggio classico p-i-m-a). Tenere premuto (≥ 340 ms) suona automaticamente la modalità opposta.'],
             ['Alterazioni (♯ / ♭) e Zoom:', 'Commuta subito accordi, tastiere e note tra diesis e bemolli (notazione internazionale B). A− / A+ / 100% ridimensiona l’intera interfaccia.'],
             ['Accordo Centrale e ■ Stop:', 'Inserisci qualsiasi accordo o Slash (es. Em, C/E, D7/F#, Am9/G) in Accordo Centrale e premi Imposta o Invio. ■ Stop interrompe subito tutte le voci e i loop senza clic.']
@@ -4155,7 +4194,7 @@ Public License instead of this License.  But first, please read
         },
         pt: {
           'sec-header': ['1. Cabeçalho, Temas, Zoom, Acidentes e Gestos', [
-            ['5 Temas Predefinidos:', 'Escolha na barra superior entre Jacarandá e Latão, Abeto Claro (Dia), Ébano Estúdio, Cedro Quente e Alto Contraste (Palco).'],
+            ['6 Temas Predefinidos:', 'Escolha na barra superior entre Jacarandá e Latão, Abeto Claro (Dia), Ébano Estúdio, Cedro Quente, Alto Contraste (Palco) e Azul Gelo e Metal (salvo em localStorage).'],
             ['Toque vs. Pressão Longa:', 'Com Toque: Acorde / Arpejo você define o ataque padrão (Strum ou arpejo clássico p-i-m-a). Segurar por ≥ 340 ms toca automaticamente o modo oposto.'],
             ['Acidentes (♯ / ♭) e Zoom:', 'Alterna imediatamente todos os acordes, braços e notas entre sustenidos e bemóis (notação internacional B). A− / A+ / 100% escala toda a interface.'],
             ['Acorde Central e ■ Parar:', 'Digite qualquer acorde ou Slash (ex. Em, C/E, D7/F#, Am9/G) em Acorde Central e pressione Definir ou Enter. ■ Parar silencia todas as vozes e loops sem cliques.']
@@ -4212,7 +4251,7 @@ Public License instead of this License.  But first, please read
         },
         fr: {
           'sec-header': ['1. En-tête, Thèmes, Zoom, Altérations & Gestes', [
-            ['5 Thèmes Prédéfinis :', 'Choisissez en haut entre Palissandre & Laiton, Épicéa Clair (Jour), Ébène Studio, Cèdre Chaud et Haut Contraste (Scène).'],
+            ['6 Thèmes Prédéfinis :', 'Choisissez en haut entre Palissandre & Laiton, Épicéa Clair (Jour), Ébène Studio, Cèdre Chaud, Haut Contraste (Scène) et Bleu Glace & Métal (enregistré dans localStorage).'],
             ['Clic vs. Appui Long :', 'Avec Clic : Accord / Arpège vous définissez l’attaque par défaut (Strum ou arpège classique p-i-m-a). Un appui long (≥ 340 ms) joue automatiquement le mode opposé.'],
             ['Altérations (♯ / ♭) & Zoom :', 'Bascule instantanément tous les accords, manches et notes entre dièses et bémols (notation internationale B). A− / A+ / 100% ajuste toute l’interface.'],
             ['Accord Central & ■ Stop :', 'Saisissez n’importe quel accord ou accord Slash (ex. Em, C/E, D7/F#, Am9/G) dans Accord Central puis cliquez Appliquer ou Entrée. ■ Stop coupe toutes les voix et boucles sans clic.']
@@ -9033,7 +9072,7 @@ Public License instead of this License.  But first, please read
       }
 
       const SKIN_STORAGE_KEY = 'gss_skin_v1';
-      const VALID_SKINS = ['palisander', 'fichte-hell', 'ebenholz-studio', 'zeder-warm', 'kontrast-stage'];
+      const VALID_SKINS = ['palisander', 'fichte-hell', 'ebenholz-studio', 'zeder-warm', 'kontrast-stage', 'eisblau-metall'];
 
       function clearNotationSvgCache() {
         Object.keys(notationSvgCache).forEach(function (k) { delete notationSvgCache[k]; });
@@ -9062,6 +9101,7 @@ Public License instead of this License.  But first, please read
         }
         clearNotationSvgCache();
         if (state.centerSymbol) {
+          renderSpiderView();
           renderInspectedVoicingCarousel();
           renderPortraitFretboardEditor();
           renderAllAxisLanes();
