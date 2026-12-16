@@ -1,4 +1,4 @@
-# Guitar Slash Studio v2.0.1
+# Guitar Slash Studio v2.0.2
 
 <p align="center">
   <strong><a href="#deutsch">🇩🇪 Deutsch</a></strong> &nbsp;|&nbsp;
@@ -11,7 +11,7 @@
 
 ## 🇩🇪 Deutsch
 
-**Guitar Slash Studio v2.0.1** ist eine vollständig offline-fähige, 6-sprachige (`de`, `en`, `es`, `it`, `pt`, `fr`) **Progressive Web App (PWA)** für klassische Konzertgitarre mit **G8-Notenschrift & interaktivem Noten-zu-Akkord-Analyzer (Tab 4)**, 2D/3D-Spinnennetz, Hochformat-Griffbrett Chord Editor, 3-Ebenen-Bass-Achse, Sketch-Speicherverwaltung sowie **MIDI / MusicXML / JSON Import & Export** — umgesetzt in 100 % eigenständigem HTML5, CSS3, Vanilla JavaScript, SVG und der Web Audio API (ohne externe CDNs oder Drittanbieter-Bibliotheken).
+**Guitar Slash Studio v2.0.2** ist eine vollständig offline-fähige, 6-sprachige (`de`, `en`, `es`, `it`, `pt`, `fr`) **Progressive Web App (PWA)** für klassische Konzertgitarre mit **G8-Notenschrift & interaktivem Noten-zu-Akkord-Analyzer (Tab 4)**, 2D/3D-Spinnennetz, Hochformat-Griffbrett Chord Editor, 3-Ebenen-Bass-Achse, Sketch-Speicherverwaltung sowie **MIDI / MusicXML / JSON Import & Export** — umgesetzt in 100 % eigenständigem HTML5, CSS3, Vanilla JavaScript, SVG und der Web Audio API (ohne externe CDNs oder Drittanbieter-Bibliotheken).
 
 ### Highlights
 
@@ -57,7 +57,7 @@ Alle Details und Einzelnachweise zu den Lizenzen findest du zweisprachig in [`LI
 
 ## 🇬🇧 English
 
-**Guitar Slash Studio v2.0.1** is a fully offline-capable, 6-language (`de`, `en`, `es`, `it`, `pt`, `fr`) **Progressive Web App (PWA)** for classical concert guitar featuring **G8 staff notation & an interactive Notes → Chord Analyzer (Tab 4)**, a 2D/3D harmonic chord web, a portrait fretboard chord editor, a 3-layer bass axis, local sketch management, and **MIDI / MusicXML / JSON import & export** — built in 100% self-contained HTML5, CSS3, Vanilla JavaScript, SVG, and the Web Audio API (zero external CDNs or third-party runtime libraries).
+**Guitar Slash Studio v2.0.2** is a fully offline-capable, 6-language (`de`, `en`, `es`, `it`, `pt`, `fr`) **Progressive Web App (PWA)** for classical concert guitar featuring **G8 staff notation & an interactive Notes → Chord Analyzer (Tab 4)**, a 2D/3D harmonic chord web, a portrait fretboard chord editor, a 3-layer bass axis, local sketch management, and **MIDI / MusicXML / JSON import & export** — built in 100% self-contained HTML5, CSS3, Vanilla JavaScript, SVG, and the Web Audio API (zero external CDNs or third-party runtime libraries).
 
 ### Highlights
 

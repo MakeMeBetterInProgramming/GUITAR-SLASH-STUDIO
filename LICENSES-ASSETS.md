@@ -1,4 +1,4 @@
-# Lizenzen & Asset-Nachweise / Licenses & Asset Attributions — Guitar Slash Studio v2.0.1
+# Lizenzen & Asset-Nachweise / Licenses & Asset Attributions — Guitar Slash Studio v2.0.2
 
 <p align="center">
   <strong><a href="#deutsch">🇩🇪 Deutsch</a></strong> &nbsp;|&nbsp;
@@ -13,7 +13,7 @@
 
 ## 🇩🇪 Deutsch — Lizenzen & Asset-Nachweise
 
-Dieses Dokument führt sämtliche Bestandteile des Repositories **Guitar Slash Studio v2.0.1** sowie deren jeweilige Urheber und Lizenzbedingungen auf.
+Dieses Dokument führt sämtliche Bestandteile des Repositories **Guitar Slash Studio v2.0.2** sowie deren jeweilige Urheber und Lizenzbedingungen auf.
 
 ### 1. Quellcode (Web-App, PWA & Testskripte)
 
@@ -69,7 +69,7 @@ Alle 10 historischen bzw. frei lizenzierten Portraits der Gitarrenmeister wurden
 
 ## 🇬🇧 English — Licenses & Asset Attributions
 
-This document lists all components of the **Guitar Slash Studio v2.0.1** repository along with their respective authors and license terms.
+This document lists all components of the **Guitar Slash Studio v2.0.2** repository along with their respective authors and license terms.
 
 ### 1. Source Code (Web App, PWA & Test Scripts)
 
