@@ -6960,6 +6960,7 @@ Public License instead of this License.  But first, please read
           tBtn.title = hideTile ? 'Notenbild einblenden' : 'Notenbild ausblenden';
         });
         syncLaneNotationButtons();
+        scheduleG8ClefAlignment();
       }
 
       function isTileNotationHidden(tileKey) {
@@ -7011,6 +7012,89 @@ Public License instead of this License.  But first, please read
         return LETTER_NAMES[letterIdx] + acc + soundingOct;
       }
 
+      function detectNotationPlatform() {
+        const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+        const maxTouch = (navigator && typeof navigator.maxTouchPoints === 'number') ? navigator.maxTouchPoints : 0;
+        const isIpadDesktopMode = /Macintosh/i.test(ua) && maxTouch > 1;
+        if (/iPad|iPhone|iPod/i.test(ua) || isIpadDesktopMode) {
+          return 'ios';
+        }
+        if (/Android/i.test(ua)) {
+          return 'android';
+        }
+        if (/Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox/i.test(ua)) {
+          return 'macos-safari';
+        }
+        return 'desktop';
+      }
+
+      const NOTATION_PLATFORM = detectNotationPlatform();
+
+      function getG8ClefMetrics(variant) {
+        if (NOTATION_PLATFORM === 'ios') {
+          if (variant === 'compact') return { oct8Mult: 3.55, extraH: 10, minGapPx: 3.2 };
+          if (variant === 'editor')  return { oct8Offset: 66, extraH: 18, minGapPx: 6.5 };
+          return { oct8Mult: 3.60, extraH: 12, minGapPx: 4.2 };
+        }
+        if (NOTATION_PLATFORM === 'android') {
+          if (variant === 'compact') return { oct8Mult: 3.65, extraH: 12, minGapPx: 3.4 };
+          if (variant === 'editor')  return { oct8Offset: 68, extraH: 20, minGapPx: 7.0 };
+          return { oct8Mult: 3.70, extraH: 14, minGapPx: 4.5 };
+        }
+        if (NOTATION_PLATFORM === 'macos-safari') {
+          if (variant === 'compact') return { oct8Mult: 3.30, extraH: 6, minGapPx: 3.0 };
+          if (variant === 'editor')  return { oct8Offset: 60, extraH: 12, minGapPx: 6.0 };
+          return { oct8Mult: 3.35, extraH: 8, minGapPx: 4.0 };
+        }
+        if (variant === 'compact') return { oct8Mult: 2.95, extraH: 0, minGapPx: 2.5 };
+        if (variant === 'editor')  return { oct8Offset: 52, extraH: 0, minGapPx: 5.5 };
+        return { oct8Mult: 3.00, extraH: 0, minGapPx: 3.5 };
+      }
+
+      let g8AlignRafId = null;
+
+      function alignG8ClefOctaves(rootEl) {
+        const scope = rootEl || document;
+        const svgs = scope.querySelectorAll('svg[data-g8-staff="1"]');
+        svgs.forEach(function (svg) {
+          const clef = svg.querySelector('.g8-clef-glyph');
+          const oct8 = svg.querySelector('.g8-clef-eight');
+          if (!clef || !oct8 || typeof clef.getBBox !== 'function' || typeof oct8.getBBox !== 'function') return;
+          try {
+            const cBox = clef.getBBox();
+            const eBox = oct8.getBBox();
+            if (!cBox || !eBox || cBox.width < 1 || cBox.height < 1 || eBox.height < 1) return;
+
+            const exactCenterX = cBox.x + cBox.width / 2;
+            oct8.setAttribute('x', exactCenterX.toFixed(1));
+
+            const variant = svg.getAttribute('data-g8-variant') || 'normal';
+            const minGap = getG8ClefMetrics(variant).minGapPx || 3.5;
+            const cBottom = cBox.y + cBox.height;
+            const curEightY = parseFloat(oct8.getAttribute('y')) || 0;
+            if (eBox.y < cBottom + minGap) {
+              const deltaY = (cBottom + minGap) - eBox.y;
+              oct8.setAttribute('y', (curEightY + deltaY).toFixed(1));
+              const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+              if (vb.length === 4 && Number.isFinite(vb[3])) {
+                const neededBottom = eBox.y + eBox.height + deltaY + 5;
+                if (neededBottom > vb[3]) {
+                  svg.setAttribute('viewBox', vb[0] + ' ' + vb[1] + ' ' + vb[2] + ' ' + Math.ceil(neededBottom));
+                }
+              }
+            }
+          } catch (e) {}
+        });
+      }
+
+      function scheduleG8ClefAlignment() {
+        if (g8AlignRafId !== null) return;
+        g8AlignRafId = requestAnimationFrame(function () {
+          g8AlignRafId = null;
+          alignG8ClefOctaves();
+        });
+      }
+
       function buildChordNotationSvg(voicing, parsedChord, options) {
         const opts = options || {};
         const compact = !!opts.compact;
@@ -7018,13 +7102,16 @@ Public License instead of this License.  But first, please read
         const sortedMidi = rawNotes.filter(function (n) { return Number.isFinite(n); }).slice().sort(function (a, b) { return a - b; });
         const bassMidi = sortedMidi.length > 0 ? sortedMidi[0] : -1;
         const useFlats = state.accidentalMode === 'flat';
-        const cacheKey = sortedMidi.join(',') + '|' + bassMidi + '|' + (useFlats ? 'b' : '#') + '|' + (compact ? 'c' : 'f') + '|' + (state.skin || 'palisander');
+        const cacheKey = sortedMidi.join(',') + '|' + bassMidi + '|' + (useFlats ? 'b' : '#') + '|' + (compact ? 'c' : 'f') + '|' + (state.skin || 'palisander') + '|' + NOTATION_PLATFORM;
         if (Object.prototype.hasOwnProperty.call(notationSvgCache, cacheKey)) {
+          scheduleG8ClefAlignment();
           return notationSvgCache[cacheKey];
         }
 
+        const variant = compact ? 'compact' : 'normal';
+        const clefMetrics = getG8ClefMetrics(variant);
         const w = compact ? 148 : 236;
-        const h = compact ? 96 : 132;
+        const h = (compact ? 96 : 132) + clefMetrics.extraH;
         const lineGap = compact ? 7.2 : 9.4;
         const halfGap = lineGap / 2;
         const bottomLineY = compact ? 52 : 69;
@@ -7035,7 +7122,7 @@ Public License instead of this License.  But first, please read
         const ry = compact ? 3.1 : 3.9;
         const stepToY = function (st) { return bottomLineY - st * halfGap; };
 
-        let svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:' + w + 'px; height:auto; display:block;" role="img" aria-label="G8 Guitar Notation">';
+        let svg = '<svg data-g8-staff="1" data-g8-variant="' + variant + '" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:' + w + 'px; height:auto; display:block;" role="img" aria-label="G8 Guitar Notation">';
 
         for (let ln = 0; ln <= 8; ln += 2) {
           const ly = stepToY(ln);
@@ -7045,9 +7132,9 @@ Public License instead of this License.  But first, please read
         const clefCenterX = compact ? 25 : 35;
         const clefSize = compact ? 38 : 49;
         const clefY = bottomLineY + lineGap * 0.45;
-        const oct8Y = bottomLineY + lineGap * (compact ? 2.95 : 3.00);
-        svg += '<text x="' + clefCenterX + '" y="' + clefY.toFixed(1) + '" fill="var(--ivory-main)" font-size="' + clefSize + '" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none;">𝄞</text>';
-        svg += '<text x="' + clefCenterX + '" y="' + oct8Y.toFixed(1) + '" fill="var(--brass-bright)" font-size="' + (compact ? 9.5 : 11.5) + '" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none;">8</text>';
+        const oct8Y = bottomLineY + lineGap * clefMetrics.oct8Mult;
+        svg += '<text class="g8-clef-glyph" x="' + clefCenterX + '" y="' + clefY.toFixed(1) + '" fill="var(--ivory-main)" font-size="' + clefSize + '" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none;">𝄞</text>';
+        svg += '<text class="g8-clef-eight" x="' + clefCenterX + '" y="' + oct8Y.toFixed(1) + '" fill="var(--brass-bright)" font-size="' + (compact ? 9.5 : 11.5) + '" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none;">8</text>';
 
         if (sortedMidi.length > 0) {
           const notes = sortedMidi.map(function (m) {
@@ -7116,6 +7203,7 @@ Public License instead of this License.  But first, please read
           Object.keys(notationSvgCache).forEach(function (k) { delete notationSvgCache[k]; });
         }
         notationSvgCache[cacheKey] = svg;
+        scheduleG8ClefAlignment();
         return svg;
       }
 
@@ -7232,8 +7320,9 @@ Public License instead of this License.  But first, please read
         const container = document.getElementById('interactiveStaffContainer');
         if (!container) return;
 
+        const editorClefMetrics = getG8ClefMetrics('editor');
         const w = 440;
-        const h = 320;
+        const h = 320 + editorClefMetrics.extraH;
         const lineGap = 16;
         const halfGap = lineGap / 2;
         const bottomLineY = 200;
@@ -7249,7 +7338,7 @@ Public License instead of this License.  But first, please read
         });
         const bassMidi = sortedNotes.length > 0 ? Math.min.apply(null, sortedNotes.map(function (n) { return n.midi; })) : -1;
 
-        let svg = '<svg id="interactiveStaffSvg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:460px; height:auto; display:block; touch-action:manipulation;" role="application" aria-label="Interaktives G8-Notensystem">';
+        let svg = '<svg id="interactiveStaffSvg" data-g8-staff="1" data-g8-variant="editor" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:460px; height:auto; display:block; touch-action:manipulation;" role="application" aria-label="Interaktives G8-Notensystem">';
 
         for (let ln = 0; ln <= 8; ln += 2) {
           const ly = stepToY(ln);
@@ -7262,8 +7351,8 @@ Public License instead of this License.  But first, please read
         });
 
         const clefCenterX = 56;
-        svg += '<text x="' + clefCenterX + '" y="' + (bottomLineY + 7) + '" fill="var(--ivory-main)" font-size="84" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none; pointer-events:none;">𝄞</text>';
-        svg += '<text x="' + clefCenterX + '" y="' + (bottomLineY + 52) + '" fill="var(--brass-bright)" font-size="16" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none; pointer-events:none;">8</text>';
+        svg += '<text class="g8-clef-glyph" x="' + clefCenterX + '" y="' + (bottomLineY + 7) + '" fill="var(--ivory-main)" font-size="84" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none; pointer-events:none;">𝄞</text>';
+        svg += '<text class="g8-clef-eight" x="' + clefCenterX + '" y="' + (bottomLineY + editorClefMetrics.oct8Offset) + '" fill="var(--brass-bright)" font-size="16" font-weight="800" font-style="italic" font-family="serif" text-anchor="middle" dominant-baseline="alphabetic" style="user-select:none; pointer-events:none;">8</text>';
 
         for (let st = -7; st <= 16; st++) {
           const cy = stepToY(st);
@@ -7329,6 +7418,7 @@ Public License instead of this License.  But first, please read
         svg += '<ellipse id="staffGhostHead" cx="' + noteCenterX + '" cy="-40" rx="' + rx + '" ry="' + ry + '" fill="rgba(78,205,196,0.45)" stroke="var(--teal-accent)" stroke-width="1.1" style="pointer-events:none; display:none;"/>';
         svg += '</svg>';
         container.innerHTML = svg;
+        scheduleG8ClefAlignment();
 
         const analysis = analyzeMidiNotesForChords(sortedNotes.map(function (n) { return n.midi; }));
         const topMatch = analysis.matches[0] || null;
@@ -9177,7 +9267,10 @@ Public License instead of this License.  But first, please read
           requestAnimationFrame(function () {
             syncMiniVScrollPositions();
             scrollAxisToCenter(true);
+            alignG8ClefOctaves();
           });
+        } else {
+          scheduleG8ClefAlignment();
         }
       }
 
@@ -11649,6 +11742,9 @@ Public License instead of this License.  But first, please read
         applyLanguage(state.lang, false, false);
         initMultiSampleBank();
         registerPwaServiceWorker();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { alignG8ClefOctaves(); });
+        }
       }
 
       if (document.readyState === 'loading') {
